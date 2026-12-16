@@ -55,6 +55,9 @@ class _Target {
 
 class MiaArm {
   const MiaArm(
+    this.shoulder,
+    this.upperDepth,
+    this.drape,
     this.elbow,
     this.wrist,
     this.depth,
@@ -67,6 +70,14 @@ class MiaArm {
     this.spread,
     this.scale,
   );
+
+  /// All projected joint centres share the portrait's coordinate system.
+  /// Depth is measured towards the camera, relative to the clavicle.
+  final Offset shoulder;
+  final double upperDepth;
+
+  /// Delayed fabric tension. A sleeve relaxes after the joint has stopped.
+  final double drape;
   final Offset elbow;
   final Offset wrist;
   final double depth;
@@ -78,22 +89,61 @@ class MiaArm {
   final double thumb;
   final double spread;
   final double scale;
+
+  /// Project the palm centre with the same axes used by the hand mesh.
+  Offset get palm {
+    final double length = 106 * scale * math.cos(pitch);
+    return wrist + Offset(math.sin(angle), -math.cos(angle)) * length;
+  }
 }
 
 typedef MiaBodyFrame = ({MiaArm left, MiaArm right, double shift, double lift});
 
-/// Project a hinged, constant-length arm. The elbow leads the hand on a
-/// lift; its forward reach shortens the projected length of the upper arm.
-MiaArm _project(double side, _Target p, double shift, double lift) {
+/// The clavicle rises first, followed by the upper arm, wrist and loose
+/// material. Integrate in seconds so that slower displays don't slow the pose.
+class _Shoulder {
+  double elevation = 0;
+  double drape = 0;
+  double reach = 0;
+  double lateral = 0;
+
+  void advance(_Target goal, double load, double dt) {
+    double follow(double from, double to, double tau) =>
+        dt >= 1 ? to : from + (to - from) * (1 - math.exp(-dt / tau));
+    elevation = follow(elevation, load, load > elevation ? .038 : .093);
+    reach = follow(reach, goal.reach, .051);
+    lateral = follow(lateral, goal.out, .056);
+    drape = follow(drape, elevation, .107);
+  }
+}
+
+/// Solve the upper and lower arm in 3D. The shader receives these exact
+/// shoulder and elbow centres, even as the torso twists under a reach.
+MiaArm _project(
+  double side,
+  _Target p,
+  _Shoulder joint,
+  double shift,
+  double lift,
+  double turn,
+) {
   const double humerus = 535;
   const double forearm = 465;
-  final double dx = 42 + p.out;
-  final double dz = 148 + p.reach;
-  final Offset elbow = Offset(
-    side * (341 + dx) + shift * .42,
-    680 + math.sqrt(humerus * humerus - dx * dx - dz * dz) - lift,
+  final double dx = 42 + joint.lateral;
+  final double dz = 148 + joint.reach;
+  // The clavicle pivots about the sternum and moves forward as the arm
+  // reaches out. The opposite shoulder rolls back a little to balance it.
+  final Offset shoulder = Offset(
+    side * (341 - 14 * joint.elevation) + shift * .84,
+    680 - lift - 29 * joint.elevation - 9 * side * turn,
   );
-  final Offset goal = Offset(side * p.x + shift * .64, p.y - lift);
+  final Offset elbow =
+      shoulder +
+      Offset(side * dx, math.sqrt(humerus * humerus - dx * dx - dz * dz));
+  final Offset goal = Offset(
+    side * p.x + shift * .64,
+    p.y - lift - 11 * joint.elevation,
+  );
   final Offset raw = goal - elbow;
   final Offset delta = raw.distance > forearm - 4
       ? raw * ((forearm - 4) / raw.distance)
@@ -102,6 +152,9 @@ MiaArm _project(double side, _Target p, double shift, double lift) {
   final double depth = z + dz;
   final double scale = .82 + depth / 6500;
   return MiaArm(
+    shoulder,
+    dz,
+    joint.drape,
     elbow,
     elbow + delta,
     depth,
@@ -128,6 +181,9 @@ class MiaBodyRig {
   double _launchTime = 0;
   double _previousWeight = 0;
   double? _time;
+  final _Shoulder _leftShoulder = _Shoulder();
+  final _Shoulder _rightShoulder = _Shoulder();
+  double _turn = 0;
   double _shift = 0;
   double _lift = 0;
 
@@ -148,16 +204,8 @@ class MiaBodyRig {
       1.49 * seconds + .21 * math.sin(.53 * seconds),
     );
     final double sway = math.sin(1.11 * seconds);
-    final double follow = 1 - math.exp(-dt / .065);
     final double w = beat.weight;
-    final double drive = w * beat.side;
-    _shift += (sway * 6 + drive * 23 - _shift) * follow;
-    _lift +=
-        (breath * 5 +
-            w * (beat.action == StageAction.cheer ? 31 : 13) -
-            _lift) *
-        follow;
-    _Target move(double side, _Target? old) {
+    _Target move(double side) {
       final bool lead = beat.side == side;
       final double t = beat.phase;
       final double arc = math.sin(math.pi * t);
@@ -165,26 +213,29 @@ class MiaBodyRig {
       final double wave = math.sin(8 * math.pi * (t - .20)) * arc;
       final double pulse = math.sin(2 * math.pi * (t - .22));
       final double counter = accent * side;
+      // One loose hand rests over the other. The lower hand cups the
+      // fingers rather than mirroring the upper hand palm for palm.
       final _Target rest = _Target(
-        183 + side * 9 + 4 * sway,
-        1164 + 15 * side + breath * 3,
-        -2.07 - .11 * side,
-        2.73,
-        pitch: 1.14,
-        curl: .34 + .022 * breath,
-        index: .205,
-        thumb: .27,
-        spread: .1,
+        121 + side * 14 + 2 * sway,
+        1175 - 39 * side + breath * 3,
+        side < 0 ? -1.71 : -2.08,
+        side < 0 ? 1.97 : 2.74,
+        pitch: side < 0 ? .79 : .87,
+        curl: .46 + .018 * breath,
+        index: side < 0 ? .38 : .29,
+        thumb: .36,
+        spread: .12,
       );
       final _Target other = _Target(
-        190,
-        1151 + 14 * accent,
-        -1.97,
-        2.66,
-        pitch: 1.13,
-        curl: .43,
-        index: .26,
-        thumb: .34,
+        175,
+        1176 + 11 * accent,
+        -1.94,
+        2.46,
+        pitch: .98,
+        curl: .50,
+        index: .36,
+        thumb: .36,
+        spread: .12,
       );
       _Target book(double y) => _Target(
         242,
@@ -465,7 +516,7 @@ class MiaBodyRig {
           ? rest
           : launch.towards(rest, elapsed * elapsed * (3 - 2 * elapsed));
       final _Target target = origin.towards(goal, w);
-      final _Target swept = _Target(
+      return _Target(
         target.x + 38 * bow,
         target.y - 26 * bow,
         target.angle,
@@ -478,14 +529,34 @@ class MiaBodyRig {
         out: target.out + 15 * bow,
         reach: target.reach,
       );
-      return old?.towards(swept, follow) ?? swept;
     }
 
-    final _Target left = _left = move(-1, _left);
-    final _Target right = _right = move(1, _right);
+    final _Target leftGoal = move(-1);
+    final _Target rightGoal = move(1);
+    // Drive the thorax with the difference in actual reach. Both hands
+    // lifting the same book must not tip the teacher to the leading side.
+    double load(_Target p) =>
+        ((1133 - p.y).clamp(0.0, 540.0) * .00102 +
+                p.reach * .0019 +
+                p.out.abs() * .00095)
+            .clamp(0.0, 1.0);
+    final double leftLoad = load(leftGoal);
+    final double rightLoad = load(rightGoal);
+    _leftShoulder.advance(leftGoal, leftLoad, dt);
+    _rightShoulder.advance(rightGoal, rightLoad, dt);
+    final double balance = rightLoad - leftLoad;
+    final double effort = (leftLoad + rightLoad) * .5;
+    final double follow = dt >= 1 ? 1 : 1 - math.exp(-dt / .079);
+    _turn += (balance - _turn) * follow;
+    _shift += (sway * 5 + 22 * _turn - _shift) * follow;
+    _lift += (breath * 5 + effort * 11 - _lift) * follow;
+    _Target track(_Target? old, _Target goal) =>
+        old == null || dt >= 1 ? goal : old.towards(goal, follow);
+    final _Target left = _left = track(_left, leftGoal);
+    final _Target right = _right = track(_right, rightGoal);
     return (
-      left: _project(-1, left, _shift, _lift),
-      right: _project(1, right, _shift, _lift),
+      left: _project(-1, left, _leftShoulder, _shift, _lift, _turn),
+      right: _project(1, right, _rightShoulder, _shift, _lift, _turn),
       shift: _shift,
       lift: _lift,
     );

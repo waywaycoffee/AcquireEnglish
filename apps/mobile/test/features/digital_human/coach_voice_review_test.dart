@@ -113,6 +113,18 @@ void main() {
     },
   );
 
+  test('a bilingual turn keeps the audio and background checks', () {
+    expect(review('', bilingual: true), isNotNull);
+    expect(review('嗯', bilingual: true), isNotNull);
+    expect(review('这个 dog 是我家的，点赞关注', bilingual: true), isNotNull);
+    expect(
+      review('请用中文讲这句话', quality: VoiceQuality.crowded),
+      isNotNull,
+    );
+    expect(review('请用中文讲这句话', always: true), isNotNull);
+    expect(review('这个 dog 是我家的 because', bilingual: true), isNotNull);
+  });
+
   test('coach echo is reviewed in either language outside shadow practice', () {
     const line = 'Can you tell me about your puppy?';
     const cn = '你能讲讲你的小狗吗？';

@@ -180,7 +180,7 @@ void main() {
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
     final shader = program.fragmentShader();
-    for (int i = 0; i < 23; i++) {
+    for (int i = 0; i < 43; i++) {
       shader.setFloat(i, 0);
     }
     shader.setFloat(0, 48);
@@ -207,4 +207,85 @@ void main() {
     picture.dispose();
     shader.dispose();
   });
+
+  test(
+    'one raised shoulder gathers its own sleeve without changing the face or opening the yoke',
+    () async {
+      final ui.FragmentProgram program = await ui.FragmentProgram.fromAsset(
+        'shaders/mia.frag',
+      );
+      final ui.FragmentShader shader = program.fragmentShader();
+      const int size = 320;
+      final ui.PictureRecorder recorder = ui.PictureRecorder();
+      ui.Canvas(
+        recorder,
+      ).drawColor(const ui.Color(0xff506688), ui.BlendMode.src);
+      final ui.Picture solid = recorder.endRecording();
+      final ui.Image image = await solid.toImage(16, 16);
+      Future<ByteData> render(double rightDrape) async {
+        final List<double> values = <double>[
+          size.toDouble(), size.toDouble(),
+          ...List<double>.filled(14, 0),
+          291, 278, 412, 270, 356, 422, 1,
+          -383, 1194, 486, 1011, 0, 0, // elbows and sternum
+          -341, 680, 329, 642, 0, rightDrape, // clavicles and load
+          -174, 1164, -106, 1170, 480, 672, 480, 567, // wrists and palms
+        ];
+        for (int i = 0; i < values.length; i++) {
+          shader.setFloat(i, values[i]);
+        }
+        for (int i = 0; i < 5; i++) {
+          shader.setImageSampler(i, image);
+        }
+        final ui.PictureRecorder rec = ui.PictureRecorder();
+        ui.Canvas(rec).drawRect(
+          const ui.Rect.fromLTWH(0, 0, 320, 320),
+          ui.Paint()..shader = shader,
+        );
+        final ui.Picture pic = rec.endRecording();
+        final ui.Image frame = await pic.toImage(size, size);
+        try {
+          return (await frame.toByteData())!;
+        } finally {
+          frame.dispose();
+          pic.dispose();
+        }
+      }
+
+      try {
+        final ByteData slack = await render(0);
+        final ByteData taut = await render(1);
+        int changed = 0;
+        int yokeHoles = 0;
+        for (int y = 0; y < size; y++) {
+          for (int x = 0; x < size; x++) {
+            final int offset = (y * size + x) * 4;
+            final int delta =
+                (slack.getUint8(offset + 2) - taut.getUint8(offset + 2)).abs();
+            if ((y < 125 || x < 160) && delta != 0) {
+              fail(
+                'Fabric effect leaked into the face or opposite side at ($x,$y)',
+              );
+            }
+            if (y >= 186 && y <= 250 && x > 182 && x < 217 && delta > 3) {
+              changed++;
+            }
+            if (y >= 164 &&
+                y <= 187 &&
+                x >= 204 &&
+                x < 246 &&
+                taut.getUint8(offset + 3) < 248) {
+              yokeHoles++;
+            }
+          }
+        }
+        expect(changed, greaterThan(180));
+        expect(yokeHoles, 0);
+      } finally {
+        image.dispose();
+        solid.dispose();
+        shader.dispose();
+      }
+    },
+  );
 }

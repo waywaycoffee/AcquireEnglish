@@ -373,7 +373,9 @@ class _MiaPainter extends CustomPainter {
             ),
           )
         : null;
-    final values = <double>[
+    final Offset? leftPalm = body?.left.palm;
+    final Offset? rightPalm = body?.right.palm;
+    final List<double> values = <double>[
       size.width,
       size.height,
       t,
@@ -403,6 +405,20 @@ class _MiaPainter extends CustomPainter {
       body?.right.elbow.dy ?? 0,
       body?.shift ?? 0,
       body?.lift ?? 0,
+      body?.left.shoulder.dx ?? 0,
+      body?.left.shoulder.dy ?? 0,
+      body?.right.shoulder.dx ?? 0,
+      body?.right.shoulder.dy ?? 0,
+      body?.left.drape ?? 0,
+      body?.right.drape ?? 0,
+      body?.left.wrist.dx ?? 0,
+      body?.left.wrist.dy ?? 0,
+      leftPalm?.dx ?? 0,
+      leftPalm?.dy ?? 0,
+      body?.right.wrist.dx ?? 0,
+      body?.right.wrist.dy ?? 0,
+      rightPalm?.dx ?? 0,
+      rightPalm?.dy ?? 0,
     ];
     for (int i = 0; i < values.length; i++) {
       shader.setFloat(i, values[i]);

@@ -129,7 +129,8 @@ String? oralVoiceReview({
   // The shared reading policy assumes the pupil answers an English book.
   final bilingual = chinese && canUseChinese;
   final reason = readingVoiceReview(
-    transcript: bilingual ? '' : text,
+    transcript: text,
+    expectChinese: bilingual,
     quality: quality,
     lastTeacher: repeating ? '' : lastTeacher,
     alwaysConfirm: alwaysConfirm,

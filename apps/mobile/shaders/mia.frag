@@ -21,6 +21,11 @@ uniform float miaProfile;
 uniform vec2 leftElbow;
 uniform vec2 rightElbow;
 uniform vec2 spine;
+uniform vec2 leftShoulder;
+uniform vec2 rightShoulder;
+uniform vec2 drape;
+uniform vec4 leftHand;
+uniform vec4 rightHand;
 uniform sampler2D face;
 uniform sampler2D fromLip;
 uniform sampler2D toLip;
@@ -28,57 +33,119 @@ uniform sampler2D eyes;
 uniform sampler2D happy;
 out vec4 fragColor;
 float hill(vec2 p,vec2 radius){vec2 q=p/radius;return exp(-dot(q,q));}
-// The two sleeves share the torso texture. Split at the underarm seam,
-// then project each sleeve along its shoulder-to-elbow bone. The cuff ends
-// inside the forearm cap, independent of pronation at the wrist.
+// Positive x points towards the outside of each shoulder. Coordinates stay
+// attached to the material rather than sliding across it in screen space.
 float seam(float y, float side){
   float belt=side<0.?288.:280.;
   return mix(335.,belt,smoothstep(700.,1060.,y))
          +clamp(y-1225.,0.,175.)*.255;
 }
-vec4 garment(vec2 world,vec2 src,vec4 torso) {
-  float side=world.x<0.?-1.:1.;
-  vec2 shoulder=vec2(side*341.+spine.x*.83,680.-spine.y);
-  vec2 bone=(side<0.?leftElbow:rightElbow)-shoulder;
-  vec2 v=world-shoulder;
-  float along=dot(v,bone)/dot(bone,bone);
-  float across=dot(v,vec2(bone.y,-bone.x))/length(bone);
-  vec2 ref=vec2(341.*side,680.)+vec2(42.*side,514.)*along+
-           vec2(.99668,-.08144*side)*across;
-  float split=seam(src.y,side);
-  float width=abs(src.x-561.);
-  // At the shoulder the two weights meet continuously.
-  float joint=smoothstep(658.,838.,src.y);
-  vec2 coord=mix(src,ref+vec2(561.,0.),joint);
-  float sleeveEdge=abs(coord.x-561.)-seam(coord.y,side);
-  float sleeveMask=smoothstep(-3.,3.,sleeveEdge);
-  vec4 sleeve=texture(face,coord/vec2(1122.,1402.));
-  float cuff=1197.+sqrt(max(0.,86.*86.-across*across))*.73;
-  sleeve*=sleeveMask*(1.-smoothstep(cuff-8.,cuff,coord.y));
-  // Light falls off where fabric turns away from the camera.
-  sleeve.rgb*=1.-.09*clamp((510.-bone.y)/130.,0.,1.);
-  float keep=1.-smoothstep(split-2.,split+2.,width);
-  vec4 trunk=torso*keep;
-  vec4 layered=trunk+sleeve*(1.-trunk.a);
-  return mix(torso,layered,joint);
+float ridge(float x) {
+  float inv=1./(1.+x*x);
+  return 3.*x*inv*inv;
 }
-void main(){
-  vec2 pixel=FlutterFragCoord().xy;
-  vec2 p=pixel/size*660.0+vec2(30.,18.);
-  // Register Mia's 1122 x 1402 portrait to the 720 x 720 phoneme pack.
-  // Eye midpoints (553,279) and (351.5,274), lips (558,416) and
-  // (356,411). Use one uniform display scale even in a tall stage.
+vec2 shoulderAt(float side) {
+  return side<0.?leftShoulder:rightShoulder;
+}
+
+// Distribute the clavicle displacement into the yoke. The sternum follows
+// the spine and the waist stays anchored even during a large reach.
+vec2 studioSource(vec2 world) {
+  float side=world.x<0.?-1.:1.;
+  float waist=1.-smoothstep(710.,1390.,world.y);
+  vec2 motion=vec2(spine.x*(1.-.16*smoothstep(380.,680.,world.y)),
+                   -spine.y*smoothstep(50.,600.,world.y))*waist;
+  float across=abs(world.x-motion.x);
+  vec2 lift=shoulderAt(side)-vec2(side*341.+spine.x*.84,680.-spine.y);
+  float yoke=smoothstep(480.,637.,world.y)*(1.-smoothstep(748.,1270.,world.y));
+  motion+=lift*(yoke*smoothstep(76.,330.,across));
+  return world+vec2(561.,0.)-motion;
+}
+
+// Smooth penumbra from the raised forearm and palm. Only the actual shirt
+// receives shadows, so they never spill onto the surrounding UI.
+float armShadow(vec2 pos, vec2 elbow, vec4 hand) {
+  vec2 v=hand.xy-elbow;
+  float u=clamp(dot(pos-elbow,v)/max(dot(v,v),1.),0.,1.);
+  vec2 d=pos-elbow-v*u;
+  vec2 h=pos-hand.zw;
+  float fore=1.-smoothstep(1600.,18300.,dot(d,d));
+  float palm=1.-smoothstep(1900.,34400.,dot(h,h));
+  return max(fore*.23,palm*.29);
+}
+vec4 garment(vec2 world,vec2 src) {
   const vec2 photo=vec2(1122.,1402.);
-  const vec2 origin=vec2(166.,5.);
-  const vec2 registration=vec2(1.10,1.);
-  vec2 world=vec2(0.);
-  if(miaProfile>.5){
-    float scale=photo.y/min(size.x,size.y);
-    world=(pixel-vec2(.5*size.x,size.y))*scale+vec2(0.,photo.y);
-    float upper=1.-smoothstep(380.,1440.,world.y);
-    vec2 source=world+vec2(561.,0.)-vec2(spine.x,-spine.y*smoothstep(50.,600.,world.y))*upper;
-    p=(source-origin)/registration;
+  float side=src.x<561.?-1.:1.;
+  float width=abs(src.x-561.);
+  float tension=side<0.?drape.x:drape.y;
+  vec2 shoulder=shoulderAt(side);
+  vec2 bone=(side<0.?leftElbow:rightElbow)-shoulder;
+  float flex=clamp((514.-bone.y)/138.,0.,1.);
+  float pull=.70*tension+.30*flex;
+  float y=src.y;
+  // Diagonal tension lines fan towards the placket from the axilla.
+  // Avoid the neckline, long hair and the outer silhouette.
+  float room=side<0.?smoothstep(956.,1175.,y):smoothstep(720.,875.,y);
+  float cloth=room*smoothstep(30.,164.,width)*(1.-smoothstep(246.,306.,width))
+             *(1.-smoothstep(1160.,1400.,y));
+  float x=288.-width;
+  float line=y-907.+pull*49.-x*(.27+.0009*x);
+  float fall=ridge(line/22.)+.52*ridge((line-39.-x*.29)/16.);
+  float crease=ridge((width-190.+.18*(y-894.)-31.*pull)/21.);
+  float drag=pull*cloth;
+  vec2 uv=src+drag*vec2(side*(3.5*crease-6.),8.+4.*fall);
+  vec4 torso=texture(face,uv/photo);
+  torso.rgb*=1.+drag*(.15*fall+.093*crease);
+  vec4 result=torso;
+  if(width>174.){
+    vec2 v=world-shoulder;
+    float along=dot(v,bone)/dot(bone,bone);
+    float across=dot(v,vec2(bone.y,-bone.x))/length(bone);
+    vec2 ref=vec2(341.*side,680.)+vec2(42.*side,514.)*along+
+             vec2(.99668,-.08144*side)*across;
+    float joint=smoothstep(680.,904.,y);
+    vec2 coord=mix(src,ref+vec2(561.,0.),joint);
+    float sleeveEdge=abs(coord.x-561.)-seam(coord.y,side);
+    // Keep a continuous patch under the sleeve until the actual armpit.
+    // Multiplying two complementary alpha ramps used to expose the backdrop.
+    float overlap=mix(20.+39.*pull,-6.,smoothstep(849.,1040.,coord.y));
+    float sleeveMask=smoothstep(-overlap-3.,-overlap+3.,sleeveEdge);
+    float keep=1.-smoothstep(-2.,2.,width-seam(y,side));
+    float inner=across*side;
+    // On flexion the inside bunches earlier than the stretched outside.
+    float bunch=smoothstep(.23,.63,along)*(1.-smoothstep(.96,1.11,along))
+                *(1.-smoothstep(49.,84.,abs(across)))*pull;
+    float fold=coord.y-1084.+inner*(.15-.0021*inner)+pull*37.;
+    float pleat=ridge(fold/17.)+.65*ridge((fold-43.-inner*.18)/13.)
+               +.43*ridge((fold+70.+inner*.34)/22.);
+    vec2 tex=coord+vec2(side*1.8,5.4)*bunch*pleat;
+    // The photographed inner sleeve touches the torso up to y=1060.
+    // Wrap blue fabric around the newly exposed edge, never the adjacent
+    // torso or the narrow transparent strip between the two.
+    float turnIn=max(0.,30.-sleeveEdge)*.68;
+    tex.x+=side*turnIn*smoothstep(705.,879.,coord.y);
+    vec4 sleeve=texture(face,tex/photo);
+    sleeve.rgb*=1.-.22*clamp(turnIn/24.,0.,1.);
+    float cuff=1197.+sqrt(max(0.,86.*86.-across*across))*.73;
+    sleeve*=sleeveMask*(1.-smoothstep(cuff-8.,cuff,coord.y));
+    sleeve.rgb*=1.-.052*flex+.22*bunch*pleat;
+    vec4 trunk=torso*keep;
+    // Blend the source coordinates, not two distinct outer silhouettes.
+    float split=max(joint,smoothstep(315.,362.,width));
+    result=mix(torso,trunk+sleeve*(1.-trunk.a),split);
   }
+  vec2 contact=world-vec2(16.,24.);
+  float shade=max(armShadow(contact,leftElbow,leftHand),armShadow(contact,rightElbow,rightHand));
+  result.rgb*=1.-shade*smoothstep(598.,718.,y);
+  return result;
+}
+// Register Mia's 1122 x 1402 portrait to the 720 x 720 phoneme pack.
+// Eye midpoints (553,279) and (351.5,274), lips (558,416) and (356,411).
+const vec2 studioSize=vec2(1122.,1402.);
+const vec2 origin=vec2(166.,5.);
+const vec2 registration=vec2(1.10,1.);
+vec4 portrait(vec2 p) {
+  const vec2 photo=studioSize;
   vec2 eyeCenter=(leftEye+rightEye)*.5;
   vec2 h=p-(mouthCenter+vec2(2.,-29.));
   float head=1.-smoothstep(467.,610.,p.y);
@@ -121,9 +188,6 @@ void main(){
   vec2 e=(p-eyeCenter-vec2(3.5,-10.))/vec2(162.,82.);
   vec2 faceUV=miaProfile>.5 ? (origin+p*registration)/photo : uv;
   vec4 skin=texture(face,faceUV);
-  if(miaProfile>.5 && world.y>620. && abs(world.x)>198.){
-    skin=garment(world,faceUV*photo,skin);
-  }
   // Register the smile lip line to the neutral face before blending.
   float lipArea=hill(p-(mouthCenter-vec2(0.,14.)),vec2(86.,47.));
   vec2 delta=vec2(.16*(p.x-mouthCenter.x),-10.)*lipArea;
@@ -136,5 +200,23 @@ void main(){
   vec4 expression=mix(mix(skin,grin,.48*smile*miaProfile),texture(eyes,uv),blink);
   skin=mix(skin,expression,1.-smoothstep(.5,1.,dot(e,e)));
   vec4 result=mix(skin,lips,1.-smoothstep(.48,1.,dot(l,l)));
-  fragColor=miaProfile>.5 && (world.y<0. || abs(world.x)>701.) ? vec4(0.) : result;
+  return result;
+}
+void main(){
+  vec2 pixel=FlutterFragCoord().xy;
+  if(miaProfile>.5){
+    float scale=studioSize.y/min(size.x,size.y);
+    vec2 world=(pixel-vec2(.5*size.x,size.y))*scale+vec2(0.,studioSize.y);
+    vec2 source=studioSource(world);
+    if(world.y<0. || abs(world.x)>701.){
+      fragColor=vec4(0.);
+    }else if(source.y>=620.){
+      // Below the neck skip the phoneme, blink and expression texture reads.
+      fragColor=garment(world,source);
+    }else{
+      fragColor=portrait((source-origin)/registration);
+    }
+  }else{
+    fragColor=portrait(pixel/size*660.0+vec2(30.,18.));
+  }
 }
