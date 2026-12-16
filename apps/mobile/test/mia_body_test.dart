@@ -24,6 +24,129 @@ void main() {
     return rig.sample(time, beat);
   }
 
+  MiaBodyFrame poseAt({
+    required int fps,
+    required int frame,
+    required StageAction action,
+  }) {
+    final MiaBodyRig rig = MiaBodyRig();
+    late MiaBodyFrame framePose;
+    for (int i = 0; i <= frame; i++) {
+      framePose = tick(rig, i / fps, action);
+    }
+    return framePose;
+  }
+
+  test('the active clavicle leads the hand and cloth follows the joint', () {
+    final MiaBodyRig rig = MiaBodyRig();
+    final MiaArm rest = tick(rig, 0, StageAction.welcome).right;
+    late MiaBodyFrame early;
+    late MiaBodyFrame peak;
+    late MiaBodyFrame release;
+    for (int i = 1; i <= 102; i++) {
+      final MiaBodyFrame pose = tick(rig, i / 60, StageAction.welcome);
+      if (i == 13) early = pose;
+      if (i == 46) peak = pose;
+      if (i == 102) release = pose;
+    }
+    expect(peak.left.shoulder.dy - peak.right.shoulder.dy, greaterThan(32));
+    final double shoulder =
+        (rest.shoulder.dy - early.right.shoulder.dy) /
+        (rest.shoulder.dy - peak.right.shoulder.dy);
+    final double wrist =
+        (rest.wrist.dy - early.right.wrist.dy) /
+        (rest.wrist.dy - peak.right.wrist.dy);
+    expect(shoulder, greaterThan(wrist));
+    expect(early.right.drape, lessThan(shoulder));
+    expect(peak.right.drape, greaterThan(.88));
+    expect(release.right.drape, greaterThan(early.right.drape));
+    for (int i = 103; i <= 157; i++) {
+      tick(rig, i / 60, StageAction.welcome);
+    }
+    expect(
+      tick(rig, 158 / 60, StageAction.welcome).right.drape,
+      lessThan(.035),
+    );
+  });
+
+  test('symmetric gestures keep the sternum centered and shoulders level', () {
+    for (final StageAction action in <StageAction>[
+      StageAction.read,
+      StageAction.drive,
+      StageAction.open,
+    ]) {
+      final MiaBodyRig rig = MiaBodyRig();
+      for (int i = 0; i <= 140; i++) {
+        final MiaBodyFrame pose = tick(rig, i / 60, action);
+        expect(pose.shift.abs(), lessThan(9), reason: action.name);
+        expect(
+          (pose.left.shoulder.dy - pose.right.shoulder.dy).abs(),
+          lessThan(9),
+          reason: action.name,
+        );
+      }
+    }
+  });
+
+  test('each 3D arm segment stays the same length through every gesture', () {
+    for (final StageAction action in StageAction.values) {
+      final MiaBodyRig rig = MiaBodyRig();
+      for (int i = 0; i <= 100; i++) {
+        final MiaBodyFrame pose = tick(rig, i / 48, action);
+        for (final MiaArm arm in <MiaArm>[pose.left, pose.right]) {
+          final double dz = arm.depth - arm.upperDepth;
+          final double upper =
+              (arm.shoulder - arm.elbow).distanceSquared +
+              arm.upperDepth * arm.upperDepth;
+          final double lower =
+              (arm.elbow - arm.wrist).distanceSquared + dz * dz;
+          if ((upper - 535 * 535).abs() > .01 ||
+              (lower - 465 * 465).abs() > .01 ||
+              !arm.palm.isFinite ||
+              !arm.drape.isFinite ||
+              arm.drape < 0 ||
+              arm.drape > 1) {
+            fail('Invalid joint projection for ${action.name} at frame $i');
+          }
+        }
+      }
+    }
+  });
+
+  test(
+    '30, 60 and 120 Hz converge, and a ticker restart clears stored strain',
+    () {
+      final MiaBodyFrame slow = poseAt(
+        fps: 30,
+        frame: 21,
+        action: StageAction.welcome,
+      );
+      for (final int fps in <int>[60, 120]) {
+        final MiaBodyFrame pose = poseAt(
+          fps: fps,
+          frame: fps * 7 ~/ 10,
+          action: StageAction.welcome,
+        );
+        expect(
+          (pose.right.shoulder - slow.right.shoulder).distance,
+          lessThan(2),
+        );
+        expect((pose.right.elbow - slow.right.elbow).distance, lessThan(3));
+        expect((pose.right.wrist - slow.right.wrist).distance, lessThan(7));
+        expect(pose.right.drape, closeTo(slow.right.drape, .04));
+      }
+      final MiaBodyRig rig = MiaBodyRig();
+      for (int i = 0; i <= 50; i++) {
+        tick(rig, i / 60, StageAction.welcome);
+      }
+      final MiaBodyFrame reset = tick(rig, 0, StageAction.read);
+      final MiaBodyFrame initial = tick(MiaBodyRig(), 0, StageAction.read);
+      expect(reset.right.shoulder, initial.right.shoulder);
+      expect(reset.right.wrist, initial.right.wrist);
+      expect(reset.right.drape, initial.right.drape);
+    },
+  );
+
   test(
     'every action moves a wrist, stays reachable and settles at the waist',
     () {
