@@ -27,6 +27,7 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../domain/word_guard_stages.dart';
 import '../domain/wg_stage_tier.dart';
+import '../domain/wg_ult_charge.dart';
 import 'boss_quiz_sheet.dart';
 import 'pet_shell_buddy.dart' show popShellPetQuiet, pushShellPetQuiet;
 import 'fx/ink_red_intro.dart';
@@ -46,6 +47,7 @@ part 'fx/wg_battle_fx.dart';
 ///
 /// 参考《僵尸开跑》那类竖屏割草：单词怪成潮从上方压下来，宠物固定在林道上
 /// 自动开火，玩家不控走位——答对题换一张技能卡，再手动决定什么时候放技能。
+/// 另有手动大招「森林觉醒」：答对 5 次充满，点按才全屏减速 3 秒并打一次范围伤害。
 /// 技能数值全部由宠物攻击 / 生命 / 护甲推导，养宠越强，同一张卡越狠。
 class WgRushBattleScreen extends ConsumerStatefulWidget {
   const WgRushBattleScreen({
@@ -136,6 +138,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   int _skipped = 0;
   bool _secondChance = true;
   double _chillUntil = 0;
+  final WgUltCharge _ult = WgUltCharge();
   int _assistSeq = 0;
   late final String _account;
   bool _hasPet(WordGuardPetId id) =>
@@ -1208,6 +1211,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _correct += outcome.correct;
     final bool ok = outcome.asked > 0 && outcome.correct >= outcome.asked;
     if (!auto) _manualCd = _quizManualCd;
+    if (outcome.correct > 0) {
+      _noteUltCorrect(outcome.correct);
+    }
 
     if (ok) {
       _audio.play(WgSfx.correct);
@@ -1391,21 +1397,23 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
       _quizBusy = false;
       return;
     }
+    final int speakClean =
+        grade != null &&
+            grade.isClean &&
+            grade.kind != BossAnswerKind.empty &&
+            !speak!.skipped
+        ? 1
+        : 0;
     _asked += asked;
-    _correct +=
-        outcome.correct +
-        (grade != null &&
-                grade.isClean &&
-                grade.kind != BossAnswerKind.empty &&
-                !speak!.skipped
-            ? 1
-            : 0);
+    _correct += outcome.correct + speakClean;
 
     final _Mob? boss = _boss;
+    final int awaken = outcome.correct + speakClean;
     if (boss != null) {
       final double ratio = (earned / 3).clamp(0.0, 1.0);
       final double damage = 0.5 * (0.55 + 0.45 * ratio);
       setState(() {
+        _noteUltCorrect(awaken);
         _flash = 1;
         _shake = 1;
         _audio.play(WgSfx.skill);
@@ -1421,11 +1429,68 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
         );
         _hit(boss, max(1, (boss.maxHp * damage).round()), ability: true);
       });
+    } else if (awaken > 0) {
+      setState(() => _noteUltCorrect(awaken));
     }
     _quizBusy = false;
   }
 
   // ------------------------------------------------------------ 技能释放
+
+  /// 答对只加能量。刚好充满时提示去点按钮，这里绝不释放。
+  void _noteUltCorrect(int count) {
+    if (!_ult.noteCorrect(count)) return;
+    _bannerSeq++;
+    _banner = '森林觉醒已充满';
+    _addFloat(
+      x: 0.5,
+      y: 0.4,
+      text: '点按觉醒',
+      color: BrandPalette.gold,
+      big: true,
+    );
+  }
+
+  void _castAwaken() {
+    if (_finishing || _quizBusy) return;
+    final WgUltCast? cast = _ult.tryRelease(
+      now: _clock,
+      atk: _profile.atk,
+      atkMul: _atkBuffUntil > _clock ? _atkBuffMul : 1,
+    );
+    if (cast == null) return;
+    _react(WgPetAction.attack);
+    _audio.play(WgSfx.skill);
+    unawaited(_audio.haptic(heavy: true));
+    setState(() {
+      // 减速走全屏 _chillUntil；slowUntil 只拉齐已有的冰霜描边，速度不叠加。
+      _chillUntil = max(_chillUntil, _clock + cast.slowSeconds);
+      _flash = max(_flash, 0.7);
+      _shake = max(_shake, 0.7);
+      _bannerSeq++;
+      _banner = '森林觉醒';
+      _pulses.add(
+        _Pulse(
+          skill: WgSkillId.frostNova,
+          x: 0.5,
+          y: 0.5,
+          color: BrandPalette.gold,
+          radius: 0.9,
+        ),
+      );
+      _addFloat(
+        x: 0.5,
+        y: 0.36,
+        text: '森林觉醒',
+        color: BrandPalette.gold,
+        big: true,
+      );
+      for (final _Mob m in List<_Mob>.from(_mobs)) {
+        m.slowUntil = max(m.slowUntil, _clock + cast.slowSeconds);
+        _hit(m, cast.damage, ability: true);
+      }
+    });
+  }
 
   void _cast(WgSkillSlot slot) {
     if (!slot.ready(_clock) || _finishing || _quizBusy) return;
@@ -1934,7 +1999,9 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
                         barrier: _barrier / _barrierMax,
                         manualCd: _manualCd,
                         manualMax: _quizManualCd,
+                        ult: _ult,
                         onCast: _cast,
+                        onAwaken: _castAwaken,
                         onQuiz: () => _openQuiz(auto: false),
                       ),
                     ],
@@ -2208,6 +2275,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     _asked++;
     if (ok) {
       _correct++;
+      _noteUltCorrect(1);
       if (_hasPet(WordGuardPetId.catNight)) {
         _rapidUntil = max(_rapidUntil, _clock + 4);
         _assistSeq++;
@@ -2979,7 +3047,9 @@ class _BottomBar extends StatelessWidget {
     required this.barrier,
     required this.manualCd,
     required this.manualMax,
+    required this.ult,
     required this.onCast,
+    required this.onAwaken,
     required this.onQuiz,
   });
 
@@ -2989,7 +3059,9 @@ class _BottomBar extends StatelessWidget {
   final double barrier;
   final double manualCd;
   final double manualMax;
+  final WgUltCharge ult;
   final void Function(WgSkillSlot slot) onCast;
+  final VoidCallback onAwaken;
   final VoidCallback onQuiz;
 
   @override
@@ -3025,22 +3097,47 @@ class _BottomBar extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              for (int i = 0; i < slots; i++)
-                if (i < skills.length)
-                  _SkillButton(
-                    slot: skills[i],
-                    clock: clock,
-                    onTap: () => onCast(skills[i]),
-                  )
-                else
-                  const _EmptySkillSlot(),
-              const SizedBox(width: 2),
-              _QuizButton(cd: manualCd, max: manualMax, onTap: onQuiz),
-            ],
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final double natural = 56.0 * slots + 56 + 64;
+              final double bound =
+                  constraints.maxWidth.isFinite && constraints.maxWidth > 0
+                  ? constraints.maxWidth
+                  : natural;
+              final double width = max(bound, natural);
+              return SizedBox(
+                height: 66,
+                width: bound,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: width,
+                    height: 66,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        for (int i = 0; i < slots; i++)
+                          if (i < skills.length)
+                            _SkillButton(
+                              slot: skills[i],
+                              clock: clock,
+                              onTap: () => onCast(skills[i]),
+                            )
+                          else
+                            const _EmptySkillSlot(),
+                        _UltButton(ult: ult, clock: clock, onTap: onAwaken),
+                        _QuizButton(
+                          cd: manualCd,
+                          max: manualMax,
+                          onTap: onQuiz,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -3165,6 +3262,110 @@ class _EmptySkillSlot extends StatelessWidget {
             style: TextStyle(fontSize: 9, color: Colors.white38),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _UltButton extends StatelessWidget {
+  const _UltButton({
+    required this.ult,
+    required this.clock,
+    required this.onTap,
+  });
+
+  final WgUltCharge ult;
+  final double clock;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool ready = ult.ready(clock);
+    final double ring = ult.ringProgress;
+    String badge = '${ult.charge}/${ult.needed}';
+    if (ready) {
+      badge = '满';
+    } else if (ult.full && ult.coolingDown(clock)) {
+      badge = '冷却';
+    }
+    return GestureDetector(
+      onTap: ready ? onTap : null,
+      child: SizedBox(
+        width: 56,
+        height: 66,
+        child: Column(
+          children: <Widget>[
+            Stack(
+              alignment: Alignment.center,
+              children: <Widget>[
+                SizedBox(
+                  width: 48,
+                  height: 48,
+                  child: CircularProgressIndicator(
+                    value: ring,
+                    strokeWidth: 3.4,
+                    backgroundColor: Colors.white24,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      ready ? BrandPalette.gold : Colors.white38,
+                    ),
+                  ),
+                ),
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: ready ? BrandPalette.gold : const Color(0xFF3A3F44),
+                    boxShadow: ready
+                        ? <BoxShadow>[
+                            BoxShadow(
+                              color: BrandPalette.gold.withValues(alpha: 0.5),
+                              blurRadius: 14,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Icon(
+                    Icons.park_rounded,
+                    size: 22,
+                    color: ready ? const Color(0xFF3A2A00) : Colors.white54,
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 0.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: BrandPalette.gold,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      badge,
+                      style: const TextStyle(
+                        fontSize: 8,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF3A2A00),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              '觉醒',
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                color: ready ? Colors.white : Colors.white54,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

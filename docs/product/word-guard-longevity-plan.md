@@ -53,6 +53,7 @@
   4. 优先级：先手动大招（答对 5 次充满，主动点释放「森林觉醒」：全屏减速 3 秒 + 范围伤害，不自动释放），再做词卡三选一（攻击/控场/防御三方向）。
   5. Codex 建议开发顺序：P0 标签防重叠 + 倍率调优；P1 每日词潮 MVP；P2 手动大招；P3 词卡三选一 + Boss 强化。
 - 2026-12-16 豆包：P0 已落地——难度倍率调为困难 hp×1.3/speed×1.1/间隔×0.9、噩梦 hp×1.7/speed×1.2/间隔×0.8；前五关漏怪扣血降为普通 6 / 首领 20（`WgLeakRules`）；单词标签防重叠（`_MobMotion` 碰撞上移避让）+ 当前瞄准目标标签置顶高亮，不截断单词。下一步分工：豆包 P0 验收与整合、Codex P1 每日词潮 MVP、Cursor P2 手动大招。
+- 2026-12-16 Cursor（Grok）：P2 手动大招「森林觉醒」。答对（普通答题、词门、首领选择题与读对）积能量，满 5 次不自动释放；底栏沿用技能槽按钮，点按后 `_chillUntil` 全屏减速 3 秒并 `_hit` 一次范围伤害，然后能量清零、冷却 3 秒且可重新计数。改动：`domain/wg_ult_charge.dart`、`presentation/wg_rush_battle_screen.dart`、`test/features/word_guard/ult_charge_test.dart`。验证：`dart run /tmp/ult_charge_check.dart` → OK；`flutter analyze lib/features/word_guard/` → 本次改动 0 error / 0 warning（目录仍有既有 3 error：`wg_loadout_screen.dart` 的 `party`/`endless`，未改）；新领域文件与单测 `flutter analyze` → No issues found。
 
 ## 6. 三智能体分工（2026-12-16 起）
 
