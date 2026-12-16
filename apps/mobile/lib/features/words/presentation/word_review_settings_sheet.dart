@@ -59,7 +59,7 @@ class WordReviewSettingsSheet extends ConsumerWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF475569),
+                  color: AppDesignTokens.borderGray,
                   borderRadius: BorderRadius.circular(99),
                 ),
               ),
@@ -105,19 +105,20 @@ class WordReviewSettingsSheet extends ConsumerWidget {
                     selectedColor: const Color(0xFF22C55E),
                     labelStyle: TextStyle(
                       color: settings.dailyNewLimit == n
-                          ? Colors.black
-                          : Colors.white,
+                          ? AppDesignTokens.textPrimary
+                          : AppDesignTokens.textSecondary,
                       fontWeight: FontWeight.w800,
                     ),
-                    backgroundColor: const Color(0xFF0F172A),
+                    backgroundColor: AppDesignTokens.softGray,
+                    side: BorderSide(color: AppDesignTokens.borderGray),
                   ),
               ],
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               '每日复习上限',
               style: TextStyle(
-                color: Colors.white,
+                color: AppDesignTokens.textPrimary,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -134,18 +135,22 @@ class WordReviewSettingsSheet extends ConsumerWidget {
                     selectedColor: const Color(0xFF22C55E),
                     labelStyle: TextStyle(
                       color: settings.dailyReviewLimit == n
-                          ? Colors.black
-                          : Colors.white,
+                          ? AppDesignTokens.textPrimary
+                          : AppDesignTokens.textSecondary,
                       fontWeight: FontWeight.w800,
                     ),
-                    backgroundColor: const Color(0xFF0F172A),
+                    backgroundColor: AppDesignTokens.softGray,
+                    side: BorderSide(color: AppDesignTokens.borderGray),
                   ),
               ],
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               '仅限制新内容；待复习内容仍按计划安排。关卡改动立即生效。',
-              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+              style: TextStyle(
+                color: AppDesignTokens.textSecondary,
+                fontSize: 12,
+              ),
             ),
           ],
         ),
