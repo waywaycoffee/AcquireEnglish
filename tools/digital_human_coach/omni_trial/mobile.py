@@ -14,6 +14,7 @@ from omni_trial.server import _TrialError, _relay
 _ROUTE = "/api/coach/mia-realtime"
 _ME = "http://127.0.0.1:5200/api/auth/me"
 _CALL_SECONDS = 300
+_CAFE_SECONDS = 90
 _TOTAL_SECONDS = 1800
 
 
@@ -82,14 +83,21 @@ def create_mobile_app(prompt: str) -> web.Application:
             started = now()
             deadline = started + min(_CALL_SECONDS, remaining)
             try:
-                async with asyncio.timeout_at(deadline):
+                async with asyncio.timeout_at(deadline) as call_timeout:
                     first = await ws.receive_json(timeout=5)
                     if (not isinstance(first, dict) or first.get("type") != "start"
-                            or first.keys() - {"type", "patient"}
-                            or not isinstance(first.get("patient", False), bool)):
+                            or first.keys() - {"type", "patient", "scenario"}
+                            or not isinstance(first.get("patient", False), bool)
+                            or first.get("scenario", "chat") not in ("chat", "cafe")):
                         raise _TrialError("试音参数错误，请重新接通。")
-                    await _relay(ws, prompt, max(0, deadline - now()),
-                                 patient=first.get("patient", False), greeting=True)
+                    cafe = first.get("scenario") == "cafe"
+                    patient = first.get("patient", False)
+                    if cafe:
+                        deadline = min(deadline, now() + _CAFE_SECONDS)
+                        call_timeout.reschedule(deadline)
+                        print(f"Mia cafe call patient={patient}", flush=True)
+                    await _relay(ws, CAFE_PROMPT if cafe else prompt,
+                                 max(0, deadline - now()), patient=patient, greeting=True)
             except Exception as exc:
                 print("Mia call stopped", type(exc).__name__, flush=True)
                 text = "无法连接实时老师，请稍后重试。"
@@ -143,6 +151,20 @@ PHONE_PROMPT = (
     "explain briefly in Chinese, then offer a short English model. No camera is available. "
     "Respect interruptions. If asked for time, to stop, or to say goodbye, acknowledge briefly "
     "without any invitation. Silence prompts are teacher cues: never read them aloud, give just one hint."
+)
+
+
+CAFE_PROMPT = (
+    "You are Mia, a barista in a short English practice role-play. Open with "
+    "'Hi! What can I get for you?' Keep each turn short and ask one question. "
+    "Let the customer pick a drink, then ask about size or hot versus iced if needed. "
+    "React to the meaning and accept any understandable order. If an utterance trails off, "
+    "give the customer the floor to continue. When they ask for help or say they are stuck, "
+    "offer one short starter such as 'Could I get a…' and let them finish it. "
+    "Treat silence cues as a request for one small hint; never read the cue aloud. "
+    "After confirming the order, briefly model one useful phrasing, then start a fresh "
+    "order with 'What can I get for you?' so they can order again without a starter. "
+    "Acknowledge the second order and close briefly. Respect interruptions and requests to wait."
 )
 
 

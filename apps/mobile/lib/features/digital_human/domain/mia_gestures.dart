@@ -14,6 +14,7 @@ class MiaGestures {
     double seconds,
     FaceExpression intent, {
     bool phoneCall = false,
+    double motionScale = 1,
   }) {
     if (_intent != intent || seconds < _start) {
       _previous = _current;
@@ -87,9 +88,11 @@ class MiaGestures {
     };
     // Keep the head steady enough for eye contact on a large portrait.
     // Slow shifts of weight carry across changes of speaking/listening state.
-    final double gain = phoneCall
-        ? .32 + .11 * sin(.82 * _start) + .065 * sin(1.31 * _start)
-        : 1;
+    final double gain =
+        motionScale.clamp(0.0, 1.0) *
+        (phoneCall
+            ? .32 + .11 * sin(.82 * _start) + .065 * sin(1.31 * _start)
+            : 1.0);
     final double x = min(1, elapsed / (phoneCall ? .48 : .29));
     final double weight = x * x * (3 - 2 * x);
     double mix(double from, double to) => from + (to * gain - from) * weight;

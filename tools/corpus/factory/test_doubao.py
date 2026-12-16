@@ -99,3 +99,51 @@ class HandoffTests(unittest.TestCase):
         d.write(d.ROOT/"交稿/001.json",self.lesson)
         with self.assertRaises(ValueError):
             revise("001",send)
+
+    def test_large_batch_isolated(self):
+        with patch.multiple(d,ROOT=d.ROOT/"large",PRIVATE=d.PRIVATE/"large"):
+            d.prepare([dict(id=str(i),phrase="look for",definition="seek") for i in range(1000)])
+            self.assertEqual(len(list((d.ROOT/"任务").glob("*.json"))),100)
+            self.assertIn('"0001"',(d.ROOT/"任务/001.json").read_text())
+            self.assertIn('"1000"',(d.ROOT/"任务/100.json").read_text())
+
+    def test_independent_audit(self):
+        import json
+        from unittest.mock import Mock
+        from . import independent as audit
+        from .audit_receipt import save
+        from .test_engine import GOOD
+        self.submit()
+        model=Mock(host="100.64.0.10",model="qwen3:30b")
+        model.ask.return_value=GOOD
+        model.vram.return_value=1234
+        receipt=json.loads((d.PRIVATE/"已收/001.json").read_text())
+        req=audit.assess(model,json.loads((d.PRIVATE/"manifest.json").read_text())["001"],receipt)
+        with self.assertRaises(ValueError):
+            save(self.db,req|dict(digest="stale"))
+        with self.assertRaises(ValueError):
+            save(self.db,req|dict(check=GOOD|dict(meaning=50)))
+        self.assertEqual(save(self.db,req),"review")
+        self.assertEqual(save(self.db,req),"review")
+        self.assertEqual(self.db.execute("select count(*) from sentence").fetchone()[0],8)
+        self.assertEqual(self.db.execute("select count(*) from calls").fetchone()[0],0)
+        with self.assertRaises(ValueError):
+            save(self.db,req|dict(check=GOOD|dict(safe=False,issues=["不安全"])))
+
+    def test_audit_routing(self):
+        from .independent import resolve,connect
+        gpu=dict(DNSName="7900-xtx.example.",Online=True,TailscaleIPs=["100.64.1.2"])
+        self.assertIsNone(resolve([gpu|dict(Online=False)]))
+        self.assertIsNone(resolve([gpu,gpu]))
+        self.assertEqual(resolve([gpu]),"100.64.1.2")
+        self.assertIsNone(resolve([gpu|dict(DNSName="5060ti.example.")]))
+        with self.assertRaises(ValueError):
+            connect("100.115.252.55","qwen3:30b",11434)
+
+    def test_frequency_counts_each_sentence_once(self):
+        from .frequency import count
+        token=lambda w,base: [0,w,"","",0,base]
+        row=[token("Goes","go"),token("to","to")]*2
+        n,f=count([("first",row),("duplicate",row)],{"go to","goes to"})
+        self.assertEqual(n,1)
+        self.assertEqual(f,{"go to":1,"goes to":1})

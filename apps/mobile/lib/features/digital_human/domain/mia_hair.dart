@@ -78,8 +78,8 @@ class MiaHairRig {
     // the other. A nod changes both roots without creating a lateral shake.
     final Offset crown =
         spine +
-        Offset(20 * head.turn + 116 * head.tilt, 9 * nod + 4 * head.lean);
-    final Offset spread = Offset(6 * head.lean, 150 * head.tilt);
+        Offset(14 * head.turn + 96 * head.tilt, 10 * nod + 2 * head.lean);
+    final Offset spread = Offset(0, 108 * head.tilt);
     final Offset near = _left.follow(
       (crown - spread) * .83 + left * .17,
       dt,
@@ -94,10 +94,10 @@ class MiaHairRig {
     final Offset middle = _middle.follow(near * .58 + left * .42, dt, steps);
     final Offset tip = _tip.follow(middle * .82 + spine * .18, dt, steps);
     return _pose = (
-      left: _limit(near - spine * .83 - left * .17, 17, 13),
-      right: _limit(far - spine * .83 - right * .17, 15, 12),
-      middle: _limit(middle - spine * .48 - left * .52, 22, 16),
-      tip: _limit(tip - spine * .35 - left * .14, 26, 18),
+      left: _limit(near - spine * .83 - left * .17, 9, 7),
+      right: _limit(far - spine * .83 - right * .17, 8, 7),
+      middle: _limit(middle - spine * .48 - left * .52, 14, 11),
+      tip: _limit(tip - spine * .35 - left * .14, 18, 13),
     );
   }
 }

@@ -1,3 +1,4 @@
+import '../domain/teaching_skill.dart';
 import 'dart:convert';
 import 'dart:isolate';
 
@@ -49,6 +50,7 @@ ChunkLibrary parseChunkBook(
       field('line'),
       field('question'),
       cues: _readCues(row['cues']),
+      skill: TeachingSkill.read(row['skill'], field('word')),
     );
     if (!RegExp(r'^ext\.[a-z][a-z0-9.-]{1,55}$').hasMatch(c.id) ||
         !ids.add(c.id) ||

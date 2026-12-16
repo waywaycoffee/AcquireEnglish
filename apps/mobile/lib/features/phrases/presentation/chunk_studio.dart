@@ -1,3 +1,7 @@
+import 'family_session.dart';
+import '../../authentication/presentation/account_storage.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import 'package:fsrs/fsrs.dart' as fsrs;
 import 'private_reference_screen.dart';
 import 'package:flutter/material.dart';
 import '../../sync/data/acquire_api_client.dart';
@@ -19,7 +23,9 @@ Future<void> openChunkStudio(
   String focus = '',
 }) {
   return Navigator.of(context, rootNavigator: true).push<void>(
-    MaterialPageRoute(builder: (_) => ChunkStudioDirectory(focus, sentence, fromPage)),
+    MaterialPageRoute(
+      builder: (_) => ChunkStudioDirectory(focus, sentence, fromPage),
+    ),
   );
 }
 
@@ -37,17 +43,26 @@ class ChunkContextLink extends ConsumerWidget {
       text,
       library: ref.watch(chunkLibraryProvider),
     );
-    if (hits.isEmpty) return const SizedBox.shrink();
+    if (hits.isEmpty &&
+        !ref
+            .watch(chunkLibraryProvider)
+            .byWord
+            .containsKey(focus.toLowerCase()))
+      return const SizedBox.shrink();
     return TextButton.icon(
       onPressed: () => openChunkStudio(context, sentence: text, focus: focus),
       icon: const Icon(Icons.extension_outlined),
-      label: Text('学本句语块 · ${hits.first.phrase}'),
+      label: Text(hits.isEmpty ? '相关语块' : '学本句语块 · ${hits.first.phrase}'),
     );
   }
 }
 
 class ChunkStudioDirectory extends ConsumerStatefulWidget {
-  const ChunkStudioDirectory([this.focus = '', this.sentence = '', this.fromPage = false]);
+  const ChunkStudioDirectory([
+    this.focus = '',
+    this.sentence = '',
+    this.fromPage = false,
+  ]);
   final String focus;
   final String sentence;
   final bool fromPage;
@@ -80,7 +95,12 @@ class _StudioState extends ConsumerState<ChunkStudioDirectory> {
   @override
   Widget build(BuildContext context) {
     final library = ref.watch(chunkLibraryProvider);
-    final matches = contextualLessons(widget.sentence, library: library);
+    final matches = contextualLessons(
+      widget.sentence,
+      library: library,
+    ).toList();
+    if (matches.isEmpty)
+      matches.addAll(library.byWord[widget.focus.toLowerCase()] ?? const []);
     if (widget.focus.isNotEmpty) {
       final priority = contextualLessons(
         widget.focus,
@@ -110,7 +130,7 @@ class _StudioState extends ConsumerState<ChunkStudioDirectory> {
       saved,
       now.year * 10000 + now.month * 100 + now.day,
       lessons: library.lessons,
-    );
+    ).map((c) => c.at(entries[c.cardId]?.reviewCount ?? 0)).toList();
     final items =
         (switch (selected) {
               '原文' => matches,
@@ -120,9 +140,10 @@ class _StudioState extends ConsumerState<ChunkStudioDirectory> {
               _ => library.lessons.where((c) => c.scene == filter),
             })
             .where(
-              (c) => '${c.phrase} ${c.meaning} ${c.example}'
-                  .toLowerCase()
-                  .contains(query),
+              (c) =>
+                  '${c.phrase} ${c.aliases.join(' ')} ${c.meaning} ${c.example} ${c.skill?.examples.map((x) => [x.english, x.zh, x.scene].join(' ')).join(' ') ?? ''}'
+                      .toLowerCase()
+                      .contains(query),
             )
             .toList();
     void lesson(List<ChunkSense> group, int index) {
@@ -164,6 +185,16 @@ class _StudioState extends ConsumerState<ChunkStudioDirectory> {
               padding: const EdgeInsets.all(16),
               children: [
                 const ReferenceLink(),
+                if (widget.sentence.isEmpty &&
+                    query.isEmpty &&
+                    selected == '全部')
+                  ListTile(
+                    leading: const Icon(Icons.directions_walk),
+                    title: const Text('亲子互动 · 出门散步'),
+                    subtitle: const Text("Let's go for a walk."),
+                    onTap: () =>
+                        lesson([library.byCard['phrase-chunk-v1-walk']!], 0),
+                  ),
                 _StoryCard(
                   key: ValueKey(story.map((c) => c.id).join('|')),
                   scenes: story,
@@ -284,6 +315,7 @@ class _Lesson extends ConsumerStatefulWidget {
 }
 
 class _LessonState extends ConsumerState<_Lesson> {
+  final cursors = <String, int>{};
   late int index = widget.initial;
   ChunkTask? task;
   late final quizLessons = ref.read(chunkLibraryProvider).lessons;
@@ -293,17 +325,20 @@ class _LessonState extends ConsumerState<_Lesson> {
   bool chatting = false;
   @override
   Widget build(BuildContext context) {
-    final c = widget.items[index];
+    final base = widget.items[index];
+    final record = ref.watch(
+      phraseBookProvider.select(
+        (rows) =>
+            rows.where((e) => !e.archived && e.id == base.cardId).firstOrNull,
+      ),
+    );
+    final c = base.at(
+      cursors.putIfAbsent(base.id, () => record?.reviewCount ?? 0),
+    );
     final source = sourceForSense(
       widget.source,
       c,
       ref.read(chunkLibraryProvider),
-    );
-    final record = ref.watch(
-      phraseBookProvider.select(
-        (rows) =>
-            rows.where((e) => !e.archived && e.id == c.cardId).firstOrNull,
-      ),
     );
     final saved = record != null;
     final mode = task;
@@ -391,6 +426,59 @@ class _LessonState extends ConsumerState<_Lesson> {
                         ),
                         const SizedBox(height: 16),
                         if (mode == null) ...[
+                          if (c.active case final x?) ...[
+                            Text('${x.scene} · ${x.level}  ${x.zh}'),
+                            Text('${x.trigger} · ${x.action}'),
+                            Wrap(
+                              spacing: 6,
+                              children: [
+                                for (
+                                  var i = 0;
+                                  i < c.skill!.examples.length;
+                                  i++
+                                )
+                                  ChoiceChip(
+                                    label: Text('${i + 1}'),
+                                    selected: c.selected == i,
+                                    onSelected: (_) =>
+                                        setState(() => cursors[c.id] = i),
+                                  ),
+                              ],
+                            ),
+                            if (c.skill!.guide.isNotEmpty)
+                              FilledButton.tonal(
+                                onPressed: () {
+                                  final account = ref.read(
+                                    studyAccountProvider,
+                                  );
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute<void>(
+                                      builder: (ctx) => Consumer(
+                                        builder: (_, r, child) {
+                                          if (r.watch(studyAccountProvider) !=
+                                              account)
+                                            return Scaffold(
+                                              appBar: AppBar(
+                                                title: const Text('账号已切换'),
+                                              ),
+                                            );
+                                          return FamilySession(
+                                            c.skill!,
+                                            studyStorageKey(
+                                              'family_observation.${c.id}',
+                                              account,
+                                            ),
+                                            (line) => _talk(ctx, r, c, line),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: const Text('亲子互动'),
+                              ),
+                          ],
                           TweenAnimationBuilder<double>(
                             duration: MediaQuery.disableAnimationsOf(context)
                                 ? Duration.zero
@@ -452,19 +540,50 @@ class _LessonState extends ConsumerState<_Lesson> {
                                             (m) =>
                                                 answers.containsKey((c.id, m)),
                                           );
+                                      final account = ref.read(
+                                        studyAccountProvider,
+                                      );
+                                      final key = 'phrase:${c.cardId}';
+                                      final grade =
+                                          firstError ||
+                                          completed && !mistakes.contains(c.id);
+                                      final reviews = grade
+                                          ? ref
+                                                    .read(dailyReviewProvider)
+                                                    .records[key]
+                                                    ?.reviews ??
+                                                0
+                                          : 0;
                                       await ref
                                           .read(phraseBookProvider.notifier)
-                                          .studySense(
-                                            c,
-                                            source: source,
-                                            result: firstError
-                                                ? PhraseReviewResult
-                                                      .needPractice
-                                                : completed &&
-                                                      !mistakes.contains(c.id)
-                                                ? PhraseReviewResult.canUse
-                                                : null,
-                                          );
+                                          .studySense(c, source: source);
+                                      if (grade &&
+                                          mounted &&
+                                          ref.read(studyAccountProvider) ==
+                                              account) {
+                                        try {
+                                          await ref
+                                              .read(
+                                                dailyReviewProvider.notifier,
+                                              )
+                                              .grade(
+                                                key,
+                                                firstError
+                                                    ? fsrs.Rating.again
+                                                    : fsrs.Rating.good,
+                                                expectedReviews: reviews,
+                                              );
+                                        } on StateError catch (e) {
+                                          if (context.mounted)
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
+                                              SnackBar(
+                                                content: Text(e.message),
+                                              ),
+                                            );
+                                        }
+                                      }
                                     },
                               child: Text(
                                 chosen != null && option == q.answer

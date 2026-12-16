@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import 'package:flutter/material.dart';
 
 import 'study_oral_coach_tab.dart';
@@ -38,6 +39,7 @@ class DigitalHumanCoachScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.sky,
       appBar: AppBar(
+        actions: [IconButton(tooltip: '语块情景课', icon: const Icon(Icons.extension_outlined), onPressed: () => openChunkStudio(context, sentence: lessonText ?? ''))],
         leading: secondaryBackLeading(context),
         title: Text(displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
         backgroundColor: Colors.transparent,

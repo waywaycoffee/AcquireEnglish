@@ -6,6 +6,22 @@ import 'package:common_learn_english/features/phrases/domain/chunk_practice.dart
 import 'package:common_learn_english/features/player/presentation/widgets/subtitle_chunk_highlight.dart';
 
 void main() {
+  test('walk invitations share one card across eight contexts', () {
+    final sense = findChunks("Let's go for a walk.").single.senses.single;
+    expect(sense.id, 'walk');
+    expect({for (int i = 0; i < 8; i++) sense.at(i).example}, hasLength(8));
+    expect(sense.at(8).example, sense.at(0).example);
+    for (int i = 0; i < 8; i++) {
+      expect(sense.at(i).cardId, sense.cardId);
+      expect(sense.at(i).answer, 'take a walk');
+    }
+    expect(
+      sense.skill!.phases.every(
+        (p) => p.responses.isNotEmpty && p.action.isNotEmpty,
+      ),
+      isTrue,
+    );
+  });
   test(
     'same spelling keeps separate progress; duplicates and archive restore',
     () async {

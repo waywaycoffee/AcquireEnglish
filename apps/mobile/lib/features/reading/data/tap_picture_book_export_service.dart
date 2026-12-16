@@ -148,7 +148,12 @@ class TapPictureBookExportService {
             'Q${i + 1}. ${items[i].prompt.replaceAll('\n', ' ')}',
             for (int o = 0; o < items[i].options.length; o++)
               '  ${String.fromCharCode(65 + o)}. ${items[i].options[o]}',
-            '  答案：${String.fromCharCode(65 + items[i].answerIndex)}',
+            '',
+          ],
+          if (items.isNotEmpty) '核对答案',
+          for (int i = 0; i < items.length; i++) ...<String>[
+            'Q${i + 1}   ${String.fromCharCode(65 + items[i].answerIndex)}',
+            if (items[i].evidence case final String line) line,
             '',
           ],
         ];

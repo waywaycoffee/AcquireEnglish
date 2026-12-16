@@ -114,6 +114,7 @@ class BookLessonMemory {
     'recent': 8,
     'asked': 24,
     'weak': 24,
+    'courseReview': 24,
   };
   static const Map<String, int> _text = <String, int>{
     'stage': 64,
@@ -142,6 +143,7 @@ class BookLessonMemory {
     };
     for (final String field in const <String>[
       'version',
+      'courseMinutes',
       'scene',
       'index',
       'vocab',

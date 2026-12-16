@@ -57,12 +57,19 @@ vec2 shoulderAt(float side) {
 vec2 studioSource(vec2 world) {
   float side=world.x<0.?-1.:1.;
   float waist=1.-smoothstep(710.,1390.,world.y);
-  vec2 motion=vec2(spine.x*(1.-.16*smoothstep(380.,680.,world.y)),
-                   -spine.y*smoothstep(50.,600.,world.y))*waist;
+  // Move the entire skull by one offset. Applying a different share of
+  // each breath to the forehead and the jaw changed the face height.
+  float collar=smoothstep(500.,680.,world.y);
+  vec2 motion=vec2(spine.x*(1.-.16*collar),
+                   -spine.y*mix(.26,1.,collar))*waist;
   float across=abs(world.x-motion.x);
   vec2 lift=shoulderAt(side)-vec2(side*341.+spine.x*.84,680.-spine.y);
-  float yoke=smoothstep(480.,637.,world.y)*(1.-smoothstep(748.,1270.,world.y));
-  motion+=lift*(yoke*smoothstep(76.,330.,across));
+  // The outer sleeve follows the joint, but a raised shoulder must not
+  // tug the ear or the jaw up with it. Start earlier at the outer edge.
+  float outside=smoothstep(145.,328.,across);
+  float yoke=smoothstep(mix(520.,390.,outside),675.,world.y)
+             *(1.-smoothstep(748.,1270.,world.y));
+  motion+=lift*(yoke*outside);
   return world+vec2(561.,0.)-motion;
 }
 
@@ -198,28 +205,41 @@ vec4 portrait(vec2 p) {
   float roll=.012*breath+tilt-.015*nod;
   float yaw=.019*sway+.078*turn;
   float pitch=.014*breath-.105*nod+.023*brow;
-  vec2 nose=p-mix(eyeCenter,mouthCenter,.49);
-  float depth=170.*sqrt(max(.035,1.-dot((h+vec2(0.,111.))/vec2(222.,308.),(h+vec2(0.,111.))/vec2(222.,308.))))+39.*hill(nose,vec2(34.,55.));
   vec2 original=p;
-  p-=h*(.057*lean)+vec2(12.*turn,12.*nod);
-  p-=head*(vec2(yaw,-pitch)*depth+roll*vec2(-h.y,h.x)+h*.007*listen);
-  // The shoulders trail the head and lift slightly on each breath.
-  float shoulders=1.-head;
-  p-=vec2(3.5*sway+2.*shoulders*sin(t*1.11-.55),
-          -breath*(1.6+4.2*shoulders));
-  p.y+=shoulders*h.x*.007*sway;
-  // Ease each axis back to the source coordinates near its crop boundary.
+  vec2 nose=p-mix(eyeCenter,mouthCenter,.49);
   if(miaProfile>.5){
+    // Registration is anisotropic: perform the inverse rigid motion in
+    // portrait pixels, not the phoneme pack. The skull, ears, eye centres
+    // and lip anchors share one length-preserving rotation about the neck.
     vec2 source=origin+original*registration;
-    p=mix(original,p,head);
-    vec2 margin=min(source,photo-source);
-    p=mix(original,p,smoothstep(vec2(4.),vec2(55.),margin));
+    const vec2 pivot=vec2(556.,486.);
+    float angle=clamp(.72*tilt+.005*breath-.008*nod,-.065,.065);
+    vec2 cs=normalize(vec2(1.,angle));
+    mat2 inverseRoll=mat2(cs.x,-cs.y,cs.y,cs.x);
+    // Only 14 px above the hairline. Limit upward travel as a unit instead
+    // of pinning individual rows of hair to the edge of the photograph.
+    vec2 travel=vec2(8.*turn+2.*sway,
+        clamp(10.*nod+2.*lean+.9*listen-.8*breath,-3.,12.));
+    vec2 local=inverseRoll*(source-pivot-travel)+pivot;
+    // A slight view-dependent shift in the centre gives the nose depth
+    // without the steep slope of a sphere at the contour of the face.
+    vec2 bridge=origin+mix(eyeCenter,mouthCenter,.49)*registration;
+    local-=vec2(3.2*turn,2.*nod)*hill(local-bridge,vec2(138.,170.));
+    float neck=1.-smoothstep(503.,619.,source.y);
+    p=(mix(source,local,neck)-origin)/registration;
   }else{
+    float depth=170.*sqrt(max(.035,1.-dot((h+vec2(0.,111.))/vec2(222.,308.),(h+vec2(0.,111.))/vec2(222.,308.))))+39.*hill(nose,vec2(34.,55.));
+    p-=h*(.057*lean)+vec2(12.*turn,12.*nod);
+    p-=head*(vec2(yaw,-pitch)*depth+roll*vec2(-h.y,h.x)+h*.007*listen);
+    float shoulders=1.-head;
+    p-=vec2(3.5*sway+2.*shoulders*sin(t*1.11-.55),
+            -breath*(1.6+4.2*shoulders));
+    p.y+=shoulders*h.x*.007*sway;
     vec2 margin=min(original,720.-original);
     p=mix(original,p,smoothstep(vec2(14.),vec2(88.),margin));
   }
   vec2 q=p-mouthCenter;
-  p.y-=4.*jaw*hill(q-vec2(0.,53.),vec2(95.,36.));
+  p.y-=(miaProfile>.5?2.2:4.)*jaw*hill(q-vec2(0.,53.),vec2(95.,36.));
   vec2 eye=p-(p.x<eyeCenter.x?leftEye:rightEye);
   float cheek=hill(vec2(abs(q.x)-87.,q.y+75.),vec2(54.,56.));
   float corner=hill(vec2(abs(q.x)-54.,q.y+21.),vec2(24.,23.));

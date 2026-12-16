@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -347,6 +348,7 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                       ),
                     ),
                   ),
+                  IconButton(tooltip: '语块情景课', icon: const Icon(Icons.extension_outlined), onPressed: () => openChunkStudio(context, sentence: widget.word, focus: widget.word)),
                   IconButton(
                     tooltip: '关闭',
                     onPressed: () => Navigator.of(context).pop(),

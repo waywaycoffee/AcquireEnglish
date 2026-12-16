@@ -183,16 +183,25 @@ class _BattleFxPainter extends CustomPainter {
         bolt.lineTo(pt.dx, pt.dy);
       }
       bolt.lineTo(z.dx, z.dy);
+      final charged = b.chain && !quiet;
+      if (charged) {
+        canvas.drawPath(
+          bolt,
+          pen
+            ..strokeWidth = 12
+            ..color = const Color(0xFF26105B).withValues(alpha: .58 * b.life),
+        );
+      }
       canvas.drawPath(
         bolt,
         pen
-          ..strokeWidth = 5
-          ..color = b.color.withValues(alpha: .38 * b.life),
+          ..strokeWidth = charged ? 7 : 5
+          ..color = b.color.withValues(alpha: (charged ? .92 : .38) * b.life),
       );
       canvas.drawPath(
         bolt,
         pen
-          ..strokeWidth = 1.6
+          ..strokeWidth = charged ? 3 : 1.6
           ..color = Colors.white.withValues(alpha: b.life),
       );
     }
@@ -261,6 +270,7 @@ class _Impact {
   final double start;
   final bool boss;
   final bool strong;
+  double get duration => strong ? .36 : .21;
 }
 
 double _centerY(double y, bool boss, Size size) =>
@@ -408,7 +418,7 @@ class _SparkPainter extends CustomPainter {
     final Paint pen = Paint()..strokeCap = StrokeCap.round;
 
     for (final _Impact hit in battle._impacts) {
-      final double u = ((now - hit.start) / .2).clamp(0.0, 1.0);
+      final double u = ((now - hit.start) / hit.duration).clamp(0.0, 1.0);
       final double fade = 1 - u;
       final Offset center = Offset(
         hit.x * size.width,
@@ -420,14 +430,31 @@ class _SparkPainter extends CustomPainter {
           : hit.strong
           ? 52
           : 36;
+      // Keep the white core legible against the sunny center lane.
+      final ring = reach * (.22 + .74 * (1 - fade * fade));
+      pen.style = PaintingStyle.stroke;
+      canvas.drawCircle(
+        center,
+        ring,
+        pen
+          ..strokeWidth = (hit.strong ? 9 : 5) * fade + 1
+          ..color = const Color(0xFF852A12).withValues(alpha: .76 * fade),
+      );
+      canvas.drawCircle(
+        center,
+        ring,
+        pen
+          ..strokeWidth = (hit.strong ? 5 : 2) * fade
+          ..color = Colors.white.withValues(alpha: fade),
+      );
       _light(canvas, center, BrandPalette.gold, reach * 1.35, fade * .9);
       _flash(
         canvas,
         battle._sheets['strike'],
         center,
         reach * (.65 + .55 * u),
-        .04 + u * .28,
-        fade,
+        u,
+        1 - u * u,
       );
       for (int j = 0; j < rays; j++) {
         final Offset direction = Offset.fromDirection(

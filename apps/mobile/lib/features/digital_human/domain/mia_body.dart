@@ -192,6 +192,7 @@ class MiaBodyRig {
     double seconds,
     MiaBodyBeat beat, {
     bool phoneCall = false,
+    double motionScale = 1,
   }) {
     final double dt = _time == null || seconds < _time! ? 1 : seconds - _time!;
     if (_serial != beat.serial || dt >= 1) {
@@ -568,8 +569,12 @@ class MiaBodyRig {
         ? 1
         : 1 - math.exp(-dt / (phoneCall ? .108 : .079));
     _turn += (balance - _turn) * follow;
-    _shift += (sway * 5 + 22 * _turn - _shift) * follow;
-    _lift += (breath * 5 + effort * 11 - _lift) * follow;
+    // Reduce the accompanying weight transfer in compact reading tiles.
+    // Scale the torso driver before projecting both arms so their joint
+    // centres stay registered with the garment even during a large reach.
+    final double gain = motionScale.clamp(0.0, 1.0);
+    _shift += (gain * (sway * 5 + 22 * _turn) - _shift) * follow;
+    _lift += (gain * (breath * 5 + effort * 11) - _lift) * follow;
     _Target track(_Target? old, _Target goal) =>
         old == null || dt >= 1 ? goal : old.towards(goal, follow);
     final _Target left = _left = track(_left, leftGoal);

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../phrases/data/chunk_library.dart';
 import 'package:fsrs/fsrs.dart' as fsrs;
 import 'package:hive_ce/hive.dart';
 
@@ -205,27 +206,31 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
           completedReadingIds: completedReadingIds,
         ),
   ];
-  final List<ReviewSource> phraseSources = phrases
-      .map(
-        (PhraseEntry phrase) => ReviewSource(
-          key: 'phrase:${phrase.id}',
-          kind: reviewKindForPhraseEntry(phrase),
-          question: phrase.chinese.trim().isEmpty
-              ? '听原句，尝试用英语复述'
-              : phrase.chinese.replaceFirst(RegExp(r' \(生词: .*\)$'), ''),
-          answer: phrase.english,
-          english: phrase.english,
-          chinese: phrase.chinese,
-          sourceLabel: '${phrase.course} · ${phrase.episode}',
-          episodeId: phrase.episodeId,
-          time: phrase.time,
-          origin: 'favorite',
-          legacyLastReview: DateTime.tryParse(phrase.lastReviewedAt ?? ''),
-          legacyDue: _legacyDue(phrase, ref.read(reviewClockProvider)()),
-          legacyReviewCount: phrase.reviewCount,
-        ),
-      )
-      .toList();
+  final library = ref.watch(chunkLibraryProvider);
+  final List<ReviewSource> phraseSources = phrases.map((PhraseEntry phrase) {
+    final x = library.byCard[phrase.id]?.at(phrase.reviewCount).active;
+    return ReviewSource(
+      exampleEn: x?.english ?? '',
+      exampleZh: x?.zh ?? '',
+      key: 'phrase:${phrase.id}',
+      kind: reviewKindForPhraseEntry(phrase),
+      question: x != null
+          ? '${x.blank}\n${x.zh}'
+          : phrase.chinese.trim().isEmpty
+          ? '听原句，尝试用英语复述'
+          : phrase.chinese.replaceFirst(RegExp(r' \(生词: .*\)$'), ''),
+      answer: phrase.english,
+      english: phrase.english,
+      chinese: phrase.chinese,
+      sourceLabel: '${phrase.course} · ${phrase.episode}',
+      episodeId: phrase.episodeId,
+      time: phrase.time,
+      origin: 'favorite',
+      legacyLastReview: DateTime.tryParse(phrase.lastReviewedAt ?? ''),
+      legacyDue: _legacyDue(phrase, ref.read(reviewClockProvider)()),
+      legacyReviewCount: phrase.reviewCount,
+    );
+  }).toList();
   // Book-only lemmas (not already covered by favorites / 斩掉归档).
   final List<ReviewSource> syllabusSources = <ReviewSource>[
     for (final SyllabusBook book in syllabusBooksForReview)
@@ -1293,7 +1298,7 @@ class DailyReviewNotifier extends Notifier<DailyReviewState> {
           (PhraseEntry phrase) => phrase.copyWith(
             lastReviewedAt: record.card.lastReview?.toIso8601String(),
             nextReviewAt: record.card.due.toIso8601String(),
-            needsReview: rating == fsrs.Rating.again,
+            needsReview: rating == fsrs.Rating.again && !key.startsWith('phrase:phrase-chunk-v1-'),
             reviewCount: record.reviews,
             lapseCount: record.lapses,
             rating: rating == fsrs.Rating.again

@@ -53,6 +53,22 @@ class OralHubScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
+            _OralEntryCard(
+              card: card,
+              border: border,
+              accent: accent,
+              ink: ink,
+              muted: muted,
+              icon: Icons.local_cafe_outlined,
+              title: '咖啡店点单',
+              subtitle: '90 秒英语对练 · 直接开口',
+              onTap: () => Navigator.of(context, rootNavigator: true).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const MiaPhoneScreen(cafe: true),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
           ],
           const OralTeacherSelector(),
           const SizedBox(height: 18),

@@ -16,6 +16,8 @@ import 'reading_memory_sheet.dart';
 import '../data/book_lesson_review.dart';
 import '../domain/book_lesson.dart';
 import '../domain/book_lesson_plan.dart';
+import '../domain/prepared_book_lesson.dart';
+import '../../ai_tutor/presentation/tutor_duration.dart' show defaultTutorMinutes, tutorMinuteChoices;
 import '../domain/picture_lesson.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -272,6 +274,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.onLessonTurn,
     this.onNewLesson,
     this.lessonWarning,
+    this.lastTextPage,
     this.reviewPrompt,
     this.loadingPage = false,
     this.initialConfirmAll = false,
@@ -296,6 +299,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
   final VoidCallback? onLessonTurn;
   final VoidCallback? onNewLesson;
   final String? lessonWarning;
+  final int? lastTextPage;
   final String? reviewPrompt;
   final bool chineseTeacher;
   final bool loadingPage;
@@ -487,7 +491,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (oldWidget.book?.index == widget.book?.index &&
         oldWidget.page?.imageUrl == widget.page?.imageUrl) return;
     _hintTimer?.cancel();
-    _endHandsFree();
+    // An automatic lesson turn keeps an already active hands-free session.
+    // Manual navigation, interruptions and the turn cap still stop recording.
+    final bool autoAdvance = !_free && widget.lesson != null &&
+        identical(oldWidget.lesson, widget.lesson) &&
+        widget.lesson!.pageIndex == widget.book?.index;
+    if (!autoAdvance) _endHandsFree();
     _recentQuestions.clear();
     _guide = _pageGuide();
     if (_waitingForTutor || _looking) {
@@ -658,6 +667,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Future<String?> _preparedOpening() async {
     final ReadingPageKey? key = _pictureKey;
     final BookLesson? lesson = _guided;
+    // The whole-book plan already has a source-specific opening. Keep
+    // picture exploration available when the learner explicitly asks for it.
+    if (lesson?.plan.prepared == true) return null;
     if (key == null || _free || _hadPictureWarmup ||
         (lesson != null && (lesson.stage != LessonStage.story || lesson.restored ||
           lesson.echoing || lesson.pageIndex != key.index))) {
@@ -898,9 +910,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         _answerFocus.hasFocus || _answerController.text.trim().isNotEmpty ||
         WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed ||
         ModalRoute.of(context)?.isCurrent != true) return;
+    if (TimedTutorRoom.of(context)?.windingDown == true) return;
+    final BookLesson? lesson = _guided;
+    if (lesson != null && lesson.plan.prepared && _pictureTurn == null && _focus == null) {
+      final String? clue = lesson.offerStoryHint();
+      if (clue == null) return;
+      widget.onLessonTurn?.call();
+      unawaited(_deliver(clue));
+      return;
+    }
     final String? clue = _pictureTurn != null ? _pictureTurn!.nudge() :
-        _focus != null ? _pictureHint(_focus!) : _guided?.reminder ?? _guide.giveNudge();
-    if (clue != null && clue.isNotEmpty && TimedTutorRoom.of(context)?.windingDown != true) unawaited(_deliver(clue));
+        _focus != null ? _pictureHint(_focus!) : lesson?.reminder ?? _guide.giveNudge();
+    if (clue != null && clue.isNotEmpty) unawaited(_deliver(clue));
   }
 
   @override
@@ -1657,6 +1678,17 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     });
     try {
       final previous = history.where((m) => m.role == 'ai').lastOrNull?.text ?? '';
+      // Free chat pauses the lesson. A request for a non-existent next
+      // page must neither advance its score nor ask the model to invent one.
+      if (_free && widget.lesson?.plan.prepared == true &&
+          widget.book != null && widget.lastTextPage != null && asksBeyondStory(spoken) &&
+          widget.book!.index >= widget.lastTextPage!) {
+        _endHandsFree();
+        await _deliver(_chineseTeacher
+            ? '故事读到这里了。点「回课堂」，我们接着练习。'
+            : 'That’s the end of the story. Tap Back to class to continue our lesson.');
+        return;
+      }
       if (_lastStoryPage && asksBeyondStory(spoken)) {
         await _deliver('', endStory: true);
         return;

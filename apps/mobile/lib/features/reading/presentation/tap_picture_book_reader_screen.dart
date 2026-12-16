@@ -869,8 +869,18 @@ class _TapPictureBookReaderScreenState
   final _recognizing = <String, Future<String>>{};
   final _creditImages = <String>{};
 
-  bool _isCreditsPage(TapPicturePage page) =>
-      page.isCreditsPage || _creditImages.contains(page.imageUrl);
+  String? _preparedText(TapPicturePage page) {
+    final book = _book;
+    if (book == null || book.coursePages.isEmpty) return null;
+    final i = book.pages.indexOf(page);
+    return i < 0 ? null : book.coursePages[i];
+  }
+
+  bool _isCreditsPage(TapPicturePage page) {
+    final prepared = _preparedText(page);
+    if (prepared != null && prepared.isNotEmpty) return false;
+    return page.isCreditsPage || _creditImages.contains(page.imageUrl);
+  }
 
   String _passage(TapPicturePage page, String en) {
     if (en.isEmpty || _isCreditsPage(page)) return '';
@@ -879,6 +889,8 @@ class _TapPictureBookReaderScreenState
 
   String _pageText(TapPicturePage page) {
     if (_isCreditsPage(page)) return '';
+    final String? prepared = _preparedText(page);
+    if (prepared != null && prepared.isNotEmpty) return prepared;
     final String en = _captions[page.imageUrl] ?? page.enText.trim();
     if (en.isNotEmpty) return en;
     return companionBookText(
@@ -1006,6 +1018,7 @@ class _TapPictureBookReaderScreenState
     if (book == null || page == null) return;
     await _player.pause();
     if (!mounted) return;
+    final course = book.preparedCourse;
     final choice = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -1026,13 +1039,46 @@ class _TapPictureBookReaderScreenState
                 )),
               ]),
             ),
+            if (course != null)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+                decoration: BoxDecoration(
+                  color: Theme.of(sheet).colorScheme.primaryContainer.withValues(alpha: .42),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Icon(Icons.fact_check_outlined, size: 18,
+                      color: Theme.of(sheet).colorScheme.primary),
+                    const SizedBox(width: 7),
+                    Text(switch (course.genre) {
+                      'sequence' => '整本教案 · 按顺序说步骤',
+                      'biography' => '整本教案 · 人物与经历',
+                      'story' => '整本教案 · 故事精读',
+                      _ => '整本教案 · 找线索讲事实',
+                    }, style: Theme.of(sheet).textTheme.titleSmall),
+                  ]),
+                  const SizedBox(height: 7),
+                  Text(course.goals(chineseTeacher: true).first,
+                    style: const TextStyle(height: 1.45)),
+                  const SizedBox(height: 6),
+                  Text(course.keywords.take(4).join('   ·   '),
+                    maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600,
+                      color: Theme.of(sheet).colorScheme.primary)),
+                ]),
+              ),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: Theme.of(sheet).colorScheme.primaryContainer,
                 child: const Icon(Icons.auto_stories_rounded),
               ),
               title: const Text('整本伴读', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('读故事、练词句、随堂小测，自动续课'),
+              subtitle: Text(course == null
+                  ? '读故事、练词句、随堂小测，自动续课'
+                  : '按时长选题，读原句、练表达、做小测，自动续课'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.pop(sheet, 'book'),
             ),
@@ -1055,16 +1101,18 @@ class _TapPictureBookReaderScreenState
     if (!mounted || choice == null || !identical(page, _currentPage)) return;
     final bool chineseTeacher = ref.read(coachExplainStyleProvider).speaksChinese;
     if (choice == 'book') {
-      final pages = [
+      final pages = course != null ? book.coursePages : [
         for (final p in book.pages)
           companionBookText(_pageText(p), title: book.title),
       ];
+      final minutes = ref.read(tutorMinutesProvider);
       final source = _companionBook(book);
       await Navigator.of(context).push<void>(MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/companion/book-lesson'),
         builder: (_) => TimedTutorRoom(child: BookLessonRoom(
           id: widget.bookId, level: book.level, title: book.title,
           pages: pages, book: source, chineseTeacher: chineseTeacher,
+          preparedCourse: course, minutes: minutes,
         )),
       ));
       return;
@@ -1612,7 +1660,7 @@ class _TapPictureBookReaderScreenState
           ),
         ),
         _CaptionBar(
-          recoveredText: _captions[current.imageUrl],
+          recoveredText: book.missingCaption(_pageIndex) ?? _captions[current.imageUrl],
           page: current,
           karaokeIndex: _karaokeIndex,
           segmentIndex: _segmentIndex,

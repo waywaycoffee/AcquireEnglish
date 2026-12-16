@@ -1,5 +1,14 @@
 import 'companion_dialogue.dart' show companionBookText, usablePageText;
 
+typedef LessonText = ({String en, String zh});
+typedef LessonTeaching = ({
+  String kind,
+  String questionZh,
+  String hintZh,
+  LessonText explanation,
+  LessonText followUp,
+});
+
 /// Page indices are always relative to the original book, including empty pages.
 /// Questions and examples are built from the supplied pages only.
 class BookPrompt {
@@ -10,6 +19,7 @@ class BookPrompt {
     required this.word,
     required this.sentence,
     required this.pageIndex,
+    this.teaching,
     this.shortAnswer,
     this.alternatives = const <String>[],
   });
@@ -20,6 +30,7 @@ class BookPrompt {
   final String word;
   final String sentence;
   final int pageIndex;
+  final LessonTeaching? teaching;
   final String? shortAnswer;
   final List<String> alternatives;
 }
@@ -29,6 +40,8 @@ class BookCheck {
     required this.question,
     required this.options,
     required this.correctIndex,
+    this.questionZh,
+    this.explanation,
     required this.evidence,
     required this.word,
     required this.pageIndex,
@@ -37,6 +50,8 @@ class BookCheck {
   final String question;
   final List<String> options;
   final int correctIndex;
+  final String? questionZh;
+  final LessonText? explanation;
   final String evidence;
   final String word;
   final int pageIndex;
@@ -47,6 +62,8 @@ class BookLessonPlan {
     required this.scenes,
     required this.checks,
     this.review,
+    this.reflection,
+    this.wordLimit = 2,
   });
 
   factory BookLessonPlan.build({
@@ -231,6 +248,9 @@ class BookLessonPlan {
     );
   }
 
+  final LessonText? reflection;
+  bool get prepared => reflection != null;
+  final int wordLimit;
   final BookPrompt? review;
   final List<BookPrompt> scenes;
   final List<BookCheck> checks;

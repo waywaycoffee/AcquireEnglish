@@ -1,3 +1,5 @@
+import 'teaching_skill.dart';
+
 /// Original lessons. Stable IDs are independent of spelling and lesson order.
 class ChunkSense {
   const ChunkSense(
@@ -9,9 +11,35 @@ class ChunkSense {
     this.line,
     this.question, {
     this.cues = const [],
+    this.skill,
+    this.selected = 0,
+    this.aliases = const [],
   });
   final String id, phrase, meaning, scene, setup, line, question;
   final List<String> cues;
+  final TeachingSkill? skill;
+  final int selected;
+  final List<String> aliases;
+  TeachingExample? get active => skill?.examples[selected];
+  ChunkSense at(int cursor) {
+    final all = skill?.examples;
+    if (all == null) return this;
+    final i = cursor % all.length;
+    return ChunkSense(
+      id,
+      phrase,
+      meaning,
+      scene,
+      setup,
+      all[i].line,
+      question,
+      cues: cues,
+      skill: skill,
+      selected: i,
+      aliases: aliases,
+    );
+  }
+
   String get cardId => "phrase-chunk-v1-$id";
   String get example => line.replaceAll('[', '').replaceAll(']', '');
   String get blank => line.replaceAll(RegExp(r'\[[^\]]+\]'), '___');
@@ -185,6 +213,8 @@ const chunkCourse = <ChunkSense>[
     'Dinner is over.',
     "Let's [take a walk] together.",
     'Who takes a walk with you?',
+    skill: walkSkill,
+    aliases: const ['go for a walk'],
   ),
   ChunkSense(
     'photos',
@@ -351,6 +381,18 @@ class ChunkHit {
 class ChunkLibrary {
   ChunkLibrary(List<ChunkSense> rows) : lessons = List.unmodifiable(rows);
   final List<ChunkSense> lessons;
+  late final byCard = {for (final c in lessons) c.cardId: c};
+  late final byWord = <String, List<ChunkSense>>{}..addAll(_wordIndex());
+  Map<String, List<ChunkSense>> _wordIndex() {
+    final index = <String, List<ChunkSense>>{};
+    for (final c in lessons) {
+      for (final w in c.phrase.split(' ').toSet()) {
+        (index[w] ??= []).add(c);
+      }
+    }
+    return index;
+  }
+
   late final _starts = _buildIndex(lessons);
 }
 
@@ -359,9 +401,11 @@ final defaultLibrary = ChunkLibrary(chunkCourse);
 Map<String, List<ChunkSense>> _buildIndex(List<ChunkSense> lessons) {
   final index = <String, List<ChunkSense>>{};
   for (final c in lessons) {
-    final head = c.phrase.split(' ').first.toLowerCase();
-    for (final v in [head, ...?_forms[head]]) {
-      (index[v] ??= []).add(c);
+    for (final expression in [c.phrase, ...c.aliases]) {
+      final head = expression.split(' ').first.toLowerCase();
+      for (final v in [head, ...?_forms[head]]) {
+        (index[v] ??= []).add(c);
+      }
     }
   }
   for (final group in index.values) {
@@ -387,7 +431,14 @@ Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
     final group = (library ?? defaultLibrary)._starts[tokens[i]];
     if (group == null) continue;
     for (final c in group) {
-      final parts = c.phrase.toLowerCase().split(' ');
+      final expression =
+          c.aliases.where((alias) {
+            final head = alias.split(' ').first;
+            return head == tokens[i] ||
+                (_forms[head]?.contains(tokens[i]) ?? false);
+          }).firstOrNull ??
+          c.phrase;
+      final parts = expression.toLowerCase().split(' ');
       int last = i + parts.length - 1;
       if (last >= tokens.length) continue;
       final separable = parts.length == 2 && _separable.contains(c.phrase);

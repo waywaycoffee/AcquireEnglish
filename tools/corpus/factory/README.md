@@ -79,3 +79,23 @@ Mac 文件交接目录为 `~/Documents/爱快英语语料工厂/豆包工作`。
 安装时将 engine.py 与 doubao_import.py 同步至 ECS 私有工厂目录。Mac 将 __init__.py、client.py、engine.py、doubao.py、doubao_import.py、doubao_view.py 放在工作台的 程序/factory/，启动脚本放在工作台根目录。首次由操作员调用 `doubao.prepare(rows)`，传入按教学顺序选好的 ECS seed 字典列表（至少 id、phrase、definition、origin）。私有映射与已收件保存在 `~/Library/Application Support/AcquireEnglish/Doubao`，不提供给豆包。换批前须同步归档该目录与工作台下的豆包工作目录，避免编号复用。
 
 定向修订只用于已收、尚未独立审核的豆包草稿。由操作员明确指定需要重写的编号，向豆包要求仅修改对应交稿，核对修改后再运行 `python3 -m tools.corpus.factory.doubao_revise 058`（编号示例）。服务端对照上次回执中的草稿指纹、来源和待审状态，拒绝过期版本。旧稿保留在私有目录的「历史」及 ECS 事件表。普通收件程序没有替换权限。部署时将 doubao_revise.py 一并放在 程序/factory/。停止收件后可用 `python3 -m tools.corpus.factory.doubao` 刷新预览。
+
+## hf1000 高频新批次
+
+在上次 100 项之外，按本地 110,832 条去重英语语句统计。对连续 2–5 词的原词和词元分别匹配，同一句的同一表达只计一次。排除已有表达、儿童不适宜候选、无释义项，并在同一表达中选一个学习义项。频次衡量表达，不等于具体义项的使用频次或通用英语排名。只保存计数，原句不发给豆包。用以下命令复算本批证据。
+
+```sh
+python3 -m tools.corpus.factory.frequency --batch hf1000 "$HOME/Library/Application Support/AcquireEnglish/Private/syntax.jsonl"
+```
+
+批次用 `doubao.select_batch("hf1000")` 后再 `prepare(rows)`，独立任务与私有清单互不覆盖。Mac 工作台的 hf1000 下双击「千项收件.command」和「独立语义审核.command」可在重启后恢复。重复启动会被进程锁拦截。两者按批次运行，收件和独立审核各自达到全部数量就停止。豆包工作须在本地电脑任务中持续生成文件，收件程序不控制豆包界面。若豆包任务中断，在原对话发以下指令。
+
+> 仅在 ~/Documents/爱快英语语料工厂/hf1000/豆包工作 内继续。读取生产规范，按任务/001.json 到 100.json 分组，逐组重读实际文件和 definition，优先处理返工，跳过已有回执和已交未退的文件。每张 8 例句，四位编号 0001 到 1000，原创写交稿，禁止模板拼句、外部调用、购买、发布和修改程序。全部收齐后停止。
+
+审核程序每分钟等待 Tailscale 上唯一在线且 DNS 首段规范化为 7900xtx、rx7900xtx、amd7900xtx 或 amdrx7900xtx 的主机。默认 Ollama 11434，选本地 Qwen 7B–32B 候选中参数量最高者。仅支持可信机器，主机名和显存占用无法独立证明显卡型号。若名称不同或有指定模型，先停用等待进程，再用命令传入已核实的主机与模型。
+
+```sh
+python3 -m tools.corpus.factory.independent --batch hf1000 --watch --host "$GPU_IP" --model "$LOCAL_MODEL"
+```
+
+模型必须已安装，JSON 探测及显存检查通过才会读取本批草稿。没有云端回退。ECS 私有目录须部署 audit_receipt.py；程序依据草稿与英文释义指纹、来源、当前状态校验回执。审核通过只转人工复核，语义问题进入 rewrite，儿童安全风险转 exception。已有回执的稿件不会因重写交稿文件而被覆盖，需经工厂修订流程。私有目录的「独立审核」保存模型、显存、分数和原因。收件后刷新「豆包试产进度.html」查看进度。语义审核不会自动改稿或发布。断网时已推理的回执先存 .pending 文件，重试上传。
