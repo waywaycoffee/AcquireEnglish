@@ -43,9 +43,6 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
     } catch (_) {}
   }
 
-  int _levelOf(WordGuardCollectiblesState s) =>
-      (s.lifetimeCandy ~/ 30).clamp(1, 8);
-
   void _playFx(String name) {
     setState(() {
       _fxName = name;
@@ -300,7 +297,13 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
     final bool equipped = state.equippedPet == pet.id;
     final int tier = state.tierOf(pet.id);
     final int stars = state.starOfPet(pet.id);
-    final int level = _levelOf(state);
+    final int level = state.teamLevel;
+    final stats = state.profileFor(pet.id);
+    final next = tier < 3
+        ? state
+              .copyWith(petTiers: {...state.petTiers, pet.id.name: tier + 1})
+              .profileFor(pet.id)
+        : null;
     final int evolveCost = WordGuardCollectiblesNotifier.evolutionCost(tier);
     final int evolveShardCost =
         WordGuardCollectiblesNotifier.evolutionShardCost(tier);
@@ -410,9 +413,17 @@ class _WgPetRoomScreenState extends ConsumerState<WgPetRoomScreen> {
                     ],
                   ),
                   const SizedBox(height: 3),
+                  if (owned && next != null)
+                    Text(
+                      '进化后  攻击 ${next.atk} · 生命 ${next.hp} · 护甲 ${next.armor}',
+                      style: const TextStyle(
+                        color: WgPalette.leaf,
+                        fontSize: 11,
+                      ),
+                    ),
                   Text(
                     owned
-                        ? 'Lv.$level · 攻击 ${pet.baseAtk + level * 2 + stars * 6} · 生命 ${pet.baseHp + level * 4}'
+                        ? 'Lv.$level · 攻击 ${stats.atk} · 生命 ${stats.hp} · 护甲 ${stats.armor}'
                         : '未解锁 · 需要 ${pet.shardCost} 碎片',
                     style: const TextStyle(
                       fontSize: 11,

@@ -1,5 +1,5 @@
 /// Catalog + inventory for Word Guard Forest (local, no third-party IP).
-/// 宠物阵容只保留魔触已成套产出的三只（立绘 + 进化 / 登场 / 升级动画）。
+/// Permanent companions with full evolution art.
 enum WordGuardPetId { hamster, catSnow, gecko, ember, catNight }
 
 enum WordGuardItemId { shieldCharm }
@@ -185,6 +185,8 @@ class WordGuardCollectiblesState {
     this.unlockedPets = const <String>{'hamster'},
     this.equippedPetId = 'hamster',
     this.items = const <String, int>{},
+    this.endlessDay = '',
+    this.endlessBest = 0,
     this.journalDay = '',
     this.friendship = const <String, int>{},
     this.candyEarnedToday = 0,
@@ -235,6 +237,8 @@ class WordGuardCollectiblesState {
         raw: '${json['equippedPetId'] ?? 'hamster'}',
       ),
       items: readIntMap(json['items']),
+      endlessDay: json['endlessDay']?.toString() ?? '',
+      endlessBest: int.tryParse('${json['endlessBest']}') ?? 0,
       journalDay: json['journalDay'] as String? ?? '',
       friendship: {
         for (final e in (json['friendship'] as Map? ?? {}).entries)
@@ -286,6 +290,8 @@ class WordGuardCollectiblesState {
   final Set<String> unlockedPets;
   final String equippedPetId;
   final Map<String, int> items;
+  final String endlessDay;
+  final int endlessBest;
   final String journalDay;
   final Map<String, int> friendship;
   final int candyEarnedToday;
@@ -349,34 +355,34 @@ class WordGuardCollectiblesState {
   int get rosterSize => unlockedPets.length;
 
   /// Evolution & power come from collected pets + lifetime daily rewards.
-  WordGuardCombatProfile get combatProfile {
-    final WordGuardPetDef lead = petDef(equippedPet);
-    final WordGuardPetStage stage = switch (tierOf(lead.id)) {
-      >= 3 => WordGuardPetStage.ultimate,
-      2 => WordGuardPetStage.evolved,
-      _ => WordGuardPetStage.hatchling,
-    };
-    final int growth =
-        (lifetimeCandy ~/ 8) + (lifetimeShards * 3) + (rosterSize * 10);
-    final int star = starOfPet(lead.id);
-    final int atkRaw =
-        lead.baseAtk +
-        growth +
-        switch (stage) {
-          WordGuardPetStage.hatchling => 0,
-          WordGuardPetStage.evolved => 12,
-          WordGuardPetStage.ultimate => 28,
-        };
-    final int atk = (atkRaw * (1 + 0.12 * star)).round();
-    final int hp = lead.baseHp + (lifetimeCandy ~/ 4) + rosterSize * 18;
-    final int armor =
+  WordGuardCombatProfile get combatProfile => profileFor(equippedPet);
+
+  int get teamLevel => 1 + (lifetimeCandy ~/ 30).clamp(0, 19);
+
+  WordGuardCombatProfile profileFor(WordGuardPetId id) {
+    final lead = petDef(id);
+    final tier = tierOf(id) - 1;
+    final stage = WordGuardPetStage.values[tier];
+    // Lifetime rewards count even after spending. Bound passive growth so
+    // farming consumables never makes formation and evolution irrelevant.
+    final training = (teamLevel - 1) * 3 + lifetimeShards.clamp(0, 80);
+    final base = lead.baseAtk + 10 + training + (rosterSize - 1) * 4;
+    final atk =
+        (base * const [1.0, 1.2, 1.45][tier] * (1 + .12 * starOfPet(id)))
+            .round();
+    final hp =
+        ((lead.baseHp + 18 + (teamLevel - 1) * 4) *
+                const [1.0, 1.15, 1.32][tier])
+            .round();
+    final armor =
         lead.baseArmor +
-        (lifetimeShards * 2) +
-        itemCount(WordGuardItemId.shieldCharm) * 4;
-    final int barrierMax = (80 + hp ~/ 2 + armor).clamp(80, 220);
+        const [0, 5, 12][tier] +
+        (teamLevel - 1) ~/ 2 +
+        itemCount(WordGuardItemId.shieldCharm).clamp(0, 3) * 4;
+    final barrierMax = (80 + hp ~/ 2 + armor).clamp(80, 300);
     final List<WordGuardPetDef> support = <WordGuardPetDef>[
       for (final WordGuardPetDef p in kWordGuardPets)
-        if (isPetUnlocked(p.id) && p.id != equippedPet) p,
+        if (isPetUnlocked(p.id) && p.id != id) p,
     ];
     return WordGuardCombatProfile(
       pet: lead,
@@ -397,6 +403,8 @@ class WordGuardCollectiblesState {
     Set<String>? unlockedPets,
     String? equippedPetId,
     Map<String, int>? items,
+    String? endlessDay,
+    int? endlessBest,
     String? journalDay,
     Map<String, int>? friendship,
     int? candyEarnedToday,
@@ -419,6 +427,8 @@ class WordGuardCollectiblesState {
       unlockedPets: unlockedPets ?? this.unlockedPets,
       equippedPetId: equippedPetId ?? this.equippedPetId,
       items: items ?? this.items,
+      endlessDay: endlessDay ?? this.endlessDay,
+      endlessBest: endlessBest ?? this.endlessBest,
       journalDay: journalDay ?? this.journalDay,
       friendship: friendship ?? this.friendship,
       candyEarnedToday: candyEarnedToday ?? this.candyEarnedToday,
@@ -444,6 +454,8 @@ class WordGuardCollectiblesState {
     'equippedPetId': equippedPetId,
     'petMigratedMush': true,
     'items': items,
+    if (endlessDay.isNotEmpty) 'endlessDay': endlessDay,
+    if (endlessDay.isNotEmpty) 'endlessBest': endlessBest,
     'journalDay': journalDay,
     'friendship': friendship,
     'candyEarnedToday': candyEarnedToday,

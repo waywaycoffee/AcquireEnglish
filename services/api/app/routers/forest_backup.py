@@ -35,6 +35,8 @@ class Save(BaseModel):
     equippedPetId: Key = "hamster"
     petMigratedMush: bool = True
     items: Counts = {}
+    endlessDay: str = Field(default="", pattern=r"^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})?$")
+    endlessBest: Count = 0
     journalDay: str = Field(default="", max_length=16)
     friendship: Counts = {}
     candyEarnedToday: Count = 0
@@ -90,6 +92,9 @@ def merge(remote: Save, change: Change) -> Save:
         data["equippedPetId"] = local.equippedPetId
     if local.reviewGoodStreak != previous.reviewGoodStreak:
         data["reviewGoodStreak"] = local.reviewGoodStreak
+    if (local.endlessDay, local.endlessBest) > (remote.endlessDay, remote.endlessBest):
+        data["endlessDay"] = local.endlessDay
+        data["endlessBest"] = local.endlessBest
     data["journalDay"] = max(local.journalDay, remote.journalDay)
     if local.earnDayKey >= remote.earnDayKey:
         data["earnDayKey"] = local.earnDayKey

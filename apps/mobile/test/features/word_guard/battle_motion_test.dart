@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/word_guard/presentation/game/forest_monkey.dart';
 import 'package:common_learn_english/features/word_guard/domain/word_guard_collectibles.dart';
 import 'package:common_learn_english/features/word_guard/presentation/word_guard_collectibles_provider.dart';
 import 'package:common_learn_english/features/word_guard/presentation/game/wg_pet_actor.dart';
@@ -98,6 +99,53 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     },
   );
+  testWidgets('endless formation summons two temporary monkey echoes', (
+    tester,
+  ) async {
+    final container = scope();
+    addTearDown(container.dispose);
+    final inventory = container.read(wordGuardCollectiblesProvider.notifier);
+    for (final stage in kWordGuardStages) {
+      await inventory.markStageCleared(stageId: stage.key, candy: 0, shards: 0);
+    }
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          home: WgRushBattleScreen(
+            stage: kWordGuardStages.last,
+            endless: true,
+            prepareAssets: (_, __) async {},
+            forcedDeck: [
+              for (int i = 0; i < 8; i++)
+                WordGuardCard(lemma: 'word$i', gloss: '词'),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.byType(ForestMonkey), findsOneWidget);
+    expect(find.textContaining('无尽 · 第 1 波'), findsOneWidget);
+    for (
+      int i = 0;
+      i < 140 && find.byType(ForestMonkey).evaluate().length < 3;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.byType(ForestMonkey), findsNWidgets(3));
+    for (int i = 0; i < 32; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.byType(ForestMonkey), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+  });
   testWidgets('final wave spawns a boss and opens its first word challenge', (
     WidgetTester tester,
   ) async {

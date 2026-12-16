@@ -30,6 +30,7 @@ class _Api extends AcquireApiClient {
   final data = <String, Map<String, dynamic>>{};
   final writes = <Map<String, dynamic>>[];
   bool loseReply = false;
+  bool legacy = false;
   Completer<void>? wait;
   @override
   Future<({int revision, Map<String, dynamic>? state})> documentBackup(
@@ -41,6 +42,13 @@ class _Api extends AcquireApiClient {
     final key = '$token/$path';
     if (wait != null) await wait!.future;
     if (state != null) {
+      if (legacy && state['local']['endlessDay'] != null) {
+        final options = RequestOptions(path: path);
+        throw DioException(
+          requestOptions: options,
+          response: Response<dynamic>(requestOptions: options, statusCode: 422),
+        );
+      }
       writes.add(state);
       data[key] = (state['local'] ?? state) as Map<String, dynamic>;
       if (loseReply) {
@@ -75,6 +83,25 @@ void main() {
       await dir.delete(recursive: true);
     });
   });
+  test(
+    'legacy server syncs inventory while daily score stays on device',
+    () async {
+      final app = create();
+      addTearDown(app.dispose);
+      api.legacy = true;
+      final sync = app.read(forestSyncProvider);
+      final bag = app.read(wordGuardCollectiblesProvider.notifier);
+      await bag.recordEndless(6);
+      expect(await sync.run(), isTrue);
+      expect(api.writes.single['local']['endlessDay'], isNull);
+      expect(api.writes.single['local']['candy'], 12);
+      expect(app.read(wordGuardCollectiblesProvider).endlessBest, 6);
+      api.legacy = false;
+      await bag.recordEndless(7);
+      expect(await sync.run(), isTrue);
+      expect(api.writes.last['local']['endlessBest'], 7);
+    },
+  );
   test(
     'lost acknowledgement and a subsequent edit survive app restart',
     () async {

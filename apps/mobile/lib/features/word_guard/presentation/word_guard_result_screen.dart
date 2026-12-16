@@ -27,6 +27,7 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
   const WordGuardResultScreen({
     required this.result,
     this.earnHint = '',
+    this.endlessSummary,
     this.stage,
     this.tier = WgStageTier.normal,
     super.key,
@@ -42,6 +43,7 @@ class WordGuardResultScreen extends ConsumerStatefulWidget {
 
   /// 局内已经落账的战利品说明（糖果 / 碎片 / 首通），由战斗页传入。
   final String earnHint;
+  final String? endlessSummary;
 
   @override
   ConsumerState<WordGuardResultScreen> createState() =>
@@ -203,7 +205,11 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                               ),
                             ),
                             child: Text(
-                              cleared ? '通关' : '失守',
+                              widget.endlessSummary != null
+                                  ? '无尽'
+                                  : cleared
+                                  ? '通关'
+                                  : '失守',
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
@@ -249,7 +255,8 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               Text(
                 <String>[
                   result.bookTitle.isEmpty ? '本局结算' : result.bookTitle,
-                  if (widget.tier != WgStageTier.normal) '${widget.tier.label}难度',
+                  if (widget.tier != WgStageTier.normal)
+                    '${widget.tier.label}难度',
                 ].join(' · '),
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -258,9 +265,10 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                cleared
-                    ? '${widget.tier.label}档已过关；${WgStarRules.summary}'
-                    : WgStarRules.summary,
+                widget.endlessSummary ??
+                    (cleared
+                        ? '${widget.tier.label}档已过关；${WgStarRules.summary}'
+                        : WgStarRules.summary),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
@@ -403,6 +411,7 @@ class _WordGuardResultScreenState extends ConsumerState<WordGuardResultScreen> {
                     stage,
                     tier: widget.tier,
                     replace: true,
+                    endless: widget.endlessSummary != null,
                   );
                 },
               ),

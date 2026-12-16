@@ -45,12 +45,36 @@ class _BattleFxPainter extends CustomPainter {
       final bool frozen = m.slowUntil > battle._clock;
       final bool armored = m.kind == _MobKind.shield && m.hp * 2 > m.maxHp;
       final bool summoning = m.kind == _MobKind.summon && m.age > 2;
-      if (!frozen && !armored && !summoning) continue;
+      final charging = m.ranged && !m.fired;
+      if (!frozen && !armored && !summoning && !charging) continue;
       final Offset center = Offset(
         m.x * size.width,
         battle._targetY(m) * size.height,
       );
       final double r = (m.boss ? 68.0 : 36.0) + sin(phase * 6) * 2;
+      if (charging) {
+        final warning = frozen || battle._chillUntil > battle._clock
+            ? const Color(0xff7cdfff)
+            : const Color(0xffff724f);
+        final ring = Rect.fromCircle(center: center, radius: r);
+        pen
+          ..strokeWidth = 2
+          ..color = warning.withValues(alpha: .65);
+        canvas.drawCircle(center, r, pen);
+        if (m.charge > 0) {
+          canvas.drawLine(center, pet, pen..strokeWidth = 1.3);
+          canvas.drawArc(
+            ring,
+            -pi / 2,
+            2 * pi * m.charge,
+            false,
+            pen
+              ..strokeWidth = 4
+              ..color = warning,
+          );
+        }
+      }
+      if (!frozen && !armored && !summoning) continue;
       pen
         ..strokeWidth = 2.5
         ..color = frozen
