@@ -406,7 +406,7 @@ def step(db, name, jid, ask=model):
                 )
         else:
             last = db.execute(
-                "select payload,stage from event where job=? and stage in ('written','invalid','repaired') order by seq desc limit 1",
+                "select payload,stage from event where job=? and stage in ('written','invalid','repaired','doubao_work') order by seq desc limit 1",
                 (jid,),
             ).fetchone()
             raw = ask(
