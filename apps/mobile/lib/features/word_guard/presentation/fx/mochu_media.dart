@@ -13,6 +13,12 @@ import '../../domain/word_guard_collectibles.dart';
 import '../../domain/word_guard_stages.dart';
 import '../wg_skills.dart';
 
+const specialArt = <String, String>{
+  'moth': 'moth',
+  'heal': 'bloom',
+  'split': 'twins',
+};
+
 const Map<String, (String, String)> forestEnemies = <String, (String, String)>{
   'slime': ('蘑菇蹦跳', 'assets/word_guard/mob_mushroom_puff.webp'),
   'flyer': ('蝙蝠俯冲', WordGuardAssets.enemyBatTypoIcon),
@@ -155,6 +161,7 @@ class ForestMedia {
   };
   static String folderFor(String file) {
     final id = file.split('.').first;
+    if (specialArt.values.contains(id)) return 'special-v1';
     if (ForestFilm.catalog[id]?.group == ForestFilmGroup.effects ||
         (file.endsWith('.webp') && (id.contains('_') || _cutouts.contains(id))))
       return 'cut-v3';
@@ -171,7 +178,9 @@ class ForestMedia {
           );
 
   Future<File> load(String id, {bool movie = false}) {
-    final String file = '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
+    final String file = !movie && specialArt.values.contains(id)
+        ? '$id.webp'
+        : '${ForestFilm.byId(id).id}.${movie ? 'mp4' : 'webp'}';
     return _pending.putIfAbsent(
       file,
       () => _download(file).whenComplete(() {

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'word_guard_collectibles.dart';
+import 'wg_stage_tier.dart';
 import 'word_guard_stages.dart';
 
 extension ForestProgress on WordGuardCollectiblesState {
@@ -88,12 +89,9 @@ int forestDamage({
   required int armor,
   required double multiplier,
 }) {
-  final intro = !endless && stage <= 5;
   final raw = ranged
       ? 6
-      : boss
-      ? (intro ? 20 : 28)
-      : (intro ? 6 : 8);
+      : WgLeakRules.baseDamage(boss: boss, stageId: endless ? 30 : stage);
   final reduction = ((armor - 24) ~/ 12).clamp(0, 3);
   return max(3, (raw * multiplier).round() - reduction);
 }
