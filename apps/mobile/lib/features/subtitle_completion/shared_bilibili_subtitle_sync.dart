@@ -249,6 +249,9 @@ Future<({String? enPath, String? zhPath})?> tryApplySharedBilibiliSubtitles({
   /// When set, reject shared packs whose duration clearly mismatches this video
   /// (合集/分P 串台防护 — wrong-page SRT under the same BV).
   int? expectedDurationSec,
+
+  /// Bypass the API miss cache (use after a cloud GPU job reports completed).
+  bool fresh = false,
 }) async {
   try {
     final String folder = (ids.idKey ?? ids.bvid).trim();
@@ -316,7 +319,7 @@ Future<({String? enPath, String? zhPath})?> tryApplySharedBilibiliSubtitles({
     if (en == null || zh == null) {
       try {
         final SharedBilibiliSubtitlePack? pack = await api.getSharedBilibiliSubtitle(
-          bvid: ids.bvid, page: ids.page, cid: ids.cid,
+          bvid: ids.bvid, page: ids.page, cid: ids.cid, fresh: fresh,
         );
         if (pack != null) {
           final int? packDur =

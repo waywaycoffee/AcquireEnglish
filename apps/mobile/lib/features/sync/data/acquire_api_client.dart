@@ -3358,10 +3358,65 @@ class AcquireApiClient {
     }
   }
 
+  /// How long a 404 shared-subtitle lookup is remembered in this process.
+  ///
+  /// Most BVs have no shared pack yet and the library, player and enqueue
+  /// paths ask again on every open. Without this, one missing BV produced up
+  /// to 100 `/api/shared-subtitles/bilibili` 404s a day.
+  static const Duration _sharedSubtitleMissTtl = Duration(hours: 6);
+  static final Map<String, DateTime> _sharedSubtitleMissAt =
+      <String, DateTime>{};
+  static final Map<String, Future<SharedBilibiliSubtitlePack?>>
+      _sharedSubtitleLookups = <String, Future<SharedBilibiliSubtitlePack?>>{};
+
   /// Reads a shared pack for the requested episode without enqueuing work.
+  ///
+  /// Pass [fresh] to bypass the miss cache (e.g. right after a cloud GPU job
+  /// reports completed).
   Future<SharedBilibiliSubtitlePack?> getSharedBilibiliSubtitle({
     required String bvid,
     int page = 1,
+    int? cid,
+    bool fresh = false,
+  }) async {
+    final String cacheKey = '${bvid.toLowerCase()}|$page|${cid ?? ''}';
+    if (!fresh) {
+      final DateTime? missAt = _sharedSubtitleMissAt[cacheKey];
+      if (missAt != null &&
+          DateTime.now().difference(missAt) < _sharedSubtitleMissTtl) {
+        return null;
+      }
+      final Future<SharedBilibiliSubtitlePack?>? running =
+          _sharedSubtitleLookups[cacheKey];
+      if (running != null) {
+        return running;
+      }
+    }
+    final Future<SharedBilibiliSubtitlePack?> job =
+        _lookupSharedBilibiliSubtitle(bvid: bvid, page: page, cid: cid);
+    _sharedSubtitleLookups[cacheKey] = job;
+    try {
+      final SharedBilibiliSubtitlePack? pack = await job;
+      if (pack == null) {
+        _sharedSubtitleMissAt[cacheKey] = DateTime.now();
+      } else {
+        _sharedSubtitleMissAt.remove(cacheKey);
+      }
+      return pack;
+    } on DioException {
+      // Transient failures (offline / 5xx) must not poison the miss cache.
+      rethrow;
+    } finally {
+      _sharedSubtitleLookups.removeWhere(
+        (String key, Future<SharedBilibiliSubtitlePack?> value) =>
+            key == cacheKey && identical(value, job),
+      );
+    }
+  }
+
+  Future<SharedBilibiliSubtitlePack?> _lookupSharedBilibiliSubtitle({
+    required String bvid,
+    required int page,
     int? cid,
   }) async {
     Future<SharedBilibiliSubtitlePack?> lookup(String lookupId) async {

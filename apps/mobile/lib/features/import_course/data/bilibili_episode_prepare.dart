@@ -209,18 +209,44 @@ void _rememberOfficialSubtitleMiss(Directory docs, String missKey) {
 /// player only looked at `Documents/bilibili/<BV>/`, which is populated by the
 /// manual official-CC download. Result: almost every clip claimed "当前视频没有
 /// 可跟读字幕". Fetch once, cache on disk, then the normal local lookup hits.
+final Map<String, Future<String?>> _officialSubtitleInflight =
+    <String, Future<String?>>{};
+
 Future<String?> _downloadOfficialSubtitleFromServer({
   required Directory docs,
   required String bvKey,
   required String fileName,
-}) async {
+}) {
   final String bv = bvKey.split('-').first.trim();
   final String missKey = '$bv/$fileName';
   if (bv.isEmpty ||
       _serverSoftsubMisses.contains(missKey) ||
       _isFreshOfficialSubtitleMiss(docs, missKey)) {
-    return null;
+    return Future<String?>.value();
   }
+  // Several screens ask for the same subtitle at once on first open; share
+  // one request instead of firing a duplicate pair that both 404.
+  final String inflightKey = '${docs.path}|$missKey';
+  final Future<String?>? running = _officialSubtitleInflight[inflightKey];
+  if (running != null) {
+    return running;
+  }
+  final Future<String?> job = _downloadOfficialSubtitleFromServerOnce(
+    docs: docs,
+    bv: bv,
+    missKey: missKey,
+    fileName: fileName,
+  ).whenComplete(() => _officialSubtitleInflight.remove(inflightKey));
+  _officialSubtitleInflight[inflightKey] = job;
+  return job;
+}
+
+Future<String?> _downloadOfficialSubtitleFromServerOnce({
+  required Directory docs,
+  required String bv,
+  required String missKey,
+  required String fileName,
+}) async {
   final String rel = 'subtitles/bilibili/$bv/$fileName';
   // 跨会话的缺失记忆：OSS 上多数 BV 本来就没有这两条字幕，
   // 不加这一层就会每次打开视频都重新探测一遍（实测一天近万次 404）。

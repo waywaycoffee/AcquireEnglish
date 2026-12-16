@@ -50,4 +50,49 @@ void main() {
       );
     },
   );
+
+
+  test('missing shared pack is looked up once until TTL or fresh', () async {
+    final Dio dio = Dio();
+    addTearDown(dio.close);
+    final List<RequestOptions> requests = <RequestOptions>[];
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (RequestOptions request, RequestInterceptorHandler handler) {
+          requests.add(request);
+          handler.resolve(
+            Response<dynamic>(
+              requestOptions: request,
+              statusCode: 404,
+              data: null,
+            ),
+          );
+        },
+      ),
+    );
+    final AcquireApiClient api = AcquireApiClient(dio);
+
+    expect(
+      await api.getSharedBilibiliSubtitle(bvid: 'BV1negcache01', page: 1),
+      isNull,
+    );
+    final int afterFirst = requests.length;
+    expect(afterFirst, 2); // exact + uppercase legacy id
+
+    expect(
+      await api.getSharedBilibiliSubtitle(bvid: 'BV1negcache01', page: 1),
+      isNull,
+    );
+    expect(requests.length, afterFirst);
+
+    expect(
+      await api.getSharedBilibiliSubtitle(
+        bvid: 'BV1negcache01',
+        page: 1,
+        fresh: true,
+      ),
+      isNull,
+    );
+    expect(requests.length, afterFirst + 2);
+  });
 }

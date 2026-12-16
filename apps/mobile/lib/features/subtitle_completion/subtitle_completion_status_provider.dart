@@ -724,6 +724,7 @@ class SubtitleCompletionStatusNotifier
               bvid: track.bvid,
               page: track.page,
             ),
+            fresh: true,
           );
           if (shared != null &&
               (isUsableSubtitlePath(shared.enPath) ||
