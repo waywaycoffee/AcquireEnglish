@@ -22,6 +22,37 @@ final Map<String, String> _memoryLocalByKey = <String, String>{};
 String? _coversRoot;
 final Map<String, Future<String?>> _inflight = <String, Future<String?>>{};
 
+/// RAZ jackets are full page scans. A level grid starts dozens at once and
+/// none finish until the pipe is split across all of them. Keep a few in
+/// flight so the first row can paint. On-screen requests jump the queue
+/// ahead of background prefetch.
+const int _maxCoverDownloads = 4;
+int _activeCoverDownloads = 0;
+final List<Completer<void>> _coverWaiters = <Completer<void>>[];
+
+Future<void> _acquireCoverDownload({required bool priority}) async {
+  if (_activeCoverDownloads < _maxCoverDownloads) {
+    _activeCoverDownloads++;
+    return;
+  }
+  final Completer<void> gate = Completer<void>();
+  if (priority) {
+    _coverWaiters.insert(0, gate);
+  } else {
+    _coverWaiters.add(gate);
+  }
+  await gate.future;
+  // The releasing download transferred this slot; do not increment again.
+}
+
+void _releaseCoverDownload() {
+  if (_coverWaiters.isNotEmpty) {
+    _coverWaiters.removeAt(0).complete();
+    return;
+  }
+  _activeCoverDownloads = (_activeCoverDownloads - 1).clamp(0, _maxCoverDownloads);
+}
+
 /// Pictorial cover keys (`p:` title hash) from media/reading/covers/index.json.
 /// Blank cloth bindings used an older `t:` generation and must not be reused.
 const Map<String, String> kFeaturedReadingCoverKeys = <String, String>{
@@ -261,7 +292,13 @@ String? cachedReadingCoverPathSync(String coverUrlOrDocId) {
 }
 
 /// Download (or reuse) a jacket into Documents/reading_covers.
-Future<String?> ensureReadingCoverCached(String coverUrl) async {
+///
+/// [priority] is for a cover that is on screen. Background prefetch stays
+/// behind those so a RAZ shelf is not stuck behind a library warm-up.
+Future<String?> ensureReadingCoverCached(
+  String coverUrl, {
+  bool priority = true,
+}) async {
   final String remote = resolveReadingCoverRemoteUrl(coverUrl);
   if (remote.isEmpty) {
     return null;
@@ -280,6 +317,7 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
     if (hit != null) {
       return hit.path;
     }
+    await _acquireCoverDownload(priority: priority);
     final File out = File('${dir.path}/$key.jpg');
     final File part = File('${out.path}.part');
     final Dio dio = Dio(
@@ -321,6 +359,7 @@ Future<String?> ensureReadingCoverCached(String coverUrl) async {
       } catch (_) {}
       return null;
     } finally {
+      _releaseCoverDownload();
       dio.close();
     }
   }();
@@ -342,5 +381,7 @@ Future<void> prefetchReadingCovers(Iterable<String> coverUrls) async {
   if (urls.isEmpty) {
     return;
   }
-  await Future.wait(urls.map(ensureReadingCoverCached));
+  await Future.wait(
+    urls.map((String url) => ensureReadingCoverCached(url, priority: false)),
+  );
 }
