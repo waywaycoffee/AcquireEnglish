@@ -23,7 +23,7 @@ async function load(){
  if(!snapshot)data=await rpc('preview',{after:cursor,status:filter});
  let s=data.stats, n=data.cards.reduce((sum,c)=>sum+(c.draft?.examples.length||0),0);
  $('state').textContent=snapshot?'离线预览 · 仅供审核':s.enabled?'本批剩余 '+s.enabled+' 次':'付费调用已关闭';
- $('metrics').innerHTML=metric('候选表达',s.phrases)+metric('已有释义',s.senses)+metric('本页例句',n)+metric('累计模型请求',s.requests);
+ $('metrics').innerHTML=metric('候选表达',s.phrases)+metric('已有释义',s.senses)+metric('本页例句',n)+metric('本地 / 总请求',(s.local_requests||0)+' / '+s.requests);
  if(s.costs?.length){
    let info=document.getElementById('costs');
    if(!info){info=document.createElement('details');info.id='costs';$('metrics').after(info)}

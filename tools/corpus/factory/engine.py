@@ -467,6 +467,8 @@ def run(path, name, workers=2, ask=model):
     from concurrent.futures import ThreadPoolExecutor
 
     def worker(jid):
+        if getattr(ask, "disconnected", False) is True:
+            return False
         with connect(path) as db:
             return step(db, name, jid, ask)
 

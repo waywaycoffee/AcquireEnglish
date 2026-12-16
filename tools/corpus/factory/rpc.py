@@ -90,8 +90,9 @@ def dispatch(db, req):
             costs=list(report(db)),
             jobs=dict(db.execute("select status,count(*) from job group by status")),
             requests=db.execute("select count(*) from calls").fetchone()[0],
+            local_requests=db.execute("select count(*) from calls where name glob 'gpu-*'").fetchone()[0],
             enabled=db.execute(
-                "select coalesce(sum(remaining),0) from budget where enabled=1"
+                "select coalesce(sum(remaining),0) from budget where enabled=1 and name not glob 'gpu-*'"
             ).fetchone()[0],
             machine_checked_examples=db.execute(
                 "select count(*) from sentence"
