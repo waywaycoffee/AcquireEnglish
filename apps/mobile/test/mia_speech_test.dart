@@ -180,7 +180,7 @@ void main() {
   test('runtime shader has all controls and samplers', () async {
     final program = await ui.FragmentProgram.fromAsset('shaders/mia.frag');
     final shader = program.fragmentShader();
-    for (int i = 0; i < 43; i++) {
+    for (int i = 0; i < 51; i++) {
       shader.setFloat(i, 0);
     }
     shader.setFloat(0, 48);
@@ -230,6 +230,7 @@ void main() {
           -383, 1194, 486, 1011, 0, 0, // elbows and sternum
           -341, 680, 329, 642, 0, rightDrape, // clavicles and load
           -174, 1164, -106, 1170, 480, 672, 480, 567, // wrists and palms
+          ...List<double>.filled(8, 0), // hair guides
         ];
         for (int i = 0; i < values.length; i++) {
           shader.setFloat(i, values[i]);

@@ -26,6 +26,10 @@ uniform vec2 rightShoulder;
 uniform vec2 drape;
 uniform vec4 leftHand;
 uniform vec4 rightHand;
+uniform vec2 leftHair;
+uniform vec2 rightHair;
+uniform vec2 hairMiddle;
+uniform vec2 hairTip;
 uniform sampler2D face;
 uniform sampler2D fromLip;
 uniform sampler2D toLip;
@@ -62,6 +66,35 @@ vec2 studioSource(vec2 world) {
   return world+vec2(561.,0.)-motion;
 }
 
+// The far lock tucks behind the collar. The front lock crosses the yoke
+// and curves towards the left elbow. Work in studio material coordinates,
+// so the roots follow the head and the same lock runs across the neck seam.
+// Only shift the material lookup, never the lips, eye anchors or sleeve cut.
+vec2 hairSource(vec2 uv) {
+  float y=uv.y;
+  if(y<317. || y>1158.) return uv;
+  float x=uv.x-561.;
+  float root=smoothstep(317.,492.,y);
+  float inside=174.-65.*smoothstep(404.,541.,y);
+  if(x>0.){
+    float back=smoothstep(inside+24.,inside+92.,x)*(1.-smoothstep(487.,608.,y));
+    return uv-rightHair*(root*back);
+  }
+  float tail=smoothstep(713.,1044.,y);
+  float across=-x;
+  float inner=smoothstep(inside+82.*tail,inside+67.+70.*tail,across);
+  // Pin the exposed shoulder cap and keep a vanishing displacement
+  // at the boundary where material sampling switches to the sleeve.
+  float cap=smoothstep(461.,597.,y)*(1.-smoothstep(636.,735.,y));
+  float hang=smoothstep(681.,813.,y)*(1.-smoothstep(929.,1057.,y));
+  float edge=315.-30.*tail-24.*cap+90.*hang;
+  float outer=1.-smoothstep(edge-64.,edge,across);
+  float pin=root*inner*outer*(1.-smoothstep(1055.,1158.,y));
+  vec2 bend=mix(leftHair,hairMiddle,smoothstep(499.,740.,y));
+  bend=mix(bend,hairTip,tail);
+  return uv-bend*pin;
+}
+
 // Smooth penumbra from the raised forearm and palm. Only the actual shirt
 // receives shadows, so they never spill onto the surrounding UI.
 float armShadow(vec2 pos, vec2 elbow, vec4 hand) {
@@ -85,7 +118,7 @@ vec4 garment(vec2 world,vec2 src) {
   float y=src.y;
   // Diagonal tension lines fan towards the placket from the axilla.
   // Avoid the neckline, long hair and the outer silhouette.
-  float room=side<0.?smoothstep(956.,1175.,y):smoothstep(720.,875.,y);
+  float room=side<0.?smoothstep(1060.,1210.,y):smoothstep(720.,875.,y);
   float cloth=room*smoothstep(30.,164.,width)*(1.-smoothstep(246.,306.,width))
              *(1.-smoothstep(1160.,1400.,y));
   float x=288.-width;
@@ -94,7 +127,7 @@ vec4 garment(vec2 world,vec2 src) {
   float crease=ridge((width-190.+.18*(y-894.)-31.*pull)/21.);
   float drag=pull*cloth;
   vec2 uv=src+drag*vec2(side*(3.5*crease-6.),8.+4.*fall);
-  vec4 torso=texture(face,uv/photo);
+  vec4 torso=texture(face,hairSource(uv)/photo);
   torso.rgb*=1.+drag*(.15*fall+.093*crease);
   vec4 result=torso;
   if(width>174.){
@@ -124,6 +157,17 @@ vec4 garment(vec2 world,vec2 src) {
     // torso or the narrow transparent strip between the two.
     float turnIn=max(0.,30.-sleeveEdge)*.68;
     tex.x+=side*turnIn*smoothstep(705.,879.,coord.y);
+    if(side<0.){
+      // The photographed front lock covers part of the inner sleeve. Carry
+      // the low-chroma strands in front of the arm and extend clean blue
+      // fabric underneath instead of lifting a second lock with the elbow.
+      float cover=smoothstep(681.,803.,y)*(1.-smoothstep(992.,1090.,y))
+                 *(1.-smoothstep(354.,390.,width));
+      float strandMask=1.-smoothstep(.007,.078,torso.b-torso.r);
+      keep=max(keep,cover*strandMask);
+      float under=smoothstep(648.,802.,coord.y)*(1.-smoothstep(996.,1164.,coord.y));
+      tex.x-=.73*under*max(0.,tex.x-156.);
+    }
     vec4 sleeve=texture(face,tex/photo);
     sleeve.rgb*=1.-.22*clamp(turnIn/24.,0.,1.);
     float cuff=1197.+sqrt(max(0.,86.*86.-across*across))*.73;
@@ -186,7 +230,7 @@ vec4 portrait(vec2 p) {
   vec2 uv=p/720.;
   vec2 l=(p-mouthCenter)/vec2(110.,65.);
   vec2 e=(p-eyeCenter-vec2(3.5,-10.))/vec2(162.,82.);
-  vec2 faceUV=miaProfile>.5 ? (origin+p*registration)/photo : uv;
+  vec2 faceUV=miaProfile>.5 ? hairSource(origin+p*registration)/photo : uv;
   vec4 skin=texture(face,faceUV);
   // Register the smile lip line to the neutral face before blending.
   float lipArea=hill(p-(mouthCenter-vec2(0.,14.)),vec2(86.,47.));

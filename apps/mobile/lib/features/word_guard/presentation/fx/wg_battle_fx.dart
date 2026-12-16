@@ -70,27 +70,30 @@ class _BattleFxPainter extends CustomPainter {
       final Offset center = Offset(p.x * size.width, p.y * size.height);
       final double t = 1 - p.life;
       final double fade = p.life * p.life;
-      final double limit = min(130.0, size.shortestSide * .32);
+      final double limit = p.skill == WgSkillId.wordBurst
+          ? size.shortestSide * .58
+          : min(130.0, size.shortestSide * .32);
       final double radius =
           min(limit, p.radius * size.shortestSide) * (.14 + .86 * (1 - fade));
       final bool large = p.radius >= .25;
       _light(canvas, center, p.color, radius * 1.65, .62 * p.life);
       if (quiet) continue;
       if (p.skill != null) {
-        _flash(
-          canvas,
-          battle._sheets['aurora'],
-          center,
-          radius * 1.6,
-          t,
-          .55 * p.life,
-        );
         final ui.Image? sheet = battle._sheets[p.skill!.name];
-        if (sheet == null) {
-          paintSkillMotion(canvas, p.skill!, center, radius, t, p.color);
-        } else {
+        // Keep each cast recognizable around the sprite, even on a cache miss.
+        if (sheet == null || large || p.skill != WgSkillId.chainBolt) {
+          paintSkillMotion(
+            canvas,
+            p.skill!,
+            center,
+            sheet == null ? radius : radius * 1.42,
+            t,
+            p.color,
+          );
+        }
+        if (sheet != null) {
           final double reach = min(
-            size.shortestSide * .46,
+            size.shortestSide * (p.skill == WgSkillId.wordBurst ? .72 : .46),
             max(54.0, p.radius * size.shortestSide * 1.35),
           );
           canvas.drawImageRect(
