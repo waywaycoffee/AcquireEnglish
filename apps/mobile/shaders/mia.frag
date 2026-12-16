@@ -26,7 +26,19 @@ uniform sampler2D happy;
 out vec4 fragColor;
 float hill(vec2 p,vec2 radius){vec2 q=p/radius;return exp(-dot(q,q));}
 void main(){
-  vec2 p=FlutterFragCoord().xy/size*660.0+vec2(30.,18.);
+  vec2 pixel=FlutterFragCoord().xy;
+  vec2 p=pixel/size*660.0+vec2(30.,18.);
+  // Register Mia's 1122 x 1402 portrait to the 720 x 720 phoneme pack.
+  // Eye midpoints (553,279) and (351.5,274), lips (558,416) and
+  // (356,411). Use one uniform display scale even in a tall stage.
+  const vec2 photo=vec2(1122.,1402.);
+  const vec2 origin=vec2(166.,5.);
+  const vec2 registration=vec2(1.10,1.);
+  if(miaProfile>.5){
+    float scale=min(photo.x/size.x,photo.y/size.y);
+    vec2 source=pixel*scale+vec2((photo.x-size.x*scale)*.5,0.);
+    p=(source-origin)/registration;
+  }
   vec2 eyeCenter=(leftEye+rightEye)*.5;
   vec2 h=p-(mouthCenter+vec2(2.,-29.));
   float head=1.-smoothstep(467.,610.,p.y);
@@ -46,8 +58,19 @@ void main(){
           -breath*(1.6+4.2*shoulders));
   p.y+=shoulders*h.x*.007*sway;
   // Ease each axis back to the source coordinates near its crop boundary.
-  vec2 margin=min(original,720.-original);
-  p=mix(original,p,smoothstep(vec2(14.),vec2(88.),margin));
+  if(miaProfile>.5){
+    // Anchor the hands at the waist. Let the shoulders follow the spine
+    // without transferring a nod or head turn down into the elbows.
+    vec2 source=origin+original*registration;
+    float torso=1.-smoothstep(490.,1260.,source.y);
+    vec2 spine=vec2(4.*sway+3.*turn,-4.*breath+2.*nod);
+    p=original+mix(spine,p-original,head)*torso;
+    vec2 margin=min(source,photo-source);
+    p=mix(original,p,smoothstep(vec2(4.),vec2(55.),margin));
+  }else{
+    vec2 margin=min(original,720.-original);
+    p=mix(original,p,smoothstep(vec2(14.),vec2(88.),margin));
+  }
   vec2 q=p-mouthCenter;
   p.y-=4.*jaw*hill(q-vec2(0.,53.),vec2(95.,36.));
   vec2 eye=p-(p.x<eyeCenter.x?leftEye:rightEye);
@@ -60,7 +83,8 @@ void main(){
   vec2 uv=p/720.;
   vec2 l=(p-mouthCenter)/vec2(110.,65.);
   vec2 e=(p-eyeCenter-vec2(3.5,-10.))/vec2(162.,82.);
-  vec4 skin=texture(face,uv);
+  vec2 faceUV=miaProfile>.5 ? (origin+p*registration)/photo : uv;
+  vec4 skin=texture(face,faceUV);
   // Register the smile lip line to the neutral face before blending.
   float lipArea=hill(p-(mouthCenter-vec2(0.,14.)),vec2(86.,47.));
   vec2 delta=vec2(.16*(p.x-mouthCenter.x),-10.)*lipArea;

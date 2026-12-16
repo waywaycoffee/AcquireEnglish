@@ -13,6 +13,7 @@ import '../../digital_human/data/companion_voice.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/app_orientation.dart';
+import '../../shared/presentation/coach_overlay_gate.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/word_lookup_popup.dart';
 import '../../word_guard/domain/word_guard_collectibles.dart';
@@ -434,7 +435,10 @@ class _AiTutorLiveclassScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      CoachSurface(child: _buildCoachScreen(context));
+
+  Widget _buildCoachScreen(BuildContext context) {
     if (_ended) return _classSummary();
     final Size size = MediaQuery.sizeOf(context);
     final bool tabletLandscape =
