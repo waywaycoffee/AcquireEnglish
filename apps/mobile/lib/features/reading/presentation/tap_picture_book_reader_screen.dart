@@ -1484,7 +1484,7 @@ class _TapPictureBookReaderScreenState
               if (book == null) return;
               await _pauseForStudy();
               if (mounted && identical(page, _currentPage)) {
-                await _openPagePractice(book, page, _passage(page, text));
+                await _openPagePractice(book, page, _passage(page, text), conversation: true);
               }
             }),
           TextButton(

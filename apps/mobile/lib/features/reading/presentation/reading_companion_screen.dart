@@ -739,7 +739,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final plan = widget.photoLesson!;
     final children = _messages.where((m) => m.role == 'child').toList();
     final dialogue = _messages.map((m) => m.text).join(' ').toLowerCase();
-    final covered = plan.words.where((w) => RegExp('\\b$w\\b').hasMatch(dialogue));
+    final covered = {...plan.words, ...plan.recognized}.where((w) => RegExp('\\b$w\\b').hasMatch(dialogue));
     final close = await showModalBottomSheet<bool>(
       context: context, showDragHandle: true, useSafeArea: true,
       builder: (sheet) => SafeArea(child: ListView(
@@ -747,7 +747,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         children: [
           Text('看图聊 · 课堂小结', style: Theme.of(sheet).textTheme.titleLarge),
           const SizedBox(height: 12),
-          Text('聊到的词  ${covered.join(" · ")}'),
+          if (covered.isNotEmpty) Text('聊到的词  ${covered.join(" · ")}'),
+          if (children.any((m) => m.correction != null))
+            const Padding(padding: EdgeInsets.only(top: 12),
+              child: Text('表达纠错 · 下次这样说', style: TextStyle(fontWeight: FontWeight.bold))),
           for (final m in children)
             ListTile(contentPadding: EdgeInsets.zero, title: Text(m.text),
               subtitle: Text(m.correction == null ? '我的表达' :
@@ -916,7 +919,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           : "Let's stop here for today. See you next time!";
     }
     final edit = _messages.lastOrNull?.correction;
-    if (edit != null && !line.toLowerCase().contains(edit.corrected.toLowerCase()) &&
+    final photoTip = widget.photoLesson == null ? null : edit?.spokenTip;
+    if (photoTip != null && !_chineseTeacher) {
+      line = '$photoTip $line';
+    } else if (edit != null && !line.toLowerCase().contains(edit.corrected.toLowerCase()) &&
         !line.toLowerCase().contains(edit.natural.toLowerCase())) {
       // Speak the model, never the mistaken words or the written grammar note.
       line = _chineseTeacher

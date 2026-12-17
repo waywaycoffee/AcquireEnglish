@@ -11,11 +11,13 @@ class PhotoLesson {
     this.sense,
     this.level = 0,
     this.hazard = false,
+    this.recognized = const <String>[],
   }) : assert(words.isNotEmpty, 'Missing photo labels');
 
   final ChunkSense? sense;
   final int level;
   final bool hazard;
+  final List<String> recognized;
   final String path;
   String? get target =>
       cautious || sense == null ? null : practiceLine(sense!, words.first);
@@ -50,12 +52,12 @@ class PhotoLesson {
         'Ask for a short personal reply.',
       ][level],
     ],
-    'You are Mia. Accept corrections to labels. Never invent details. '
+    'You are Mia. Follow the object the child mentioned, not unrelated labels. Accept corrections to labels. Never invent details. '
         'Respond to what the child just said in simple English, with a gentle recast if needed.',
     if (cautious)
       'Stay back. Talk about words only, no real actions or approaching objects.',
     if (turn < 3)
-      'Ask ONE short, new question about ${turn == 1 && !cautious ? "what they notice" : "a personal experience"}. '
+      'Ask ONE short, new question about ${turn == 1 && !cautious ? "a detail they notice" : "their own experience with the same object, not another comparison"}. '
           'If unsure give a small hint. No drills or repeating questions.'
     else
       'Finish with a natural model sentence based on their answer. No questions.',
@@ -71,7 +73,8 @@ class PhotoLesson {
           .join(' ');
       return statement.isEmpty ? fallback(turn) : statement;
     }
-    if (reply.contains('?') || reply.contains('？')) return reply;
+    final int question = reply.indexOf(RegExp('[?？]'));
+    if (question >= 0) return reply.substring(0, question + 1);
     return turn == 1
         ? '$reply What else do you notice?'
         : '$reply What about you?';

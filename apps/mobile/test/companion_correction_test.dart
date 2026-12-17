@@ -2,6 +2,21 @@ import 'package:common_learn_english/features/reading/domain/companion_correctio
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('spoken photo corrections retain meaning, avoid false positives', () {
+    expect(
+      localCompanionCorrection('I can see a bottle, a scissors.')?.natural,
+      'I can see a bottle, a pair of scissors.',
+    );
+    expect(
+      localCompanionCorrection(
+        "I don't think so, the chair is much more taller.",
+      )?.natural,
+      "I don't think so, the chair is much taller.",
+    );
+    expect(localCompanionCorrection('The chair is much taller.'), isNull);
+    expect(localCompanionCorrection('This is a scissors case.'), isNull);
+    expect(localCompanionCorrection('It is more beautiful.'), isNull);
+  });
   test(
     'one minimal correction preserves the learner’s words and explains it in Chinese',
     () {
