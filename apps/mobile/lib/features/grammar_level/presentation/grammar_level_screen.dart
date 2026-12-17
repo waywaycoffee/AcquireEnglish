@@ -1,3 +1,4 @@
+import '../../word_guard/presentation/study_run_reward.dart';
 import '../../shared/presentation/learning_palette.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -127,6 +128,8 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                 setState(() => _busy = true);
                 try {
                   final String? next = await ref.read(grammarLevelApiProvider).markViewed(d.levelId);
+                  if (!context.mounted || widget.levelId != d.levelId) return;
+                  await offerStudyRun(context, ref, 'grammar', [d.levelId]);
                   if (!context.mounted || widget.levelId != d.levelId) return;
                   ref.invalidate(grammarPathProvider);
                   ref.invalidate(grammarLevelProvider(d.levelId));

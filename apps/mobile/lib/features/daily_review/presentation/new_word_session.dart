@@ -1,3 +1,4 @@
+import '../../word_guard/presentation/study_run_reward.dart';
 import 'dart:async';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 
@@ -557,6 +558,8 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
         saved.add(source.key);
       }
       if (mounted) {
+        await offerStudyRun(context, ref, 'new', saved);
+        if (!mounted) return;
         setState(() => complete = true);
         unawaited(_draftStore.clear());
       }
