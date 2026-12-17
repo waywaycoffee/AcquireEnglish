@@ -112,6 +112,7 @@ dependencies:
   pdfrx: ^3.1.0
   gbk_codec: ^0.4.0
   webview_flutter: ^4.14.1
+  sentry_flutter: ^10.8.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -133,6 +134,7 @@ dev_dependencies:
   hive_ce_generator: ^1.11.2
   drift_dev: ^2.30.0
   flutter_launcher_icons: ^0.14.4
+  sentry_dart_plugin: ^3.7.0
 
 
 # For information on the generic Dart part of this file, see the
