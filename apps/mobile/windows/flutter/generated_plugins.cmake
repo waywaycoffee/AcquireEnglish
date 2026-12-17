@@ -17,6 +17,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   record_windows
   screen_brightness_windows
   screen_retriever_windows
+  sentry_flutter
   sqlite3_flutter_libs
   url_launcher_windows
   share_plus

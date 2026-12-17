@@ -1,3 +1,4 @@
+import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
 import '../../ai_tutor/domain/photo_lesson.dart';
 import 'package:dio/dio.dart' show DioException, Dio, BaseOptions, CancelToken;
@@ -753,7 +754,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 '更自然：${m.correction!.natural}\n${m.correction!.explanation}')),
           if (children.isNotEmpty && _messages.last.role == 'ai')
             Text('Mia 的回应\n${_messages.last.text}'),
-          for (final line in plan.examples)
+          if(plan.target!=null)ListTile(contentPadding:EdgeInsets.zero,title:Text(plan.target!),subtitle:Text('场景表达 · ${plan.sense!.meaning} · 查看与复习'),onTap:()=>openSceneCard(sheet,[plan.sense!],sentence:plan.target!,origin:'实景英语')),
+          if(!plan.cautious)for (final line in plan.examples)
             ListTile(contentPadding: EdgeInsets.zero,
               title: Text(line.en), subtitle: Text('语料拓展  ${line.zh}')),
           const SizedBox(height: 16),

@@ -1,0 +1,111 @@
+import '../../phrases/domain/chunk_course.dart';
+
+// These are practice suggestions. Neither an action nor a spatial relationship
+// can be inferred from an object label alone.
+const _links = <String, String>{
+  'ball football basketball soccer toy block doll teddy pencil pen crayon hat key coin leaf eraser sock':
+      'pick.lift look.for',
+  'book notebook desk schoolbag backpack ruler paper':
+      'homework look.for pick.lift',
+  'dog puppy cat kitten rabbit pet bird fish plant flower baby': 'look.after',
+  'park tree shoe sneaker path garden bicycle street': 'walk ready',
+  'bed pillow blanket bedroom mattress': 'bed',
+  'soap towel bathroom shower': 'shower',
+  'bowl plate dish cup spoon fork sink kitchen mug glass': 'dishes',
+  'bus station stop': 'bus late',
+  'car taxi van airport': 'pick.collect way',
+  'school classroom student teacher': 'homework attention late',
+  'clock watch timer': 'time late',
+  'camera phone smartphone picture photograph': 'photos',
+  'guitar piano song music radio television tv': 'interested good pick.learn',
+  'sofa couch chair bench': 'break',
+  'apple banana orange fruit sandwich bread food cake water milk juice':
+      'like about',
+  'door window tissue napkin': 'mind',
+  'bag box basket suitcase': 'help ready',
+  'puzzle game chess': 'give.up mistake',
+  'drawing painting art medal': 'proud good',
+  'map road sign arrow': 'attention way decision',
+  'star moon night': 'afraid interested',
+};
+final _byObject = {
+  for (final group in _links.entries)
+    for (final word in group.key.split(' ')) word: group.value.split(' '),
+};
+String objectKey(String input) {
+  final s = input.toLowerCase().trim().split(RegExp(r'\s+')).last;
+  if (s == 'knives') return 'knife';
+  if (s == 'buses') return 'bus';
+  if (s == 'dishes') return 'dish';
+  if (s.endsWith('ies')) return '${s.substring(0, s.length - 3)}y';
+  return s.endsWith('s') && !s.endsWith('ss') && s != 'bus' && s != 'scissors'
+      ? s.substring(0, s.length - 1)
+      : s;
+}
+
+bool cautiousPhoto(Iterable<String> words) => words.any(
+  (w) => w
+      .toLowerCase()
+      .split(RegExp('[^a-z]+'))
+      .any(
+        (v) => const {
+          'snake',
+          'wasp',
+          'hornet',
+          'bee',
+          'beehive',
+          'hive',
+          'fire',
+          'flame',
+          'cliff',
+          'waterfall',
+          'knife',
+          'scissors',
+          'gun',
+          'stove',
+          'traffic',
+          'medicine',
+          'socket',
+          'lighter',
+          'saw',
+          'razor',
+          'candle',
+        }.contains(objectKey(v)),
+      ),
+);
+List<ChunkSense> photoMatches(
+  ChunkLibrary library,
+  List<String> words, {
+  Set<String> due = const {},
+}) {
+  if (cautiousPhoto(words)) return [];
+  final ids = <String>{
+    for (final w in words) ...?_byObject[objectKey(w)],
+    if (words.length > 1) 'front',
+  };
+  if (ids.isEmpty && words.isNotEmpty) ids.add('look.for');
+  final items = [
+    for (final id in ids)
+      if (library.byCard['phrase-chunk-v1-$id'] case final c?) c,
+  ];
+  return [
+    for (final priority in [true, false])
+      for (final c in items)
+        if (due.contains(c.cardId) == priority) c,
+  ];
+}
+
+String practiceLine(ChunkSense c, String word) {
+  final noun = word.trim().toLowerCase();
+  if (!RegExp(r"^[a-z][a-z -]{0,36}$").hasMatch(noun)) return c.example;
+  return switch (c.id) {
+    'pick.lift' => 'Pick up the $noun.',
+    'look.for' => 'Can you look for the $noun?',
+    'look.after' => 'Who can look after the $noun?',
+    'photos' => 'Let’s take photos of the $noun.',
+    'attention' => 'Pay attention to the $noun.',
+    'interested' => 'Are you interested in the $noun?',
+    'front' => 'What could go in front of the $noun?',
+    _ => c.example,
+  };
+}

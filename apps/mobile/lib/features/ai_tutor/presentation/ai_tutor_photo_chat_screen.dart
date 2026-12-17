@@ -1,3 +1,16 @@
+import '../../words/presentation/syllabus_books_provider.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import '../../authentication/presentation/account_storage.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../../phrases/domain/chunk_course.dart';
+import '../../phrases/data/chunk_library.dart';
+import '../../phrases/presentation/chunk_studio.dart';
+import '../../word_guard/presentation/game_speech.dart';
+import '../../shared/data/aliyun_speech_service.dart';
+import '../domain/photo_scene.dart';
+import '../domain/photo_album.dart';
+import '../domain/photo_cut.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -39,6 +52,8 @@ import '../domain/photo_lesson.dart';
 import '../../reading/presentation/reading_companion_screen.dart';
 import '../domain/tutor_focus_material.dart';
 import 'companion_course_chrome.dart';
+
+part 'photo_scene_lab.dart';
 
 /// 拍照识词 under tutor IA — scenic 互动识词课 lobby (approved photo-tutor-course).
 /// Same persona / explain style as 伴学 · 数字人 — not a free-chat side door.
@@ -473,6 +488,24 @@ class _AiTutorPhotoChatScreenState
 
   bool _inPhotoLesson = false;
 
+  Future<void> _openLab({bool album=false})async{
+    if(_busy)return;
+    final account=ref.read(studyAccountProvider);
+    _speakGen++;
+    _endMouth();
+    setState(()=>_speaking=false);
+    await ref.read(wordPronunciationServiceProvider).stop();
+    if(!mounted)return;
+    final shot=album?await Navigator.push<AlbumShot>(context,MaterialPageRoute<AlbumShot>(builder:(_)=>_AlbumView(account))):null;
+    if(!mounted||account!=ref.read(studyAccountProvider)||(album&&shot==null))return;
+    final path=shot?.path??_imagePath;
+    if(path==null)return;
+    final labels=shot?.labels??_labels;
+    if(labels.isEmpty)return;
+    final hunt=await Navigator.push<String>(context,MaterialPageRoute<String>(builder:(_)=>PhotoSceneLab(path:path,labels:labels,account:account,archived:album)));
+    if(mounted&&hunt!=null&&account==ref.read(studyAccountProvider))await _pick(ImageSource.camera,hunt:hunt);
+  }
+
   Future<void> _openPhotoLesson() async {
     if (_inPhotoLesson || _busy || _imagePath == null) return;
     final words = [..._focusWords(), ..._labels.map((e) => e.word)]
@@ -483,7 +516,10 @@ class _AiTutorPhotoChatScreenState
       _toast('请换个角度再拍一次');
       return;
     }
-    final plan = PhotoLesson(_imagePath!, words, () => _coachLines);
+    final hazard=cautiousPhoto(_labels.map((l)=>l.word));
+    final matches=photoMatches(ref.read(chunkLibraryProvider),[words.first]);
+    final first=matches.firstOrNull;
+    final plan=PhotoLesson(_imagePath!,words,()=>_coachLines,sense:hazard||first==null?null:nextSceneExample(first,ref.read(studyAccountProvider)),hazard:hazard);
     _inPhotoLesson = true;
     _speakGen++;
     _endMouth();
@@ -583,7 +619,7 @@ class _AiTutorPhotoChatScreenState
     }
   }
 
-  Future<void> _pick(ImageSource source) async {
+  Future<void> _pick(ImageSource source,{String? hunt}) async {
     if (_busy) return;
     if (!await _ensurePhotoQuota()) return;
     // Keep the lobby tappable until the system picker actually opens; only
@@ -633,10 +669,11 @@ class _AiTutorPhotoChatScreenState
       List<SceneWordLabel> quickLabels = const <SceneWordLabel>[];
       List<SceneWordLabel> refined = const <SceneWordLabel>[];
       List<SceneWordLabel> mergedLabels() => <String, SceneWordLabel>{
-        for (final SceneWordLabel label in quickLabels)
+        // A completed refinement supersedes tentative local predictions.
+        for (final SceneWordLabel label in refined.isEmpty ? quickLabels : refined)
           normalizeWord(label.word): label,
-        for (final SceneWordLabel label in refined)
-          normalizeWord(label.word): label,
+        for (final label in quickLabels)
+          if (cautiousPhoto([label.word])) normalizeWord(label.word): label,
       }.values.toList(growable: false);
 
       void publishLabels() {
@@ -701,9 +738,13 @@ class _AiTutorPhotoChatScreenState
         _busy = false;
         _progress = labels.isEmpty ? null : 1.0;
       });
-      if (countTowardQuota) {
-        unawaited(_persistTodayQuota(nextUsed));
+      if(countTowardQuota)unawaited(_persistTodayQuota(nextUsed));
+      if(hunt!=null){
+        final found=labels.any((l)=>objectKey(l.word)==hunt);
+        await showDialog<void>(context:context,builder:(d)=>AlertDialog(title:Text(found?'寻宝成功！':'还没认出 $hunt'),content:Text(found?'You found the $hunt!':'识别结果可能不准。和家长确认一下，或换个角度再拍。'),actions:[TextButton(onPressed:()=>Navigator.pop(d),child:const Text('看照片'))]));
+        if(!mounted)return;
       }
+
       if (labels.isNotEmpty) {
         unawaited(_speakFromPhotoCoach(labels));
         _kickPrefetch();
@@ -888,7 +929,8 @@ class _AiTutorPhotoChatScreenState
                   color: CompanionCourseTokens.text,
                 ),
               ),
-              const CompanionTopLogoBadge(),
+              if(MediaQuery.sizeOf(context).width>380)const CompanionTopLogoBadge(),
+              IconButton(tooltip:'实景回忆册',icon:const Icon(Icons.photo_library_outlined),onPressed:_busy?null:()=>_openLab(album:true)),
               const Spacer(),
               Text(
                 quotaUnlimited
@@ -1119,11 +1161,10 @@ class _AiTutorPhotoChatScreenState
               if (hasWords) ...<Widget>[
                 const SizedBox(height: 8),
                 if (!_busy)
-                  FilledButton.icon(
-                    onPressed: _openPhotoLesson,
-                    icon: const Icon(Icons.forum_rounded),
-                    label: const Text('和 Mia 看图聊 · 3 轮口语'),
-                  ),
+                  Row(children:[
+                    Expanded(child:FilledButton.icon(onPressed:()=>_openLab(),icon:const Icon(Icons.auto_awesome,size:17),label:const Text('实景英语'))),
+                    Expanded(child:TextButton(onPressed:_openPhotoLesson,child:const Text('Mia 看图聊 · 3 轮'))),
+                  ]),
                 CompanionLimeButton(
                   label: (_busy && _status.isNotEmpty)
                       ? _status
