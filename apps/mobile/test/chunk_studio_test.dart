@@ -22,6 +22,57 @@ class _Book extends PhraseBookNotifier {
 }
 
 void main() {
+  testWidgets('small dark screen: split cue, rotation and free ball game', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          learningSettingsProvider.overrideWith(_Settings.new),
+          phraseBookProvider.overrideWith(_Book.new),
+        ],
+        child: MaterialApp(
+          theme: ThemeData.dark(),
+          home: const Scaffold(
+            body: ChunkContextLink(
+              sentence: 'Ben dropped his hat. He picked it up.',
+              focus: 'up',
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.textContaining('学本句语块'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('捡起物品'), findsOneWidget);
+    await tester.ensureVisible(find.text('换一句'));
+    await tester.tap(find.text('换一句'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('2 / 8'), findsOneWidget);
+    final game = find.textContaining('捡球挑战');
+    await tester.scrollUntilVisible(
+      game,
+      -140,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(game);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('看看提示'));
+    await tester.pump();
+    expect(find.textContaining('red 是红色'), findsOneWidget);
+    await tester.tap(find.text('蓝球'));
+    await tester.pump();
+    expect(find.textContaining('再试一次'), findsOneWidget);
+    await tester.tap(find.text('红球'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('You got it'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('save nonverbal family response independently', (tester) async {
     await tester.runAsync(() async {
       final dir = await Directory.systemTemp.createTemp('chunk-prefs');
@@ -151,21 +202,22 @@ void main() {
     );
     await tester.tap(find.textContaining('学本句语块'));
     await tester.pumpAndSettle();
-    expect(find.text('自然学会'), findsOneWidget);
+    expect(find.textContaining('自然学会'), findsOneWidget);
     expect(find.text('捡起物品'), findsNothing);
-    await tester.tap(find.text('自然学会'));
+    await tester.tap(find.text('练一练'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('开始练习'), findsOneWidget);
+    expect(find.text('示范'), findsOneWidget);
+    expect(find.text('返回场景'), findsOneWidget);
     for (final item in ['选义', '挖空', '判断', '找不同', '对话']) {
       await tester.tap(find.text(item));
       await tester.pump(const Duration(milliseconds: 350));
       expect(tester.takeException(), isNull);
     }
-    await tester.tap(find.text('回到目录'));
+    await tester.tap(find.text('返回场景'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('语块情景课'), findsOneWidget);
+    expect(find.text('练一练'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

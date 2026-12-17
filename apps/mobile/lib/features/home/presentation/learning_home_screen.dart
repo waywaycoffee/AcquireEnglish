@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../phrases/presentation/chunk_studio.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -573,8 +574,10 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => context.push('/grammar'),
                               ),
-                              if (_showHomeSection('today'))
+                              if (_showHomeSection('today')) ...[
                                 _mount('home.today', const TodayStudySection()),
+                                const TodaySceneCard(),
+                              ],
                               const SizedBox(height: 18),
                               if (_showHomeSection('path'))
                                 KeyedSubtree(

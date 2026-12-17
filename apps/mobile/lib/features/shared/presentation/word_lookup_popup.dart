@@ -360,7 +360,8 @@ class _WordLookupPopupCardState extends ConsumerState<WordLookupPopupCard> {
               },
             ),
           ]),
-        ChunkContextLink(sentence: widget.contextSentence, focus: widget.rawWord),
+        ChunkContextLink(sentence: widget.contextSentence, focus: widget.rawWord,
+            episode: widget.episodeId, time: widget.contextTime),
         PhonicsSyllableBlocks(
           word: _entry?.word ?? widget.rawWord,
           compact: true,
