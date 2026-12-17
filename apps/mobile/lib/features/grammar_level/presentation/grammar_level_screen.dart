@@ -338,7 +338,7 @@ class _ChoiceBody extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             child: GrammarExampleText(
-              sentenceEn: item.payload['sentence'] as String,
+              sentenceEn: explainPattern(item.payload['sentence'] as String),
               nodeId: item.id,
               hint: false,
               style: TextStyle(
