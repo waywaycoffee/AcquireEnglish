@@ -9,6 +9,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
+  test("句型中文讲解", () {
+    expect(
+      explainPattern("S + V：Birds fly. S+V+O+C？"),
+      "主语＋谓语：Birds fly. 主语＋谓语＋宾语＋宾语补足语？",
+    );
+    expect(explainPattern("S+V+C（C 说明主语）"), "主语＋系动词＋表语（表语说明主语）");
+  });
   const item = ExamErrorItem(
     id: 'err',
     familyId: '',

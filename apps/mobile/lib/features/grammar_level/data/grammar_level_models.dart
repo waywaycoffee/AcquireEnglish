@@ -57,7 +57,7 @@ class GrammarUnit {
 
   factory GrammarUnit.fromJson(Map<String, dynamic> json) => GrammarUnit(
         id: json['id'] as String,
-        title: json['title'] as String,
+        title: explainPattern(json['title'] as String),
         points: ((json['points'] as List<dynamic>?) ?? const <dynamic>[])
             .map((dynamic e) =>
                 GrammarPointNode.fromJson(e as Map<String, dynamic>))
@@ -84,8 +84,8 @@ class GrammarPointNode {
   factory GrammarPointNode.fromJson(Map<String, dynamic> json) =>
       GrammarPointNode(
         id: json['id'] as String,
-        title: json['title'] as String,
-        summary: (json['summary'] as String?) ?? '',
+        title: explainPattern(json['title'] as String),
+        summary: explainPattern((json['summary'] as String?) ?? ''),
         state: (json['state'] as String?) ?? 'locked',
         stars: (json['stars'] as num?)?.toInt() ?? 0,
         maxStars: (json['max_stars'] as num?)?.toInt() ?? 0,
@@ -132,7 +132,7 @@ class GrammarLevelNode {
       GrammarLevelNode(
         id: json['id'] as String,
         kind: (json['kind'] as String?) ?? 'drill',
-        title: (json['title'] as String?) ?? '',
+        title: explainPattern((json['title'] as String?) ?? ''),
         state: (json['state'] as String?) ?? 'locked',
         bestStars: (json['best_stars'] as num?)?.toInt() ?? 0,
       );
@@ -171,10 +171,10 @@ class GrammarLevelDetail {
     return GrammarLevelDetail(
       levelId: level['id'] as String,
       kind: (level['kind'] as String?) ?? 'drill',
-      title: (level['title'] as String?) ?? '',
+      title: explainPattern((level['title'] as String?) ?? ''),
       pointId: point['id'] as String,
       pointTitle: (point['title'] as String?) ?? '',
-      summary: (point['summary'] as String?) ?? '',
+      summary: explainPattern((point['summary'] as String?) ?? ''),
       teachCards: ((point['teach_cards'] as List<dynamic>?) ?? const <dynamic>[])
           .map((dynamic e) => TeachCard.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -211,8 +211,8 @@ class TeachCard {
   });
 
   factory TeachCard.fromJson(Map<String, dynamic> json) => TeachCard(
-        title: (json['title'] as String?) ?? '',
-        bodyMd: (json['body_md'] as String?) ?? '',
+        title: explainPattern((json['title'] as String?) ?? ''),
+        bodyMd: explainPattern((json['body_md'] as String?) ?? ''),
         examples: ((json['examples'] as List<dynamic>?) ?? const <dynamic>[])
             .whereType<Map<String, dynamic>>()
             .map((Map<String, dynamic> e) => (
@@ -243,8 +243,8 @@ class GrammarItem {
         id: json['id'] as String,
         type: json['type'] as String,
         difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
-        stem: (json['stem'] as String?) ?? '',
-        explanation: (json['explanation'] as String?) ?? '',
+        stem: explainPattern((json['stem'] as String?) ?? ''),
+        explanation: explainPattern((json['explanation'] as String?) ?? ''),
         payload: (json['payload'] as Map<String, dynamic>?) ??
             const <String, dynamic>{},
       );
@@ -282,8 +282,8 @@ class SubmitFeedback {
         itemId: json['item_id'] as String,
         correct: json['correct'] == true,
         answer: (json['answer'] as String?) ?? '',
-        explanation: (json['explanation'] as String?) ?? '',
-        reason: (json['reason'] as String?) ?? '',
+        explanation: explainPattern((json['explanation'] as String?) ?? ''),
+        reason: explainPattern((json['reason'] as String?) ?? ''),
       );
 
   final String itemId;
@@ -331,3 +331,15 @@ class SubmitResult {
 
 /// 星级展示统一入口，避免各页面各写一套取整逻辑。
 int clampStars(int value) => math.max(0, math.min(3, value));
+
+final _sentencePattern = RegExp(r'\bS\s*\+\s*V(?:\s*\+\s*[OC]){0,2}\b');
+String explainPattern(String text) => text.replaceAllMapped(_sentencePattern, (m) {
+  return switch(m[0]!.replaceAll(RegExp(r'\s'), '')) {
+    'S+V' => '主语＋谓语',
+    'S+V+O' => '主语＋谓语＋宾语',
+    'S+V+C' => '主语＋系动词＋表语',
+    'S+V+O+O' => '主语＋谓语＋间接宾语＋直接宾语',
+    'S+V+O+C' => '主语＋谓语＋宾语＋宾语补足语',
+    _ => m[0]!,
+  };
+}).replaceAll('C 说明主语', '表语说明主语').replaceAll('C 说明宾语', '宾语补足语说明宾语');

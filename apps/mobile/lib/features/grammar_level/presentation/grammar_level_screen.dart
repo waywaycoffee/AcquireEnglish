@@ -380,7 +380,7 @@ class _ChoiceBody extends StatelessWidget {
                             fontWeight: FontWeight.w700)),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(opt['text'] as String,
+                      child: Text(explainPattern(opt['text'] as String),
                           style: TextStyle(
                               color: LearningPalette.ink, fontSize: 20)),
                     ),
@@ -731,7 +731,7 @@ class _FixState extends State<GrammarErrorFixBody> {
       int start = _selStart!, end = _selEnd!;
       // The grader expects the remaining phrase, e.g. is works -> works.
       if (span is List && span.length == 2 && span[0] is int && span[1] is int &&
-          span[0]>=0 && span[0]<=start && span[1]>=end && span[1]<=sentence.length) {
+          (span[0] as int)>=0 && (span[0] as int)<=start && (span[1] as int)>=end && (span[1] as int)<=sentence.length) {
         start = span[0] as int;
         end = span[1] as int;
       }
