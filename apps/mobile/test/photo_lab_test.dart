@@ -24,6 +24,62 @@ class _Reviews extends DailyReviewNotifier {
 }
 
 void main() {
+  final verified = File('assets/data/photo-approved.json');
+  if (verified.existsSync())
+    test(
+      'all approved senses load, have 8 examples and can be reached via photo labels',
+      () {
+        final pack =
+            jsonDecode(verified.readAsStringSync()) as Map<String, dynamic>;
+        final lib = mergePhotoBook(defaultLibrary, parseChunkBook(pack));
+        final added = lib.lessons
+            .where((c) => c.id.startsWith('ext.factory.'))
+            .toList();
+        expect(added.length, (pack['words'] as List).length);
+        for (final c in added) {
+          expect(c.skill!.examples.length, 8);
+          final words = c.skill!.examples.expand(
+            (e) => RegExp(
+              '[a-z]+',
+            ).allMatches(e.english.toLowerCase()).map((m) => m.group(0)!),
+          );
+          expect(
+            words.any(
+              (w) => photoMatches(lib, [w]).any((match) => match.id == c.id),
+            ),
+            isTrue,
+            reason: c.id,
+          );
+        }
+      },
+    );
+  test(
+    'listen game plays whole labels or ordered recordings and stops between clips',
+    () async {
+      final calls = <String>[];
+      bool active = true;
+      Future<void> quiz(String word, {bool stop = false}) => playPhotoLabel(
+        word,
+        clips: {'ball': 'recording'},
+        current: () => active,
+        cached: (w) async => w == 'red ball' ? 'whole' : null,
+        play: (w, url) async {
+          calls.add(url);
+          if (stop) active = false;
+        },
+      );
+      await quiz('ball');
+      await quiz('red ball');
+      await quiz('power strip');
+      expect(calls.take(2), ['recording', 'whole']);
+      expect(calls[2], endsWith('/us/power.mp3'));
+      expect(calls[3], endsWith('/us/strip.mp3'));
+      await quiz('plastic bag', stop: true);
+      expect(calls.last, endsWith('/us/plastic.mp3'));
+      expect(calls.length, 5);
+    },
+  );
+
   test(
     'photo index uses all eight examples and preserves a single FSRS identity across restart',
     () {

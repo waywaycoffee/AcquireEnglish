@@ -154,3 +154,53 @@ String practiceLine(ChunkSense c, String word) {
     _ => c.example,
   };
 }
+
+/// Keep phrases intact when a recording exists. Otherwise read their
+/// component words in order using existing Word Atlas recordings.
+Future<void> playPhotoLabel(
+  String text, {
+  required Map<String, String> clips,
+  required Future<String?> Function(String) cached,
+  required Future<void> Function(String, String) play,
+  required bool Function() current,
+}) async {
+  final label = text.trim().toLowerCase();
+  final parts = label.split(RegExp(r'[ -]+'));
+  if (parts.isEmpty ||
+      parts.length > 8 ||
+      !parts.every((w) => RegExp(r"^[a-z']{1,40}$").hasMatch(w)))
+    throw const FormatException('Unsupported label');
+  Future<bool> tryPlay(String key, String? url) async {
+    if (!current()) return true;
+    if (url == null || url.isEmpty) return false;
+    try {
+      await play(key, url);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<String?> probe(String key) async {
+    try {
+      return await cached(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  if (parts.length > 1) {
+    if (await tryPlay(label, clips[label])) return;
+    if (await tryPlay(label, await probe(label))) return;
+  }
+  for (final w in parts) {
+    if (!current()) return;
+    final us =
+        'https://acquireenglish.curlhairai.com/media/misc/word_atlas/audio/us/$w.mp3';
+    if (await tryPlay(w, clips[w])) continue;
+    if (clips[w] != us && await tryPlay(w, us)) continue;
+    if (await tryPlay(w, await probe(w))) continue;
+    if (await tryPlay(w, us.replaceFirst('/us/', '/uk/'))) continue;
+    throw StateError('No recording');
+  }
+}
