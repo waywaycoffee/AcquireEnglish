@@ -12,6 +12,7 @@ import 'package:stack_trace/stack_trace.dart' as stack_trace;
 import 'package:window_manager/window_manager.dart';
 
 import 'constants/strings.dart';
+import 'core/diagnostics/sentry_setup.dart';
 import 'diagnostics.dart';
 import 'features/shared/presentation/perf/provider_update_probe.dart';
 import 'features/digital_human/domain/phoneme_hint_for_word.dart';
@@ -47,6 +48,11 @@ void overlayMain() {
 Future<void> bootstrap({List<String> args = const <String>[]}) async {
   /// Initialize packages
   WidgetsFlutterBinding.ensureInitialized();
+  // Sentry 放在最前面，启动期出的错也能报上来；未配置 DSN 时直接跑原流程。
+  await startWithSentry(() => _bootstrap(args));
+}
+
+Future<void> _bootstrap(List<String> args) async {
   diagnostics.install();
   if (await maybeRunTranscriptReaderWindow()) {
     return;

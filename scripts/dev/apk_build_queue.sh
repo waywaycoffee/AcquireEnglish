@@ -158,6 +158,24 @@ else
   cp "$APK" "$SNAP"
   shasum -a 256 "$SNAP" > "$SYMBOLS/apk.sha256"
   log "崩溃还原资料：$SYMBOLS"
+
+  # 可选：把本次 Dart 符号与 R8 mapping 上传到 Sentry，混淆后的堆栈才能还原。
+  # 需要 SENTRY_AUTH_TOKEN、SENTRY_ORG、SENTRY_PROJECT 三个环境变量；
+  # 未配置时直接跳过，不影响装机；上传失败也只记录，不阻塞装机。
+  if [[ -n "${SENTRY_AUTH_TOKEN:-}" && -n "${SENTRY_ORG:-}" && -n "${SENTRY_PROJECT:-}" ]]; then
+    log "上传 Sentry 符号（release com.acquire.english@${VERSION}）"
+    if ( cd "$MOBILE" && "$FLUTTER" pub run sentry_dart_plugin \
+        --sentry-define=release="com.acquire.english@${VERSION}" \
+        --sentry-define=dist="${CODE}" \
+        --sentry-define=symbols_path="$SYMBOLS" \
+        --sentry-define=upload_sources=false ) > "$SYMBOLS/sentry-upload.log" 2>&1; then
+      log "Sentry 符号上传完成"
+    else
+      log "Sentry 符号上传失败，详见 $SYMBOLS/sentry-upload.log（不阻塞装机）"
+    fi
+  else
+    log "未配置 SENTRY_AUTH_TOKEN/SENTRY_ORG/SENTRY_PROJECT，跳过 Sentry 符号上传"
+  fi
 fi
 BUILT_CODE="$("$AAPT" dump badging "$SNAP" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)"
 log "产物 ${SNAP} versionCode=${BUILT_CODE}"
