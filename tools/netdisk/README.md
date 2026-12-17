@@ -63,3 +63,5 @@ services/api/.venv/bin/python tools/netdisk/review_batch.py <源目录> <处理�
 原卷文件或已核准答案发生冲突时，停止该卷处理。扫描卷仅对明确编号且题数、选项、
 答案完整一致的笔试单选组开启自动判分。其余题保留待复核原因。
 雅思文字层样卷继续由各题型解析器匹配官方答案。
+
+详细工作记录见 [docs/NETDISK_EXAM_INGEST.md](../../docs/NETDISK_EXAM_INGEST.md)。
