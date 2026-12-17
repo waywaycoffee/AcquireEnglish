@@ -1,4 +1,5 @@
 import '../../word_guard/presentation/study_run_reward.dart';
+import '../../shared/presentation/mastery_fx.dart';
 import 'dart:async';
 import '../../learner_model/presentation/learner_skill_profile_provider.dart';
 
@@ -312,6 +313,7 @@ class _NewWordSessionState extends ConsumerState<NewWordSession> {
   Future<void> _slashFamiliar() async {
     final ReviewSource source = word;
     final String key = source.key;
+    showMasteryFx(context);
     _setProgress(() {
       slashed.add(key);
       mistakes.remove(key);

@@ -1,3 +1,4 @@
+import '../../shared/presentation/mastery_fx.dart';
 import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
@@ -2337,6 +2338,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                                   lexeme: lexeme,
                                 ).then((_) {
                                   if (!mounted) return;
+                                  showMasteryFx(context);
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text('已斩掉：$lexeme · 不再显示中文'),

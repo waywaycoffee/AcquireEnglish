@@ -1,3 +1,4 @@
+import '../../shared/presentation/mastery_fx.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +26,7 @@ class ExamErrorBookScreen extends ConsumerStatefulWidget {
 
 class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
   String? _skillFilter;
+  bool _mastered = false;
 
   @override
   void initState() {
@@ -41,11 +43,11 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
     List<ExamErrorItem> items = familyId == null || familyId.isEmpty
         ? all
         : all
-            .where(
-              (ExamErrorItem e) =>
-                  e.familyId == familyId || e.familyId.isEmpty,
-            )
-            .toList(growable: false);
+              .where(
+                (ExamErrorItem e) =>
+                    e.familyId == familyId || e.familyId.isEmpty,
+              )
+              .toList(growable: false);
     final Set<String> skills = <String>{
       for (final ExamErrorItem e in items) e.skill,
     };
@@ -55,11 +57,16 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
           .toList(growable: false);
     }
 
+    items = items.where((item) => item.mastered == _mastered).toList();
     return Scaffold(
       appBar: AppBar(
         leading: secondaryBackLeading(context),
         title: const Text('错题本'),
         actions: <Widget>[
+          TextButton(
+            onPressed: () => setState(() => _mastered = !_mastered),
+            child: Text(_mastered ? '待掌握' : '已斩'),
+          ),
           TextButton(
             onPressed: () => context.go('/home/config'),
             child: const Text('去复习'),
@@ -88,8 +95,7 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
                       child: ChoiceChip(
                         label: Text(examSkillLabel(skill)),
                         selected: _skillFilter == skill,
-                        onSelected: (_) =>
-                            setState(() => _skillFilter = skill),
+                        onSelected: (_) => setState(() => _skillFilter = skill),
                       ),
                     ),
                 ],
@@ -101,9 +107,7 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: FilledButton.tonalIcon(
-                  onPressed: () => context.push(
-                    examSkillRoute(_skillFilter!),
-                  ),
+                  onPressed: () => context.push(examSkillRoute(_skillFilter!)),
                   icon: const Icon(Icons.replay, size: 18),
                   label: Text('再练${examSkillLabel(_skillFilter!)}'),
                 ),
@@ -159,7 +163,7 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 '${examSkillLabel(item.skill)} · '
-                                '${item.familyId.isEmpty ? "未标注考试" : item.familyId}'
+                                '${item.familyId.isEmpty ? (item.skill == 'reading' ? '伴读' : '未标注考试') : item.familyId}'
                                 '${item.addedToFsrs ? " · 已入 FSRS" : ""}',
                                 style: TextStyle(
                                   fontSize: 12,
@@ -168,17 +172,38 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              Row(
+                              if (item.note.isNotEmpty) Text(item.note),
+                              Wrap(
+                                spacing: 6,
                                 children: <Widget>[
-                                  FilledButton.tonal(
-                                    onPressed: item.addedToFsrs
-                                        ? null
-                                        : () => _ingestFsrs(item, profile),
-                                    child: Text(
-                                      item.addedToFsrs ? '已加入复习' : '加入 FSRS',
+                                  FilledButton.icon(
+                                    onPressed: () async {
+                                      final bool mastered = !item.mastered;
+                                      await ref
+                                          .read(examErrorBookProvider.notifier)
+                                          .setMastered(item.id, mastered);
+                                      if (mounted && mastered)
+                                        showMasteryFx(
+                                          this.context,
+                                          mistake: true,
+                                        );
+                                    },
+                                    icon: Icon(
+                                      item.mastered
+                                          ? Icons.undo
+                                          : Icons.bolt_rounded,
                                     ),
+                                    label: Text(item.mastered ? '恢复' : '已学会，斩'),
                                   ),
-                                  const SizedBox(width: 8),
+                                  if (!item.mastered)
+                                    FilledButton.tonal(
+                                      onPressed: item.addedToFsrs
+                                          ? null
+                                          : () => _ingestFsrs(item, profile),
+                                      child: Text(
+                                        item.addedToFsrs ? '已加入复习' : '加入 FSRS',
+                                      ),
+                                    ),
                                   TextButton(
                                     onPressed: () => ref
                                         .read(examErrorBookProvider.notifier)
@@ -201,9 +226,12 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
 
   Future<void> _ingestFsrs(ExamErrorItem item, ExamProfile profile) async {
     final String familyId = profile.familyId ?? item.familyId;
-    final String answer =
-        item.correctAnswer.isNotEmpty ? item.correctAnswer : item.prompt;
-    await ref.read(dailyReviewProvider.notifier).ingestMemoryItem(
+    final String answer = item.correctAnswer.isNotEmpty
+        ? item.correctAnswer
+        : item.prompt;
+    await ref
+        .read(dailyReviewProvider.notifier)
+        .ingestMemoryItem(
           MemoryItem(
             key: 'examerr:${item.id}',
             kind: ReviewKind.sentence,
@@ -211,17 +239,15 @@ class _ExamErrorBookScreenState extends ConsumerState<ExamErrorBookScreen> {
             answer: answer,
             english: answer,
             chinese: item.wrongAnswer,
-            sourceLabel: familyId.isEmpty
-                ? '考试错题'
-                : examTagForFamily(familyId),
+            sourceLabel: familyId.isEmpty ? '考试错题' : examTagForFamily(familyId),
             origin: 'exam_error',
             createdAtMs: DateTime.now().millisecondsSinceEpoch,
           ),
         );
     await ref.read(examErrorBookProvider.notifier).markFsrs(item.id);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('已加入统一 FSRS 复习队列')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('已加入统一 FSRS 复习队列')));
   }
 }

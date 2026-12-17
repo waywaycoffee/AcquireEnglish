@@ -1,4 +1,5 @@
-﻿import 'dart:async';
+﻿import '../../exam/data/exam_error_book_store.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -285,8 +286,13 @@ reviewSourcesProvider = Provider<List<ReviewSource>>((Ref ref) {
           ),
   ];
 
+  final mastered = <String>{
+    for (final item in ref.watch(examErrorBookProvider))
+      if (item.mastered) 'examerr:${item.id}',
+  };
   final List<ReviewSource> memorySources = ref
       .watch(memoryItemStoreProvider)
+      .where((item) => !mastered.contains(item.key))
       .map((MemoryItem item) => item.toSource())
       .toList(growable: false);
 

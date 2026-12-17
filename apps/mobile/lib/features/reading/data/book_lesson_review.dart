@@ -25,6 +25,9 @@ String _normalized(String text) => text
     .replaceFirst(RegExp(r'[.!?。！？…]+$'), '')
     .trim();
 
+String bookMistakeId(String book, String question, String expected) =>
+    companionKey(['book-lesson', book.trim(), _normalized(question), _normalized(expected)]);
+
 final RegExp _nonAnswer = RegExp(
   '^(?:(?:please )?(?:skip(?: (?:it|this|this one))?|pass|next(?: question)?|hint|repeat|not sure|no idea)(?:,? please)?|'
   '跳过|下一题|提示|听不清|没听清|没有听清|不确定|没听懂|再来一次|'
@@ -57,17 +60,16 @@ Future<void> saveBookLessonMistake(
     return;
   }
 
-  final String id = companionKey(<String>[
-    'book-lesson',
-    bookId.trim(),
-    prompt,
-    expected,
-  ]);
+  final String id = bookMistakeId(bookId, prompt, expected);
   final String key = 'examerr:$id';
   final ExamErrorItem? previous = ref
       .read(examErrorBookProvider)
       .where((ExamErrorItem item) => item.id == id)
       .firstOrNull;
+  if (previous?.mastered == true) {
+    await ref.read(examErrorBookProvider.notifier).setMastered(id, false);
+    if (!ref.context.mounted) return;
+  }
   if ((previous?.addedToFsrs ?? false) &&
       ref.read(memoryItemStoreProvider).any((MemoryItem e) => e.key == key)) {
     return;
