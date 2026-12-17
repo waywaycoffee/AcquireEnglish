@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:image/image.dart' as im;
@@ -33,6 +34,15 @@ im.Image _decode(String path) {
 }
 
 Uint8List photoPreview(String path) => im.encodeJpg(_decode(path), quality: 82);
+
+// Keep the worker closure outside the widget so it cannot capture State,
+// a RenderBox, or any other native Flutter object through a shared context.
+Future<PhotoCut?> segmentPhoto(
+  String path,
+  double x,
+  double y,
+  int tolerance,
+) => Isolate.run(() => cutPhoto(path, x, y, tolerance));
 
 // Seeded connected component in RGB space. Reject tiny or background-sized
 // regions instead of presenting the entire image as a successful cutout.

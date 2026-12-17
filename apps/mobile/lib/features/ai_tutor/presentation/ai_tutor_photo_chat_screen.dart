@@ -1,5 +1,4 @@
 import '../../words/presentation/syllabus_books_provider.dart';
-import 'dart:isolate';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../authentication/presentation/account_storage.dart';
@@ -670,10 +669,11 @@ class _AiTutorPhotoChatScreenState
       List<SceneWordLabel> quickLabels = const <SceneWordLabel>[];
       List<SceneWordLabel> refined = const <SceneWordLabel>[];
       List<SceneWordLabel> mergedLabels() => <String, SceneWordLabel>{
-        for (final SceneWordLabel label in quickLabels)
+        // A completed refinement supersedes tentative local predictions.
+        for (final SceneWordLabel label in refined.isEmpty ? quickLabels : refined)
           normalizeWord(label.word): label,
-        for (final SceneWordLabel label in refined)
-          normalizeWord(label.word): label,
+        for (final label in quickLabels)
+          if (cautiousPhoto([label.word])) normalizeWord(label.word): label,
       }.values.toList(growable: false);
 
       void publishLabels() {

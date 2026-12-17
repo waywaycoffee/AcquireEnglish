@@ -174,6 +174,15 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+  test('background cut from original and re-encoded album copy', () async {
+    final album = PhotoAlbum(dir, 'child');
+    await album.save(path, labels);
+    for (final photo in [path, (await album.list()).single.path]) {
+      final cut = await segmentPhoto(photo, .2, .2, 74);
+      expect(cut?.contains(.2, .2), isTrue);
+      expect(cut?.contains(.7, .2), isFalse);
+    }
+  });
   testWidgets(
     'dark compact photo lab switches objects, plays an action and returns',
     (tester) async {

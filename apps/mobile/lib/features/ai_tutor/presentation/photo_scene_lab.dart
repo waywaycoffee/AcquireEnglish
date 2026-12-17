@@ -342,7 +342,10 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
                     for (int i = 0; i < words.length; i++)
                       ChoiceChip(
                         selected: index == i,
-                        label: Text('${words[i]} ${labels[i].chinese}'.trim()),
+                        label: Text(
+                          '${words[i]} ${labels[i].chinese.length > 10 ? '' : labels[i].chinese}'
+                              .trim(),
+                        ),
                         onSelected: (_) => setState(() => index = i),
                       ),
                   ],
@@ -689,14 +692,15 @@ class _CutState extends State<_CutPuzzle> {
     });
     final path = widget.path, t = tolerance;
     try {
-      final result = await Isolate.run(() => cutPhoto(path, p.dx, p.dy, t));
+      final result = await segmentPhoto(path, p.dx, p.dy, t);
       if (!mounted) return;
       setState(() {
         cut = result;
         if (result == null) error = '轮廓不清楚，换一个位置或调整范围';
       });
-    } catch (_) {
-      if (mounted) setState(() => error = '无法读取照片，请换张照片');
+    } catch (failure) {
+      if (mounted)
+        setState(() => error = '无法读取照片，请换张照片（${failure.runtimeType}）');
     } finally {
       if (mounted) setState(() => busy = false);
     }
