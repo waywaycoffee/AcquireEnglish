@@ -19,6 +19,7 @@ class ExamErrorItem {
     required this.createdAtMs,
     this.note = '',
     this.addedToFsrs = false,
+    this.mastered = false,
   });
 
   factory ExamErrorItem.fromJson(Map<String, dynamic> json) => ExamErrorItem(
@@ -30,6 +31,7 @@ class ExamErrorItem {
     correctAnswer: '${json['correctAnswer'] ?? ''}',
     note: '${json['note'] ?? ''}',
     createdAtMs: (json['createdAtMs'] as num?)?.toInt() ?? 0,
+    mastered: json['mastered'] == true,
     addedToFsrs: json['addedToFsrs'] == true,
   );
 
@@ -42,6 +44,7 @@ class ExamErrorItem {
   final String note;
   final int createdAtMs;
   final bool addedToFsrs;
+  final bool mastered;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'id': id,
@@ -53,9 +56,10 @@ class ExamErrorItem {
     'note': note,
     'createdAtMs': createdAtMs,
     'addedToFsrs': addedToFsrs,
+    if (mastered) 'mastered': true,
   };
 
-  ExamErrorItem copyWith({bool? addedToFsrs}) => ExamErrorItem(
+  ExamErrorItem copyWith({bool? addedToFsrs, bool? mastered}) => ExamErrorItem(
     id: id,
     familyId: familyId,
     skill: skill,
@@ -64,6 +68,7 @@ class ExamErrorItem {
     correctAnswer: correctAnswer,
     note: note,
     createdAtMs: createdAtMs,
+    mastered: mastered ?? this.mastered,
     addedToFsrs: addedToFsrs ?? this.addedToFsrs,
   );
 }
@@ -104,8 +109,18 @@ class ExamErrorBookNotifier extends Notifier<List<ExamErrorItem>> {
   }
 
   Future<void> add(ExamErrorItem item) async {
-    final List<ExamErrorItem> next = <ExamErrorItem>[item, ...state];
+    final bool enrolled = state.any((e) => e.id == item.id && e.addedToFsrs);
+    final List<ExamErrorItem> next = <ExamErrorItem>[
+      item.copyWith(addedToFsrs: enrolled || item.addedToFsrs),
+      ...state.where((e) => e.id != item.id),
+    ];
     await _persist(next.take(500).toList(growable: false));
+  }
+
+  Future<void> setMastered(String id, bool value) async {
+    await _persist([
+      for (final e in state) e.id == id ? e.copyWith(mastered: value) : e,
+    ]);
   }
 
   Future<void> markFsrs(String id) async {

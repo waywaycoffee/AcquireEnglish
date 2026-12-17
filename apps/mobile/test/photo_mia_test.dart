@@ -115,7 +115,12 @@ void main() {
       expect(requests.first['context_excerpt'], contains('This is my cup.'));
       expect(requests.first['context_excerpt'], isNot(contains(plan.path)));
       await submit('I drink milk.');
-      await submit('Yes, I do.');
+      await submit('We likes milk.');
+      await advance();
+      expect(find.text('✓ 已自动收藏到错题本'), findsOneWidget);
+      expect(find.text('正确表达'), findsOneWidget);
+      await tester.tap(find.text('明白了，继续'));
+      await advance();
       await advance();
       expect(find.text('看图聊 · 课堂小结'), findsOneWidget);
       expect(requests.length, 3);

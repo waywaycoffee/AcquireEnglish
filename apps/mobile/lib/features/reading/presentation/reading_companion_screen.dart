@@ -1,5 +1,6 @@
 import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
+import 'mia_correction_dialog.dart';
 import '../../ai_tutor/domain/photo_lesson.dart';
 import 'package:dio/dio.dart' show DioException, Dio, BaseOptions, CancelToken;
 import '../../words/data/offline_word_dictionary.dart';
@@ -822,7 +823,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       text: text,
       correction: correction,
       mistake: ExamErrorItem(
-        id: companionKey([widget.materialId, text, correction.corrected]),
+        id: companionKey([widget.photoLesson == null ? widget.materialId : 'photo', text.trim().toLowerCase(), correction.corrected.toLowerCase()]),
         familyId: '',
         skill: 'reading',
         prompt: previous.isEmpty ? widget.source : previous,
@@ -840,11 +841,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     if (index < 0 || _messages[index].role != 'child' ||
         _messages[index].mistake != null || expected.trim().isEmpty) return;
     final spoken = _messages[index].text;
+    if (asksForReadingHelp(spoken) || wantsRepeat(spoken) ||
+        readingIntent(spoken) == ReadingIntent.change || spoken.trim().isEmpty) return;
     _messages[index] = _ChatMsg(
       role: 'child',
       text: spoken,
       mistake: ExamErrorItem(
-        id: companionKey([widget.materialId, question, spoken]),
+        id: _guided?.mistake != null && widget.pictureBookId != null
+            ? bookMistakeId(widget.pictureBookId!, question, expected)
+            : companionKey([widget.materialId, question, spoken]),
         familyId: '',
         skill: 'reading',
         prompt: question,
@@ -865,9 +870,24 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         title: widget.page?.title ?? widget.source, child: child, text: text);
   }
 
+  Future<bool> _saveCorrection(ExamErrorItem item) async {
+    if (!_sameLearner) return false;
+    try {
+      final previous = ref.read(examErrorBookProvider).where((e)=>e.id==item.id).firstOrNull;
+      if (previous == null || previous.mastered) {
+        await ref.read(examErrorBookProvider.notifier).add(item);
+      }
+      return _sameLearner && ref.read(examErrorBookProvider).any((e)=>e.id==item.id && !e.mastered);
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _deliver(String line, {bool endStory = false}) async {
     if (!mounted) return;
     final last = _messages.lastOrNull;
+    final issue = last?.role == 'child' ? last?.mistake : null;
+    final saving = issue == null ? null : _saveCorrection(issue);
     final finishPhoto = widget.photoLesson != null && _photoTurns >= 3;
     if (finishPhoto) {
       _endHandsFree();
@@ -944,6 +964,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         ? await playback.timeout(const Duration(seconds: 10), onTimeout: () => false)
         : await playback;
     if (!mounted || generation != _turnGeneration) return;
+    if (issue != null && saving != null && !closing) {
+      final saved = await saving;
+      if (!mounted || generation != _turnGeneration || !_sameLearner) return;
+      if (!_micActive && ModalRoute.of(context)?.isCurrent == true) {
+        await showMiaCorrection(context, issue, saved: saved);
+        if (!mounted || generation != _turnGeneration) return;
+      }
+    }
     if (finishPhoto) {
       if (ModalRoute.of(context)?.isCurrent == true) await _photoRecap();
       return;

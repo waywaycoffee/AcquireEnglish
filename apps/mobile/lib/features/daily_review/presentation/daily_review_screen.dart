@@ -1,4 +1,6 @@
 import '../../word_guard/presentation/study_run_reward.dart';
+import '../../exam/data/exam_error_book_store.dart';
+import '../../shared/presentation/mastery_fx.dart';
 import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_path_provider.dart';
 import 'dart:async';
@@ -3336,6 +3338,12 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
   }
 
   void _archiveFromSession(ReviewSource source) {
+    if (source.key.startsWith('examerr:')) {
+      unawaited(ref.read(examErrorBookProvider.notifier).setMastered(source.key.substring(8),true));
+      showMasteryFx(context,mistake:true);
+    } else {
+      showMasteryFx(context);
+    }
     final String? lemma = lemmaFromReviewKey(source.key);
     if (lemma != null) {
       ref.read(wordBookProvider.notifier).archiveWord(lemma);

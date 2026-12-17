@@ -77,6 +77,7 @@ class _GrammarTeacherState extends ConsumerState<GrammarTeacher>
       final voice = ref.read(companionVoiceProvider);
       final lines = widget.script
           .replaceAll('**', '')
+          .replaceAll('＋', '加')
           .split(RegExp(r'[\n。]+'))
           .map((s) => s.trim())
           .where((s) => s.isNotEmpty);

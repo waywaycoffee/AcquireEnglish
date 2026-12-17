@@ -248,7 +248,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             ((a[b['id']] as String?) ?? '').trim().isNotEmpty);
       case 'error_fix':
         if (a is! Map) return false;
-        return ((a['replacement'] as String?) ?? '').trim().isNotEmpty &&
+        return (a['deleteSpan'] is List || ((a['replacement'] as String?) ?? '').trim().isNotEmpty) &&
             a['span'] is List;
       default:
         return a is String ? a.trim().isNotEmpty : a != null;
@@ -308,7 +308,7 @@ class _ItemBody extends StatelessWidget {
           'choice' => _ChoiceBody(item: item, answer: answer, onChanged: onChanged),
           'fill_blank' => _FillBlankBody(item: item, answer: answer, onChanged: onChanged),
           'sentence_build' => _SentenceBuildBody(item: item, answer: answer, onChanged: onChanged),
-          'error_fix' => _ErrorFixBody(item: item, answer: answer, onChanged: onChanged),
+          'error_fix' => GrammarErrorFixBody(item: item, answer: answer, onChanged: onChanged),
           'transform' => _TransformBody(item: item, answer: answer, onChanged: onChanged),
           _ => _TranslateBody(item: item, answer: answer, onChanged: onChanged),
         },
@@ -380,7 +380,7 @@ class _ChoiceBody extends StatelessWidget {
                             fontWeight: FontWeight.w700)),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(opt['text'] as String,
+                      child: Text(explainPattern(opt['text'] as String),
                           style: TextStyle(
                               color: LearningPalette.ink, fontSize: 20)),
                     ),
@@ -681,18 +681,18 @@ class _TranslateBodyState extends State<_TranslateBody> {
   }
 }
 
-class _ErrorFixBody extends StatefulWidget {
-  const _ErrorFixBody({required this.item, required this.answer, required this.onChanged});
+class GrammarErrorFixBody extends StatefulWidget {
+  const GrammarErrorFixBody({required this.item, required this.answer, required this.onChanged});
 
   final GrammarItem item;
   final dynamic answer;
   final ValueChanged<dynamic> onChanged;
 
   @override
-  State<_ErrorFixBody> createState() => _ErrorFixBodyState();
+  State<GrammarErrorFixBody> createState() => _FixState();
 }
 
-class _ErrorFixBodyState extends State<_ErrorFixBody> {
+class _FixState extends State<GrammarErrorFixBody> {
   late final List<({int start, int end, String word})> _words = () {
     final String s = (widget.item.payload['sentence'] as String?) ?? '';
     final List<({int start, int end, String word})> out = <({int start, int end, String word})>[];
@@ -708,12 +708,13 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
   int? _restoreSpan(int index) {
     final dynamic answer = widget.answer;
     if (answer is! Map<String, dynamic>) return null;
-    final dynamic span = answer['span'];
+    final dynamic span = answer['deleteSpan'] ?? answer['span'];
     return span is List<dynamic> && span.length == 2 && span[index] is int
         ? span[index] as int : null;
   }
+  late bool deleting = (widget.answer as Map?)?['deleteSpan'] is List;
   late final TextEditingController _c = TextEditingController(
-    text: ((widget.answer as Map?)?['replacement'] as String?) ?? '',
+    text: deleting ? '' : ((widget.answer as Map?)?['replacement'] as String?) ?? '',
   );
 
   @override
@@ -724,6 +725,24 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
 
   void _emit() {
     if (_selStart == null || _selEnd == null) return;
+    if (deleting) {
+      final String sentence = widget.item.payload['sentence'] as String;
+      final dynamic span = widget.item.payload['error_span'];
+      int start = _selStart!, end = _selEnd!;
+      // The grader expects the remaining phrase, e.g. is works -> works.
+      if (span is List && span.length == 2 && span[0] is int && span[1] is int &&
+          (span[0] as int)>=0 && (span[0] as int)<=start && (span[1] as int)>=end && (span[1] as int)<=sentence.length) {
+        start = span[0] as int;
+        end = span[1] as int;
+      }
+      widget.onChanged(<String,dynamic>{
+        'deleteSpan': [_selStart!,_selEnd!],
+        'span': [start,end],
+        'replacement': (sentence.substring(start,_selStart!)+sentence.substring(_selEnd!,end))
+            .trim().replaceAll(RegExp(r'\s+'),' '),
+      });
+      return;
+    }
     widget.onChanged(<String, dynamic>{
       'span': <int>[_selStart!, _selEnd!],
       'replacement': _c.text,
@@ -745,6 +764,7 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
                   borderRadius: BorderRadius.circular(6),
                   onTap: () {
                     setState(() {
+                      deleting = false;
                       _selStart = w.start;
                       _selEnd = w.end;
                     });
@@ -775,10 +795,24 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
           ],
         ),
         const SizedBox(height: 8),
-        Text('先点出有错的那个词，再写正确形式',
+        Text('点选有错的词，再输入正确形式或直接去掉它',
             style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
         const SizedBox(height: 12),
-        TextField(
+        OutlinedButton.icon(
+          key: const Key('grammar-delete'),
+          onPressed: _selStart == null ? null : () {
+            FocusScope.of(context).unfocus();
+            setState(() { deleting = !deleting; _c.clear(); });
+            _emit();
+          },
+          icon: Icon(deleting ? Icons.undo : Icons.remove_circle_outline),
+          label: Text(deleting ? '撤销去掉' : _selStart == null ? '去掉选中的词' :
+              '去掉 ${(widget.item.payload['sentence'] as String).substring(_selStart!,_selEnd!)}'),
+        ),
+        if(deleting)
+          Text('修改后：${(widget.item.payload['sentence'] as String).replaceRange(_selStart!,_selEnd!,'').trim().replaceAll(RegExp(r'\s+'),' ')}',
+            style: TextStyle(color:LearningPalette.accent,fontSize:19)),
+        if(!deleting) TextField(
           textCapitalization: TextCapitalization.none,
           autocorrect: false,
           enableSuggestions: false,
@@ -863,6 +897,10 @@ class _ResultView extends StatelessWidget {
     final dynamic answer = responses[feedback.itemId];
     if (answer == null) return '未作答';
     if (answer is Map) {
+      final dynamic removed = answer['deleteSpan'];
+      if (removed is List && removed.length == 2 && item != null) {
+        return '去掉 ${(item.payload['sentence'] as String).substring(removed[0] as int, removed[1] as int)}';
+      }
       if (answer.containsKey('replacement')) return '${answer['replacement']}';
       return answer.values.join(' / ');
     }
