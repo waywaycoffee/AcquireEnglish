@@ -121,9 +121,14 @@ function saveBest(n){
   }
 }
 
+let studyBank=[], studyQueue=[], requesting=false;
 function makeSet(){
-  const pick = shuffle(BANK.slice()).slice(0, 4);
-  const ans = pick[0];
+  if(!studyQueue.length) studyQueue=shuffle((studyBank.length?studyBank:BANK).slice());
+  const ans=studyQueue.pop(), pick=[ans];
+  for(const pair of [...shuffle(studyBank.slice()), ...shuffle(BANK.slice())]){
+    if(!pick.some(p=>p[0]===pair[0] || p[1]===pair[1])) pick.push(pair);
+    if(pick.length===4)break;
+  }
   let dir = DIR === 'mix' ? (Math.random() < .5 ? 'cn2en' : 'en2cn') : DIR;
   const toCn = dir === 'en2cn';        // 题面英文，门上是中文
   const opts = shuffle(pick.map(w => toCn ? w[1] : w[0]));
@@ -231,6 +236,17 @@ function steer(x){
 }
 
 function startRun(){
+  if(requesting || G.state==='run')return;
+  if(window.AcquireKupaoChannel){
+    requesting=true;
+    window.AcquireKupaoChannel.postMessage('{"type":"requestRun"}');
+    return;
+  }
+  beginStudyRun([]);
+}
+function beginStudyRun(rows){
+  requesting=false;
+  studyBank=rows;studyQueue=[];
   G = newGame();
   G.state = 'run'; G.anim = { k: 'dash', t: 0 }; tone(520, .1, 'triangle', .05); G.msgT = 99;
 }
@@ -1304,6 +1320,11 @@ window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy:
 
 /* Flutter 桥：出战宠立绘 + 结算回糖 */
 window.AcquireKupao = {
+  authorize(rows){
+    if(!requesting)return false;
+    if(!rows.length){ requesting=false; return false; }
+    beginStudyRun(rows);return true;
+  },
   _reported: false,
   settled(text){ if(G.state==='over') G.reward=text; },
   setHeroDataUrl: function (url) {

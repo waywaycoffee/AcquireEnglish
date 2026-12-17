@@ -1,3 +1,4 @@
+import '../../word_guard/presentation/study_run_reward.dart';
 import '../../daily_path/data/today_journey_store.dart';
 import '../../daily_path/presentation/today_path_provider.dart';
 import 'dart:async';
@@ -3030,6 +3031,7 @@ class _DailyReviewScreenState extends ConsumerState<DailyReviewScreen>
           keys.isNotEmpty && keys.every(_completedKeys.contains);
       if (nowFinished && !wasFinished) {
         playSuccessSfx(SuccessSfxKind.complete);
+        if (!widget.practice) unawaited(offerStudyRun(context, ref, 'review', keys.toSet()));
         unawaited(_grantWordGuardSessionClear());
       } else {
         playSuccessSfx(SuccessSfxKind.nudge);

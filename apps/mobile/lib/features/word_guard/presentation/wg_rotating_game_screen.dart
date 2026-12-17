@@ -6,6 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../authentication/presentation/account_storage.dart';
+import '../../daily_review/presentation/daily_review_provider.dart';
+import '../domain/study_run.dart';
 import '../domain/wg_rotating_games.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
@@ -137,6 +140,56 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     }
   }
 
+  bool _starting = false;
+  bool _paidRun = false;
+  Future<void> _startRun() async {
+    if (_starting || _paidRun || widget.game.id != 'kupao_forest') return;
+    _starting = true;
+    final account = ref.read(studyAccountProvider);
+    final store = StudyRuns(account);
+    bool spent = false;
+    try {
+      final words = runWords(
+        ref.read(reviewSourcesProvider),
+        ref.read(dailyReviewProvider).records,
+        DateTime.now(),
+      );
+      if (store.remaining == 0 || words.isEmpty) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                store.remaining == 0
+                    ? '上完一节语法课或背完一组单词，获得一次跑酷机会'
+                    : '今天还没有可用的单词，先去背词吧。机会已保留',
+              ),
+            ),
+          );
+        return;
+      }
+      spent = await store.spend();
+      if (!spent || !mounted || ref.read(studyAccountProvider) != account)
+        return;
+      final ok = await _controller.runJavaScriptReturningResult(
+        'window.AcquireKupao.authorize(${jsonEncode(words)})',
+      );
+      _paidRun = ok == true || ok.toString() == 'true';
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('暂时无法开跑，请重试')));
+    } finally {
+      if (!_paidRun) {
+        if (spent) await store.refund();
+        if (mounted)
+          await _controller.runJavaScript('window.AcquireKupao?.authorize([])');
+      }
+      _starting = false;
+    }
+  }
+
   void _onKupaoMessage(JavaScriptMessage message) {
     unawaited(_settleFromMessage(message.message));
   }
@@ -151,7 +204,12 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
     } catch (_) {
       return;
     }
-    if ('${json['type'] ?? ''}' != 'over') return;
+    if (json['type'] == 'requestRun') {
+      await _startRun();
+      return;
+    }
+    if (json['type'] != 'over' || !_paidRun) return;
+    _paidRun = false;
     final int layers = (json['layer'] as num?)?.toInt() ?? 0;
     _settling = true;
     try {

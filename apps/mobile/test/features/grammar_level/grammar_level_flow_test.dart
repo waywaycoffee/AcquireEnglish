@@ -146,9 +146,13 @@ void main() {
     final router = await mount(tester, api, 'teach');
     addTearDown(router.dispose);
     expect(find.text('第二步'), findsNothing);
+    expect(find.text('Mia · 语法课堂'), findsOneWidget);
+    await tester.tap(find.text('前往下一站'));
+    await tester.pumpAndSettle();
+    expect(find.text('第二步'), findsOneWidget);
+    await tester.tap(find.text('开始随堂挑战'));
+    await tester.pumpAndSettle();
     for (final next in ['前往下一站', '学会了，去练习']) {
-      await tester.tap(find.text('开始随堂挑战'));
-      await tester.pumpAndSettle();
       await tester.tap(find.text('Birds fly.'));
       await tester.pumpAndSettle();
       expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);

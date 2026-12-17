@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/grammar_level_models.dart';
 import 'grammar_lesson_text.dart';
+import 'grammar_teacher.dart';
 
 class GrammarClassroom extends StatefulWidget {
   const GrammarClassroom({
@@ -20,6 +21,8 @@ class GrammarClassroom extends StatefulWidget {
 class _GrammarClassroomState extends State<GrammarClassroom> {
   int index = 0;
   bool challenge = false;
+  bool taught = false;
+  bool finishedLecture = false;
   String? choice;
 
   @override
@@ -40,8 +43,9 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
     final last = index + 1 >= cards.length;
     final colors = Theme.of(context).colorScheme;
     final count = cards.isEmpty ? 1 : cards.length;
-    final ready = !challenge || won;
-    final startQuiz = !challenge && canQuiz;
+    final ready = challenge ? won || !canQuiz : taught || cards.isEmpty;
+    final startQuiz =
+        !challenge && (last || finishedLecture) && cards.isNotEmpty;
     return SafeArea(
       child: Column(
         children: [
@@ -75,6 +79,19 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
               ],
             ),
           ),
+          if (!challenge && card != null)
+            GrammarTeacher(
+              key: ValueKey(index),
+              script: [
+                card.title,
+                card.bodyMd,
+                if (examples.isNotEmpty)
+                  '比如，${examples.first.en} ${examples.first.zh}',
+              ].join('。'),
+              onFinished: () {
+                if (mounted) setState(() => taught = true);
+              },
+            ),
           Expanded(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
@@ -87,7 +104,7 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
-                  if (!challenge) ...[
+                  if (!challenge || !canQuiz) ...[
                     GrammarLessonText(
                       card?.bodyMd ?? widget.detail.summary,
                       style: TextStyle(
@@ -166,6 +183,7 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                       if (!won)
                         TextButton(
                           onPressed: () => setState(() {
+                            taught = false;
                             challenge = false;
                             choice = null;
                           }),
@@ -191,8 +209,14 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                           return;
                         }
                         setState(() {
-                          if (!startQuiz) index++;
-                          challenge = startQuiz;
+                          if (startQuiz) {
+                            if (!finishedLecture) index = 0;
+                            finishedLecture = true;
+                            challenge = true;
+                          } else {
+                            index++;
+                          }
+                          taught = false;
                           choice = null;
                         });
                       },

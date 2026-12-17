@@ -6,11 +6,13 @@ const vm = require('node:vm');
 const folder = path.resolve(__dirname, '../../../assets/webview/kupao_forest');
 const source = fs.readFileSync(path.join(folder,'index.html'),'utf8').split('<script>')[1].split('</script>')[0];
 
-function game(width, height) {
+function game(width, height, grant=true) {
   const listeners = {}, posts = [];
   const cv = {style:{},getContext:()=>({}),getBoundingClientRect:()=>({left:0,top:0,width,height}),
     addEventListener(name,fn){(listeners[name]??=[]).push(fn);}};
-  const channel = {postMessage(msg){posts.push(JSON.parse(msg));}};
+  const channel = {postMessage(msg){const data=JSON.parse(msg);
+    if(grant && data.type==='requestRun') window.AcquireKupao.authorize([['test','测试']]);
+    else posts.push(data);}};
   const window = {innerWidth:width,innerHeight:height,addEventListener(){},AcquireKupaoChannel:channel};
   const env = vm.createContext({document:{getElementById:()=>cv,addEventListener(){}},window,
     Image:class{},location:{search:''},performance,URLSearchParams,requestAnimationFrame(){},setTimeout(){},AcquireKupaoChannel:channel});
@@ -84,7 +86,7 @@ for (const [x, start, step] of [[95, 5, .3], [215, 3.6, .2], [330, 2.7, .2]]) {
     assert.equal(window.G.combo, 0);
     answer(true, start + 3 * step);
     answer(true, start + 4 * step);
-    run('startRun()');
+    run('G.state="over";startRun()');
     answer(false, start);
     answer(false, start - 2 * step);
     run('jump()');
@@ -92,3 +94,24 @@ for (const [x, start, step] of [[95, 5, .3], [215, 3.6, .2], [330, 2.7, .2]]) {
     answer(true, start - 3 * step);
   });
 }
+
+test('one authorization per run and only today’s words as targets',()=>{
+  const {point,posts,window,run}=game(390,844,false);
+  point(215,636);point(215,636);
+  assert.equal(posts.length,1);
+  assert.equal(window.G.state,'ready');
+  assert.equal(window.AcquireKupao.authorize([]),false);
+  point(215,636);
+  assert.equal(posts.length,2);
+  assert.equal(window.AcquireKupao.authorize([['desk','桌子'],['apple','苹果']]),true);
+  assert.equal(window.AcquireKupao.authorize([['bad','错']]),false);
+  for(let i=0;i<20;i++){
+    const q=run('makeSet()');
+    assert.ok(['desk','apple'].includes(q.ans));
+    assert.equal(new Set(q.opts).size,4);
+  }
+  run("G.state='over'");
+  point(215,568);
+  assert.equal(posts.length,3);
+  assert.equal(window.G.state,'over');
+});
