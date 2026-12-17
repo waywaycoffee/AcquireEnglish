@@ -173,8 +173,11 @@ class _AiTutorPhotoChatScreenState
   }
 
   bool get _quotaUnlimited {
-    final String? membership =
-        ref.read(userAssetsProvider).asData?.value?.activeMembership;
+    final String? membership = ref
+        .read(userAssetsProvider)
+        .asData
+        ?.value
+        ?.activeMembership;
     return isProMembership(membership);
   }
 
@@ -388,24 +391,28 @@ class _AiTutorPhotoChatScreenState
     try {
       final settings = ref.read(learningSettingsProvider);
       final audio = await companionVoice.resolve(settings, spoken);
-      if (!mounted || gen != _speakGen ||
+      if (!mounted ||
+          gen != _speakGen ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
-              settings.selectedDigitalHuman.id) return;
-      await ref.read(wordPronunciationServiceProvider).playRecordingOnly(
-        spoken,
-        recordedUrl: audio,
-        onAudioDuration: (duration) {
-          if (mounted && gen == _speakGen) _rebaseMouthToDuration(duration);
-        },
-        onAudioPosition: (position) {
-          if (mounted && gen == _speakGen) _onAudioPosition(position);
-        },
-      );
+              settings.selectedDigitalHuman.id)
+        return;
+      await ref
+          .read(wordPronunciationServiceProvider)
+          .playRecordingOnly(
+            spoken,
+            recordedUrl: audio,
+            onAudioDuration: (duration) {
+              if (mounted && gen == _speakGen) _rebaseMouthToDuration(duration);
+            },
+            onAudioPosition: (position) {
+              if (mounted && gen == _speakGen) _onAudioPosition(position);
+            },
+          );
     } catch (_) {
       if (mounted && gen == _speakGen) {
-        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          const SnackBar(content: Text('老师语音暂不可用，请稍后重试')),
-        );
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(const SnackBar(content: Text('老师语音暂不可用，请稍后重试')));
       }
     } finally {
       if (gen == _speakGen) {
@@ -488,22 +495,41 @@ class _AiTutorPhotoChatScreenState
 
   bool _inPhotoLesson = false;
 
-  Future<void> _openLab({bool album=false})async{
-    if(_busy)return;
-    final account=ref.read(studyAccountProvider);
+  Future<void> _openLab({bool album = false}) async {
+    if (_busy) return;
+    final account = ref.read(studyAccountProvider);
     _speakGen++;
     _endMouth();
-    setState(()=>_speaking=false);
+    setState(() => _speaking = false);
     await ref.read(wordPronunciationServiceProvider).stop();
-    if(!mounted)return;
-    final shot=album?await Navigator.push<AlbumShot>(context,MaterialPageRoute<AlbumShot>(builder:(_)=>_AlbumView(account))):null;
-    if(!mounted||account!=ref.read(studyAccountProvider)||(album&&shot==null))return;
-    final path=shot?.path??_imagePath;
-    if(path==null)return;
-    final labels=shot?.labels??_labels;
-    if(labels.isEmpty)return;
-    final hunt=await Navigator.push<String>(context,MaterialPageRoute<String>(builder:(_)=>PhotoSceneLab(path:path,labels:labels,account:account,archived:album)));
-    if(mounted&&hunt!=null&&account==ref.read(studyAccountProvider))await _pick(ImageSource.camera,hunt:hunt);
+    if (!mounted) return;
+    final shot = album
+        ? await Navigator.push<AlbumShot>(
+            context,
+            MaterialPageRoute<AlbumShot>(builder: (_) => _AlbumView(account)),
+          )
+        : null;
+    if (!mounted ||
+        account != ref.read(studyAccountProvider) ||
+        (album && shot == null))
+      return;
+    final path = shot?.path ?? _imagePath;
+    if (path == null) return;
+    final labels = shot?.labels ?? _labels;
+    if (labels.isEmpty) return;
+    final hunt = await Navigator.push<String>(
+      context,
+      MaterialPageRoute<String>(
+        builder: (_) => PhotoSceneLab(
+          path: path,
+          labels: labels,
+          account: account,
+          archived: album,
+        ),
+      ),
+    );
+    if (mounted && hunt != null && account == ref.read(studyAccountProvider))
+      await _pick(ImageSource.camera, hunt: hunt);
   }
 
   Future<void> _openPhotoLesson() async {
@@ -511,15 +537,25 @@ class _AiTutorPhotoChatScreenState
     final words = [..._focusWords(), ..._labels.map((e) => e.word)]
         .map((w) => w.trim().toLowerCase())
         .where((w) => RegExp(r"^[a-z][a-z '-]{0,40}$").hasMatch(w))
-        .toSet().take(3).toList();
+        .toSet()
+        .take(3)
+        .toList();
     if (words.isEmpty) {
       _toast('请换个角度再拍一次');
       return;
     }
-    final hazard=cautiousPhoto(_labels.map((l)=>l.word));
-    final matches=photoMatches(ref.read(chunkLibraryProvider),[words.first]);
-    final first=matches.firstOrNull;
-    final plan=PhotoLesson(_imagePath!,words,()=>_coachLines,sense:hazard||first==null?null:nextSceneExample(first,ref.read(studyAccountProvider)),hazard:hazard);
+    final hazard = cautiousPhoto(_labels.map((l) => l.word));
+    final matches = photoMatches(ref.read(chunkLibraryProvider), [words.first]);
+    final first = matches.firstOrNull;
+    final plan = PhotoLesson(
+      _imagePath!,
+      words,
+      () => _coachLines,
+      sense: hazard || first == null
+          ? null
+          : nextSceneExample(first, ref.read(studyAccountProvider)),
+      hazard: hazard,
+    );
     _inPhotoLesson = true;
     _speakGen++;
     _endMouth();
@@ -527,15 +563,17 @@ class _AiTutorPhotoChatScreenState
     try {
       await ref.read(wordPronunciationServiceProvider).stop();
       if (!mounted) return;
-      await Navigator.of(context).push<void>(MaterialPageRoute(
-        builder: (_) => ReadingCompanionScreen(
-          materialId: 'photo-$_photoSessionId',
-          source: 'Mia 看图聊',
-          chunkText: words.join(', '),
-          conversation: true,
-          photoLesson: plan,
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => ReadingCompanionScreen(
+            materialId: 'photo-$_photoSessionId',
+            source: 'Mia 看图聊',
+            chunkText: words.join(', '),
+            conversation: true,
+            photoLesson: plan,
+          ),
         ),
-      ));
+      );
     } finally {
       _inPhotoLesson = false;
     }
@@ -578,7 +616,9 @@ class _AiTutorPhotoChatScreenState
       setState(() => _coachLines = lines);
     }
     if (_inPhotoLesson || ModalRoute.of(context)?.isCurrent != true) return;
-    final bool speaksChinese = ref.read(coachExplainStyleProvider).speaksChinese;
+    final bool speaksChinese = ref
+        .read(coachExplainStyleProvider)
+        .speaksChinese;
     final String spoken = PhotoCoachLine.spokenLine(
       lines,
       speaksChinese: speaksChinese,
@@ -619,7 +659,7 @@ class _AiTutorPhotoChatScreenState
     }
   }
 
-  Future<void> _pick(ImageSource source,{String? hunt}) async {
+  Future<void> _pick(ImageSource source, {String? hunt}) async {
     if (_busy) return;
     if (!await _ensurePhotoQuota()) return;
     // Keep the lobby tappable until the system picker actually opens; only
@@ -650,8 +690,7 @@ class _AiTutorPhotoChatScreenState
       _imagePath = shotPath;
       _labels = const <SceneWordLabel>[];
       _saved.clear();
-      _photoSessionId =
-          DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+      _photoSessionId = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
       _wordLessons.clear();
       _coachLines = const <PhotoCoachLine>[];
       _progress = 0.28;
@@ -670,7 +709,8 @@ class _AiTutorPhotoChatScreenState
       List<SceneWordLabel> refined = const <SceneWordLabel>[];
       List<SceneWordLabel> mergedLabels() => <String, SceneWordLabel>{
         // A completed refinement supersedes tentative local predictions.
-        for (final SceneWordLabel label in refined.isEmpty ? quickLabels : refined)
+        for (final SceneWordLabel label
+            in refined.isEmpty ? quickLabels : refined)
           normalizeWord(label.word): label,
         for (final label in quickLabels)
           if (cautiousPhoto([label.word])) normalizeWord(label.word): label,
@@ -738,11 +778,25 @@ class _AiTutorPhotoChatScreenState
         _busy = false;
         _progress = labels.isEmpty ? null : 1.0;
       });
-      if(countTowardQuota)unawaited(_persistTodayQuota(nextUsed));
-      if(hunt!=null){
-        final found=labels.any((l)=>objectKey(l.word)==hunt);
-        await showDialog<void>(context:context,builder:(d)=>AlertDialog(title:Text(found?'寻宝成功！':'还没认出 $hunt'),content:Text(found?'You found the $hunt!':'识别结果可能不准。和家长确认一下，或换个角度再拍。'),actions:[TextButton(onPressed:()=>Navigator.pop(d),child:const Text('看照片'))]));
-        if(!mounted)return;
+      if (countTowardQuota) unawaited(_persistTodayQuota(nextUsed));
+      if (hunt != null) {
+        final found = labels.any((l) => objectKey(l.word) == hunt);
+        await showDialog<void>(
+          context: context,
+          builder: (d) => AlertDialog(
+            title: Text(found ? '寻宝成功！' : '还没认出 $hunt'),
+            content: Text(
+              found ? 'You found the $hunt!' : '识别结果可能不准。和家长确认一下，或换个角度再拍。',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(d),
+                child: const Text('看照片'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
       }
 
       if (labels.isNotEmpty) {
@@ -905,278 +959,194 @@ class _AiTutorPhotoChatScreenState
       useMidFrames: false,
     );
 
+    final theme = Theme.of(context);
+    final quota = quotaUnlimited
+        ? '会员不限次'
+        : loggedIn
+        ? '云端识词 $_freeQuota 次/天'
+        : '今日 $_freeUsed/$_freeQuota';
     return PadScaffold(
       currentDestination: AppNavDestination.aiTutor,
       showContinueLearning: false,
-      backgroundColor: const Color(0xFF1A1240),
-      body: CompanionScenicShell(
-        showBottomBrand: false,
-        topBar: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 2, 12, 0),
-          child: Row(
-            children: <Widget>[
-              IconButton(
-                onPressed: () {
-                  if (context.canPop()) {
-                    context.pop();
-                  } else {
-                    context.go('/ai-tutor');
-                  }
-                },
-                icon: const Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 18,
-                  color: CompanionCourseTokens.text,
+      backgroundColor: theme.colorScheme.surface,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Row(
+              children: [
+                BackButton(
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      context.go('/ai-tutor');
+                    }
+                  },
                 ),
-              ),
-              if(MediaQuery.sizeOf(context).width>380)const CompanionTopLogoBadge(),
-              IconButton(tooltip:'实景回忆册',icon:const Icon(Icons.photo_library_outlined),onPressed:_busy?null:()=>_openLab(album:true)),
-              const Spacer(),
-              Text(
-                quotaUnlimited
-                    ? '会员不限次'
-                    : loggedIn
-                        ? '云端识词 $_freeQuota 次/天'
-                        : '今日 $_freeUsed/$_freeQuota',
-                style: const TextStyle(
-                  color: CompanionCourseTokens.muted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+                Expanded(
+                  child: Text('拍照识物', style: theme.textTheme.titleLarge),
                 ),
-              ),
-            ],
-          ),
-        ),
-        // Dense single-screen lobby: DH + photo + chips + sticky CTA.
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 2, 14, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Center(
-                child: CompanionCircularStage(
-                  fullBody: persona.id == 'mia' && !reduceMotion,
-                  // 72 → 104：72px 上口型和表情差异看不出来，说话像"没动"。
-                  diameter:
-                      MediaQuery.sizeOf(context).height >= 720 ? 104 : 88,
-                  captionGap: 5,
-                  ringWidth: 3,
-                  caption: _speaking
-                      ? '老师讲解中'
-                      : hasWords
-                          ? '老师准备好了'
-                          : (teacherFace.usesInternalMotion
-                              ? '$personaName · 伴读数字人'
-                              : (useCartoon
-                                  ? '$personaName · 数字人'
-                                  : '$personaName · 伴学老师')),
-                  child: teacherFace,
+                TextButton.icon(
+                  onPressed: _busy ? null : () => _openLab(album: true),
+                  icon: const Icon(Icons.photo_library_outlined),
+                  label: const Text('回忆册'),
                 ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: _PhotoCoachStage(
+                face: teacherFace,
+                name: personaName,
+                title: _busy
+                    ? '让我看看…'
+                    : hasWords
+                    ? 'I see ${_labels.first.word}!'
+                    : 'What can you see?',
+                caption: _speaking
+                    ? '听我读，试着说一说'
+                    : hasWords
+                    ? '选一个物品，一起练英语'
+                    : '拍下身边的物品，跟我学英语',
               ),
-              const SizedBox(height: 6),
-              Expanded(
-                child: CompanionGlassCard(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                  radius: 16,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          const Text(
-                            '互动识词课',
-                            style: TextStyle(
-                              color: CompanionCourseTokens.text,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                          const Spacer(),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: CompanionCourseTokens.pill,
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(
-                                color: CompanionCourseTokens.cyan
-                                    .withValues(alpha: 0.4),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                children: [
+                  if (_imagePath == null) ...[
+                    const SizedBox(height: 10),
+                    Material(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(24),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: _busy ? null : () => _pick(ImageSource.camera),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 32),
+                          child: Column(
+                            children: [
+                              Icon(
+                                Icons.photo_camera_rounded,
+                                size: 58,
+                                color: theme.colorScheme.onPrimaryContainer,
                               ),
-                            ),
-                            child: const Text(
-                              '认物 → 精讲 → 跟读',
-                              style: TextStyle(
-                                color: CompanionCourseTokens.cyan,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: _PhotoStage(
-                          imagePath: _imagePath,
-                          labels: _labels,
-                          saved: _saved,
-                          // Lesson prep progress runs on the green CTA; keep
-                          // the photo overlay only for OCR before words exist.
-                          busy: _busy && !hasWords,
-                          progress: hasWords ? null : _progress,
-                          status: hasWords ? '' : _status,
-                          isInWordbook: _isInWordbook,
-                          onOpenWord: _openWordCard,
-                          onToggle: _toggleRetainWord,
-                          onCamera: () => unawaited(_pick(ImageSource.camera)),
-                          onGallery: () =>
-                              unawaited(_pick(ImageSource.gallery)),
-                          fill: true,
-                        ),
-                      ),
-                      // OCR-only status (no green CTA yet). Lesson prep progress
-                      // lives on CompanionLimeButton below.
-                      if (!hasWords &&
-                          (_status.isNotEmpty || _progress != null)) ...<Widget>[
-                        const SizedBox(height: 6),
-                        if (_progress != null) ...<Widget>[
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(99),
-                            child: LinearProgressIndicator(
-                              value: (_progress! <= 0 || _progress! >= 1)
-                                  ? null
-                                  : _progress,
-                              minHeight: 6,
-                              backgroundColor: CompanionCourseTokens.pill,
-                              color: CompanionCourseTokens.cyan,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                        ],
-                        if (_status.isNotEmpty)
-                          Text(
-                            _status,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: CompanionCourseTokens.muted,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                      ],
-                      if (hasWords) ...<Widget>[
-                        const SizedBox(height: 8),
-                        Text(
-                          '点词看详卡 · 点★筛选收藏后开课',
-                          style: TextStyle(
-                            color: CompanionCourseTokens.muted
-                                .withValues(alpha: 0.95),
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        SizedBox(
-                          height: 34,
-                          child: ListView(
-                            scrollDirection: Axis.horizontal,
-                            children: <Widget>[
-                              for (final SceneWordLabel label in _labels)
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 6),
-                                  child: _WordCollectChip(
-                                    word: label.word,
-                                    selected: _saved.contains(label.word),
-                                    onTap: () => _openWordCard(label),
-                                    onToggleFavorite: () =>
-                                        _toggleRetainWord(label),
-                                  ),
+                              const SizedBox(height: 10),
+                              Text(
+                                '打开相机拍照',
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  color: theme.colorScheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.bold,
                                 ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                '试试拍一本书、一只球或一个苹果',
+                                style: TextStyle(
+                                  color: theme.colorScheme.onPrimaryContainer,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Row(
-                          children: <Widget>[
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    OutlinedButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () => _pick(ImageSource.gallery),
+                      icon: const Icon(Icons.image_outlined),
+                      label: const Text('从相册导入'),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '确认照片后进行识别，联网时可能上传照片。\n$quota',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ] else ...[
+                    SizedBox(
+                      height: MediaQuery.sizeOf(context).height * .29,
+                      child: _PhotoStage(
+                        imagePath: _imagePath,
+                        labels: _labels,
+                        saved: _saved,
+                        busy: _busy && !hasWords,
+                        progress: hasWords ? null : _progress,
+                        status: hasWords ? '' : _status,
+                        isInWordbook: _isInWordbook,
+                        onOpenWord: _openWordCard,
+                        onToggle: _toggleRetainWord,
+                        onCamera: () => _pick(ImageSource.camera),
+                        onGallery: () => _pick(ImageSource.gallery),
+                        fill: true,
+                      ),
+                    ),
+                    if (_busy) LinearProgressIndicator(value: _progress),
+                    const SizedBox(height: 10),
+                    if (_status.isNotEmpty)
+                      Text(_status, style: theme.textTheme.bodySmall),
+                    if (hasWords) ...[
+                      const SizedBox(height: 6),
+                      FilledButton.icon(
+                        onPressed: _busy ? null : () => _openLab(),
+                        icon: const Icon(Icons.auto_awesome),
+                        label: const Text('实景英语 · 学表达和做游戏'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _busy ? null : _openPhotoLesson,
+                        icon: const Icon(Icons.forum_outlined),
+                        label: const Text('和 Mia 看图聊 · 3 轮口语'),
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final l in _labels)
+                            InputChip(
+                              label: Text(l.word),
+                              onPressed: () => _openWordCard(l),
+                              deleteIcon: Icon(
+                                _saved.contains(l.word)
+                                    ? Icons.star
+                                    : Icons.star_border,
+                              ),
+                              deleteButtonTooltipMessage: '收藏或取消',
+                              onDeleted: () => _toggleRetainWord(l),
+                            ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          for (final item in CoachExplainStyle.values)
                             Expanded(
-                              child: _TeacherStylePill(
-                                label: '中教',
-                                selected:
-                                    style == CoachExplainStyle.zhTeacher,
-                                onTap: () {
+                              child: ChoiceChip(
+                                label: Text(item.speaksChinese ? '中教' : '外教'),
+                                selected: style == item,
+                                onSelected: (_) {
                                   unawaited(
                                     ref
                                         .read(
                                           coachExplainStyleProvider.notifier,
                                         )
-                                        .setStyle(
-                                          CoachExplainStyle.zhTeacher,
-                                        ),
+                                        .setStyle(item),
                                   );
                                   _kickPrefetch();
                                 },
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: _TeacherStylePill(
-                                label: '外教',
-                                selected:
-                                    style == CoachExplainStyle.enTeacher,
-                                onTap: () {
-                                  unawaited(
-                                    ref
-                                        .read(
-                                          coachExplainStyleProvider.notifier,
-                                        )
-                                        .setStyle(
-                                          CoachExplainStyle.enTeacher,
-                                        ),
-                                  );
-                                  _kickPrefetch();
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      ] else ...<Widget>[
-                        const SizedBox(height: 8),
-                        Text(
-                          '拍桌面 / 文具 / 路牌，老师带你认物精讲',
-                          style: TextStyle(
-                            color: CompanionCourseTokens.muted
-                                .withValues(alpha: 0.95),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
+                      FilledButton.tonal(
+                        onPressed: _busy ? null : _startEtymology,
+                        child: const Text('用收藏的词开始互动课'),
+                      ),
                     ],
-                  ),
-                ),
+                  ],
+                ],
               ),
-              if (hasWords) ...<Widget>[
-                const SizedBox(height: 8),
-                if (!_busy)
-                  Row(children:[
-                    Expanded(child:FilledButton.icon(onPressed:()=>_openLab(),icon:const Icon(Icons.auto_awesome,size:17),label:const Text('实景英语'))),
-                    Expanded(child:TextButton(onPressed:_openPhotoLesson,child:const Text('Mia 看图聊 · 3 轮'))),
-                  ]),
-                CompanionLimeButton(
-                  label: (_busy && _status.isNotEmpty)
-                      ? _status
-                      : '★ 开始互动课',
-                  dense: true,
-                  progress: _busy ? (_progress ?? 0) : null,
-                  onPressed:
-                      _busy ? null : () => unawaited(_startEtymology()),
-                ),
-              ],
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -1238,211 +1208,66 @@ class _PhotoStage extends StatelessWidget {
                     padding: const EdgeInsetsLike(8, 8, 8, 56),
                   )
                 : const <PlacedSceneWordLabel>[];
-              return Stack(
-                fit: StackFit.expand,
-                children: <Widget>[
-                  if (imagePath != null)
-                    Image.file(File(imagePath!), fit: BoxFit.cover)
-                  else
-                    Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: busy ? null : onCamera,
-                        child: SizedBox.expand(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Container(
-                                width: 72,
-                                height: 72,
-                                decoration: BoxDecoration(
-                                  color: CompanionCourseTokens.cardSolid,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: CompanionCourseTokens.cyan,
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.photo_camera_outlined,
-                                  size: 32,
-                                  color: CompanionCourseTokens.text,
+            return Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                if (imagePath != null)
+                  Image.file(File(imagePath!), fit: BoxFit.cover)
+                else
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: busy ? null : onCamera,
+                      child: SizedBox.expand(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              width: 72,
+                              height: 72,
+                              decoration: BoxDecoration(
+                                color: CompanionCourseTokens.cardSolid,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: CompanionCourseTokens.cyan,
+                                  width: 1.5,
                                 ),
                               ),
-                              const SizedBox(height: 12),
-                              const Text(
-                                '点击拍照认物',
-                                style: TextStyle(
-                                  color: CompanionCourseTokens.text,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              const Text(
-                                '拍桌面 / 文具 / 路牌开始识词',
-                                style: TextStyle(
-                                  color: CompanionCourseTokens.muted,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              OutlinedButton(
-                                onPressed: busy ? null : onGallery,
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: CompanionCourseTokens.cyan,
-                                  side: const BorderSide(
-                                    color: CompanionCourseTokens.cyan,
-                                    width: 1.2,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(18),
-                                  ),
-                                ),
-                                child: const Text(
-                                  '从相册导入',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 13,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (placed.isNotEmpty)
-                    CustomPaint(
-                      painter: _SceneLabelLeaderPainter(
-                        placed: placed,
-                        color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
-                      ),
-                    ),
-                  for (final PlacedSceneWordLabel item in placed)
-                    Positioned(
-                      left: item.rect.left,
-                      top: item.rect.top,
-                      width: item.rect.width,
-                      height: item.rect.height,
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: busy ? null : () => onOpenWord(item.label),
-                          onLongPress:
-                              busy ? null : () => onToggle(item.label),
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            alignment: Alignment.center,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: CompanionCourseTokens.cyan.withValues(
-                                alpha: saved.contains(item.label.word)
-                                    ? 0.95
-                                    : 0.78,
-                              ),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: saved.contains(item.label.word)
-                                    ? CompanionCourseTokens.star
-                                    : CompanionCourseTokens.cyan,
-                                width: saved.contains(item.label.word) ? 1.6 : 1.2,
+                              child: const Icon(
+                                Icons.photo_camera_outlined,
+                                size: 32,
+                                color: CompanionCourseTokens.text,
                               ),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Flexible(
-                                  child: Text(
-                                    item.label.chinese.isEmpty
-                                        ? item.label.word
-                                        : '${item.label.word} · ${item.label.chinese}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      color: Color(0xFF102018),
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                GestureDetector(
-                                  onTap: busy
-                                      ? null
-                                      : () => onToggle(item.label),
-                                  child: Icon(
-                                    (saved.contains(item.label.word) ||
-                                            isInWordbook(item.label.word))
-                                        ? Icons.star_rounded
-                                        : Icons.star_border_rounded,
-                                    size: 14,
-                                    color: const Color(0xFF102018),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (imagePath != null)
-                    Positioned(
-                      left: 10,
-                      right: 10,
-                      bottom: 10,
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: OutlinedButton(
-                              onPressed: busy ? null : onCamera,
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: CompanionCourseTokens.text,
-                                backgroundColor: Colors.black.withValues(
-                                  alpha: 0.45,
-                                ),
-                                side: BorderSide(
-                                  color: CompanionCourseTokens.text
-                                      .withValues(alpha: 0.7),
-                                ),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                              ),
-                              child: const Text(
-                                '重新拍照',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 13,
-                                ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              '点击拍照认物',
+                              style: TextStyle(
+                                color: CompanionCourseTokens.text,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: OutlinedButton(
+                            const SizedBox(height: 6),
+                            const Text(
+                              '拍桌面 / 文具 / 路牌开始识词',
+                              style: TextStyle(
+                                color: CompanionCourseTokens.muted,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            OutlinedButton(
                               onPressed: busy ? null : onGallery,
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: CompanionCourseTokens.cyan,
-                                backgroundColor: Colors.black.withValues(
-                                  alpha: 0.45,
-                                ),
                                 side: const BorderSide(
                                   color: CompanionCourseTokens.cyan,
                                   width: 1.2,
                                 ),
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(18),
                                 ),
                               ),
                               child: const Text(
@@ -1453,40 +1278,81 @@ class _PhotoStage extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  if (busy)
-                    ColoredBox(
-                      color: Colors.black.withValues(alpha: 0.42),
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 28),
-                          child: Column(
+                  ),
+                if (placed.isNotEmpty)
+                  CustomPaint(
+                    painter: _SceneLabelLeaderPainter(
+                      placed: placed,
+                      color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
+                    ),
+                  ),
+                for (final PlacedSceneWordLabel item in placed)
+                  Positioned(
+                    left: item.rect.left,
+                    top: item.rect.top,
+                    width: item.rect.width,
+                    height: item.rect.height,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: busy ? null : () => onOpenWord(item.label),
+                        onLongPress: busy ? null : () => onToggle(item.label),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: CompanionCourseTokens.cyan.withValues(
+                              alpha: saved.contains(item.label.word)
+                                  ? 0.95
+                                  : 0.78,
+                            ),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: saved.contains(item.label.word)
+                                  ? CompanionCourseTokens.star
+                                  : CompanionCourseTokens.cyan,
+                              width: saved.contains(item.label.word)
+                                  ? 1.6
+                                  : 1.2,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             mainAxisSize: MainAxisSize.min,
                             children: <Widget>[
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(99),
-                                child: LinearProgressIndicator(
-                                  value: (progress == null ||
-                                          progress! <= 0 ||
-                                          progress! >= 1)
-                                      ? null
-                                      : progress,
-                                  minHeight: 8,
-                                  backgroundColor: Colors.white24,
-                                  color: CompanionCourseTokens.cyan,
+                              Flexible(
+                                child: Text(
+                                  item.label.chinese.isEmpty
+                                      ? item.label.word
+                                      : '${item.label.word} · ${item.label.chinese}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Color(0xFF102018),
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(height: 12),
-                              Text(
-                                status.isEmpty ? '处理中…' : status,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 13,
+                              const SizedBox(width: 4),
+                              GestureDetector(
+                                onTap: busy ? null : () => onToggle(item.label),
+                                child: Icon(
+                                  (saved.contains(item.label.word) ||
+                                          isInWordbook(item.label.word))
+                                      ? Icons.star_rounded
+                                      : Icons.star_border_rounded,
+                                  size: 14,
+                                  color: const Color(0xFF102018),
                                 ),
                               ),
                             ],
@@ -1494,8 +1360,111 @@ class _PhotoStage extends StatelessWidget {
                         ),
                       ),
                     ),
-                ],
-              );
+                  ),
+                if (imagePath != null)
+                  Positioned(
+                    left: 10,
+                    right: 10,
+                    bottom: 10,
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: busy ? null : onCamera,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: CompanionCourseTokens.text,
+                              backgroundColor: Colors.black.withValues(
+                                alpha: 0.45,
+                              ),
+                              side: BorderSide(
+                                color: CompanionCourseTokens.text.withValues(
+                                  alpha: 0.7,
+                                ),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              '重新拍照',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: busy ? null : onGallery,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: CompanionCourseTokens.cyan,
+                              backgroundColor: Colors.black.withValues(
+                                alpha: 0.45,
+                              ),
+                              side: const BorderSide(
+                                color: CompanionCourseTokens.cyan,
+                                width: 1.2,
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text(
+                              '从相册导入',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (busy)
+                  ColoredBox(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 28),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(99),
+                              child: LinearProgressIndicator(
+                                value:
+                                    (progress == null ||
+                                        progress! <= 0 ||
+                                        progress! >= 1)
+                                    ? null
+                                    : progress,
+                                minHeight: 8,
+                                backgroundColor: Colors.white24,
+                                color: CompanionCourseTokens.cyan,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              status.isEmpty ? '处理中…' : status,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
           },
         ),
       ),
@@ -1507,123 +1476,6 @@ class _PhotoStage extends StatelessWidget {
   }
 }
 
-class _WordCollectChip extends StatelessWidget {
-  const _WordCollectChip({
-    required this.word,
-    required this.selected,
-    required this.onTap,
-    required this.onToggleFavorite,
-  });
-
-  final String word;
-  final bool selected;
-  final VoidCallback onTap;
-  final VoidCallback onToggleFavorite;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onToggleFavorite,
-        borderRadius: BorderRadius.circular(999),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-          decoration: BoxDecoration(
-            color: selected
-                ? CompanionCourseTokens.pill
-                : CompanionCourseTokens.cardSolid,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: selected
-                  ? CompanionCourseTokens.star
-                  : CompanionCourseTokens.text.withValues(alpha: 0.55),
-              width: selected ? 1.5 : 1,
-              strokeAlign: BorderSide.strokeAlignInside,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                word,
-                style: TextStyle(
-                  color: selected
-                      ? CompanionCourseTokens.star
-                      : CompanionCourseTokens.text,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(width: 4),
-              GestureDetector(
-                onTap: onToggleFavorite,
-                child: Icon(
-                  selected ? Icons.star_rounded : Icons.star_border_rounded,
-                  size: 15,
-                  color: selected
-                      ? CompanionCourseTokens.star
-                      : CompanionCourseTokens.text,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TeacherStylePill extends StatelessWidget {
-  const _TeacherStylePill({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected
-          ? CompanionCourseTokens.lavender.withValues(alpha: 0.85)
-          : Colors.transparent,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Container(
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: selected
-                  ? CompanionCourseTokens.lavender
-                  : CompanionCourseTokens.text.withValues(alpha: 0.45),
-            ),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: selected
-                  ? const Color(0xFF1A1230)
-                  : CompanionCourseTokens.text,
-              fontWeight: FontWeight.w800,
-              fontSize: 12,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 Size _measurePhotoChatChip(SceneWordLabel label) {
   final String text = label.chinese.isEmpty
       ? label.word
@@ -1631,10 +1483,7 @@ Size _measurePhotoChatChip(SceneWordLabel label) {
   final TextPainter painter = TextPainter(
     text: TextSpan(
       text: text,
-      style: const TextStyle(
-        fontWeight: FontWeight.w800,
-        fontSize: 12,
-      ),
+      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
     ),
     textDirection: TextDirection.ltr,
     maxLines: 1,
@@ -1646,10 +1495,7 @@ Size _measurePhotoChatChip(SceneWordLabel label) {
 }
 
 class _SceneLabelLeaderPainter extends CustomPainter {
-  const _SceneLabelLeaderPainter({
-    required this.placed,
-    required this.color,
-  });
+  const _SceneLabelLeaderPainter({required this.placed, required this.color});
 
   final List<PlacedSceneWordLabel> placed;
   final Color color;

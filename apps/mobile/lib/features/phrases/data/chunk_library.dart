@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart' show FlutterError, FlutterErrorDetails;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -72,9 +74,47 @@ final chunkLibraryProvider =
       ChunkLibraryNotifier.new,
     );
 
+ChunkLibrary mergePhotoBook(ChunkLibrary base, ChunkLibrary batch) {
+  final byId = {for (final c in base.lessons) c.id: c};
+  for (final c in batch.lessons) {
+    if (!c.id.startsWith('ext.factory.') || c.skill == null) continue;
+    final old = byId[c.id];
+    if (old != null && old.phrase != c.phrase)
+      throw const FormatException('Conflicting sense ID');
+    byId[c.id] = c;
+  }
+  return ChunkLibrary(byId.values.toList());
+}
+
+ChunkLibrary _photoSnapshot(String raw, String expected) {
+  if (sha256.convert(utf8.encode(raw)).toString() != expected)
+    throw const FormatException('Photo pack mismatch');
+  return parseChunkBook(jsonDecode(raw) as Map<String, dynamic>);
+}
+
 class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
+  ChunkLibrary? _photo;
+  static const _expected = String.fromEnvironment('PHOTO_PACK_SHA256');
+  Future<void> _loadPhoto() async {
+    try {
+      final raw = await rootBundle.loadString(
+        'assets/data/photo-approved.json',
+      );
+      final photo = await Isolate.run(() => _photoSnapshot(raw, _expected));
+      if (!ref.mounted) return;
+      final merged = mergePhotoBook(state, photo);
+      _photo = photo;
+      state = merged;
+    } catch (error) {
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, library: 'photo lessons'),
+      );
+    }
+  }
+
   @override
   ChunkLibrary build() {
+    if (_expected.isNotEmpty) _loadPhoto();
     if (Hive.isBoxOpen('prefs')) {
       final raw = Hive.box<String>('prefs').get(_cacheKey);
       if (raw != null) {
@@ -94,13 +134,15 @@ class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
     final data = await ref.read(acquireApiClientProvider).downloadChunkStudio();
     final (updated, raw) = await Isolate.run(() => _prepareSnapshot(data));
     if (!ref.mounted) return updated.lessons.length;
-    final keys = {for (final c in updated.lessons) c.id: c.phrase};
+    final merged = _photo == null ? updated : mergePhotoBook(updated, _photo!);
+    final keys = {for (final c in merged.lessons) c.id: c.phrase};
     if (state.lessons.any((c) => keys[c.id] != c.phrase))
       throw const FormatException('Incomplete update');
     if (Hive.isBoxOpen('prefs'))
       await Hive.box<String>('prefs').put(_cacheKey, raw);
-    if (ref.mounted) state = updated;
-    return updated.lessons.length;
+    if (ref.mounted)
+      state = _photo == null ? updated : mergePhotoBook(updated, _photo!);
+    return merged.lessons.length;
   }
 }
 

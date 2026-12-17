@@ -198,3 +198,7 @@ tools/video/.work/
 # Private teacher metering and local reports
 coach-costs.sqlite3*
 coach-costs.html
+
+# Locally verified teaching batch, not source or a public distribution.
+/apps/mobile/assets/data/photo-approved.json
+/apps/mobile/assets/data/photo-approved.partial

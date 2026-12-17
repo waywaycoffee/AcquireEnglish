@@ -326,202 +326,248 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
           onPopInvokedWithResult: (pop, _) {
             if (!pop) start(null);
           },
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
+          child: Column(
             children: [
-              if (mode == null) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(22),
-                  child: Image.file(photo, height: 220, fit: BoxFit.contain),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                child: _PhotoCoachStage(
+                  face: CompanionDhFace(
+                    speech: teacher,
+                    persona: digitalHumanById('mia'),
+                    motion: won
+                        ? CoachMotion.celebrating
+                        : feedback.isEmpty
+                        ? CoachMotion.listening
+                        : CoachMotion.encouraging,
+                    viseme: CoachViseme.closed,
+                    motionEnabled: !MediaQuery.disableAnimationsOf(context),
+                  ),
+                  name: 'Mia',
+                  title: won
+                      ? 'Great job!'
+                      : mode != null
+                      ? switch (mode) {
+                          _Play.listen => 'Listen and find!',
+                          _Play.correct => 'Am I right?',
+                          _Play.action => 'Your turn!',
+                          _Play.move => 'Move it!',
+                          _Play.compare => 'What changed?',
+                          _Play.hunt => 'Let’s explore!',
+                        }
+                      : matches.isEmpty
+                      ? 'Look and listen.'
+                      : practiceLine(matches.first, word),
+                  caption: mode != null
+                      ? (won
+                            ? '做得好！'
+                            : feedback.isEmpty
+                            ? '一起试试吧！'
+                            : '别着急，试试看')
+                      : matches.isEmpty
+                      ? '保持距离，只观察'
+                      : '点这里，和我练三轮  ›',
+                  onTap: mode == null && matches.isNotEmpty
+                      ? () => talk(matches.first)
+                      : null,
                 ),
-                const SizedBox(height: 10),
-                Text('认识物品 · 点标签换表达', style: theme.textTheme.titleMedium),
-                Wrap(
-                  spacing: 8,
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
                   children: [
-                    for (int i = 0; i < words.length; i++)
-                      ChoiceChip(
-                        selected: index == i,
-                        label: Text(
-                          '${words[i]} ${labels[i].chinese.length > 10 ? '' : labels[i].chinese}'
-                              .trim(),
+                    if (mode == null) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: Image.file(
+                          photo,
+                          height: MediaQuery.sizeOf(context).height * .22,
+                          fit: BoxFit.contain,
                         ),
-                        onSelected: (_) => setState(() => index = i),
                       ),
-                  ],
-                ),
-                if (!safe) const Text('请保持距离，只看图认词，不靠近或触碰。'),
-                const Divider(),
-                Text('做游戏 · 自由练习', style: theme.textTheme.titleMedium),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final m in _Play.values)
-                      if (safe || m == _Play.listen || m == _Play.correct)
-                        ActionChip(
-                          label: Text(m.title),
-                          onPressed: () => start(m),
-                        ),
-                  ],
-                ),
-                if (matches.isNotEmpty) ...[
-                  const Divider(),
-                  Text('学表达 · 练习示例', style: theme.textTheme.titleMedium),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (var i = 0; i < 4; i++)
-                        ChoiceChip(
-                          label: Text(['L0 听懂', 'L1 跟读', 'L2 替换', 'L3 对话'][i]),
-                          selected: level == i,
-                          onSelected: (_) => setState(() => level = i),
-                        ),
-                    ],
-                  ),
-                  for (final c in matches)
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                      const SizedBox(height: 10),
+                      Text('认识物品 · 点标签换表达', style: theme.textTheme.titleMedium),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          for (int i = 0; i < words.length; i++)
+                            ChoiceChip(
+                              selected: index == i,
+                              label: Text(
+                                '${words[i]} ${labels[i].chinese.length > 10 ? '' : labels[i].chinese}'
+                                    .trim(),
+                              ),
+                              onSelected: (_) => setState(() => index = i),
+                            ),
+                        ],
+                      ),
+                      if (!safe) const Text('请保持距离，只看图认词，不靠近或触碰。'),
+                      const Divider(),
+                      Text('互动挑战', style: theme.textTheme.titleMedium),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final m in _Play.values)
+                            if (safe || m == _Play.listen || m == _Play.correct)
+                              ActionChip(
+                                avatar: Icon(
+                                  [
+                                    Icons.headphones,
+                                    Icons.touch_app_outlined,
+                                    Icons.record_voice_over_outlined,
+                                    Icons.open_with,
+                                    Icons.difference_outlined,
+                                    Icons.travel_explore,
+                                  ][_Play.values.indexOf(m)],
+                                  size: 18,
+                                ),
+                                label: Text(m.title),
+                                onPressed: () => start(m),
+                              ),
+                        ],
+                      ),
+                      if (matches.isNotEmpty) ...[
+                        const Divider(),
+                        Text('学表达 · 练习示例', style: theme.textTheme.titleMedium),
+                        Wrap(
+                          spacing: 6,
                           children: [
-                            Text(
-                              '${due.contains(c.cardId) ? "到期 · " : ""}${c.phrase}  ·  ${c.meaning}',
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            Text(
-                              practiceLine(c, word),
-                              style: theme.textTheme.titleLarge,
-                            ),
-                            if (c.skill != null &&
-                                c.skill!.phases.length > level)
-                              Text(c.skill!.phases[level].hint),
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                FilledButton.tonal(
-                                  onPressed: () => openSceneCard(
-                                    context,
-                                    [c],
-                                    sentence: practiceLine(c, word),
-                                    origin: '实景英语 · $word',
-                                  ),
-                                  child: Text(
-                                    due.contains(c.cardId)
-                                        ? '到期复习'
-                                        : '换例句 · 加入复习',
-                                  ),
+                            for (var i = 0; i < 4; i++)
+                              ChoiceChip(
+                                label: Text(
+                                  ['L0 听懂', 'L1 跟读', 'L2 替换', 'L3 对话'][i],
                                 ),
-                                TextButton(
-                                  onPressed: () => talk(c),
-                                  child: const Text('和 Mia 练三轮'),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-                if (!widget.archived)
-                  TextButton.icon(
-                    onPressed: saving || saved ? null : save,
-                    icon: const Icon(Icons.bookmark_add_outlined),
-                    label: Text(saved ? '已保存到本机' : '保存练习照片和标签到本机'),
-                  ),
-              ] else ...[
-                if (mode == _Play.listen ||
-                    mode == _Play.correct ||
-                    mode == _Play.action)
-                  SizedBox(
-                    height: 94,
-                    child: Center(
-                      child: SizedBox.square(
-                        dimension: 92,
-                        child: CompanionDhFace(
-                          speech: teacher,
-                          persona: digitalHumanById('mia'),
-                          motion: won
-                              ? CoachMotion.celebrating
-                              : feedback.isEmpty
-                              ? CoachMotion.listening
-                              : CoachMotion.encouraging,
-                          viseme: CoachViseme.closed,
-                          motionEnabled: !MediaQuery.disableAnimationsOf(
-                            context,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                if (mode == _Play.listen &&
-                    labels.any((l) => l.source != 'local'))
-                  LayoutBuilder(
-                    builder: (_, bounds) {
-                      final placed = layoutSceneWordLabels(
-                        labels: labels
-                            .where((l) => l.source != 'local')
-                            .toList(),
-                        canvasSize: Size(bounds.maxWidth, 230),
-                        measure: (_) => const Size(48, 48),
-                        gap: 4,
-                        padding: const EdgeInsetsLike(4, 4, 4, 4),
-                      );
-                      return SizedBox(
-                        height: 230,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.file(photo, fit: BoxFit.cover),
-                            for (final item in placed)
-                              Positioned.fromRect(
-                                rect: item.rect,
-                                child: IconButton.filled(
-                                  tooltip: item.label.word,
-                                  onPressed: () => answer(
-                                    item.label.word.toLowerCase() == goal,
-                                  ),
-                                  icon: Text(
-                                    '${labels.indexOf(item.label) + 1}',
-                                  ),
-                                ),
+                                selected: level == i,
+                                onSelected: (_) => setState(() => level = i),
                               ),
                           ],
                         ),
-                      );
-                    },
-                  )
-                else if (mode != _Play.move && mode != _Play.compare)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
-                    child: Image.file(photo, height: 184, fit: BoxFit.contain),
-                  ),
-                ...play(mode),
-                if (feedback.isNotEmpty)
-                  Semantics(
-                    liveRegion: true,
-                    child: AnimatedSwitcher(
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 200),
-                      child: Text(
-                        feedback,
-                        key: ValueKey(feedback),
-                        style: theme.textTheme.titleMedium,
+                        for (final c in matches)
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${due.contains(c.cardId) ? "到期 · " : ""}${c.phrase}  ·  ${c.meaning}',
+                                    style: theme.textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    practiceLine(c, word),
+                                    style: theme.textTheme.titleLarge,
+                                  ),
+                                  if (c.skill != null &&
+                                      c.skill!.phases.length > level)
+                                    Text(c.skill!.phases[level].hint),
+                                  Wrap(
+                                    spacing: 8,
+                                    children: [
+                                      FilledButton.tonal(
+                                        onPressed: () => openSceneCard(
+                                          context,
+                                          [c],
+                                          sentence: practiceLine(c, word),
+                                          origin: '实景英语 · $word',
+                                        ),
+                                        child: Text(
+                                          due.contains(c.cardId)
+                                              ? '到期复习'
+                                              : '换例句 · 加入复习',
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () => talk(c),
+                                        child: const Text('和 Mia 练三轮'),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                      if (!widget.archived)
+                        TextButton.icon(
+                          onPressed: saving || saved ? null : save,
+                          icon: const Icon(Icons.bookmark_add_outlined),
+                          label: Text(saved ? '已保存到本机' : '保存练习照片和标签到本机'),
+                        ),
+                    ] else ...[
+                      if (mode == _Play.listen &&
+                          labels.any((l) => l.source != 'local'))
+                        LayoutBuilder(
+                          builder: (_, bounds) {
+                            final placed = layoutSceneWordLabels(
+                              labels: labels
+                                  .where((l) => l.source != 'local')
+                                  .toList(),
+                              canvasSize: Size(bounds.maxWidth, 230),
+                              measure: (_) => const Size(48, 48),
+                              gap: 4,
+                              padding: const EdgeInsetsLike(4, 4, 4, 4),
+                            );
+                            return SizedBox(
+                              height: 230,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  Image.file(photo, fit: BoxFit.cover),
+                                  for (final item in placed)
+                                    Positioned.fromRect(
+                                      rect: item.rect,
+                                      child: IconButton.filled(
+                                        tooltip: item.label.word,
+                                        onPressed: () => answer(
+                                          item.label.word.toLowerCase() == goal,
+                                        ),
+                                        icon: Text(
+                                          '${labels.indexOf(item.label) + 1}',
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            );
+                          },
+                        )
+                      else if (mode != _Play.move && mode != _Play.compare)
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: Image.file(
+                            photo,
+                            height: 184,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ...play(mode),
+                      if (feedback.isNotEmpty)
+                        Semantics(
+                          liveRegion: true,
+                          child: AnimatedSwitcher(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 200),
+                            child: Text(
+                              feedback,
+                              key: ValueKey(feedback),
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                        ),
+                      if (won)
+                        FilledButton(
+                          onPressed: () => start(mode, next: true),
+                          child: const Text('再来一轮'),
+                        ),
+                      TextButton(
+                        onPressed: () => start(null),
+                        child: const Text('返回实景英语'),
                       ),
-                    ),
-                  ),
-                if (won)
-                  FilledButton(
-                    onPressed: () => start(mode, next: true),
-                    child: const Text('再来一轮'),
-                  ),
-                TextButton(
-                  onPressed: () => start(null),
-                  child: const Text('返回实景英语'),
+                      const Text('自由练习不会修改复习进度', textAlign: TextAlign.center),
+                    ],
+                  ],
                 ),
-                const Text('自由练习不会修改复习进度', textAlign: TextAlign.center),
-              ],
+              ),
             ],
           ),
         ),
@@ -817,6 +863,143 @@ class _CutState extends State<_CutPuzzle> {
             child: const Text('重新选取轮廓'),
           ),
       ],
+    );
+  }
+}
+
+/// Remains above the scrolling lesson even when the child switches games.
+class _PhotoCoachStage extends StatelessWidget {
+  const _PhotoCoachStage({
+    required this.face,
+    required this.name,
+    required this.title,
+    required this.caption,
+    this.onTap,
+  });
+  final Widget face;
+  final String name, title, caption;
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final ink = dark ? const Color(0xffedfffa) : const Color(0xff103e40);
+    final accent = dark ? const Color(0xff83f5df) : const Color(0xff006959);
+    return LayoutBuilder(
+      builder: (context, b) {
+        final h = (MediaQuery.sizeOf(context).height * .245)
+            .clamp(92.0, 212.0)
+            .clamp(0.0, b.maxHeight);
+        return Container(
+          height: h,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(26),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: dark
+                  ? const [Color(0xff133b41), Color(0xff21304a)]
+                  : const [Color(0xffc1f3e5), Color(0xffeef6ff)],
+            ),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: (b.maxWidth * .46).clamp(0.0, h * 1.15),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Center(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(
+                              alpha: dark ? .08 : .49,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Semantics(
+                      label: '$name 伴学老师',
+                      image: true,
+                      child: RepaintBoundary(
+                        child: FittedBox(
+                          fit: BoxFit.contain,
+                          alignment: Alignment.bottomCenter,
+                          child: SizedBox.square(dimension: 210, child: face),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 10, 14, 10),
+                  child: InkWell(
+                    onTap: onTap,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (h > 130)
+                          Text(
+                            '$name  ·  实景课堂',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: accent,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        const SizedBox(height: 4),
+                        Flexible(
+                          child: AnimatedSwitcher(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 180),
+                            child: Text(
+                              title,
+                              key: ValueKey(title),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: ink,
+                                fontSize: 20,
+                                height: 1.18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (h > 105) ...[
+                          const SizedBox(height: 7),
+                          Flexible(
+                            child: Text(
+                              caption,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: accent,
+                                fontSize: 13,
+                                height: 1.28,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
