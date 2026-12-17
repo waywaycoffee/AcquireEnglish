@@ -12,16 +12,18 @@ import 'vocab_today_tab.dart';
 
 export 'vocab_scene_helpers.dart';
 
-/// `/vocab` — 今日 / 图谱 / 列表 three-tab背单词 hub (approved Pencil).
+/// 背单词：今日 / 图谱 / 列表. [embedded] 时挂在学学页签里，不再套一层壳.
 class VocabHubScreen extends ConsumerStatefulWidget {
   const VocabHubScreen({
     super.key,
     this.initialTab = 0,
     this.initialListFilter,
+    this.embedded = false,
   });
 
   final int initialTab;
   final VocabListFilter? initialListFilter;
+  final bool embedded;
 
   @override
   ConsumerState<VocabHubScreen> createState() => _VocabHubScreenState();
@@ -59,26 +61,24 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget? railBack = padSidebarRevealLeading(ref);
-    return PadScaffold(
-      currentDestination: AppNavDestination.words,
-      showContinueLearning: false,
-      backgroundColor: VocabTheme.bg,
-      body: Column(
-        children: <Widget>[
-          if (railBack != null)
-            SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: railBack,
-                ),
+    final Widget? railBack = widget.embedded
+        ? null
+        : padSidebarRevealLeading(ref);
+    final Widget body = Column(
+      children: <Widget>[
+        if (railBack != null)
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: railBack,
               ),
             ),
-          Expanded(
-            child: IndexedStack(
+          ),
+        Expanded(
+          child: IndexedStack(
               index: _tab,
               children: <Widget>[
                 _mountedTabs.contains(0)
@@ -122,7 +122,13 @@ class _VocabHubScreenState extends ConsumerState<VocabHubScreen> {
             onChanged: _selectTab,
           ),
         ],
-      ),
+      );
+    if (widget.embedded) return body;
+    return PadScaffold(
+      currentDestination: AppNavDestination.words,
+      showContinueLearning: false,
+      backgroundColor: VocabTheme.bg,
+      body: body,
     );
   }
 }

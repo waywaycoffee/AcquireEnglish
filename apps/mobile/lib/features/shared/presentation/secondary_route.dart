@@ -85,7 +85,8 @@ String primaryRouteFor(String path) {
   if (path.startsWith('/reading') || path.startsWith('/material-courses')) {
     return '/reading';
   }
-  if (path.startsWith('/vocab') ||
+  if (path.startsWith('/learn') ||
+      path.startsWith('/vocab') ||
       path.startsWith('/words') ||
       path.startsWith('/review')) {
     return path.startsWith('/review') ? '/home' : '/vocab';

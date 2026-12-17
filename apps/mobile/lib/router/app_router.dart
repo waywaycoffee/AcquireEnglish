@@ -41,6 +41,9 @@ import '../features/writing/presentation/writing_track_screen.dart';
 import '../features/daily_path/presentation/course_unit_session_screen.dart';
 import '../features/daily_path/presentation/oral_core_course_screen.dart';
 import '../features/daily_review/domain/daily_review.dart';
+import '../features/cambridge/presentation/cambridge_hub_screen.dart';
+import '../features/cambridge/presentation/cambridge_level_screen.dart';
+import '../features/cambridge/presentation/cambridge_skill_screen.dart';
 import '../features/learning_modules/american_ipa_course_screen.dart';
 import '../features/learning_modules/british_ipa_course_screen.dart';
 import '../features/learning_modules/phonics_nessy_course_screen.dart';
@@ -75,6 +78,7 @@ import '../features/learner_model/domain/learner_skill_profile.dart';
 import '../features/learner_model/presentation/skill_probe_screen.dart';
 import '../features/library/presentation/library_screen.dart';
 import '../features/shell/presentation/door_screens.dart';
+import '../features/shell/presentation/study_hub_screen.dart';
 import '../features/shell/presentation/watch_feed_screen.dart';
 import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
@@ -84,6 +88,7 @@ import '../features/course_decompose/presentation/material_course_edit_screen.da
 import '../features/course_decompose/presentation/my_material_courses_screen.dart';
 import '../features/reading/domain/k12_textbook_catalog.dart';
 import '../features/reading/domain/nce_textbook_catalog.dart';
+import '../features/reading/presentation/intl_course_screen.dart';
 import '../features/reading/presentation/k12_textbook_shelf_screen.dart';
 import '../features/reading/presentation/nce_sentence_player_screen.dart';
 import '../features/reading/presentation/nce_textbook_outline_screen.dart';
@@ -124,7 +129,6 @@ import '../features/flashcards/presentation/flashcard_hub_screen.dart';
 import '../features/flashcards/presentation/flashcard_study_screen.dart';
 import '../features/words/presentation/words_screen.dart';
 import '../features/words/presentation/vocabulary_placement_screen.dart';
-import '../features/vocab/presentation/vocab_hub_screen.dart';
 import '../features/vocab/presentation/vocab_list_tab.dart';
 import 'fade_extension.dart';
 import 'rail_branch_stack.dart';
@@ -724,6 +728,31 @@ GoRouter goRouter(Ref ref) {
       path: '/courses/phonics',
       builder: (BuildContext context, GoRouterState state) =>
           const PhonicsNessyCourseScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/learn/intl/:series',
+      builder: (BuildContext context, GoRouterState state) =>
+          IntlCourseScreen(seriesId: state.pathParameters['series'] ?? ''),
+    ).fade(),
+    GoRoute(
+      path: '/learn/cambridge',
+      builder: (BuildContext context, GoRouterState state) =>
+          const CambridgeHubScreen(),
+    ).fade(),
+    GoRoute(
+      path: '/learn/cambridge/:level',
+      builder: (BuildContext context, GoRouterState state) =>
+          CambridgeLevelScreen(
+            levelId: state.pathParameters['level'] ?? '',
+          ),
+    ).fade(),
+    GoRoute(
+      path: '/learn/cambridge/:level/:skill',
+      builder: (BuildContext context, GoRouterState state) =>
+          CambridgeSkillScreen(
+            levelId: state.pathParameters['level'] ?? '',
+            skillId: state.pathParameters['skill'] ?? '',
+          ),
     ).fade(),
     GoRoute(
       path: SGRoute.sm2Review.route,
@@ -1338,22 +1367,32 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: '/vocab',
             pageBuilder: (BuildContext context, GoRouterState state) {
-              final String? tabQ = state.uri.queryParameters['tab'];
-              final int tab = switch ((tabQ ?? '').trim()) {
-                'graph' || 'map' || 'roots' => 1,
-                'list' || 'scene' || 'chunk' => 2,
-                'today' || '' => 0,
+              final String raw =
+                  (state.uri.queryParameters['tab'] ?? '').trim();
+              final int section = switch (raw) {
+                'grammar' => 1,
+                'k12' || 'textbook' || 'textbooks' || 'book' => 2,
+                'intl' || 'power-up' || 'think' => 3,
+                'college' || 'university' || 'cet' => 4,
+                'abroad' || 'ielts' || 'toefl' => 5,
+                'cambridge' || 'ket' || 'pet' || 'fce' => 6,
                 _ => 0,
               };
-              final VocabListFilter? listFilter = switch ((tabQ ?? '').trim()) {
+              final int vocabTab = switch (raw) {
+                'graph' || 'map' || 'roots' => 1,
+                'list' || 'scene' || 'chunk' => 2,
+                _ => 0,
+              };
+              final VocabListFilter? listFilter = switch (raw) {
                 'scene' => VocabListFilter.scenes,
                 'chunk' => VocabListFilter.chunks,
                 _ => null,
               };
               return _railPage(
                 state,
-                VocabHubScreen(
-                  initialTab: tab,
+                StudyHubScreen(
+                  initialSection: section,
+                  initialVocabTab: vocabTab,
                   initialListFilter: listFilter,
                 ),
               );
