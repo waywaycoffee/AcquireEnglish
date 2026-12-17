@@ -555,6 +555,7 @@ class _AiTutorPhotoChatScreenState
           ? null
           : nextSceneExample(first, ref.read(studyAccountProvider)),
       hazard: hazard,
+      recognized: _labels.map((e) => e.word.toLowerCase()).toList(),
     );
     _inPhotoLesson = true;
     _speakGen++;

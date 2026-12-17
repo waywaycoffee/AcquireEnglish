@@ -1,12 +1,14 @@
 /// A language note, separate from whether the child understood the story.
 class CompanionCorrection {
   const CompanionCorrection({
+    this.spokenTip,
     required this.original,
     required this.corrected,
     required this.explanation,
     required this.natural,
   });
 
+  final String? spokenTip;
   final String original;
   final String corrected;
   final String explanation;
@@ -254,6 +256,55 @@ CompanionCorrection? _checked(String spoken, {required bool model}) {
 }
 
 CompanionCorrection? _candidate(String spoken, {required bool model}) {
+  // ASR often joins two clauses with a comma. Keep the learner's
+  // qualifiers (e.g. "I don't think so") when modelling the correction.
+  final String utterance = spoken.trim();
+  if (utterance.length <= 150 && !RegExp(r'[?!。？！]').hasMatch(utterance)) {
+    final RegExp pair = RegExp(
+      r'\ba scissors(?=[.,!;]|$)',
+      caseSensitive: false,
+    );
+    final RegExp comparative = RegExp(
+      r'\b(is|are|was|were) (much |even |a lot )?more (taller|bigger|smaller|shorter|longer|faster|slower|heavier|lighter|higher|lower|older|younger)(?= than\b|[.,;]|$)',
+      caseSensitive: false,
+    );
+    final RegExpMatch? match = comparative.firstMatch(utterance);
+    final bool scissors = pair.hasMatch(utterance);
+    if (scissors &&
+        match == null &&
+        !RegExp(
+          r'\b(is|was) a scissors',
+          caseSensitive: false,
+        ).hasMatch(utterance)) {
+      final String fixed = utterance.replaceFirstMapped(
+        pair,
+        (Match m) => m.start == 0 ? 'A pair of scissors' : 'a pair of scissors',
+      );
+      return CompanionCorrection(
+        original: utterance,
+        corrected: fixed,
+        natural: fixed,
+        spokenTip: 'Scissors is a plural word. Say “a pair of scissors.”',
+        explanation: 'scissors 是复数形式，表示一把剪刀用 a pair of scissors。',
+      );
+    }
+    if (match != null && !scissors) {
+      final String fixed = utterance.replaceRange(
+        match.start,
+        match.end,
+        '${match[1]} ${match[2] ?? ''}${match[3]}',
+      );
+      return CompanionCorrection(
+        original: utterance,
+        corrected: fixed,
+        natural: fixed,
+        spokenTip:
+            '“${match[3]}” already compares two things. Leave out “more”.',
+        explanation:
+            '${match[3]} 已经是比较级，去掉 more。${match[2]?.trim() == "much" ? "保留 much 表示相差很多。" : ""}',
+      );
+    }
+  }
   final String? source = _sentence(spoken);
   if (source == null) return null;
   final RegExpMatch? frontTime = RegExp(
