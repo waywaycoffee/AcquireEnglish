@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
   test("句型中文讲解", () {
+    expect(explainPattern("「主语 + 谓语」（S+V）"), "「主语 + 谓语」");
+    expect(explainPattern("婴儿哭了。（S+V）"), "婴儿哭了。（主语＋谓语）");
     expect(
       explainPattern("S + V：Birds fly. S+V+O+C？"),
       "主语＋谓语：Birds fly. 主语＋谓语＋宾语＋宾语补足语？",

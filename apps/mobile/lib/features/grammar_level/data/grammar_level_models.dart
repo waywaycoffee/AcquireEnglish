@@ -217,7 +217,7 @@ class TeachCard {
             .whereType<Map<String, dynamic>>()
             .map((Map<String, dynamic> e) => (
                   en: (e['en'] as String?) ?? '',
-                  zh: (e['zh'] as String?) ?? ''
+                  zh: explainPattern((e['zh'] as String?) ?? '')
                 ))
             .toList(),
         pitfall: json['pitfall'] as String?,
@@ -333,7 +333,9 @@ class SubmitResult {
 int clampStars(int value) => math.max(0, math.min(3, value));
 
 final _sentencePattern = RegExp(r'\bS\s*\+\s*V(?:\s*\+\s*[OC]){0,2}\b');
-String explainPattern(String text) => text.replaceAllMapped(_sentencePattern, (m) {
+String explainPattern(String text) => text
+    .replaceAll(RegExp(r'(?<=」)（S\s*\+\s*V(?:\s*\+\s*[OC]){0,2}）'), '')
+    .replaceAllMapped(_sentencePattern, (m) {
   return switch(m[0]!.replaceAll(RegExp(r'\s'), '')) {
     'S+V' => '主语＋谓语',
     'S+V+O' => '主语＋谓语＋宾语',
