@@ -1,3 +1,7 @@
+import 'package:go_router/go_router.dart';
+import 'dart:convert';
+import 'package:hive_ce/hive.dart';
+import '../../reading/presentation/tap_picture_book_reader_screen.dart';
 import 'family_session.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
@@ -15,6 +19,8 @@ import '../data/chunk_library.dart';
 import '../domain/chunk_practice.dart';
 import 'chunk_stage.dart';
 import 'phrase_book_provider.dart';
+
+part 'scene_card.dart';
 
 Future<void> openChunkStudio(
   BuildContext context, {
@@ -34,15 +40,22 @@ class ChunkContextLink extends ConsumerWidget {
     super.key,
     required this.sentence,
     required this.focus,
+    this.episode,
+    this.time,
   });
   final String sentence, focus;
+  final String? episode, time;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = sentence.trim().isEmpty ? focus : sentence;
-    final hits = contextualLessons(
-      text,
-      library: ref.watch(chunkLibraryProvider),
-    );
+    final words = text.trim().split(RegExp(r'\s+'));
+    final marks = sceneMarks(words, ref.watch(chunkLibraryProvider));
+    String clean(String word) =>
+        word.replaceAll(RegExp("[^A-Za-z']"), '').toLowerCase();
+    final hits = <ChunkSense>{
+      for (final entry in marks.entries)
+        if (clean(words[entry.key]) == clean(focus)) ...entry.value.senses,
+    }.toList();
     if (hits.isEmpty &&
         !ref
             .watch(chunkLibraryProvider)
@@ -50,7 +63,16 @@ class ChunkContextLink extends ConsumerWidget {
             .containsKey(focus.toLowerCase()))
       return const SizedBox.shrink();
     return TextButton.icon(
-      onPressed: () => openChunkStudio(context, sentence: text, focus: focus),
+      onPressed: () => hits.isEmpty
+          ? openChunkStudio(context, sentence: text, focus: focus)
+          : openSceneCard(
+              context,
+              hits,
+              sentence: text,
+              origin: episode == null ? '原句查词' : '视频 · ${time ?? ""}',
+              episode: episode,
+              time: time,
+            ),
       icon: const Icon(Icons.extension_outlined),
       label: Text(hits.isEmpty ? '相关语块' : '学本句语块 · ${hits.first.phrase}'),
     );
@@ -306,7 +328,8 @@ Future<void> _talk(
 );
 
 class _Lesson extends ConsumerStatefulWidget {
-  const _Lesson(this.items, this.initial, this.source);
+  const _Lesson(this.items, this.initial, this.source, {this.free = false});
+  final bool free;
   final List<ChunkSense> items;
   final int initial;
   final String source;
@@ -333,7 +356,10 @@ class _LessonState extends ConsumerState<_Lesson> {
       ),
     );
     final c = base.at(
-      cursors.putIfAbsent(base.id, () => record?.reviewCount ?? 0),
+      cursors.putIfAbsent(
+        base.id,
+        () => widget.free ? base.selected : record?.reviewCount ?? 0,
+      ),
     );
     final source = sourceForSense(
       widget.source,
@@ -540,6 +566,7 @@ class _LessonState extends ConsumerState<_Lesson> {
                                             (m) =>
                                                 answers.containsKey((c.id, m)),
                                           );
+                                      if (widget.free) return;
                                       final account = ref.read(
                                         studyAccountProvider,
                                       );
@@ -659,7 +686,7 @@ class _LessonState extends ConsumerState<_Lesson> {
             ),
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('回到目录'),
+              child: Text(widget.free ? '返回场景' : '回到目录'),
             ),
             TextButton(
               onPressed: index + 1 == widget.items.length

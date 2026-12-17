@@ -6,6 +6,37 @@ import 'package:common_learn_english/features/phrases/domain/chunk_practice.dart
 import 'package:common_learn_english/features/player/presentation/widgets/subtitle_chunk_highlight.dart';
 
 void main() {
+  test('pilot covers 30 stable cards and 240 bilingual examples', () {
+    expect(chunkCourse.length, 30);
+    final ids = <String>{};
+    for (final c in chunkCourse) {
+      expect(c.skill?.phases.length, 4, reason: c.id);
+      expect(c.skill?.examples.length, 8, reason: c.id);
+      for (int i = 0; i < 8; i++) {
+        final item = c.at(i);
+        expect(ids.add(item.example), isTrue, reason: item.example);
+        expect(item.cardId, c.cardId);
+        expect(item.active!.zh, isNotEmpty);
+        expect(item.answer, isNotEmpty);
+        expect(item.blank, contains('___'));
+      }
+      expect(c.at(8).example, c.at(0).example);
+    }
+  });
+  test('split tap targets, antecedent and ambiguous pronouns', () {
+    final marks = sceneMarks(
+      'Ben dropped his hat. He picked it up.'.split(' '),
+      defaultLibrary,
+    );
+    expect(marks.keys, [5, 7]);
+    expect(marks[5]!.senses.single.id, 'pick.lift');
+    expect(findChunks('Pick it up.').single.senses.length, 3);
+    expect(
+      findChunks('Dad picks me up after school.').single.senses.single.id,
+      'pick.collect',
+    );
+  });
+
   test('walk invitations share one card across eight contexts', () {
     final sense = findChunks("Let's go for a walk.").single.senses.single;
     expect(sense.id, 'walk');

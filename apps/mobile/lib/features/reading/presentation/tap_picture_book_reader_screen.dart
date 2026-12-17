@@ -1,3 +1,5 @@
+import '../../phrases/domain/chunk_course.dart';
+import '../../phrases/data/chunk_library.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
 import '../../digital_human/presentation/coach_explain_style_switch.dart';
 import '../../phrases/presentation/chunk_studio.dart';
@@ -44,9 +46,10 @@ enum _TapAudioKind { idle, englishPage, chinesePage, word }
 /// Karaoke-first TapBook reader with 单页 / 整本 / 手工点读 modes,
 /// SOE shadowing, vocab collect → FSRS, and 数字人精讲伴读课.
 class TapPictureBookReaderScreen extends ConsumerStatefulWidget {
-  const TapPictureBookReaderScreen({required this.bookId, super.key});
+  const TapPictureBookReaderScreen({required this.bookId, this.startPage, super.key});
 
   final String bookId;
+  final int? startPage;
 
   @override
   ConsumerState<TapPictureBookReaderScreen> createState() =>
@@ -269,7 +272,7 @@ class _TapPictureBookReaderScreenState
 
   Future<void> _restoreProgress(TapPictureBookMedia book) async {
     if (book.pages.isEmpty) return;
-    final int saved = await TapbookProgressStore.pageFor(widget.bookId);
+    final int saved = widget.startPage ?? await TapbookProgressStore.pageFor(widget.bookId);
     if (!mounted) return;
     unawaited(
       ref.read(readingRecentProvider.notifier).record(
@@ -1532,6 +1535,29 @@ class _TapPictureBookReaderScreenState
     );
   }
 
+  TapPicturePage? _indexedPage;
+  ChunkLibrary? _indexedLibrary;
+  Map<int, ChunkHit> _marks = {};
+
+  Future<void> _tapScene(TapPicturePage page, int index, String title) async {
+    final hit = _marks[index];
+    if (hit == null) return _playCaptionWord(page, index);
+    final resume = _playing && _audioKind == _TapAudioKind.englishPage;
+    final original = _pageIndex;
+    await _pauseForStudy();
+    if (!mounted || original != _pageIndex) return;
+    final offset = _position;
+    await openSceneCard(context, hit.senses,
+        sentence: TapKaraokeClock.captionTokens(page).join(' '),
+        origin: '$title · 第 ${original + 1} 页',
+        book: widget.bookId, page: original);
+    if (mounted && resume && original == _pageIndex &&
+        (_position - offset).abs().inMilliseconds < 250 &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      await _player.play();
+    }
+  }
+
   Widget _buildBody() {
     if (_loading) {
       return Center(
@@ -1585,6 +1611,12 @@ class _TapPictureBookReaderScreenState
     }
     final TapPicturePage current =
         book.pages[_pageIndex.clamp(0, book.pages.length - 1)];
+    final library = ref.watch(chunkLibraryProvider);
+    if (!identical(_indexedPage, current) || !identical(_indexedLibrary, library)) {
+      _indexedPage = current;
+      _indexedLibrary = library;
+      _marks = sceneMarks(TapKaraokeClock.captionTokens(current), library);
+    }
     return Column(
       children: <Widget>[
         Expanded(
@@ -1686,7 +1718,9 @@ class _TapPictureBookReaderScreenState
           onTogglePlay: () => unawaited(_togglePagePlayback(current)),
           onSelectMode: (TapPlaybackMode m) => unawaited(_setMode(m)),
           onSeek: (double v) => unawaited(_seekPlayback(v)),
-          onTapWord: (int i) => unawaited(_playCaptionWord(current, i)),
+          marked: _marks.keys.toSet(),
+          onLongWord: (i) => unawaited(_playCaptionWord(current, i)),
+          onTapWord: (i) => unawaited(_tapScene(current, i, book.title)),
           onPrevSegment: () => unawaited(_seekSegment(-1)),
           onNextSegment: () => unawaited(_seekSegment(1)),
           onOpenFullText: () => unawaited(_openFullText()),
@@ -2084,6 +2118,8 @@ class _CaptionBar extends StatelessWidget {
     required this.onSelectMode,
     required this.onSeek,
     required this.onTapWord,
+    required this.marked,
+    required this.onLongWord,
     required this.onPrevSegment,
     required this.onNextSegment,
     required this.onOpenFullText,
@@ -2112,7 +2148,8 @@ class _CaptionBar extends StatelessWidget {
   final VoidCallback onTogglePlay;
   final ValueChanged<TapPlaybackMode> onSelectMode;
   final ValueChanged<double> onSeek;
-  final ValueChanged<int> onTapWord;
+  final ValueChanged<int> onTapWord, onLongWord;
+  final Set<int> marked;
   final VoidCallback onPrevSegment;
   final VoidCallback onNextSegment;
   final VoidCallback onOpenFullText;
@@ -2385,6 +2422,7 @@ class _CaptionBar extends StatelessWidget {
                                                 normalizeLexeme(actionWord)),
                                     favorited: favoritedTokens.contains(i),
                                     onTap: () => onTapWord(i),
+                                    onLongPress: marked.contains(i) ? () => onLongWord(i) : null,
                                   ),
                             ],
                           )
@@ -2557,6 +2595,7 @@ class _KaraokeWordChip extends StatelessWidget {
     required this.selected,
     required this.favorited,
     required this.onTap,
+    this.onLongPress,
   });
 
   final String text;
@@ -2564,6 +2603,7 @@ class _KaraokeWordChip extends StatelessWidget {
   final bool selected;
   final bool favorited;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -2574,6 +2614,7 @@ class _KaraokeWordChip extends StatelessWidget {
     );
     return InkWell(
       onTap: onTap,
+      onLongPress: onLongPress,
       borderRadius: BorderRadius.circular(6),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
@@ -2591,6 +2632,9 @@ class _KaraokeWordChip extends StatelessWidget {
               text,
               style: TextStyle(
                 color: wordColor,
+                decoration: onLongPress == null ? null : TextDecoration.underline,
+                decorationColor: AppDesignTokens.navAccent,
+                decorationThickness: 2,
                 fontSize: 16,
                 height: 1.3,
                 fontWeight: (highlighted || selected || favorited)

@@ -1,4 +1,5 @@
 import 'teaching_skill.dart';
+import 'pilot_lessons.dart';
 
 /// Original lessons. Stable IDs are independent of spelling and lesson order.
 class ChunkSense {
@@ -11,13 +12,14 @@ class ChunkSense {
     this.line,
     this.question, {
     this.cues = const [],
-    this.skill,
+    TeachingSkill? skill,
     this.selected = 0,
     this.aliases = const [],
-  });
+  }) : _skill = skill;
   final String id, phrase, meaning, scene, setup, line, question;
   final List<String> cues;
-  final TeachingSkill? skill;
+  final TeachingSkill? _skill;
+  TeachingSkill? get skill => _skill ?? pilotSkill(id, phrase, scene);
   final int selected;
   final List<String> aliases;
   TeachingExample? get active => skill?.examples[selected];
@@ -77,7 +79,18 @@ const chunkCourse = <ChunkSense>[
     'A pencil rolls under the chair.',
     'Please [pick] the pencil [up].',
     'What did you pick up from the floor?',
-    cues: ['toy', 'toys', 'floor', 'book', 'pencil', 'keys', 'pen'],
+    cues: [
+      'hat',
+      'ball',
+      'blocks',
+      'toy',
+      'toys',
+      'floor',
+      'book',
+      'pencil',
+      'keys',
+      'pen',
+    ],
   ),
   ChunkSense(
     'pick.learn',
@@ -476,6 +489,16 @@ Iterable<ChunkHit> findChunks(String text, {ChunkLibrary? library}) sync* {
           if (j > last && _boundary.hasMatch(raw[j - 1])) break;
           context.add(tokens[j]);
         }
+        if (c.id.startsWith('pick.') &&
+            split &&
+            tokens[i + 1] == 'it' &&
+            i >= 2 &&
+            _boundary.hasMatch(raw[i - 2]) &&
+            {'hat', 'ball', 'pencil', 'toy', 'book'}.contains(tokens[i - 2]) &&
+            tokens.sublist(i > 7 ? i - 7 : 0, i - 2).contains('dropped') &&
+            !choices.any((s) => s.cues.any(context.contains))) {
+          context.add(tokens[i - 2]);
+        }
         final scores = {
           for (final sense in choices)
             sense: sense.cues.toSet().intersection(context).length,
@@ -567,4 +590,14 @@ String sourceForSense(String passage, ChunkSense sense, ChunkLibrary library) {
     }
   }
   return '';
+}
+
+Map<int, ChunkHit> sceneMarks(List<String> tokens, ChunkLibrary library) {
+  final marks = <int, ChunkHit>{};
+  for (final hit in findChunks(tokens.join(' '), library: library)) {
+    for (int i = hit.start; i < hit.end; i++) {
+      if (!hit.split || i == hit.start || i == hit.end - 1) marks[i] = hit;
+    }
+  }
+  return marks;
 }

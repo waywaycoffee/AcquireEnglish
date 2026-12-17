@@ -49,6 +49,12 @@ class CompanionVoice {
         ? preferred : lessonSpeechVoice(persona: persona, text: text, sameSpeakerAsChinese: true));
   }
 
+  Future<String?> cachedClip(LearningSettingsState settings, String text) async {
+    final persona = settings.selectedDigitalHuman;
+    final speaker = coachPreviewVoice(persona, await _preference(persona));
+    return _clips[(settings.oralCoachPipelineUrl.trim(), persona.id, speaker, text.trim())];
+  }
+
   Future<String> resolve(
     LearningSettingsState settings,
     String text, {
