@@ -140,7 +140,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
           ListTile(
             key: const Key('reading-ai-drama'),
             leading: const Icon(Icons.movie_outlined),
-            title: const Text('AI 漫剧'),
+            title: const Text('剧集视频'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/drama'),
           ),

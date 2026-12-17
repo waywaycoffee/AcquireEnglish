@@ -258,6 +258,8 @@ class VocabTodayTab extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 10),
+        const VocabSceneEntries(),
+        const SizedBox(height: 10),
         PetCompanionHint(
           motion: DoorPetMotion.study,
           mood: pending > 0
@@ -794,6 +796,82 @@ class _FlashcardEntryCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class VocabSceneEntries extends StatelessWidget {
+  const VocabSceneEntries({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    Widget entry(
+      String title,
+      String hint,
+      IconData icon,
+      String path,
+      Color bg,
+      Color fg,
+    ) {
+      return Expanded(
+        child: Material(
+          color: bg,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => context.push(path),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(icon, color: fg),
+                      const Spacer(),
+                      Icon(Icons.chevron_right, color: fg, size: 18),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      color: fg,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(hint, style: TextStyle(color: fg, fontSize: 12)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        entry(
+          'AI 漫剧',
+          '读中英小说记单词',
+          Icons.auto_stories_rounded,
+          '/serial-manga',
+          colors.primaryContainer,
+          colors.onPrimaryContainer,
+        ),
+        const SizedBox(width: 10),
+        entry(
+          '拍照识物',
+          '拍实物，听音找物',
+          Icons.photo_camera_rounded,
+          '/ai-tutor/photo',
+          colors.tertiaryContainer,
+          colors.onTertiaryContainer,
+        ),
+      ],
     );
   }
 }
