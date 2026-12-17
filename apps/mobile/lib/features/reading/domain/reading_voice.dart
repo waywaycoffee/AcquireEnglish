@@ -92,12 +92,32 @@ bool _mixedAside(String text) {
   ).hasMatch(text);
 }
 
+// An inner fragment followed by the same noun can indicate ASR clipping,
+// e.g. “tripe pants” for “striped pants”. Require both edges to be missing.
+bool _possibleClippedPhrase(String line, String source) {
+  final List<String> said = line.split(' ');
+  final List<String> page = source.split(' ');
+  for (int i = 1; i < said.length; i++) {
+    final String part = said[i - 1];
+    if (part.length < 5 || said[i].length < 4 || page.contains(part)) continue;
+    for (int j = 1; j < page.length; j++) {
+      if (page[j] != said[i]) continue;
+      final String whole = page[j - 1];
+      if (whole.length == part.length + 2 &&
+          whole.substring(1, whole.length - 1) == part)
+        return true;
+    }
+  }
+  return false;
+}
+
 String? readingVoiceReview({
   required String transcript,
   required VoiceQuality quality,
   required String lastTeacher,
   bool alwaysConfirm = false,
   bool expectChinese = false,
+  String pageText = '',
 }) {
   if (alwaysConfirm) return '请确认后发送';
   if (quality == VoiceQuality.crowded) return '背景声较强，请确认内容';
@@ -107,6 +127,22 @@ String? readingVoiceReview({
   final String line = _normalized(transcript);
   if (line.isEmpty || line.split(' ').every(_filler.hasMatch)) {
     return '没听清，确认后发送';
+  }
+  // Never silently substitute a book answer for what the learner said.
+  // A clipped negative is a valid answer to "Do you ...?", but very
+  // unlikely to complete a wh-question.
+  final String question = _normalized(lastTeacher.split(RegExp(r'[.!]')).last);
+  if (RegExp(r'^(?:i|we) (?:don t|didn t|can t)$').hasMatch(line) &&
+      RegExp(r'^(?:what|which|where|when|why|who|how) ').hasMatch(question)) {
+    return '可能没听完整，请确认';
+  }
+  if (RegExp(r'^(i|we|he|she|they|it|you) \1 ').hasMatch(line)) {
+    return '开头听到了重复的词，请确认';
+  }
+  if (pageText.isNotEmpty &&
+      !expectChinese &&
+      _possibleClippedPhrase(line, _normalized(pageText))) {
+    return '这个词组可能没听清，请确认';
   }
   if (_promptEcho(line, lastTeacher)) return '像是老师的回声，请确认';
   if (_mixedAside(transcript)) return '可能录到了旁边的声音，请确认';
