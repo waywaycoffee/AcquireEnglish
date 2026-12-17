@@ -99,3 +99,7 @@ python3 -m tools.corpus.factory.independent --batch hf1000 --watch --host "$GPU_
 ```
 
 模型必须已安装，JSON 探测及显存检查通过才会读取本批草稿。没有云端回退。ECS 私有目录须部署 audit_receipt.py；程序依据草稿与英文释义指纹、来源、当前状态校验回执。审核通过只转人工复核，语义问题进入 rewrite，儿童安全风险转 exception。已有回执的稿件不会因重写交稿文件而被覆盖，需经工厂修订流程。私有目录的「独立审核」保存模型、显存、分数和原因。收件后刷新「豆包试产进度.html」查看进度。语义审核不会自动改稿或发布。断网时已推理的回执先存 .pending 文件，重试上传。
+
+## 场景教学 Skill
+
+[Windows 7900 XTX 主机交接、豆包工作生产规则、WorkBuddy 审核及自动返工](SCENE_7900.md)

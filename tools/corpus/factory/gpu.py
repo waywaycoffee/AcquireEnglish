@@ -53,9 +53,9 @@ class Ollama:
                 return row["size_vram"]
         raise RuntimeError("未检测到模型占用显存，停止任务")
 
-    def ask(self, prompt, data):
+    def ask(self, prompt, data, *, schema="json"):
         result = self.api("chat", dict(
-            model=self.model, stream=False, think=False, format="json",
+            model=self.model, stream=False, think=False, format=schema,
             options=dict(num_ctx=8192, num_predict=3072, temperature=0.1 if "lesson" in data else 0.35),
             messages=[dict(role="system",content=prompt),
                       dict(role="user",content=json.dumps(data,ensure_ascii=False))]))

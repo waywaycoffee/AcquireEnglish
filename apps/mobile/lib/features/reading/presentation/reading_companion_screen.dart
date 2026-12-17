@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../ai_tutor/domain/photo_lesson.dart';
 import 'package:dio/dio.dart' show DioException, Dio, BaseOptions, CancelToken;
 import '../../words/data/offline_word_dictionary.dart';
 import 'dart:io';
@@ -279,6 +280,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.loadingPage = false,
     this.initialConfirmAll = false,
     this.onConfirmAllChanged,
+    this.photoLesson,
     this.conversation = false,
     this.chineseTeacher = false,
     this.source = '外教伴读',
@@ -289,6 +291,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.questionLevel = 'L1',
   });
 
+  final PhotoLesson? photoLesson;
   final CompanionPage? page;
   final CompanionBook? book;
   final BookLesson? lesson;
@@ -602,6 +605,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   String? _freeResponse(String spoken, String previous, bool visual) {
     if (wantsRepeat(spoken) && previous.isNotEmpty) return previous;
+    if (widget.photoLesson != null) {
+      if (readingIntent(spoken) == ReadingIntent.help || wantsModel(spoken)) {
+        return widget.photoLesson!.scaffold(_photoTurns);
+      }
+      return null;
+    }
     if (!visual && _chat) {
       final reply = personalReadingReply(
         spoken,
@@ -629,6 +638,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   String _contextForTurn(BookLesson? lesson) {
+    if (widget.photoLesson != null) return widget.photoLesson!.context(_photoTurns);
     if (!_hasBook) return lesson?.excerpt ?? widget.chunkText;
     final guidance = _profile.tutorContext([widget.chunkText]);
     final lines = <String>[
@@ -718,7 +728,49 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     )));
   }
 
+  int get _photoTurns => _messages.where((m) => m.role == 'child').length;
+  bool _photoDone = false;
+
+  Future<void> _photoRecap() async {
+    if (!mounted || widget.photoLesson == null) return;
+    _endHandsFree();
+    _hintTimer?.cancel();
+    final plan = widget.photoLesson!;
+    final children = _messages.where((m) => m.role == 'child').toList();
+    final dialogue = _messages.map((m) => m.text).join(' ').toLowerCase();
+    final covered = plan.words.where((w) => RegExp('\\b$w\\b').hasMatch(dialogue));
+    final close = await showModalBottomSheet<bool>(
+      context: context, showDragHandle: true, useSafeArea: true,
+      builder: (sheet) => SafeArea(child: ListView(
+        shrinkWrap: true, padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        children: [
+          Text('看图聊 · 课堂小结', style: Theme.of(sheet).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          Text('聊到的词  ${covered.join(" · ")}'),
+          for (final m in children)
+            ListTile(contentPadding: EdgeInsets.zero, title: Text(m.text),
+              subtitle: Text(m.correction == null ? '我的表达' :
+                '更自然：${m.correction!.natural}\n${m.correction!.explanation}')),
+          if (children.isNotEmpty && _messages.last.role == 'ai')
+            Text('Mia 的回应\n${_messages.last.text}'),
+          for (final line in plan.examples)
+            ListTile(contentPadding: EdgeInsets.zero,
+              title: Text(line.en), subtitle: Text('语料拓展  ${line.zh}')),
+          const SizedBox(height: 16),
+          FilledButton(onPressed: () => Navigator.pop(sheet, true),
+            child: const Text('结束并返回照片')),
+        ],
+      )),
+    );
+    if (close == true && mounted) Navigator.pop(context);
+  }
+
   Future<void> _beginChat() async {
+    if (widget.photoLesson != null) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (mounted) await _deliver(widget.photoLesson!.opening);
+      return;
+    }
     final int generation = _turnGeneration;
     if (_pictureKey != null && (widget.lesson != null || usablePageText(widget.chunkText))) {
       final String? opening = await _preparedOpening();
@@ -802,7 +854,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   final _recentQuestions = <String>[];
 
   void _rememberLine(String text, {required bool child}) {
-    final book = widget.pictureBookId;
+    final book = widget.photoLesson == null ? widget.pictureBookId : widget.materialId;
     if (book == null || !_sameLearner || text.isEmpty) return;
     rememberReadingLine(ref, scope: _scope, bookId: book,
         title: widget.page?.title ?? widget.source, child: child, text: text);
@@ -811,6 +863,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Future<void> _deliver(String line, {bool endStory = false}) async {
     if (!mounted) return;
     final last = _messages.lastOrNull;
+    final finishPhoto = widget.photoLesson != null && _photoTurns >= 3;
+    if (finishPhoto) {
+      _endHandsFree();
+      _photoDone = true;
+      line = widget.photoLesson!.guide(line, _photoTurns);
+    }
     if (!endStory && last?.role == 'child') {
       final lesson = _guided;
       final wasPicture = _pictureTurn != null;
@@ -878,6 +936,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         ? await playback.timeout(const Duration(seconds: 10), onTimeout: () => false)
         : await playback;
     if (!mounted || generation != _turnGeneration) return;
+    if (finishPhoto) {
+      if (ModalRoute.of(context)?.isCurrent == true) await _photoRecap();
+      return;
+    }
     if (closing) {
       room?.finish();
       return;
@@ -1488,7 +1550,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     _audioState.value = _TeacherAudio.preparing;
     _stopVoice = stop;
     try {
-      final settings = ref.read(learningSettingsProvider);
+      final selected = ref.read(learningSettingsProvider);
+      final settings = widget.photoLesson == null ? selected : selected.copyWith(digitalHumanId: 'mia');
       final CompanionVoice teacher = ref.read(companionVoiceProvider);
       bool current() =>
           mounted &&
@@ -1496,7 +1559,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           _stopVoice == stop &&
           (ModalRoute.of(context)?.isCurrent ?? true) &&
           ref.read(learningSettingsProvider).selectedDigitalHuman.id ==
-              settings.selectedDigitalHuman.id;
+              selected.selectedDigitalHuman.id;
       return await playCoachSpeech(
         text,
         splitReply: reply,
@@ -1615,6 +1678,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   Future<void> _talk(String spoken, {bool retry = false, bool preserveDraft = false}) async {
+    if (_photoDone) return _photoRecap();
     _hintTimer?.cancel();
     _tutorRequest?.cancel();
     _tutorRequest = null;
@@ -1790,7 +1854,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             tutorVoiceStyle: _chineseTeacher ? 'cn_teacher' : 'native_teacher',
             withTts: false,
           )
-          .timeout(Duration(seconds: _hasBook ? 9 : 18), onTimeout: () {
+          .timeout(Duration(seconds: _hasBook || widget.photoLesson != null ? 9 : 18), onTimeout: () {
             token.cancel();
             throw TimeoutException('Reading turn timed out');
           });
@@ -1825,10 +1889,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         await _deliver('', endStory: true);
         return;
       }
-      await _deliver(reply);
+      await _deliver(widget.photoLesson?.guide(reply, _photoTurns) ?? reply);
     } catch (_) {
       if (!mounted || generation != _turnGeneration || (_hasBook && !_sameLearner)) return;
       _waitingForTutor = false;
+      if (widget.photoLesson != null) {
+        _voiceNotice = '在线对话暂不可用，先练一句';
+        await _deliver(widget.photoLesson!.fallback(_photoTurns));
+        return;
+      }
       if (lesson != null) {
         final word = lesson.vocabularyRequest(spoken);
         String? translation;
@@ -2287,17 +2356,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   Widget _buildCoachScreen(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
-    if (_hasBook) {
+    if (_hasBook || widget.photoLesson != null) {
       ref.watch(authSessionProvider);
       if (!_sameLearner) {
-        return Scaffold(appBar: AppBar(), body: const Center(child: Text('账号已切换，请重新打开绘本')));
+        return Scaffold(appBar: AppBar(), body: const Center(child: Text('账号已切换，请重新打开课程')));
       }
     }
-    final teacher = settings.selectedDigitalHuman;
+    final teacher = widget.photoLesson == null ? settings.selectedDigitalHuman :
+        settings.copyWith(digitalHumanId: 'mia').selectedDigitalHuman;
     final animate = !MediaQuery.disableAnimationsOf(context);
     final page = widget.page;
     final title = page?.title ?? widget.source;
-    final subject = switch (widget.materialType) {
+    final subject = widget.photoLesson != null ? '照片口语 · 3 轮' : switch (widget.materialType) {
       'episode' => '视频伴读',
       'tapbook' => '绘本伴读',
       'review' => '单词伴读',
@@ -2417,7 +2487,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               onPressed: _busy || _micActive ? null : _showMemory,
               icon: const Icon(Icons.history_rounded),
             ),
-          IconButton(
+          if (widget.photoLesson != null)
+            TextButton(onPressed: _busy || _micActive ? null : _photoRecap,
+              child: const Text('小结'))
+          else IconButton(
             tooltip: '看原文',
             icon: const Icon(Icons.auto_stories_outlined),
             onPressed: _micActive ? null : _showPage,
@@ -2625,7 +2698,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                   ],
                 ),
               ),
-              _preview(bookWidth, height),
+              if (widget.photoLesson != null)
+                ClipRRect(borderRadius: BorderRadius.circular(20),
+                  child: Image.file(File(widget.photoLesson!.path), width: bookWidth,
+                    height: height * .86, fit: BoxFit.contain, cacheWidth: 640,
+                    errorBuilder: (_, _, _) => const Icon(Icons.image_not_supported_outlined)))
+              else _preview(bookWidth, height),
             ],
           ),
         ),
@@ -2981,6 +3059,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               ],
             ),
           )
+        else if (_photoDone)
+          FilledButton.icon(onPressed: _photoRecap,
+            icon: const Icon(Icons.auto_stories_rounded), label: const Text('查看课堂小结'))
         else if (widget.lesson?.finished == true)
           _LessonRecap(widget.lesson!, widget.onNewLesson, () {
             unawaited(_stopVoice?.call());
