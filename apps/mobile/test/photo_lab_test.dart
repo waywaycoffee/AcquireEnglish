@@ -1,0 +1,212 @@
+import 'dart:io';
+import 'package:common_learn_english/features/ai_tutor/domain/photo_album.dart';
+import 'package:common_learn_english/features/ai_tutor/domain/photo_cut.dart';
+import 'package:common_learn_english/features/ai_tutor/domain/photo_scene.dart';
+import 'package:common_learn_english/features/ai_tutor/domain/photo_lesson.dart';
+import 'package:common_learn_english/features/ai_tutor/presentation/ai_tutor_photo_chat_screen.dart';
+import 'package:common_learn_english/features/digital_human/domain/scene_word_label.dart';
+import 'package:common_learn_english/features/daily_review/domain/daily_review.dart';
+import 'package:common_learn_english/features/daily_review/presentation/daily_review_provider.dart';
+import 'package:common_learn_english/features/authentication/presentation/account_storage.dart';
+import 'package:common_learn_english/features/phrases/domain/chunk_course.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as im;
+
+class _Reviews extends DailyReviewNotifier {
+  @override
+  DailyReviewState build() => const DailyReviewState();
+}
+
+void main() {
+  late Directory dir;
+  late String path;
+  const labels = [SceneWordLabel(word: 'ball'), SceneWordLabel(word: 'dog')];
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('sceneLab');
+    path = '${dir.path}/original.png';
+    final img = im.Image(width: 100, height: 80);
+    im.fillRect(
+      img,
+      x1: 10,
+      y1: 10,
+      x2: 39,
+      y2: 39,
+      color: im.ColorRgb8(255, 0, 0),
+    );
+    im.fillRect(
+      img,
+      x1: 60,
+      y1: 10,
+      x2: 79,
+      y2: 39,
+      color: im.ColorRgb8(255, 0, 0),
+    );
+    File(path).writeAsBytesSync(im.encodePng(img));
+  });
+  tearDown(() => dir.deleteSync(recursive: true));
+  test(
+    'target practice, stable cards, cautious mode, level and no path in prompt',
+    () {
+      final matches = photoMatches(defaultLibrary, ['red balls', 'dog']);
+      expect(matches.map((e) => e.id), [
+        'pick.lift',
+        'look.for',
+        'look.after',
+        'front',
+      ]);
+      expect(
+        photoMatches(
+          defaultLibrary,
+          ['ball', 'dog'],
+          due: {matches[2].cardId},
+        ).first.id,
+        'look.after',
+      );
+      expect(photoMatches(defaultLibrary, ['ball', 'sharp knives']), isEmpty);
+      final plan = PhotoLesson(
+        path,
+        ['ball'],
+        () => [],
+        sense: matches.first,
+        level: 2,
+      );
+      expect(plan.target, 'Pick up the ball.');
+      expect(plan.context(1), contains('L2'));
+      expect(plan.context(1), isNot(contains(path)));
+      expect(matches.first.at(7).cardId, matches.first.cardId);
+      expect(
+        PhotoLesson(
+          path,
+          ['ball'],
+          () => [],
+          hazard: true,
+          sense: matches.first,
+        ).target,
+        isNull,
+      );
+    },
+  );
+  test(
+    'connected foreground does not include another object of the same color',
+    () {
+      final cut = cutPhoto(path, .2, .2, 40)!;
+      expect(cut.contains(.2, .2), isTrue);
+      expect(cut.contains(.7, .2), isFalse);
+      expect(cut.contains(1, 1), isFalse);
+      expect(im.decodePng(cut.piece)!.width, 30);
+      expect(im.decodePng(cut.changed)!.getPixel(20, 20).r, lessThan(255));
+      expect(cutPhoto(path, .95, .95, 40), isNull);
+    },
+  );
+  test(
+    'local albums are account scoped and deleting a copy preserves the original',
+    () async {
+      final a = PhotoAlbum(dir, 'a'), b = PhotoAlbum(dir, 'b');
+      await a.save(path, labels);
+      expect(await b.list(), isEmpty);
+      final shot = (await a.list()).single;
+      expect(shot.labels.last.word, 'dog');
+      await expectLater(b.remove(shot), throwsArgumentError);
+      await a.remove(shot);
+      expect(await a.list(), isEmpty);
+      expect(File(path).existsSync(), isTrue);
+    },
+  );
+  testWidgets(
+    'sensitive labels suppress actions even when a safe word is first',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyAccountProvider.overrideWithValue('a'),
+            dailyReviewProvider.overrideWith(_Reviews.new),
+          ],
+          child: MaterialApp(
+            home: PhotoSceneLab(
+              path: path,
+              labels: const [
+                SceneWordLabel(word: 'ball'),
+                SceneWordLabel(word: 'knife'),
+              ],
+              account: 'a',
+            ),
+          ),
+        ),
+      );
+      expect(find.textContaining('请保持距离'), findsOneWidget);
+      for (final name in ['拖动物品', '家庭寻宝', '动作挑战', '和 Mia 练三轮']) {
+        expect(find.text(name), findsNothing);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+  testWidgets(
+    'light theme launches all six game panels and handles correction',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyAccountProvider.overrideWithValue('a'),
+            dailyReviewProvider.overrideWith(_Reviews.new),
+          ],
+          child: MaterialApp(
+            home: PhotoSceneLab(path: path, labels: labels, account: 'a'),
+          ),
+        ),
+      );
+      for (final mode in ['帮 Mia 纠错', '家庭寻宝', '拖动物品', '找不同', '动作挑战', '听音找物']) {
+        await tester.tap(find.text(mode));
+        await tester.pump();
+        expect(find.text(mode), findsOneWidget);
+        if (mode == '帮 Mia 纠错') {
+          await tester.tap(find.text('我来纠正'));
+          await tester.pump();
+          expect(find.textContaining('挑战成功'), findsOneWidget);
+        }
+        if (mode == '家庭寻宝') expect(find.text('Find an apple.'), findsOneWidget);
+        if (mode == '拖动物品' || mode == '找不同')
+          expect(find.textContaining('截取相近颜色'), findsOneWidget);
+        await tester.tap(find.byType(BackButton));
+        await tester.pump();
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+  testWidgets(
+    'dark compact photo lab switches objects, plays an action and returns',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            studyAccountProvider.overrideWithValue('a'),
+            dailyReviewProvider.overrideWith(_Reviews.new),
+          ],
+          child: MaterialApp(
+            theme: ThemeData.dark(),
+            home: PhotoSceneLab(path: path, labels: labels, account: 'a'),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.text('Pick up the ball.'), findsOneWidget);
+      await tester.tap(find.text('dog'));
+      await tester.pump();
+      expect(find.text('Who can look after the dog?'), findsOneWidget);
+      await tester.tap(find.text('动作挑战'));
+      await tester.pump();
+      await tester.tap(find.text('dog'));
+      await tester.pump();
+      expect(find.textContaining('挑战成功'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pump();
+      expect(find.text('实景英语'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+}

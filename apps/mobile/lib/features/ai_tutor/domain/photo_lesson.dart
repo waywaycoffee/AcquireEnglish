@@ -1,11 +1,24 @@
+import '../../phrases/domain/chunk_course.dart';
+import 'photo_scene.dart';
 import 'photo_coach_line.dart';
 
 /// Local plan. Never send the image path or treat an example as visual evidence.
 class PhotoLesson {
-  PhotoLesson(this.path, this.words, this.corpus)
-    : assert(words.isNotEmpty, 'Missing photo labels');
+  PhotoLesson(
+    this.path,
+    this.words,
+    this.corpus, {
+    this.sense,
+    this.level = 0,
+    this.hazard = false,
+  }) : assert(words.isNotEmpty, 'Missing photo labels');
 
+  final ChunkSense? sense;
+  final int level;
+  final bool hazard;
   final String path;
+  String? get target =>
+      cautious || sense == null ? null : practiceLine(sense!, words.first);
   final List<String> words;
   final List<PhotoCoachLine> Function() corpus;
 
@@ -14,31 +27,29 @@ class PhotoLesson {
       .take(3)
       .toList();
 
-  bool get cautious => words.any(
-    const <String>{
-      'snake',
-      'wasp',
-      'hornet',
-      'bee',
-      'beehive',
-      'hive',
-      'fire',
-      'flame',
-      'cliff',
-      'waterfall',
-      'knife',
-      'scissors',
-    }.contains,
-  );
+  bool get cautious => hazard || cautiousPhoto(words);
 
   String get opening => cautious
       ? "Let's stay back. What can you see in the photo?"
+      : target != null
+      ? 'Can you find the ${words.first}? Let’s try saying: $target'
       : "Let's look at your photo! Can you find the ${words.first}?";
 
   String context(int turn) => <String>[
     'Photo labels (possibly inaccurate): ${words.join(", ")}.',
     'Examples for practice only, not image facts:',
-    for (final PhotoCoachLine line in examples) line.en,
+    if (!cautious)
+      for (final PhotoCoachLine line in examples) line.en,
+    if (target != null) ...[
+      'Practice only, never claim this happened: $target. Another example: ${sense!.example}',
+      'Level L$level: ${sense!.skill?.phases[level].goal ?? "Respond naturally"}.',
+      [
+        'Accept pointing or one word.',
+        'Invite one echo.',
+        'Invite a different object or setting.',
+        'Ask for a short personal reply.',
+      ][level],
+    ],
     'You are Mia. Accept corrections to labels. Never invent details. '
         'Respond to what the child just said in simple English, with a gentle recast if needed.',
     if (cautious)
@@ -66,13 +77,23 @@ class PhotoLesson {
         : '$reply What about you?';
   }
 
-  String scaffold(int turn) => turn == 1
+  String scaffold(int turn) => target != null
+      ? (turn == 1
+            ? 'Try saying: $target'
+            : 'Another example: ${sense!.example}')
+      : turn == 1
       ? 'Try just one word: ${words.first}. Can you say it with me?'
       : 'Here’s one way to say it: “I can see the ${words.first}.”';
 
-  String fallback(int turn) => switch (turn) {
-    1 => 'Try saying, “I can see the ${words.first}.”',
-    2 => 'Where do you usually see the ${words.first}?',
-    _ => 'Thanks for sharing your photo with me!',
-  };
+  String fallback(int turn) => target != null
+      ? switch (turn) {
+          1 => 'Let’s say it together: $target',
+          2 => 'Can you try another example? ${sense!.example}',
+          _ => 'Good work! Today we practiced: $target',
+        }
+      : switch (turn) {
+          1 => 'Try saying, “I can see the ${words.first}.”',
+          2 => 'Where do you usually see the ${words.first}?',
+          _ => 'Thanks for sharing your photo with me!',
+        };
 }

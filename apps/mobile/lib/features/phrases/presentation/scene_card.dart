@@ -45,6 +45,11 @@ List<Map<String, Object?>> _history(String key) {
 String _sceneKey(String id, String account) =>
     studyStorageKey('scene.v1.$id', account);
 
+ChunkSense nextSceneExample(ChunkSense c, String account) {
+  final history = _history(_sceneKey(c.id, account));
+  return c.at(history.firstOrNull?['next'] as int? ?? 0);
+}
+
 class _Scenes extends ConsumerStatefulWidget {
   const _Scenes(
     this.items,
@@ -76,8 +81,7 @@ class _ScenesState extends ConsumerState<_Scenes> {
   void select(ChunkSense c) {
     final key = _sceneKey(c.id, account);
     final history = _history(key);
-    final cursor = history.firstOrNull?['next'] as int? ?? 0;
-    current = c.at(cursor);
+    current = nextSceneExample(c, account);
     remember(history);
   }
 
