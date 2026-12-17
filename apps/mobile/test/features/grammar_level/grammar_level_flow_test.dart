@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 class FakeGrammarApi extends GrammarLevelApi {
   FakeGrammarApi({this.passed = true, this.fillPair = false, this.locked = false}) : super(Dio());
+  List<TeachCard> lessons = [];
   final bool passed;
   final bool fillPair;
   final bool locked;
@@ -39,7 +40,7 @@ class FakeGrammarApi extends GrammarLevelApi {
         pointId: 'G-TEST',
         pointTitle: 'Test grammar',
         summary: '',
-        teachCards: const <TeachCard>[],
+        teachCards: lessons,
         bestStars: 0,
         state: locked ? 'locked' : 'available',
         nextLevelId: 'stale-next',
@@ -133,6 +134,34 @@ Future<GoRouter> mount(
 }
 
 void main() {
+  testWidgets('classroom reveals one step, allows retry and gates completion', (tester) async {
+    final api = FakeGrammarApi()
+      ..lessons = [
+        for (final title in ['第一步', '第二步'])
+          TeachCard(title: title, bodyMd: '先找动词', examples: const [
+            (en: 'Birds fly.', zh: '鸟飞。'),
+            (en: 'Dogs run.', zh: '狗跑。'),
+          ], pitfall: '注意动词'),
+      ];
+    final router = await mount(tester, api, 'teach');
+    addTearDown(router.dispose);
+    expect(find.text('第二步'), findsNothing);
+    for (final next in ['前往下一站', '学会了，去练习']) {
+      await tester.tap(find.text('开始随堂挑战'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Birds fly.'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNull);
+      expect(api.viewCalls, 0);
+      await tester.tap(find.text('Dogs run.'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('答对了'), findsOneWidget);
+      await tester.tap(find.text(next));
+      await tester.pumpAndSettle();
+    }
+    expect(api.viewCalls, 1);
+  });
+
   testWidgets(
     'teaching completion is single-flight and opens server-confirmed practice',
     (WidgetTester tester) async {

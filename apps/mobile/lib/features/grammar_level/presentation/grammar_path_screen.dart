@@ -109,7 +109,15 @@ class GrammarPathScreen extends ConsumerWidget {
       ),
     );
     if (levelId == null || !context.mounted) return;
-    await context.push('/grammar/level/$levelId');
+    await _play(context, ref, levelId);
+  }
+
+  Future<void> _play(
+    BuildContext context,
+    WidgetRef ref,
+    String levelId,
+  ) async {
+    await context.push('/grammar/level/${Uri.encodeComponent(levelId)}');
     if (context.mounted) ref.invalidate(grammarPathProvider);
   }
 
@@ -139,7 +147,10 @@ class GrammarPathScreen extends ConsumerWidget {
           IconButton(
             tooltip: '错题复习',
             onPressed: () => context.push('/grammar/review'),
-            icon: Icon(Icons.history_edu_rounded, color: GrammarTheme.limeMuted),
+            icon: Icon(
+              Icons.history_edu_rounded,
+              color: GrammarTheme.limeMuted,
+            ),
           ),
           IconButton(
             tooltip: '情景练习',
@@ -164,6 +175,7 @@ class GrammarPathScreen extends ConsumerWidget {
           },
           child: _PathBody(
             data: data,
+            onPlay: (id) => _play(context, ref, id),
             onOpen: (GrammarPointNode point) => _openPoint(context, ref, point),
           ),
         ),
@@ -173,7 +185,12 @@ class GrammarPathScreen extends ConsumerWidget {
 }
 
 class _PathBody extends StatelessWidget {
-  const _PathBody({required this.data, required this.onOpen});
+  const _PathBody({
+    required this.data,
+    required this.onOpen,
+    required this.onPlay,
+  });
+  final ValueChanged<String> onPlay;
   final GrammarPath data;
   final void Function(GrammarPointNode point) onOpen;
 
@@ -249,7 +266,7 @@ class _PathBody extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '点击节点，先看知识讲解，再逐关练习。',
+                '点关卡开始挑战，点单元标题查阅讲义。',
                 style: TextStyle(color: GrammarTheme.textMuted, fontSize: 12),
               ),
             ],
@@ -267,7 +284,8 @@ class _PathBody extends StatelessWidget {
             itemBuilder: (BuildContext context, int index) {
               final Object row = rows[index];
               if (row is _UnitHeading) {
-                return _UnitBanner(
+                final points = data.units[row.unitNo - 1].points;
+                final banner = _UnitBanner(
                   unitNo: row.unitNo,
                   totalUnits: row.totalUnits,
                   title: row.title,
@@ -275,22 +293,55 @@ class _PathBody extends StatelessWidget {
                   total: row.total,
                   grammarPoints: row.grammarPoints,
                 );
+                if (points.isEmpty) return banner;
+                return GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () =>
+                      onOpen(points.contains(next) ? next! : points.first),
+                  child: banner,
+                );
               }
               if (row is _EmptyUnit) return row;
               final _StopSlot slot = row as _StopSlot;
-              return _StopRow(slot: slot, onOpen: onOpen);
+              return _StopRow(
+                slot: slot,
+                onOpen: (point) {
+                  if (slot.stop.locked) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        const SnackBar(content: Text('先完成前一关，再来挑战！')),
+                      );
+                    return;
+                  }
+                  onPlay(slot.stop.level.id);
+                },
+              );
             },
           ),
         ),
         if (next != null)
-          _ContinueBar(point: next, onTap: () => onOpen(next))
+          _ContinueBar(
+            point: next,
+            onTap: () {
+              final level = next.levels.firstWhere(
+                (l) => l.id == data.nextLevelId && !l.locked,
+                orElse: () => next.levels.firstWhere(
+                  (l) => l.state == 'available' || l.state == 'in_progress',
+                ),
+              );
+              onPlay(level.id);
+            },
+          )
         else if (data.isComplete)
           SafeArea(
             top: false,
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('全部通关！可点击已学节点巩固，或进入错题复习。',
-                style: TextStyle(color: GrammarTheme.limeMuted)),
+              child: Text(
+                '全部通关！可点击已学节点巩固，或进入错题复习。',
+                style: TextStyle(color: GrammarTheme.limeMuted),
+              ),
             ),
           ),
       ],
@@ -321,9 +372,7 @@ class _ContinueBar extends StatelessWidget {
             style: GrammarTheme.primaryButton.copyWith(
               minimumSize: WidgetStateProperty.all(const Size(0, 52)),
               shape: WidgetStateProperty.all(
-                RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(26),
-                ),
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
             ),
             onPressed: onTap,
@@ -523,7 +572,9 @@ class _StopRow extends StatelessWidget {
                   left: x - 41,
                   top: nodeTop,
                   child: _PathNode(
-                    key: ValueKey<String>('grammar-level-${slot.stop.level.id}'),
+                    key: ValueKey<String>(
+                      'grammar-level-${slot.stop.level.id}',
+                    ),
                     stop: slot.stop,
                     size: nodeSize,
                     expanded: false,
@@ -716,108 +767,116 @@ class _PathNode extends StatelessWidget {
         : (locked ? Icons.lock_rounded : Icons.play_arrow_rounded);
     final double scale = pulsing ? 1.0 + 0.05 * pulse : 1.0;
 
-    return SizedBox(
-      width: expanded ? 148 : 82,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          SizedBox(
-            width: size,
-            height: size,
-            child: Transform.scale(
-              scale: scale,
-              child: Material(
-                color: Colors.transparent,
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: onTap,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: fill,
-                      border: Border.all(color: ring, width: locked ? 1.5 : 3),
-                      boxShadow: <BoxShadow>[
-                        if (!locked)
-                          BoxShadow(
-                            color: ring.withValues(alpha: 0.3),
-                            blurRadius: pulsing ? 16 + 6 * pulse : 10,
-                            spreadRadius: pulsing ? 2 : 1,
-                          ),
-                        const BoxShadow(
-                          color: Color(0x66000000),
-                          blurRadius: 8,
-                          offset: Offset(0, 4),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      excludeFromSemantics: true,
+      onTap: onTap,
+      child: SizedBox(
+        width: expanded ? 148 : 82,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            SizedBox(
+              width: size,
+              height: size,
+              child: Transform.scale(
+                scale: scale,
+                child: Material(
+                  color: Colors.transparent,
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: fill,
+                        border: Border.all(
+                          color: ring,
+                          width: locked ? 1.5 : 3,
                         ),
-                      ],
-                    ),
-                    child: Icon(
-                      icon,
-                      size: size * 0.56,
-                      color: locked
-                          ? const Color(0xFF6B7385)
-                          : (done
-                                ? const Color(0xFF10130A)
-                                : GrammarTheme.textPrimary),
+                        boxShadow: <BoxShadow>[
+                          if (!locked)
+                            BoxShadow(
+                              color: ring.withValues(alpha: 0.3),
+                              blurRadius: pulsing ? 16 + 6 * pulse : 10,
+                              spreadRadius: pulsing ? 2 : 1,
+                            ),
+                          const BoxShadow(
+                            color: Color(0x66000000),
+                            blurRadius: 8,
+                            offset: Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        icon,
+                        size: size * 0.56,
+                        color: locked
+                            ? const Color(0xFF6B7385)
+                            : (done
+                                  ? const Color(0xFF10130A)
+                                  : GrammarTheme.textPrimary),
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            stop.label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: locked
-                  ? const Color(0xFF7A8296)
-                  : GrammarTheme.textPrimary,
-              fontSize: 11,
-              height: 1.1,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.2,
+            const SizedBox(height: 4),
+            Text(
+              stop.label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: locked
+                    ? const Color(0xFF7A8296)
+                    : GrammarTheme.textPrimary,
+                fontSize: 11,
+                height: 1.1,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.2,
+              ),
             ),
-          ),
-          if (expanded)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                stop.level.title,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: GrammarTheme.textPrimary,
-                  fontSize: 11,
-                  height: 1.15,
-                  fontWeight: FontWeight.w700,
+            if (expanded)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  stop.level.title,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: GrammarTheme.textPrimary,
+                    fontSize: 11,
+                    height: 1.15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-          if (!locked)
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  for (int i = 0; i < 3; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 1),
-                      child: Icon(
-                        i < stop.stars
-                            ? Icons.star_rounded
-                            : Icons.star_border_rounded,
-                        size: 12,
-                        color: i < stop.stars
-                            ? GrammarTheme.lime
-                            : const Color(0xFF4A5160),
+            if (!locked)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    for (int i = 0; i < 3; i++)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 1),
+                        child: Icon(
+                          i < stop.stars
+                              ? Icons.star_rounded
+                              : Icons.star_border_rounded,
+                          size: 12,
+                          color: i < stop.stars
+                              ? GrammarTheme.lime
+                              : const Color(0xFF4A5160),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -869,8 +928,6 @@ class _SegmentPainter extends CustomPainter {
   bool shouldRepaint(covariant _SegmentPainter old) =>
       old.from != from || old.to != to || old.done != done;
 }
-
-
 
 class _UnitBanner extends StatelessWidget {
   const _UnitBanner({
@@ -936,7 +993,7 @@ class _UnitBanner extends StatelessWidget {
                 Text(
                   '单元 $unitNo / $totalUnits',
                   style: TextStyle(
-                    color: GrammarTheme.limeMuted,
+                    color: GrammarTheme.lime,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
@@ -948,7 +1005,7 @@ class _UnitBanner extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: GrammarTheme.textPrimary,
+                    color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
                   ),
@@ -975,7 +1032,7 @@ class _UnitBanner extends StatelessWidget {
               Text(
                 '$mastered/$total',
                 style: TextStyle(
-                  color: GrammarTheme.textSecondary,
+                  color: Colors.white70,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                 ),

@@ -12,7 +12,7 @@ import '../data/grammar_level_models.dart';
 import 'widgets/agreement_hint.dart';
 import '../../word_guard/presentation/fx/settlement_stars.dart';
 import 'widgets/grammar_point_knowledge.dart';
-import 'widgets/grammar_lesson_text.dart';
+import 'widgets/grammar_classroom.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// `/grammar/level/:id` — 单关作答。
@@ -118,7 +118,8 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                   },
           );
           if (d.isTeach) {
-            return _TeachView(
+            return GrammarClassroom(
+              key: ValueKey(d.levelId),
               detail: d,
               busy: _busy,
               onDone: () async {
@@ -278,119 +279,6 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
 }
 
 // ---------------- 讲解 ----------------
-
-class _TeachView extends StatelessWidget {
-  const _TeachView({required this.detail, required this.onDone, required this.busy});
-
-  final GrammarLevelDetail detail;
-  final Future<void> Function() onDone;
-  final bool busy;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.all(18),
-            children: <Widget>[
-              GrammarPointKnowledge(pointId: detail.pointId),
-              const SizedBox(height: 18),
-              for (final TeachCard card in detail.teachCards)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 14),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: LearningPalette.panel,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: LearningPalette.line),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(card.title,
-                          style: TextStyle(
-                              color: LearningPalette.ink,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 10),
-                      GrammarLessonText(card.bodyMd,
-                          style: TextStyle(
-                              color: LearningPalette.muted,
-                              fontSize: 14,
-                              height: 1.5)),
-                      const SizedBox(height: 12),
-                      for (final ({String en, String zh}) ex in card.examples)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: RichText(
-                            text: TextSpan(
-                              style: TextStyle(
-                                  color: LearningPalette.ink,
-                                  fontSize: 13,
-                                  height: 1.4),
-                              children: <InlineSpan>[
-                                TextSpan(text: ex.en),
-                                TextSpan(
-                                    text: '  ${ex.zh}',
-                                    style: TextStyle(
-                                        color: LearningPalette.muted,
-                                        fontSize: 12)),
-                              ],
-                            ),
-                          ),
-                        ),
-                      if (card.pitfall != null && card.pitfall!.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 8),
-                        Container(
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: const Color(0x22FFC53D),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              const Icon(Icons.warning_amber_rounded,
-                                  size: 16, color: Color(0xFFFFC53D)),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(card.pitfall!,
-                                    style: const TextStyle(
-                                        color: Color(0xFFFFD77A),
-                                        fontSize: 12,
-                                        height: 1.4)),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
-            child: SizedBox(
-              height: 50,
-              child: FilledButton(
-                style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
-                onPressed: busy ? null : onDone,
-                child: busy
-                    ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('学会了，去练习'),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 // ---------------- 六种题型 ----------------
 

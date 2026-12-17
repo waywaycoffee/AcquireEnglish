@@ -119,6 +119,13 @@ void main() {
       await tester.tap(find.text('继续闯关 · 基本句型及补语'));
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('打开关卡 teach-1'), findsOneWidget);
+      router.pop();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.text('句子起步'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
       expect(find.text('知识讲解'), findsOneWidget);
       expect(find.text(catalog.items.first.brief), findsOneWidget);
       expect(find.text('记一次练习'), findsNothing);

@@ -258,6 +258,21 @@ class VocabTodayTab extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 10),
+        Material(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            textColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            iconColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            leading: const Icon(Icons.route_rounded),
+            title: const Text('语法闯关', style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: const Text('学一招 · 做挑战 · 赢星星'),
+            trailing: const Icon(Icons.play_circle_fill_rounded),
+            onTap: () => context.push('/grammar'),
+          ),
+        ),
+        const SizedBox(height: 10),
         const VocabSceneEntries(),
         const SizedBox(height: 10),
         PetCompanionHint(
