@@ -6,6 +6,7 @@ import '../../exam/presentation/exam_profile_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/cambridge_catalog.dart';
+import 'cambridge_training.dart';
 import 'cambridge_widgets.dart';
 
 class CambridgeLevelScreen extends ConsumerWidget {
@@ -128,6 +129,8 @@ class CambridgeLevelScreen extends ConsumerWidget {
                 ),
             ],
           ),
+          const SizedBox(height: 22),
+          CambridgeTraining(level, key: ValueKey(level.id)),
           const SizedBox(height: 22),
           const CambridgeSectionTitle('卷面'),
           const SizedBox(height: 10),

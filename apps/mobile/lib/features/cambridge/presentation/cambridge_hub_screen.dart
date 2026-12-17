@@ -28,7 +28,7 @@ class CambridgeHubScreen extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          'KET、PET、FCE 按现行卷面分开练。词书可以直接背；真题和音视频在服务器上抽取，不放进安装包。',
+          '选择 KET、PET 或 FCE，从词汇和专项训练开始，再做两套计时短模考，按解析重练错题。',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
