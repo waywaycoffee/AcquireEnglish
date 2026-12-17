@@ -17,7 +17,10 @@ class ChunkStage extends ConsumerStatefulWidget {
     required this.text,
     required this.reaction,
     this.neighbors = const [],
+    this.showSetup = true,
+    this.cacheOnly = false,
   });
+  final bool showSetup, cacheOnly;
   final List<ChunkSense> neighbors;
   final ChunkSense lesson;
   final String text;
@@ -92,9 +95,17 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
     final settings = ref.read(learningSettingsProvider);
     setState(() => loading = true);
     try {
-      final url = await ref
-          .read(companionVoiceProvider)
-          .resolve(settings, text);
+      final voice = ref.read(companionVoiceProvider);
+      final url = widget.cacheOnly
+          ? await voice.cachedClip(settings, text)
+          : await voice.resolve(settings, text);
+      if (url == null) {
+        if (mounted && ticket == n)
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('暂无录音，继续图文练习')));
+        return;
+      }
       if (!mounted ||
           ticket != n ||
           ref.read(learningSettingsProvider).selectedDigitalHuman.id !=
@@ -176,7 +187,11 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
                   ),
                 ),
                 IconButton.filled(
-                  tooltip: loading || player != null ? '停止' : '听老师读',
+                  tooltip: loading || player != null
+                      ? '停止'
+                      : widget.cacheOnly
+                      ? '听已有录音'
+                      : '听老师读',
                   onPressed: read,
                   icon: Icon(
                     loading
@@ -189,7 +204,11 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
               ],
             ),
             const SizedBox(height: 8),
-            Text(lesson.setup, style: Theme.of(context).textTheme.titleMedium),
+            if (widget.showSetup)
+              Text(
+                lesson.setup,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             const SizedBox(height: 10),
             AnimatedSwitcher(
               duration: reduced

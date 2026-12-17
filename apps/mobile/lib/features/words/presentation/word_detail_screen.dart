@@ -361,6 +361,7 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: <Widget>[
+                  SceneWordStrip(word: widget.word),
                   RichWordCardPanel(
                     source: cardSource,
                     revealed: true,
