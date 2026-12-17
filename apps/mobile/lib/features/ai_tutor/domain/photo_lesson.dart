@@ -19,13 +19,31 @@ class PhotoLesson {
   final bool hazard;
   final List<String> recognized;
   final String path;
-  String? get target =>
-      cautious || sense == null ? null : practiceLine(sense!, words.first);
+
+  static bool mentions(String line, String label) => RegExp(
+    r'\b' + RegExp.escape(label.trim()) + r's?\b',
+    caseSensitive: false,
+  ).hasMatch(line);
+
+  String? get target {
+    if (cautious || sense == null) return null;
+    final line = practiceLine(sense!, words.first);
+    return mentions(line, words.first) ? line : null;
+  }
+
+  String get _another => mentions(sense!.example, words.first)
+      ? sense!.example
+      : 'I can see the ${words.first}.';
+
   final List<String> words;
   final List<PhotoCoachLine> Function() corpus;
 
   List<PhotoCoachLine> get examples => corpus()
-      .where((PhotoCoachLine line) => words.contains(line.word.toLowerCase()))
+      .where(
+        (PhotoCoachLine line) =>
+            words.contains(line.word.toLowerCase()) &&
+            mentions(line.en, line.word),
+      )
       .take(3)
       .toList();
 
@@ -34,7 +52,7 @@ class PhotoLesson {
   String get opening => cautious
       ? "Let's stay back. What can you see in the photo?"
       : target != null
-      ? 'Can you find the ${words.first}? Let’s try saying: $target'
+      ? 'Let’s talk about the ${words.first}. Try saying: $target'
       : "Let's look at your photo! Can you find the ${words.first}?";
 
   String context(int turn) => <String>[
@@ -43,7 +61,7 @@ class PhotoLesson {
     if (!cautious)
       for (final PhotoCoachLine line in examples) line.en,
     if (target != null) ...[
-      'Practice only, never claim this happened: $target. Another example: ${sense!.example}',
+      'Practice only, never claim this happened: $target. Another example: $_another',
       'Level L$level: ${sense!.skill?.phases[level].goal ?? "Respond naturally"}.',
       [
         'Accept pointing or one word.',
@@ -81,9 +99,7 @@ class PhotoLesson {
   }
 
   String scaffold(int turn) => target != null
-      ? (turn == 1
-            ? 'Try saying: $target'
-            : 'Another example: ${sense!.example}')
+      ? (turn == 1 ? 'Try saying: $target' : 'Another example: $_another')
       : turn == 1
       ? 'Try just one word: ${words.first}. Can you say it with me?'
       : 'Here’s one way to say it: “I can see the ${words.first}.”';
@@ -91,7 +107,7 @@ class PhotoLesson {
   String fallback(int turn) => target != null
       ? switch (turn) {
           1 => 'Let’s say it together: $target',
-          2 => 'Can you try another example? ${sense!.example}',
+          2 => 'Can you try another example? $_another',
           _ => 'Good work! Today we practiced: $target',
         }
       : switch (turn) {

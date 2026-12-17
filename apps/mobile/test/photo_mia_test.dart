@@ -30,6 +30,14 @@ class _Settings extends LearningSettingsNotifier {
 }
 
 void main() {
+  test('reject unrelated or partial cat matches', () {
+    expect(
+      PhotoLesson.mentions('Dad came home just as dinner was ready.', 'cat'),
+      isFalse,
+    );
+    expect(PhotoLesson.mentions('We catch fish.', 'cat'), isFalse);
+    expect(PhotoLesson.mentions('Two cats sleep.', 'cat'), isTrue);
+  });
   test('photo scaffolding and closing leave no dangling question', () {
     final PhotoLesson plan = PhotoLesson('local', <String>[
       'cup',
