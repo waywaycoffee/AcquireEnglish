@@ -95,16 +95,22 @@ ChunkLibrary _photoSnapshot(String raw, String expected) {
 class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
   ChunkLibrary? _photo;
   static const _expected = String.fromEnvironment('PHOTO_PACK_SHA256');
-  Future<void> _loadPhoto() async {
+  static const _installed = 'photo.verified.hf1000.v1';
+  Future<void> _loadPhoto(String? previous) async {
     try {
-      final raw = await rootBundle.loadString(
-        'assets/data/photo-approved.json',
-      );
-      final photo = await Isolate.run(() => _photoSnapshot(raw, _expected));
+      final raw = _expected.isEmpty
+          ? previous!
+          : await rootBundle.loadString('assets/data/photo-approved.json');
+      final expected = _expected.isEmpty
+          ? '1cd26d64320ce144e65e13176f66ec6902d3d10e856a669754f9f50382ca6943'
+          : _expected;
+      final photo = await Isolate.run(() => _photoSnapshot(raw, expected));
       if (!ref.mounted) return;
       final merged = mergePhotoBook(state, photo);
       _photo = photo;
       state = merged;
+      if (raw != previous && Hive.isBoxOpen('prefs'))
+        await Hive.box<String>('prefs').put(_installed, raw);
     } catch (error) {
       FlutterError.reportError(
         FlutterErrorDetails(exception: error, library: 'photo lessons'),
@@ -114,7 +120,10 @@ class ChunkLibraryNotifier extends Notifier<ChunkLibrary> {
 
   @override
   ChunkLibrary build() {
-    if (_expected.isNotEmpty) _loadPhoto();
+    final previous = Hive.isBoxOpen('prefs')
+        ? Hive.box<String>('prefs').get(_installed)
+        : null;
+    if (_expected.isNotEmpty || previous != null) _loadPhoto(previous);
     if (Hive.isBoxOpen('prefs')) {
       final raw = Hive.box<String>('prefs').get(_cacheKey);
       if (raw != null) {

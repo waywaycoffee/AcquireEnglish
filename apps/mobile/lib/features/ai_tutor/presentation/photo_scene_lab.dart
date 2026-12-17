@@ -152,10 +152,13 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
   bool saving = false, saved = false;
   _Play? game;
   final teacher = MiaSpeech();
-  late final clips = loadClips();
+
   Map<String, String> loadClips() {
     final result = <String, String>{};
-    final needed = words.toSet();
+    final needed = <String>{
+      ...words,
+      for (final w in words) ...w.split(RegExp(r'[ -]+')),
+    };
     for (final book in ref.read(syllabusBooksProvider).all) {
       for (final w in book.words) {
         final key = w.word.toLowerCase().trim();
@@ -171,14 +174,18 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
     return result;
   }
 
-  late final speech = GameSpeech(
-    (word) => GameSpeech.audio(
-      ref.read(aliyunSpeechServiceProvider),
-      word,
-      clips[word],
-    ),
-    () {},
-  );
+  final player = WordPronunciationService();
+  int ticket = 0;
+  bool loading = false, reading = false;
+  final used = <String, String>{};
+  void cancelVoice() {
+    ticket++;
+    loading = false;
+    reading = false;
+    teacher.stop();
+    unawaited(player.stop());
+  }
+
   String feedback = '';
   bool won = false;
   bool hint = false;
@@ -197,15 +204,14 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
   late final photo = File(widget.path);
   @override
   void dispose() {
-    teacher.stop();
-    unawaited(speech.cancel());
+    cancelVoice();
     super.dispose();
   }
 
   void message(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   void start(_Play? mode, {bool next = false}) {
-    unawaited(speech.cancel());
+    cancelVoice();
     setState(() {
       game = mode;
       round = next ? round + 1 : 0;
@@ -217,20 +223,60 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
   }
 
   Future<void> listen() async {
-    final r = round;
+    cancelVoice();
+    final n = ticket;
+    final label = goal;
+    bool current() => mounted && ticket == n && game == _Play.listen;
+    setState(() {
+      loading = true;
+      if (!won) feedback = '';
+    });
     try {
-      await speech.quiz(goal);
+      await playPhotoLabel(
+        label,
+        clips: {...loadClips(), ...used},
+        current: current,
+        cached: (key) =>
+            GameSpeech.audio(ref.read(aliyunSpeechServiceProvider), key, null),
+        play: (key, url) async {
+          if (!current()) return;
+          teacher.prepare(key);
+          await player.playRecordingOnly(
+            key,
+            recordedUrl: url,
+            onAudioDuration: (duration) {
+              if (current()) teacher.duration(duration);
+            },
+            onAudioPosition: (position) {
+              if (!current()) return;
+              teacher.position(position);
+              if (!reading && position > Duration.zero)
+                setState(() => reading = true);
+            },
+          );
+          if (current()) used[key] = url;
+        },
+      );
     } catch (_) {
-      if (mounted && game == _Play.listen && round == r && !won)
+      if (current() && !won)
         setState(() {
           hint = true;
-          feedback = '暂无录音，换成看词找物';
+          feedback = '录音暂不可用，可重试或看词找物';
         });
+    } finally {
+      if (current()) {
+        teacher.stop();
+        setState(() {
+          loading = false;
+          reading = false;
+        });
+      }
     }
   }
 
   void answer(bool ok) {
     if (won) return;
+    if (ok && game == _Play.listen) cancelVoice();
     setState(() {
       won = ok;
       feedback = ok ? 'Great job! · 挑战成功' : '再观察一下，换一个试试';
@@ -304,6 +350,9 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
     if (safe && words.length > 1 && front != null)
       matches.insert(due.contains(front.cardId) ? 0 : matches.length, front);
     final theme = Theme.of(context);
+    final available = lib.lessons
+        .where((c) => c.id.startsWith('ext.factory.') && c.skill != null)
+        .toList();
     final mode = game;
     return Scaffold(
       appBar: AppBar(
@@ -312,6 +361,15 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
           onPressed: () => mode == null ? Navigator.pop(context) : start(null),
         ),
         actions: [
+          if (available.isNotEmpty && safe && mode == null)
+            IconButton(
+              tooltip: '更多场景表达',
+              icon: const Icon(Icons.menu_book_outlined),
+              onPressed: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute<void>(builder: (_) => _MoreScenes(available)),
+              ),
+            ),
           if (!widget.archived)
             IconButton(
               tooltip: '保存缩略图到本机回忆册',
@@ -336,6 +394,8 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
                     persona: digitalHumanById('mia'),
                     motion: won
                         ? CoachMotion.celebrating
+                        : reading
+                        ? CoachMotion.speaking
                         : feedback.isEmpty
                         ? CoachMotion.listening
                         : CoachMotion.encouraging,
@@ -373,6 +433,7 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
               ),
               Expanded(
                 child: ListView(
+                  key: ValueKey(mode),
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 36),
                   children: [
                     if (mode == null) ...[
@@ -427,7 +488,10 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
                       ),
                       if (matches.isNotEmpty) ...[
                         const Divider(),
-                        Text('学表达 · 练习示例', style: theme.textTheme.titleMedium),
+                        Text(
+                          '学表达 · ${matches.length} 种用法',
+                          style: theme.textTheme.titleMedium,
+                        ),
                         Wrap(
                           spacing: 6,
                           children: [
@@ -589,7 +653,13 @@ class _LabState extends ConsumerState<PhotoSceneLab> {
           TextButton.icon(
             onPressed: listen,
             icon: const Icon(Icons.volume_up),
-            label: const Text('再听一次，找到对应的标签'),
+            label: Text(
+              reading
+                  ? '正在播放…'
+                  : loading
+                  ? '正在准备录音…'
+                  : '再听一次，找到对应的标签',
+            ),
           ),
           if (hint) Text('Find the $goal.', textAlign: TextAlign.center),
           Wrap(
@@ -1000,6 +1070,69 @@ class _PhotoCoachStage extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _MoreScenes extends StatefulWidget {
+  const _MoreScenes(this.senses);
+  final List<ChunkSense> senses;
+  @override
+  State<_MoreScenes> createState() => _MoreScenesState();
+}
+
+class _MoreScenesState extends State<_MoreScenes> {
+  String query = '';
+  @override
+  Widget build(BuildContext context) {
+    final hits = widget.senses
+        .where(
+          (s) =>
+              query.isEmpty ||
+              s.phrase.contains(query) ||
+              s.meaning.contains(query) ||
+              s.skill!.examples.any(
+                (e) =>
+                    e.english.toLowerCase().contains(query) ||
+                    e.zh.contains(query),
+              ),
+        )
+        .toList();
+    return Scaffold(
+      appBar: AppBar(title: Text('场景表达 · ${widget.senses.length}')),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: TextField(
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.search),
+                  hintText: '搜物品、短语或中文释义',
+                  border: OutlineInputBorder(),
+                ),
+                onChanged: (q) =>
+                    setState(() => query = q.toLowerCase().trim()),
+              ),
+            ),
+            if (hits.isEmpty) const Text('没有匹配的表达，换个词试试'),
+            Expanded(
+              child: ListView.builder(
+                itemCount: hits.length,
+                itemBuilder: (_, i) {
+                  final c = hits[i];
+                  return ListTile(
+                    title: Text('${c.phrase} · ${c.meaning}'),
+                    subtitle: Text(c.example),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openSceneCard(context, [c], origin: '实景英语'),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

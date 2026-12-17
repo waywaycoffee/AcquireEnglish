@@ -60,7 +60,7 @@ Future<void> showTutorMoreSheet(
             ),
             ListTile(
               leading: Icon(Icons.photo_camera_outlined, color: AppDesignTokens.navAccent),
-              title: const Text('拍照识词'),
+              title: const Text('拍照识物'),
               onTap: () {
                 Navigator.of(ctx).pop();
                 context.push('/ai-tutor/photo');

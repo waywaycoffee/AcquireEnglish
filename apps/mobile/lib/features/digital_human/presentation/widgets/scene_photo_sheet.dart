@@ -127,7 +127,7 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         const Text(
-                          '拍照识词',
+                          '拍照识物',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 17,

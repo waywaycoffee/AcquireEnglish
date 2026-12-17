@@ -486,8 +486,8 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: _MiniActionCard(
-                            title: '拍照识词',
-                            subtitle: '同一形象讲词根',
+                            title: '拍照识物',
+                            subtitle: '拍实物，学英语',
                             imageAsset: persona.assetPath,
                             icon: Icons.photo_camera_outlined,
                             onTap: () =>

@@ -6,6 +6,30 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'confirm clipped speech without changing answers or blocking valid negatives',
+    () {
+      String? review(String said, String prompt) => readingVoiceReview(
+        transcript: said,
+        quality: VoiceQuality.clear,
+        lastTeacher: prompt,
+        pageText: 'She puts on striped pants.',
+      );
+      expect(
+        review("I don't.", 'Look here. Which word comes first?'),
+        isNotNull,
+      );
+      expect(review("I don't.", 'Do you like it?'), isNull);
+      expect(review("I don't know.", 'Which word comes first?'), isNull);
+      expect(review('He he fell down.', 'What happened?'), isNotNull);
+      expect(
+        review('She put on tripe pants.', 'What did she wear?'),
+        isNotNull,
+      );
+      expect(review('She put on striped pants.', 'What did she wear?'), isNull);
+      expect(review('She wore green pants.', 'What did she wear?'), isNull);
+    },
+  );
+  test(
     'reading upload keeps speech, interior pauses and weak audio while reducing silent margins',
     () {
       final Int16List pcm = Int16List(16000 * 4);

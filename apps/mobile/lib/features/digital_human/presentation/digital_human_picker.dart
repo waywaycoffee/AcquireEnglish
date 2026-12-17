@@ -405,7 +405,7 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
                     if (mounted) await _refreshVoices();
                   },
                   icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                  label: const Text('拍照识词'),
+                  label: const Text('拍照识物'),
                 ),
               ),
               const SizedBox(width: 8),

@@ -1458,6 +1458,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         transcript: text,
         quality: quality,
         alwaysConfirm: _confirmAll,
+        pageText: _hasBook ? widget.chunkText : '',
         expectChinese: _chineseTeacher,
         lastTeacher: _lastSpokenTeacher,
       );
