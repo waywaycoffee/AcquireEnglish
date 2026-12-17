@@ -178,10 +178,10 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             children: <Widget>[
               Text('${_index + 1} / ${d.items.length}',
                   style: TextStyle(
-                      color: LearningPalette.muted, fontSize: 12)),
+                      color: LearningPalette.muted, fontSize: 15)),
               const Spacer(),
               Text('交卷后定星',
-                  style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
+                  style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
             ],
           ),
         ),
@@ -297,7 +297,7 @@ class _ItemBody extends StatelessWidget {
         Text(item.stem,
             style: TextStyle(
                 color: LearningPalette.ink,
-                fontSize: 17,
+                fontSize: 21,
                 fontWeight: FontWeight.w700,
                 height: 1.4)),
         const SizedBox(height: 18),
@@ -339,14 +339,14 @@ class _ChoiceBody extends StatelessWidget {
               nodeId: item.id,
               hint: false,
               style: TextStyle(
-                  color: LearningPalette.ink, fontSize: 15, height: 1.5),
+                  color: LearningPalette.ink, fontSize: 20, height: 1.5),
             ),
           ),
           Padding(
             padding: EdgeInsets.only(top: 6, bottom: 14),
             child: Text(
               '点句中单词可查词，并收进单词闪卡的词袋',
-              style: TextStyle(color: LearningPalette.muted, fontSize: 11),
+              style: TextStyle(color: LearningPalette.muted, fontSize: 14),
             ),
           ),
         ],
@@ -379,7 +379,7 @@ class _ChoiceBody extends StatelessWidget {
                     Expanded(
                       child: Text(opt['text'] as String,
                           style: TextStyle(
-                              color: LearningPalette.ink, fontSize: 15)),
+                              color: LearningPalette.ink, fontSize: 20)),
                     ),
                   ],
                 ),
@@ -438,7 +438,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
             for (int i = 0; i < parts.length; i++) ...<Widget>[
               Text(parts[i],
                   style: TextStyle(
-                      color: LearningPalette.ink, fontSize: 16, height: 1.6)),
+                      color: LearningPalette.ink, fontSize: 20, height: 1.6)),
               if (i < widget.item.blanks.length)
                 _blankField(widget.item.blanks[i]),
             ],
@@ -446,7 +446,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
         ),
         const SizedBox(height: 8),
         Text('提示按括号里的原形变形；否定、疑问注意助动词',
-            style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
+            style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
       ],
     );
   }
@@ -459,17 +459,20 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           SizedBox(
-            width: 120,
+            width: 156,
             child: TextField(
+              textCapitalization: TextCapitalization.none,
+              autocorrect: false,
+              enableSuggestions: false,
               controller: _controllers[blank['id']],
               onChanged: (_) => _emit(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: LearningPalette.accent, fontSize: 15),
+              style: TextStyle(color: LearningPalette.accent, fontSize: 20),
               decoration: InputDecoration(
                 isDense: true,
                 hintText: cue.isEmpty ? '填空' : cue,
                 hintStyle: TextStyle(
-                    color: LearningPalette.muted, fontSize: 12),
+                    color: LearningPalette.muted, fontSize: 15),
                 enabledBorder: UnderlineInputBorder(
                     borderSide: BorderSide(color: LearningPalette.accent)),
                 focusedBorder: UnderlineInputBorder(
@@ -502,7 +505,7 @@ class _SentenceBuildBody extends StatelessWidget {
       children: <Widget>[
         if (zh != null)
           Text(zh,
-              style: TextStyle(color: LearningPalette.muted, fontSize: 13)),
+              style: TextStyle(color: LearningPalette.muted, fontSize: 16)),
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
@@ -527,7 +530,7 @@ class _SentenceBuildBody extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.all(8),
                   child: Text('点下面的词块按顺序拼句',
-                      style: TextStyle(color: LearningPalette.muted, fontSize: 12)),
+                      style: TextStyle(color: LearningPalette.muted, fontSize: 15)),
                 ),
             ],
           ),
@@ -575,7 +578,7 @@ class _SentenceBuildBody extends StatelessWidget {
         child: Text(label,
             style: TextStyle(
               color: filled ? LearningPalette.accent : LearningPalette.ink,
-              fontSize: 14,
+              fontSize: 18,
             )),
       ),
     );
@@ -611,14 +614,17 @@ class _TransformBodyState extends State<_TransformBody> {
         _enBox((widget.item.payload['source'] as String?) ?? '', widget.item.id),
         const SizedBox(height: 10),
         Text((widget.item.payload['instruction'] as String?) ?? '',
-            style: TextStyle(color: LearningPalette.accent, fontSize: 13)),
+            style: TextStyle(color: LearningPalette.accent, fontSize: 16)),
         const SizedBox(height: 14),
         TextField(
+          textCapitalization: TextCapitalization.none,
+          autocorrect: false,
+          enableSuggestions: false,
           controller: _c,
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 3,
           minLines: 2,
-          style: TextStyle(color: LearningPalette.ink, fontSize: 15),
+          style: TextStyle(color: LearningPalette.ink, fontSize: 20),
           decoration: _inputDecoration('写出转换后的句子'),
         ),
         AgreementHint(text: _c.text),
@@ -656,11 +662,14 @@ class _TranslateBodyState extends State<_TranslateBody> {
         _box((widget.item.payload['zh'] as String?) ?? ''),
         const SizedBox(height: 14),
         TextField(
+          textCapitalization: TextCapitalization.none,
+          autocorrect: false,
+          enableSuggestions: false,
           controller: _c,
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 4,
           minLines: 3,
-          style: TextStyle(color: LearningPalette.ink, fontSize: 15),
+          style: TextStyle(color: LearningPalette.ink, fontSize: 20),
           decoration: _inputDecoration('用目标语法点译成英文'),
         ),
         AgreementHint(text: _c.text),
@@ -753,23 +762,26 @@ class _ErrorFixBodyState extends State<_ErrorFixBody> {
                     ),
                     child: Text(w.word,
                         style: TextStyle(
-                            color: LearningPalette.ink, fontSize: 15, height: 1.4)),
+                            color: LearningPalette.ink, fontSize: 20, height: 1.4)),
                   ),
                 )
               else
                 Text(w.word,
                     style: TextStyle(
-                        color: LearningPalette.ink, fontSize: 15, height: 1.4)),
+                        color: LearningPalette.ink, fontSize: 20, height: 1.4)),
           ],
         ),
         const SizedBox(height: 8),
         Text('先点出有错的那个词，再写正确形式',
-            style: TextStyle(color: LearningPalette.muted, fontSize: 11)),
+            style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
         const SizedBox(height: 12),
         TextField(
+          textCapitalization: TextCapitalization.none,
+          autocorrect: false,
+          enableSuggestions: false,
           controller: _c,
           onChanged: (_) => _emit(),
-          style: TextStyle(color: LearningPalette.accent, fontSize: 15),
+          style: TextStyle(color: LearningPalette.accent, fontSize: 20),
           decoration: _inputDecoration('正确形式'),
         ),
       ],
@@ -792,7 +804,7 @@ Widget _enBox(String text, String refId) => Container(
         sentenceEn: text,
         nodeId: refId,
         style: TextStyle(
-            color: LearningPalette.ink, fontSize: 15, height: 1.5),
+            color: LearningPalette.ink, fontSize: 20, height: 1.5),
       ),
     );
 
@@ -802,7 +814,7 @@ Widget _box(String text) => Container(
       decoration: _cardDecoration(),
       child: Text(text,
           style: TextStyle(
-              color: LearningPalette.ink, fontSize: 15, height: 1.5)),
+              color: LearningPalette.ink, fontSize: 20, height: 1.5)),
     );
 
 InputDecoration _inputDecoration(String hint) => InputDecoration(

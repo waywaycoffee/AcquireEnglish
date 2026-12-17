@@ -210,6 +210,11 @@ void main() {
       final FakeGrammarApi api = FakeGrammarApi(fillPair: true);
       final GoRouter router = await mount(tester, api, 'drill');
       addTearDown(router.dispose);
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.textCapitalization, TextCapitalization.none);
+      expect(field.autocorrect, isFalse);
+      expect(field.enableSuggestions, isFalse);
+      expect(field.style!.fontSize, greaterThanOrEqualTo(20));
       await tester.enterText(find.byType(TextField), 'first answer');
       await tester.pump();
       await tester.tap(find.text('下一题'));
