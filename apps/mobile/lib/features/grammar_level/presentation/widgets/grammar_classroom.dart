@@ -92,7 +92,7 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                       card?.bodyMd ?? widget.detail.summary,
                       style: TextStyle(
                         color: colors.onSurface,
-                        fontSize: 17,
+                        fontSize: 19,
                         height: 1.55,
                       ),
                     ),
@@ -101,14 +101,22 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                     ))
                       Card(
                         child: ListTile(
-                          title: Text(e.en),
-                          subtitle: Text(e.zh),
+                          title: Text(
+                            e.en,
+                            style: const TextStyle(fontSize: 20),
+                          ),
+                          subtitle: Text(
+                            e.zh,
+                            style: const TextStyle(fontSize: 16),
+                          ),
                         ),
                       ),
                   ] else ...[
                     Text(
                       '哪一句能表达下面的意思？',
-                      style: Theme.of(context).textTheme.titleMedium,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleMedium?.copyWith(fontSize: 18),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 16),
@@ -125,7 +133,10 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                             ? colors.primaryContainer
                             : colors.errorContainer,
                         child: ListTile(
-                          title: Text(en),
+                          title: Text(
+                            en,
+                            style: const TextStyle(fontSize: 20, height: 1.4),
+                          ),
                           trailing: choice != en
                               ? null
                               : Icon(won ? Icons.check_circle : Icons.refresh),
@@ -139,7 +150,9 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                         child: Text(
                           won ? '答对了！这一站完成啦！' : '再想一想，可以换个答案。',
                           key: ValueKey(won),
-                          style: Theme.of(context).textTheme.titleMedium,
+                          style: Theme.of(
+                            context,
+                          ).textTheme.titleMedium?.copyWith(fontSize: 18),
                         ),
                       ),
                       if (card?.pitfall?.isNotEmpty == true)
