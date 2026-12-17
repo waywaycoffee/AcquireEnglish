@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'package:fsrs/fsrs.dart' as fsrs;
+import 'package:common_learn_english/features/phrases/data/chunk_library.dart';
+import 'package:common_learn_english/features/phrases/domain/teaching_skill.dart';
 import 'dart:io';
 import 'package:common_learn_english/features/ai_tutor/domain/photo_album.dart';
 import 'package:common_learn_english/features/ai_tutor/domain/photo_cut.dart';
@@ -20,6 +24,65 @@ class _Reviews extends DailyReviewNotifier {
 }
 
 void main() {
+  test(
+    'photo index uses all eight examples and preserves a single FSRS identity across restart',
+    () {
+      const extra = ChunkSense(
+        'ext.factory.test',
+        'take a walk',
+        '走一走',
+        '家庭',
+        '准备出门',
+        'Let’s [take a walk].',
+        'Where?',
+        skill: walkSkill,
+      );
+      final batch = ChunkLibrary([extra]);
+      final library = mergePhotoBook(
+        mergePhotoBook(defaultLibrary, batch),
+        batch,
+      );
+      expect(library.lessons.length, chunkCourse.length + 1);
+      final match = photoMatches(library, ['lake']).first;
+      expect(match.id, extra.id);
+      expect(match.example, contains('lake'));
+      final key = 'phrase:${match.cardId}';
+      var clock = DateTime.utc(2026, 12, 1);
+      var state = const DailyReviewState();
+      final seen = <String>{};
+      for (var i = 0; i < 8; i++) {
+        final c = match.at(i);
+        seen.add(c.example);
+        final source = ReviewSource(
+          key: 'phrase:${c.cardId}',
+          kind: ReviewKind.phrase,
+          question: c.blank,
+          answer: c.answer,
+          english: c.example,
+          chinese: c.meaning,
+          sourceLabel: i.isEven ? '实景英语' : '阅读',
+        );
+        state = state.synchronize([source], clock);
+        expect(state.records.length, 1);
+        state = state.grade(
+          key,
+          i == 3 ? fsrs.Rating.again : fsrs.Rating.good,
+          clock,
+          expectedReviews: i,
+        );
+        state = DailyReviewState.fromJson(
+          jsonDecode(jsonEncode(state.toJson())) as Map<String, dynamic>,
+        );
+        final record = state.records[key]!;
+        expect(record.reviews, i + 1);
+        expect(record.card.due.isAfter(clock), isTrue);
+        clock = record.card.due;
+      }
+      expect(seen.length, 8);
+      expect(state.records[key]!.lapses, 1);
+    },
+  );
+
   late Directory dir;
   late String path;
   const labels = [SceneWordLabel(word: 'ball'), SceneWordLabel(word: 'dog')];
@@ -160,12 +223,20 @@ void main() {
         await tester.tap(find.text(mode));
         await tester.pump();
         expect(find.text(mode), findsOneWidget);
+        expect(find.bySemanticsLabel("Mia 伴学老师"), findsOneWidget);
         if (mode == '帮 Mia 纠错') {
           await tester.tap(find.text('我来纠正'));
           await tester.pump();
           expect(find.textContaining('挑战成功'), findsOneWidget);
         }
-        if (mode == '家庭寻宝') expect(find.text('Find an apple.'), findsOneWidget);
+        if (mode == '家庭寻宝') {
+          await tester.scrollUntilVisible(
+            find.text('Find an apple.'),
+            100,
+            scrollable: find.byType(Scrollable).first,
+          );
+          expect(find.text('Find an apple.'), findsOneWidget);
+        }
         if (mode == '拖动物品' || mode == '找不同')
           expect(find.textContaining('截取相近颜色'), findsOneWidget);
         await tester.tap(find.byType(BackButton));

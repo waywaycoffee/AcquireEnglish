@@ -73,6 +73,46 @@ bool cautiousPhoto(Iterable<String> words) => words.any(
         }.contains(objectKey(v)),
       ),
 );
+// Build once per library snapshot, retaining the exact matching example.
+final _indexes = Expando<Map<String, Map<String, ChunkSense>>>();
+Map<String, Map<String, ChunkSense>> _photoIndex(ChunkLibrary lib) {
+  final index = <String, Map<String, ChunkSense>>{};
+  for (final c in lib.lessons) {
+    if (!c.id.startsWith('ext.factory.') || c.skill == null) continue;
+    for (final pair in c.skill!.examples.indexed) {
+      final (i, sample) = pair;
+      final sense = c.at(i);
+      for (final token in RegExp(
+        r'[a-z]+',
+      ).allMatches(sample.english.toLowerCase())) {
+        final key = objectKey(token.group(0)!);
+        if (key.length < 3 ||
+            const {
+              'the',
+              'this',
+              'that',
+              'and',
+              'with',
+              'have',
+              'you',
+              'for',
+              'are',
+              'our',
+              'from',
+              'can',
+              'what',
+              'your',
+              'her',
+              'his',
+            }.contains(key))
+          continue;
+        (index[key] ??= {}).putIfAbsent(c.id, () => sense);
+      }
+    }
+  }
+  return index;
+}
+
 List<ChunkSense> photoMatches(
   ChunkLibrary library,
   List<String> words, {
@@ -84,7 +124,12 @@ List<ChunkSense> photoMatches(
     if (words.length > 1) 'front',
   };
   if (ids.isEmpty && words.isNotEmpty) ids.add('look.for');
+  final index = _indexes[library] ??= _photoIndex(library);
+  final linked = <String, ChunkSense>{
+    for (final word in words) ...?index[objectKey(word)],
+  };
   final items = [
+    ...linked.values,
     for (final id in ids)
       if (library.byCard['phrase-chunk-v1-$id'] case final c?) c,
   ];
