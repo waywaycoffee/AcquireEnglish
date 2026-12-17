@@ -35,6 +35,8 @@ import '../../sync/presentation/user_assets_provider.dart';
 import '../../words/domain/scene_memory_rules.dart';
 import '../../words/presentation/word_book_provider.dart';
 import '../domain/photo_coach_line.dart';
+import '../domain/photo_lesson.dart';
+import '../../reading/presentation/reading_companion_screen.dart';
 import '../domain/tutor_focus_material.dart';
 import 'companion_course_chrome.dart';
 
@@ -469,7 +471,42 @@ class _AiTutorPhotoChatScreenState
     }
   }
 
+  bool _inPhotoLesson = false;
+
+  Future<void> _openPhotoLesson() async {
+    if (_inPhotoLesson || _busy || _imagePath == null) return;
+    final words = [..._focusWords(), ..._labels.map((e) => e.word)]
+        .map((w) => w.trim().toLowerCase())
+        .where((w) => RegExp(r"^[a-z][a-z '-]{0,40}$").hasMatch(w))
+        .toSet().take(3).toList();
+    if (words.isEmpty) {
+      _toast('请换个角度再拍一次');
+      return;
+    }
+    final plan = PhotoLesson(_imagePath!, words, () => _coachLines);
+    _inPhotoLesson = true;
+    _speakGen++;
+    _endMouth();
+    setState(() => _speaking = false);
+    try {
+      await ref.read(wordPronunciationServiceProvider).stop();
+      if (!mounted) return;
+      await Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) => ReadingCompanionScreen(
+          materialId: 'photo-$_photoSessionId',
+          source: 'Mia 看图聊',
+          chunkText: words.join(', '),
+          conversation: true,
+          photoLesson: plan,
+        ),
+      ));
+    } finally {
+      _inPhotoLesson = false;
+    }
+  }
+
   Future<void> _speakFromPhotoCoach(List<SceneWordLabel> labels) async {
+    final session = _photoSessionId;
     final List<String> words = labels
         .map((SceneWordLabel label) => label.word.trim())
         .where((String word) => word.isNotEmpty)
@@ -487,10 +524,12 @@ class _AiTutorPhotoChatScreenState
                 'source': 'bbc',
                 'level': '初中',
                 'limit': 4,
+                'allow_cross_source': true,
+                'allow_llm': false,
               },
               options: Options(
                 sendTimeout: const Duration(seconds: 20),
-                receiveTimeout: const Duration(seconds: 70),
+                receiveTimeout: const Duration(seconds: 6),
               ),
             );
         lines = PhotoCoachLine.parseList(response.data);
@@ -498,10 +537,11 @@ class _AiTutorPhotoChatScreenState
         lines = const <PhotoCoachLine>[];
       }
     }
-    if (!mounted) return;
+    if (!mounted || session != _photoSessionId) return;
     if (lines.isNotEmpty) {
       setState(() => _coachLines = lines);
     }
+    if (_inPhotoLesson || ModalRoute.of(context)?.isCurrent != true) return;
     final bool speaksChinese = ref.read(coachExplainStyleProvider).speaksChinese;
     final String spoken = PhotoCoachLine.spokenLine(
       lines,
@@ -1078,6 +1118,12 @@ class _AiTutorPhotoChatScreenState
               ),
               if (hasWords) ...<Widget>[
                 const SizedBox(height: 8),
+                if (!_busy)
+                  FilledButton.icon(
+                    onPressed: _openPhotoLesson,
+                    icon: const Icon(Icons.forum_rounded),
+                    label: const Text('和 Mia 看图聊 · 3 轮口语'),
+                  ),
                 CompanionLimeButton(
                   label: (_busy && _status.isNotEmpty)
                       ? _status
