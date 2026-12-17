@@ -1,0 +1,10 @@
+[Unit]
+Description=AcquireEnglish 试卷生产线（百度网盘 → 题库）
+After=network-online.target acquireenglish-api.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/acquireenglish/services/api
+ExecStart=/opt/acquireenglish/services/api/.venv/bin/python /opt/acquireenglish/tools/exam/exam_pipeline.py --root /opt/acquireenglish --config /opt/acquireenglish/tools/exam/pipeline.json --to-seed
+Nice=10
+TimeoutStartSec=5400

@@ -1,0 +1,12 @@
+{
+  "roots": [
+    {"path": "/ae-u44-baidu/孩子教育/英语试卷", "max_depth": 4}
+  ],
+  "daily_paper_limit": 10,
+  "max_depth": 4,
+  "allow_ocr": true,
+  "decompose": true,
+  "seed_file": "/opt/acquireenglish/shared/data/seeds/exam_questions.seed.jsonl",
+  "state_db": "/opt/acquireenglish/tmp/exam_pipeline.sqlite",
+  "report_dir": "/opt/acquireenglish/tmp/exam_reports"
+}
