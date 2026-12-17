@@ -546,7 +546,8 @@ class _AiTutorPhotoChatScreenState
     }
     final hazard = cautiousPhoto(_labels.map((l) => l.word));
     final matches = photoMatches(ref.read(chunkLibraryProvider), [words.first]);
-    final first = matches.firstOrNull;
+    final first = matches.where((m) =>
+        PhotoLesson.mentions(practiceLine(m, words.first), words.first)).firstOrNull;
     final plan = PhotoLesson(
       _imagePath!,
       words,
@@ -1002,7 +1003,7 @@ class _AiTutorPhotoChatScreenState
                 title: _busy
                     ? '让我看看…'
                     : hasWords
-                    ? 'I see ${_labels.first.word}!'
+                    ? 'I can see the ${_labels.first.word}!'
                     : 'What can you see?',
                 caption: _speaking
                     ? '听我读，试着说一说'
