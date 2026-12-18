@@ -1,15 +1,19 @@
-import 'medal_art.dart';
-import '../../shared/presentation/reward_presentations.dart';
-import '../../authentication/presentation/account_storage.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../authentication/presentation/account_storage.dart';
+import '../../daily_path/data/today_journey_store.dart';
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/reward_presentations.dart';
 import '../domain/growth_badge_catalog.dart';
 import 'badge_unlock_celebration.dart';
 import 'growth_badge_controller.dart';
+import 'medal_art.dart';
 
 /// App-wide host: unlock celebration + near-complete progress toast.
 class GrowthBadgeHost extends ConsumerStatefulWidget {
@@ -27,6 +31,9 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(studyTimeUpdateProvider, (_, StudyTimeUpdate? update) {
+      if (update != null) unawaited(_offerTimeGoalRewards(update));
+    });
     ref.listen<GrowthBadgeUiState>(growthBadgeControllerProvider, (
       GrowthBadgeUiState? previous,
       GrowthBadgeUiState next,
@@ -102,6 +109,95 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
     ref.watch(growthBadgeControllerProvider);
 
     return widget.child;
+  }
+
+  Future<void> _offerTimeGoalRewards(StudyTimeUpdate update) async {
+    final DateTime now = DateTime.now();
+    final DateTime today = DateUtils.dateOnly(now);
+    if (!DateUtils.isSameDay(update.at, today)) return;
+    final String account = ref.read(studyAccountProvider);
+    final TodayJourneyStore store = TodayJourneyStore(account, today);
+    final TodayStudyPlan todayPlan = store.studyPlan;
+    final TodayStudyPlan priorPlan = todayPlan.quotasConfigured
+        ? todayPlan
+        : TodayJourneyStore(
+            account,
+            DateTime(today.year, today.month, today.day - 1),
+          ).studyPlan;
+    final bool videoReached = priorPlan.crossedTimeGoal(
+      TodayStudyTrack.video,
+      update.before.videoStudyMilliseconds,
+      update.after.videoStudyMilliseconds,
+    );
+    final bool readingReached = priorPlan.crossedTimeGoal(
+      TodayStudyTrack.reading,
+      update.before.readingStudyMilliseconds,
+      update.after.readingStudyMilliseconds,
+    );
+    if (videoReached) {
+      await _presentTimeGoal(
+        store,
+        account,
+        today,
+        TodayStudyTrack.video,
+        priorPlan.minutesFor(TodayStudyTrack.video),
+      );
+    }
+    if (readingReached && mounted) {
+      await _presentTimeGoal(
+        store,
+        account,
+        today,
+        TodayStudyTrack.reading,
+        priorPlan.minutesFor(TodayStudyTrack.reading),
+      );
+    }
+  }
+
+  Future<void> _presentTimeGoal(
+    TodayJourneyStore store,
+    String account,
+    DateTime day,
+    TodayStudyTrack track,
+    int minutes,
+  ) async {
+    await ref.read(rewardPresentationsProvider).present<void>(() async {
+      if (!mounted ||
+          ref.read(studyAccountProvider) != account ||
+          !DateUtils.isSameDay(day, DateTime.now())) {
+        return;
+      }
+      final BuildContext? dialogContext = ref
+          .read(goRouterProvider)
+          .routerDelegate
+          .navigatorKey
+          .currentState
+          ?.overlay
+          ?.context;
+      if (dialogContext == null ||
+          !dialogContext.mounted ||
+          !await store.claimTimeGoalReward(track) ||
+          !dialogContext.mounted ||
+          !mounted ||
+          ref.read(studyAccountProvider) != account) {
+        return;
+      }
+      final String label = track == TodayStudyTrack.video ? '视频' : '阅读';
+      await showDialog<void>(
+        context: dialogContext,
+        builder: (BuildContext context) => AlertDialog(
+          icon: const Icon(Icons.emoji_events_outlined),
+          title: Text('今日$label达标'),
+          content: Text('今天已累计学习 $minutes 分钟，完成了今日$label时长目标。'),
+          actions: <Widget>[
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('完成'),
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   void _showProgressToast(GrowthBadgeView badge) {

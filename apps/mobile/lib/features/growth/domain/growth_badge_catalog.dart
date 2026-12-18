@@ -32,6 +32,11 @@ class GrowthBadgeDef {
   final IconData icon;
   final int target;
   final String nextHint;
+
+  bool get isMediaCompletion => switch (id) {
+    'articles_1' || 'articles_5' || 'video_1' => true,
+    _ => false,
+  };
 }
 
 /// Canonical badge catalog for the growth system (usage-driven).

@@ -348,6 +348,7 @@ class PadPortraitPlayerScreenState
   String? _videoAsset;
   double _videoAspectRatio = 16 / 9;
   Duration _lastTrackedVideoPosition = Duration.zero;
+  final Stopwatch _playTickClock = Stopwatch();
   DateTime? _lastProgressCloudPushAt;
   int _courseWatchedMs = 0;
   int? _courseLastPositionMs;
@@ -8005,7 +8006,17 @@ class PadPortraitPlayerScreenState
     final int diff =
         position.inMilliseconds - _lastTrackedVideoPosition.inMilliseconds;
     _lastTrackedVideoPosition = position;
-    _recordPlayDuration(durationMs: diff);
+    final int elapsedMs = _playTickClock.elapsedMilliseconds;
+    _playTickClock
+      ..reset()
+      ..start();
+    // Position jumps can come from a seek or a remote resume.
+    if (elapsedMs <= 1500 &&
+        diff > 0 &&
+        diff <= 3000 &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _recordPlayDuration(durationMs: elapsedMs);
+    }
     if (!_didMarkWatched && position.inSeconds >= 20) {
       unawaited(_markEpisodeWatched());
     }

@@ -5,6 +5,35 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'opening media emits no time update, actual time emits separate media totals',
+    () {
+      final ProviderContainer container = ProviderContainer();
+      addTearDown(container.dispose);
+      final LearningActivityNotifier notifier = container.read(
+        learningActivityProvider.notifier,
+      );
+      notifier.recordArticleRead(articleKey: 'article');
+      notifier.recordVideoWatched(videoKey: 'video');
+      expect(container.read(studyTimeUpdateProvider), isNull);
+
+      const Duration belowGoal = Duration(minutes: 9, seconds: 59);
+      notifier.recordReadingDuration(duration: belowGoal);
+      notifier.recordPlayDuration(duration: belowGoal);
+      notifier.recordReadingDuration(duration: const Duration(seconds: 1));
+      final StudyTimeUpdate reading = container.read(studyTimeUpdateProvider)!;
+      expect(reading.before.readingStudyMilliseconds, 599000);
+      expect(reading.after.readingStudyMilliseconds, 600000);
+      expect(reading.after.videoStudyMilliseconds, 599000);
+
+      notifier.recordPlayDuration(duration: const Duration(seconds: 1));
+      final StudyTimeUpdate video = container.read(studyTimeUpdateProvider)!;
+      expect(video.before.videoStudyMilliseconds, 599000);
+      expect(video.after.videoStudyMilliseconds, 600000);
+      expect(video.after.readingStudyMilliseconds, 600000);
+    },
+  );
+
   test('learning dashboard reflects activity changes', () {
     final ProviderContainer container = ProviderContainer();
     addTearDown(container.dispose);

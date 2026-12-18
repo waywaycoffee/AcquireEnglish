@@ -4,6 +4,8 @@ import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../library/presentation/library_catalog_provider.dart';
 import '../../library/presentation/library_mock_data.dart';
 import '../../onboarding/presentation/auth_guide_keys.dart';
+import '../../reading/domain/reading_doc.dart';
+import '../../reading/presentation/reading_library_provider.dart';
 import '../data/growth_badge_store.dart';
 import '../domain/growth_badge_catalog.dart';
 
@@ -85,6 +87,14 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
     ref.listen(libraryCatalogProvider, (_, __) {
       unawaitedReconcile();
     });
+    ref.listen(
+      readingLibraryProvider.select(
+        (ReadingLibraryState library) => library.progress,
+      ),
+      (_, _) {
+        unawaitedReconcile();
+      },
+    );
     Future<void>.microtask(unawaitedReconcile);
     return const GrowthBadgeUiState();
   }
@@ -117,10 +127,12 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
       0,
       (int sum, LearningDailyRecord row) => sum + row.savedWordCount,
     );
-    final Set<String> articles = <String>{
-      for (final LearningDailyRecord row in activity.records.values)
-        ...row.readArticleKeys,
-    };
+    final int completedArticles = ref
+        .read(readingLibraryProvider)
+        .progress
+        .values
+        .where((ReadingProgress progress) => progress.completed)
+        .length;
     final int shadowing = activity.records.values.fold<int>(
       0,
       (int sum, LearningDailyRecord row) => sum + row.shadowingCount,
@@ -129,7 +141,7 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
       streakDays: activity.streakDays,
       totalStudyMinutes: minutes,
       savedWords: savedWords,
-      articlesRead: articles.length,
+      articlesRead: completedArticles,
       completedVideos: completedVideos,
       shadowingCount: shadowing,
     );
@@ -162,7 +174,8 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
         unlockedAtIso: unlockedAt,
       );
       views.add(view);
-      if (hint == null &&
+      if (!def.isMediaCompletion &&
+          hint == null &&
           view.nearComplete &&
           (_toastDay[def.id] ?? '') != todayKey) {
         hint = view;
@@ -176,14 +189,17 @@ class GrowthBadgeController extends Notifier<GrowthBadgeUiState> {
     final List<GrowthBadgeView> queue = <GrowthBadgeView>[
       ...state.celebrationQueue,
       for (final GrowthBadgeView badge in newlyLit)
-        if (!_celebrated.contains(badge.id) &&
-            !state.celebrationQueue.any((GrowthBadgeView b) => b.id == badge.id))
+        if (!badge.def.isMediaCompletion &&
+            !_celebrated.contains(badge.id) &&
+            !state.celebrationQueue.any(
+              (GrowthBadgeView b) => b.id == badge.id,
+            ))
           badge,
     ];
 
     // Also enqueue historically unlocked but never celebrated (cold start).
     for (final GrowthBadgeView badge in views) {
-      if (!badge.unlocked) continue;
+      if (!badge.unlocked || badge.def.isMediaCompletion) continue;
       if (_celebrated.contains(badge.id)) continue;
       if (queue.any((GrowthBadgeView b) => b.id == badge.id)) continue;
       // Only auto-celebrate badges unlocked in this session / last hour to

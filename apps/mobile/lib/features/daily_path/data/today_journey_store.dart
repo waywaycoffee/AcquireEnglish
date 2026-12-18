@@ -38,6 +38,7 @@ class TodayStudyPlan {
     required this.videoMinutes,
     required this.vocabCount,
     required this.readingWords,
+    this.readingMinutes = 10,
     required this.videoDoneMs,
     required this.vocabDone,
     required this.readingWordsDone,
@@ -57,11 +58,23 @@ class TodayStudyPlan {
   final int videoMinutes;
   final int vocabCount;
   final int readingWords;
+  final int readingMinutes;
   final int videoDoneMs;
   final int vocabDone;
   final int readingWordsDone;
   final TodayStudyTrack? lastTrack;
   final bool quotasConfigured;
+
+  int minutesFor(TodayStudyTrack track) => switch (track) {
+    TodayStudyTrack.video => quotasConfigured ? videoMinutes : 20,
+    TodayStudyTrack.reading => quotasConfigured ? readingMinutes : 10,
+    TodayStudyTrack.vocab => 0,
+  };
+
+  bool crossedTimeGoal(TodayStudyTrack track, int beforeMs, int afterMs) {
+    final int targetMs = minutesFor(track) * Duration.millisecondsPerMinute;
+    return targetMs > 0 && beforeMs < targetMs && afterMs >= targetMs;
+  }
 
   bool get hasAnyQuota =>
       videoMinutes > 0 || vocabCount > 0 || readingWords > 0;
@@ -332,7 +345,8 @@ class TodayJourneyStore {
     final bool configured = record['quotasConfigured'] == true ||
         _int(record, 'videoMinutes') > 0 ||
         _int(record, 'vocabCount') > 0 ||
-        _int(record, 'readingWords') > 0;
+        _int(record, 'readingWords') > 0 ||
+        _int(record, 'readingMinutes') > 0;
     final String? trackName = record['lastTrack'] as String?;
     TodayStudyTrack? lastTrack;
     if (trackName != null) {
@@ -349,6 +363,11 @@ class TodayJourneyStore {
       videoMinutes: _int(record, 'videoMinutes'),
       vocabCount: (baseVocab + bonusVocab).clamp(0, 200),
       readingWords: _int(record, 'readingWords'),
+      readingMinutes: _int(
+        record,
+        'readingMinutes',
+        configured && _int(record, 'readingWords') <= 0 ? 0 : 10,
+      ),
       videoDoneMs: _int(record, 'videoDoneMs'),
       vocabDone: _int(record, 'vocabDone'),
       readingWordsDone: _int(record, 'readingWordsDone'),
@@ -399,12 +418,15 @@ class TodayJourneyStore {
     required int videoMinutes,
     required int vocabCount,
     required int readingWords,
+    int? readingMinutes,
   }) async {
     final Map<String, Object?> next = <String, Object?>{
       ..._read(),
       'videoMinutes': videoMinutes.clamp(0, 180),
       'vocabCount': vocabCount.clamp(0, 200),
       'readingWords': readingWords.clamp(0, 20000),
+      if (readingMinutes != null)
+        'readingMinutes': readingMinutes.clamp(0, 180),
       // Fresh quota pick resets same-day bonus.
       'vocabBonus': 0,
       'quotasConfigured': true,
@@ -452,6 +474,15 @@ class TodayJourneyStore {
     await _write(next);
   }
 
+  Future<bool> claimTimeGoalReward(TodayStudyTrack track) async {
+    final Box<String>? prefs = _prefs;
+    if (prefs == null) return false;
+    final String key = '$_key:timeGoalReward:${track.name}';
+    if (prefs.containsKey(key)) return false;
+    await prefs.put(key, '1');
+    return true;
+  }
+
   /// PRD M4: guided lesson / AI tutor counts toward today's oral track.
   bool get oralTrackDone => _read()['oralTrackDone'] == true;
 
@@ -468,6 +499,7 @@ class TodayJourneyStore {
       // Carry base quota only — same-day「再背」bonus does not roll over.
       vocabCount: vocabBaseCount > 0 ? vocabBaseCount : plan.vocabCount,
       readingWords: plan.readingWords,
+      readingMinutes: plan.readingMinutes,
     );
     final JourneyActivity? act = activity;
     if (act != null && act.route.isNotEmpty) {
