@@ -3,6 +3,7 @@ import 'package:common_learn_english/features/shared/presentation/pad/pencil_hub
 import 'package:common_learn_english/features/shell/presentation/door_screens.dart';
 import 'package:common_learn_english/features/shell/presentation/study_hub_screen.dart';
 import 'package:common_learn_english/features/shell/presentation/watch_feed_screen.dart';
+import 'package:common_learn_english/features/word_guard/presentation/pet_companion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +35,12 @@ void main() {
             ),
           );
           await tester.pump(const Duration(milliseconds: 350));
-          expect(find.byType(PencilHero).hitTestable(), findsOneWidget);
+          final Finder hero = find.byType(PencilHero).hitTestable();
+          expect(hero, findsOneWidget);
+          expect(
+            find.descendant(of: hero, matching: find.byType(DoorPet)),
+            findsOneWidget,
+          );
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump(const Duration(seconds: 1));

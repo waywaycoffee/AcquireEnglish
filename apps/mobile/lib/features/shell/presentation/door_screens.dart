@@ -104,7 +104,7 @@ class PlayDoorScreen extends StatelessWidget {
             action: '进入游戏大厅',
             tint: HubTint.green,
             height: 226,
-            art: 'assets/img/word_guard/wg-pet-leafCat.png',
+            petMotion: DoorPetMotion.study,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
             ),
@@ -175,7 +175,6 @@ class MineDoorScreen extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const DoorPet(DoorPetMotion.profile),
           PopupMenuButton<ThemeMode>(
             tooltip: '界面外观',
             initialValue: mode,
@@ -205,7 +204,7 @@ class MineDoorScreen extends ConsumerWidget {
             action: '查看成长',
             tint: HubTint.purple,
             height: 170,
-            art: 'assets/img/growth-companion.webp',
+            petMotion: DoorPetMotion.profile,
             onPressed: () => context.push('/growth'),
           ),
           const SizedBox(height: 16),
