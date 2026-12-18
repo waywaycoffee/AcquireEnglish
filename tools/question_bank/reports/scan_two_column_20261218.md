@@ -108,6 +108,8 @@ v15 仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任�
 
 当前完整工作区 `tools.question_bank` 测试为 **132/132 通过**；本增量直接相关的 `test_scan_extract` 为 **9/9 通过**。
 
+ECS 只读快照（2026-12-18 23:10 CST）：既有 `batch_wal.py` 与 `library_search.py` 进程仍存活，未重复启动或打断。来源状态 stored 1567、queued 3807、active 3、retry 3、excluded 13；素材 SHA 去重后资产 1376 个，资产对象与元数据对象均已完成上传后回读校验；搜索 docs 1377、errors 0。3 条 retry 为单次超时/连接超时，保留给既有退避轮次处理。
+
 ## 未完成边界
 
 - 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
