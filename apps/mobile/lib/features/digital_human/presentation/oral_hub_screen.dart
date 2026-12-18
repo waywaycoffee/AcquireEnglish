@@ -1,287 +1,134 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../phrases/presentation/chunk_studio.dart';
-import '../../shared/presentation/pad/arcade_hub_theme.dart';
-import '../../shared/presentation/pad/pad_scaffold.dart';
-import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/pad/pencil_hub.dart';
+import '../../shell/presentation/shell_page.dart';
 import '../data/mia_phone_call.dart';
 import 'mia_phone_screen.dart';
 import 'oral_session_flow.dart';
 import 'oral_teacher_selector.dart';
 
-/// Independent 口语 rail column: coach, core course, peer practice.
 class OralHubScreen extends ConsumerWidget {
   const OralHubScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Color ink = context.arcade.snow;
-    final Color muted = context.arcade.mist;
-    final Color accent = context.arcade.coral;
-    final Color card = context.arcade.panel;
-    final Color border = context.arcade.edge;
-
-    return PadScaffold(
-      currentDestination: AppNavDestination.oralCoach,
-      showContinueLearning: false,
-      arcadeHub: true,
-      topBar: const PadTopBar(
-        title: '说说',
-        trailing: DoorPet(DoorPetMotion.speak),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: <Widget>[
-          if (miaPhonePilot) ...<Widget>[
-            _OralEntryCard(
-              card: context.arcade.tile,
-              border: context.arcade.edge,
-              accent: context.arcade.mint,
-              ink: ink,
-              muted: muted,
-              icon: Icons.call_rounded,
-              title: 'Mia 实时通话',
-              subtitle: '直接开口，随时插话 · 免按说话',
-              onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialPageRoute<void>(builder: (_) => const MiaPhoneScreen()),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _OralEntryCard(
-              card: card,
-              border: border,
-              accent: accent,
-              ink: ink,
-              muted: muted,
-              icon: Icons.local_cafe_outlined,
-              title: '咖啡店点单',
-              subtitle: '90 秒英语对练 · 直接开口',
-              onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const MiaPhoneScreen(cafe: true),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          const OralTeacherSelector(),
-          const SizedBox(height: 18),
-          Text(
-            '练一个说法',
-            style: TextStyle(
-              color: ink,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.auto_stories_outlined,
-            title: '语块情景课',
-            subtitle: '听例句、练搭配。带了互动稿的说法可以开亲子互动',
-            onTap: () => openChunkStudio(context),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            '接着刚才',
-            style: TextStyle(
-              color: accent,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.mic_none_rounded,
-            title: '用刚才那句说',
-            subtitle: '按住说话。外教问的是你刚看过、刚读过的那一句',
-            onTap: () => openOralSession(
-              context,
-              const OralSessionRequest(
-                title: '跟外教说',
-                subtitle: '从刚才那一句接着聊',
-                scenarioId: 'freechat',
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            '拍一张',
-            style: TextStyle(
-              color: ink,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.photo_camera_outlined,
-            title: '拍照识物',
-            subtitle: '拍下身边的物品，跟 Mia 学表达、玩听音找物',
-            onTap: () => context.push('/ai-tutor/photo'),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            '其他开口',
-            style: TextStyle(
-              color: accent,
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.calendar_month_rounded,
-            title: '本周口语',
-            subtitle: '七天四步，手机上就能练',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const OralPlanScreen()),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.menu_book_rounded,
-            title: '句库',
-            subtitle: '核心句，跟读再开口',
-            onTap: () => context.push('/courses/oral-core-9000'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.people_outline_rounded,
-            title: '双人对练',
-            subtitle: '另一位在线就能开口，语音走实时房间',
-            onTap: () => context.push('/peer-oral'),
-          ),
-          const SizedBox(height: 12),
-          _OralEntryCard(
-            card: card,
-            border: border,
-            accent: accent,
-            ink: ink,
-            muted: muted,
-            icon: Icons.school_outlined,
-            title: '私教课',
-            subtitle: '云端生成课件，老师讲解，宠物在旁边陪听',
-            onTap: () => context.push('/private-tutor'),
-          ),
-        ],
-      ),
+    void openChat() => openOralSession(
+      context,
+      const OralSessionRequest(title: '跟外教说', subtitle: '从刚才那一句接着聊'),
     );
-  }
-}
-
-class _OralEntryCard extends StatelessWidget {
-  const _OralEntryCard({
-    required this.card,
-    required this.border,
-    required this.accent,
-    required this.ink,
-    required this.muted,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final Color card;
-  final Color border;
-  final Color accent;
-  final Color ink;
-  final Color muted;
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: card,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: border),
+    void phone({bool cafe = false}) => Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute<void>(builder: (_) => MiaPhoneScreen(cafe: cafe)));
+    return ShellPage(
+      destination: AppNavDestination.oralCoach,
+      title: '说说',
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+        children: <Widget>[
+          PencilHero(
+            title: '开口聊一聊',
+            subtitle: '选个话题，和 AI 练英语',
+            action: '开始对话',
+            onPressed: openChat,
+            tint: HubTint.teal,
+            height: 198,
           ),
-          child: Row(
-            children: <Widget>[
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        color: ink,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 13,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
+          const PencilHeading('口语练习'),
+          PencilGrid(
+            actions: <HubAction>[
+              (
+                label: '本周口语',
+                icon: Icons.calendar_month_outlined,
+                open: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const OralPlanScreen(),
+                  ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: muted),
+              hubLink(context, '私教课', Icons.school_outlined, '/private-tutor'),
+              hubLink(context, '双人对练', Icons.people_outline, '/peer-oral'),
+              hubLink(
+                context,
+                '核心句库',
+                Icons.menu_book_outlined,
+                '/courses/oral-core-9000',
+              ),
+              hubLink(
+                context,
+                '拍照识物',
+                Icons.photo_camera_outlined,
+                '/ai-tutor/photo',
+              ),
+              hubLink(context, '音素示范', Icons.graphic_eq, '/phoneme-lab'),
+              hubLink(context, '场景对话', Icons.forum_outlined, '/learn/dialogue'),
+              hubLink(
+                context,
+                '口语复盘',
+                Icons.history_edu_outlined,
+                '/review/learning',
+              ),
             ],
           ),
-        ),
+          const PencilHeading('AI 伴读'),
+          PencilGrid(
+            actions: <HubAction>[
+              hubLink(
+                context,
+                '伴读首页',
+                Icons.auto_stories_outlined,
+                '/ai-tutor',
+              ),
+              hubLink(
+                context,
+                '选择素材',
+                Icons.folder_open_outlined,
+                '/ai-tutor/materials',
+              ),
+              hubLink(
+                context,
+                '课程模式',
+                Icons.list_alt_outlined,
+                '/ai-tutor/curriculum',
+              ),
+              hubLink(
+                context,
+                '数字陪练',
+                Icons.record_voice_over_outlined,
+                '/digital-human',
+              ),
+            ],
+          ),
+          const PencilHeading('更多练习'),
+          PencilGrid(
+            actions: <HubAction>[
+              (
+                label: '语块情景课',
+                icon: Icons.auto_stories_outlined,
+                open: () => openChunkStudio(context),
+              ),
+              (label: '用刚才那句说', icon: Icons.mic_none, open: openChat),
+              if (miaPhonePilot)
+                (
+                  label: 'Mia 实时通话',
+                  icon: Icons.call_outlined,
+                  open: () => phone(),
+                ),
+              if (miaPhonePilot)
+                (
+                  label: '咖啡店点单',
+                  icon: Icons.local_cafe_outlined,
+                  open: () => phone(cafe: true),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          const OralTeacherSelector(),
+        ],
       ),
     );
   }

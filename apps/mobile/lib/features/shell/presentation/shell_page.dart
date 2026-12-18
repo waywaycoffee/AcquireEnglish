@@ -42,18 +42,6 @@ class ShellPage extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(20, top, 20, 0),
         child: Row(
           children: <Widget>[
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: context.arcade.tile,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: context.arcade.edge),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Icon(destination.shellIcon, color: context.arcade.coral),
-              ),
-            ),
-            const SizedBox(width: 10),
             Expanded(
               child: Text(
                 title,

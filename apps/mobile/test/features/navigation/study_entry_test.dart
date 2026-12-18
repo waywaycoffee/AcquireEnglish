@@ -28,11 +28,11 @@ void main() {
         }
       }
     }
-    expect(AppNavDestination.library.shellRoute, SGRoute.home.route);
+    expect(AppNavDestination.library.shellRoute, SGRoute.library.route);
     expect(AppNavDestination.library.route, '/library');
   });
 
-  testWidgets('看看 returns from different modules and video stays available', (
+  testWidgets('看看 opens the video hub while 今日待办 stays available', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(360, 740);
@@ -55,6 +55,11 @@ void main() {
                       value: HomeInpageTab.study,
                       onChanged: (_) {},
                     )
+                  : d == AppNavDestination.library
+                  ? TextButton(
+                      onPressed: () => context.push('/home'),
+                      child: const Text('今日待办'),
+                    )
                   : Text(d.route),
               bottomNavigationBar: ShellTabBar(current: d),
             ),
@@ -66,11 +71,11 @@ void main() {
     await tester.tap(find.text('看看'));
     await tester.pumpAndSettle();
     expect(find.text('今日待办'), findsOneWidget);
-    await tester.tap(find.text('视频'));
+    await tester.tap(find.text('今日待办'));
     await tester.pumpAndSettle();
-    expect(find.text('/library'), findsOneWidget);
+    expect(find.text('视频'), findsOneWidget);
     await tester.tap(find.text('看看'));
     await tester.pumpAndSettle();
-    expect(find.text('今日待办'), findsOneWidget);
+    expect(router.routeInformationProvider.value.uri.path, '/library');
   });
 }
