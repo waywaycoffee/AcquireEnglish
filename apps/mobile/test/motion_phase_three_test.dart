@@ -262,8 +262,7 @@ void main() {
       final Future<bool?> shown = c
           .read(rewardPresentationsProvider)
           .present<bool>(() => dialog.future);
-      final RewardBus bus = c.read(rewardBusProvider);
-      bus
+      final RewardBus bus = c.read(rewardBusProvider)
         ..emit(
           const RewardEvent(
             kind: RewardKind.candy,
