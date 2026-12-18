@@ -262,29 +262,63 @@ def _two_column_choice_fallbacks(
     if width < 3 or not span_local:
         return {}
     labels = [chr(ord("A") + i) for i in range(width)]
-    label_re = re.compile(r"^([A-H])\s*(?:[.)]\s*|\s+)(.*)$")
-    bare_re = re.compile(r"^([A-H])[.)]?$")
+    label_re = re.compile(r"^([A-H])(?:[.)]\s*|\s+)(.*)$", re.I)
+    bare_re = re.compile(r"^([A-H])(?:\1)?[.)]?$", re.I)
 
     # Option labels share a column x.  Estimate it per page, falling back to a
     # part-wide median so continuation pages still have a split threshold.
     page_splits: dict[int, float] = {}
     all_label_x: list[float] = []
+    label_x_values: dict[str, list[float]] = {lab: [] for lab in labels}
     for p in span_local:
         xs: list[float] = []
         for ln in pages[p - 1].lines:
             text = _clean_ocr_line(ln.text)
-            m = label_re.match(text) or bare_re.match(text)
-            if m and m.group(1) in labels:
-                xs.append(float(ln.bbox[0]))
+            label_match = label_re.match(text) or bare_re.match(text)
+            if label_match and label_match.group(1).upper() in labels:
+                lab = label_match.group(1).upper()
+                x0 = float(ln.bbox[0])
+                xs.append(x0)
+                all_label_x.append(x0)
+                label_x_values[lab].append(x0)
         if xs:
-            xs.sort()
-            split = xs[len(xs) // 2] - 16.0
-            page_splits[p] = split
-            all_label_x.extend(xs)
+            # The right-hand choice area starts at the leftmost label column.
+            # This supports both stacked A/B/C rows and horizontal A/B/C grids.
+            page_splits[p] = min(xs) - 20.0
     if not all_label_x:
         return {}
-    all_label_x.sort()
-    global_split = all_label_x[len(all_label_x) // 2] - 16.0
+    global_split = min(all_label_x) - 20.0
+    label_x: dict[str, float] = {}
+    for lab, values in label_x_values.items():
+        if values:
+            values.sort()
+            label_x[lab] = values[len(values) // 2]
+
+    # Matching parts can use bare A/B/C answer columns whose option text is a
+    # shared bank above the questions (for example three reader profiles).
+    # Recover those column titles only when every label has a nearby header.
+    headers: dict[str, str] = {}
+    for p in span_local:
+        page_locs = [loc for loc in locations.values() if loc.page == p]
+        if not page_locs:
+            continue
+        first_y = min(loc.bbox[1] for loc in page_locs)
+        pg = pages[p - 1]
+        for ln in pg.lines:
+            x0, y0, x1, y1 = ln.bbox
+            if y1 >= first_y - 8 or y0 < 110:
+                continue
+            text = _clean_ocr_line(ln.text)
+            if (not text or len(text) > 48 or
+                    re.match(r"^(?:PART|QUESTIONS?|For each)\b", text, re.I)):
+                continue
+            center_x = (x0 + x1) / 2.0
+            for lab, lx in label_x.items():
+                if lab in headers:
+                    continue
+                if abs(center_x - (lx + 4.0)) <= 42.0:
+                    headers[lab] = text
+                    break
 
     ordered = sorted((loc for loc in locations.values()
                      if loc.page in span_local),
@@ -305,10 +339,11 @@ def _two_column_choice_fallbacks(
 
         right_lines: list[tuple[float, str]] = []
         left_lines: list[tuple[float, float, str]] = []
+        max_page = nxt.page if nxt is not None else loc.page
         for p in span_local:
             if p < loc.page:
                 continue
-            if nxt is not None and p > nxt.page:
+            if p > max_page:
                 break
             pg = pages[p - 1]
             if p == loc.page:
@@ -351,9 +386,11 @@ def _two_column_choice_fallbacks(
         for _y, text in sorted(right_lines, key=lambda item: item[0]):
             m = label_re.match(text)
             bare = bare_re.match(text)
+            m_lab = m.group(1).upper() if m else None
+            bare_lab = bare.group(1).upper() if bare else None
             if expected_idx < width and (
-                    (m and m.group(1) == labels[expected_idx]) or
-                    (bare and bare.group(1) == labels[expected_idx])):
+                    (m_lab == labels[expected_idx]) or
+                    (bare_lab == labels[expected_idx])):
                 lab = labels[expected_idx]
                 content = m.group(2).strip() if m else ""
                 options[lab] = content
@@ -364,9 +401,21 @@ def _two_column_choice_fallbacks(
             else:
                 prompt.append(text)
 
-        if expected_idx != width or any(
-                len(options.get(lab, "").strip()) < 2 for lab in labels):
-            continue
+        inline_complete = expected_idx == width and all(
+            len(options.get(lab, "").strip()) >= 2 for lab in labels)
+        shared_bank = False
+        recovery_type = "ocr_two_column_recovered"
+        if not inline_complete:
+            bare_bank = (
+                expected_idx == width and all(
+                    not options.get(lab, "").strip() for lab in labels))
+            if bare_bank and len(headers) == width:
+                options = {lab: headers[lab] for lab in labels}
+                inline_complete = True
+                shared_bank = True
+                recovery_type = "ocr_shared_option_bank_recovered"
+            else:
+                continue
 
         left_text = " ".join(
             text for _y, _x, text in sorted(left_lines, key=lambda t: (t[0], t[1])))
@@ -374,7 +423,11 @@ def _two_column_choice_fallbacks(
         stem = "\n".join(t for t in (left_text.strip(), prompt_text) if t).strip()
         if len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4:
             continue
-        out[number] = {"stem": stem[:4000], "options": options}
+        out[number] = {
+            "stem": stem[:4000], "options": options,
+            "options_kind": "shared_material" if shared_bank else "text",
+            "recovery_type": recovery_type,
+        }
     return out
 
 
@@ -503,9 +556,10 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
                 stem = candidate["stem"]
                 stem_kind = "text"
                 options = recovered_options
-                options_kind = "text"
+                options_kind = candidate.get("options_kind", "text")
                 missing = []
-                flags.append({"type": "ocr_two_column_recovered",
+                flags.append({"type": candidate.get(
+                    "recovery_type", "ocr_two_column_recovered"),
                               "q_no": number, "page": page_phys})
         if (len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4
                 or re.match(r"^\s*A[\s_.\-]", stem)):

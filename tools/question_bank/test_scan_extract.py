@@ -114,6 +114,30 @@ class ScanExtractTests(unittest.TestCase):
         self.assertTrue(any(f["type"] == "ocr_two_column_recovered" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
 
+    def test_bare_label_columns_map_to_shared_option_headers(self):
+        page = _page(1, width=595, height=842, lines=[
+            (84, 67, 130, 78, "PART 2"),
+            (373, 172, 401, 196, "Frank"),
+            (441, 172, 467, 196, "Marc"),
+            (517, 172, 541, 196, "Ivan"),
+            (92, 210, 336, 240, "7 Who says he’s pleased about how quickly he improved?"),
+            (383, 210, 390, 223, "A"),
+            (449, 210, 457, 223, "B"),
+            (524, 210, 533, 223, "Cc"),
+        ])
+        view = scan_extract.RoleView([page], [3], 3, "ket3-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=2, mode=3,
+            expected="A", numbers=[7], listening=False,
+            audio_files=[], audio_meta={}, part_count=5)
+        q = payload["questions"][0]
+        self.assertEqual(q["options"], {"A": "Frank", "B": "Marc", "C": "Ivan"})
+        self.assertEqual(q["options_kind"], "shared_material")
+        self.assertNotIn("A B C", q["stem"])
+        self.assertTrue(any(
+            f["type"] == "ocr_shared_option_bank_recovered" for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
     def test_listening_audio_refs_mapped_and_answer_variants(self):
         page = _page(1, lines=[
             (20, 90, 220, 102, "1 Where is the park?"),

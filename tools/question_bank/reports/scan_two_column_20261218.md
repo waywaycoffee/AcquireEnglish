@@ -47,6 +47,23 @@
 - 3 条 retry 均为 attempts=1 的超时类记录，由既有退避/批处理轮次处理。
 - `search.sqlite` 表结构与 FTS 数据文件存在且在更新。
 
+## 增量二：横排共用选项库
+
+后续 v5 隔离复跑增加了 KET Part2 一类“裸 A/B/C 列 + 页首共用人物/材料标题”的坐标恢复，并兼容 OCR 小写或重复标签（如 `c`、`Cc`）。
+
+| 原因 | v3 | v5 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 124 | 99 |
+| `ocr_two_column_recovered` | 31 | 33 |
+| `ocr_shared_option_bank_recovered` | — | 23 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 11 | 11 |
+
+v5 仍为 28 papers、120 parts、448 客观题行、40 主观任务行、200 音频关联；开放复核总数仍为 326，因为恢复动作本身也保留为可审计标记。抽查 KET3 Part2 q8–q13 已映射为 `A=Frank`、`B=Marc`、`C=Ivan`，共用人物长文仍保存在 Part 级 `material_pages`；q7 等同业首行题号粘连问题仍保留 `ocr_options_incomplete`，未标记通过。
+
+当前完整工作区 `tools.question_bank` 测试为 **130/130 通过**，其中包含另一项未提交的 `library_import.py` 并行改动及其测试；本增量直接相关的 `test_scan_extract` 为 7/7 通过。
+
 ## 未完成边界
 
 - 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
