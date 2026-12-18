@@ -665,6 +665,10 @@ def parse_answer_keys(pages: list[PageLayout], *,
                 continue
             if re.match(r"In Part \d+,", line, re.I):
                 continue
+            if re.fullmatch(r"(?:READING AND USE OF ENGLISH|LISTENING)\s*\|.*", line, re.I):
+                current_part = None
+                current_num = None
+                continue
             mp = re.fullmatch(r"PART\s+(\d+)", line, re.I)
             if mp:
                 current_part = int(mp.group(1))

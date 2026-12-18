@@ -123,6 +123,17 @@ class RecordTest(unittest.TestCase):
                               "requirement": "Email, 25+ words, three points"}
         self.assertEqual(items.validate_record(record), [])
 
+    def test_approximate_writing_target_and_spoken_duration(self):
+        from tools.question_bank import spec
+        writing = spec.level("pet").papers[1].parts[0]
+        speaking = spec.level("pet").papers[3].parts[0]
+        check = items._check_subjective
+        self.assertFalse(check(writing, dict(requirement="Reply", target_words=100)))
+        self.assertTrue(check(writing, dict(requirement="Reply", target_words=0)))
+        self.assertTrue(check(writing, dict(requirement="Reply")))
+        self.assertFalse(check(speaking, dict(requirement="Talk", seconds=120)))
+        self.assertTrue(check(speaking, dict(requirement="Talk")))
+
     def test_speaking_needs_seconds(self):
         record = items.skeleton("ket", "ket", 3, 2)
         record["source"] = {
@@ -142,6 +153,21 @@ class RecordTest(unittest.TestCase):
 
 
 class AudioTest(unittest.TestCase):
+    def test_shared_track_must_match_all_questions(self):
+        record = self.listening_record()
+        track = dict(file="part.mp3", start=0, end=60, duration_sec=60,
+                     sha256="a"*64, transcript_sha256="b"*64)
+        record["shared_audio"] = track
+        for it in record["items"]:
+            it["audio"] = None
+            it["audio_refs"] = [dict(filename="part.mp3", sha256="a"*64, duration_sec=60)]
+        self.assertEqual(items.validate_record(record), [])
+        track["end"] = 61
+        self.assertTrue(items.validate_record(record))
+        track["end"] = 60
+        record["items"][2]["audio_refs"][0]["filename"] = "other.mp3"
+        self.assertTrue(items.validate_record(record))
+
     def listening_record(self):
         record = items.skeleton("ket", "ket", 2, 1)
         record["source"] = {

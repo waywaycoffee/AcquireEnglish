@@ -189,7 +189,7 @@ def validate_index(level_id: str, data: dict, *, mode: str = "published",
             result.issues.append(Issue(
                 "warning", "level", level_id, "duplicate-media",
                 f"{filename[:12]}… used by {' and '.join(sorted(set(owners)))}"))
-    expected = level_spec.set_count * level_spec.objective_questions
+    expected = wanted * level_spec.objective_questions
     if result.objective_questions not in (0, expected):
         result.issues.append(Issue(
             "error", "level", level_id, "objective",

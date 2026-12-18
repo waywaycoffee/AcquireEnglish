@@ -9,6 +9,15 @@ def ket_index():
 
 
 class ValidateCandidateTest(unittest.TestCase):
+    def test_frozen_scope_excludes_new_candidates(self):
+        data = copy.deepcopy(audit.candidate_index("pet"))
+        data["sets"] = data["sets"][:6]
+        result = validate.validate_index("pet", data, mode="candidate", expect_sets=6)
+        self.assertTrue(result.passed, result.errors)
+        self.assertEqual(result.objective_questions, 342)
+        self.assertFalse(validate.validate_index("pet", data, mode="candidate",
+                                                expect_sets=7).passed)
+
     def test_candidate_is_clean(self):
         result = validate.validate_index("ket", ket_index(), mode="candidate")
         self.assertTrue(result.passed, [i.line() for i in result.errors])

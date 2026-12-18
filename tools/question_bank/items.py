@@ -11,6 +11,7 @@ One JSON file per Part, named ``<code>.<paper>.<part>.json``.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -108,15 +109,47 @@ def _check_audio(audio) -> list[str]:
     return problems
 
 
+def _check_shared_track(track, items):
+    """Validate an explicitly shared listening passage without inventing question cuts."""
+    problems = _check_audio(track)
+    if problems:
+        return problems
+    for field in ("sha256", "transcript_sha256"):
+        value = track.get(field)
+        if not isinstance(value, str) or len(value) != 64 or any(
+                ch not in "0123456789abcdef" for ch in value):
+            problems.append(f"invalid shared audio {field}")
+    duration = track.get("duration_sec")
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+               and math.isfinite(v) for v in (duration, track["start"], track["end"])) or track["end"] > duration:
+        problems.append("shared audio outside track")
+    for item in items:
+        refs = item.get("audio_refs") if isinstance(item, dict) else None
+        if not isinstance(refs, list) or len(refs) != 1 or not isinstance(refs[0], dict) or (
+                refs[0].get("filename"), refs[0].get("sha256"), refs[0].get("duration_sec")) != (
+                track["file"], track["sha256"], duration):
+            problems.append("shared audio does not match question media")
+            break
+    return problems
+
+
 def _check_subjective(part: spec.PartSpec, subjective) -> list[str]:
     if not isinstance(subjective, dict):
         return ["subjective requirement is missing"]
     problems = []
     minimum = subjective.get("min_words")
     maximum = subjective.get("max_words")
-    if not _is_int(minimum) or minimum <= 0:
+    target = subjective.get("target_words")
+    if target is not None and (not _is_int(target) or target <= 0):
+        problems.append("subjective.target_words must be a positive int")
+    # A spoken interview has a duration, not a word minimum. B1 writing
+    # specifies an approximate length, not a hard lower bound.
+    if minimum is None and (part.focus == spec.SPEAKING or target is not None):
+        if maximum is not None:
+            problems.append("subjective.max_words needs a minimum")
+    elif not _is_int(minimum) or minimum <= 0:
         problems.append("subjective.min_words must be a positive int")
-    if maximum is not None and (not _is_int(maximum) or maximum < minimum):
+    if maximum is not None and _is_int(minimum) and (not _is_int(maximum) or maximum < minimum):
         problems.append("subjective.max_words must be >= min_words")
     requirement = subjective.get("requirement")
     if not isinstance(requirement, str) or not requirement.strip():
@@ -198,7 +231,13 @@ def validate_record(record: dict, level_id: str | None = None,
     elif len(items) != expected:
         problems.append(f"{len(items)} items, expected {expected}")
 
-    previous_end: float | None = None
+    end_by_file = {}
+    shared_track = record.get("shared_audio")
+    if shared_track is not None:
+        if part.focus != spec.LISTENING:
+            problems.append("shared audio outside listening")
+        else:
+            problems.extend(_check_shared_track(shared_track, items))
     seen_numbers: set[int] = set()
     for position, item in enumerate(items, start=1):
         spot = f"q{position}"
@@ -263,15 +302,19 @@ def validate_record(record: dict, level_id: str | None = None,
                     problems.append(
                         f"{spot}: accepted answers outside the printed options")
         audio = item.get("audio")
-        if part.focus == spec.LISTENING:
+        if part.focus == spec.LISTENING and shared_track is not None:
+            if audio is not None:
+                problems.append(f"{spot}: both shared and individual audio")
+        elif part.focus == spec.LISTENING:
             for problem in _check_audio(audio):
                 problems.append(f"{spot}: {problem}")
-            if isinstance(audio, dict) and isinstance(audio.get("start"), (int, float)):
+            if isinstance(audio, dict) and not _check_audio(audio):
                 start = audio["start"]
+                previous_end = end_by_file.get(audio["file"])
                 if previous_end is not None and start + 0.001 < previous_end:
                     problems.append(f"{spot}: audio starts before the previous "
                                     "item ends")
-                previous_end = audio.get("end", previous_end)
+                end_by_file[audio["file"]] = audio["end"]
         elif audio is not None:
             problems.append(f"{spot}: audio on a non-listening part")
         subjective = item.get("subjective")

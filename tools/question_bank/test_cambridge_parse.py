@@ -8,6 +8,11 @@ from tools.question_bank import extractor
 
 
 class ClozeTests(unittest.TestCase):
+    def test_answer_key_footer_is_not_part_of_last_answer(self):
+        lines = [("Part 7", 10), ("52", 20), ("D", 30),
+                 ("READING AND USE OF ENGLISH | SAMPLE 2", 40), ("EXAM", 50)]
+        self.assertEqual(cp.parse_answer_keys([page(1, lines)]), {7: {52: "D"}})
+
     def test_table_preserves_question_numbers(self):
         lines = [("12", 10)]
         for n in (19, 20):
