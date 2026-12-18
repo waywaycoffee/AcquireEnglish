@@ -5,12 +5,16 @@ class _Attempt extends StatefulWidget {
     required this.paper,
     required this.base,
     required this.prefs,
+    required this.store,
+    this.onChecked,
     this.previous,
     this.drill,
   });
   final PracticePaper paper;
   final String base;
   final SharedPreferences prefs;
+  final GuidedPlanStore store;
+  final ValueChanged<PartScore>? onChecked;
   final PaperResult? previous;
   final int? drill;
   @override
@@ -57,6 +61,7 @@ class _AttemptState extends State<_Attempt> {
         paper.storageKey,
         PaperResult(answers, deadline, done).encode(),
       );
+      if (done && ok) await recordPractice();
       if (!ok && mounted) setState(() => failed = true);
     } catch (_) {
       if (mounted) setState(() => failed = true);
@@ -88,16 +93,46 @@ class _AttemptState extends State<_Attempt> {
     setState(() => section = n);
   }
 
+  Future<void> recordPractice() async {
+    final plan = widget.store.read();
+    for (final (i, part) in paper.sections.indexed) {
+      if (drill && i != section) continue;
+      final score = evaluatePart(part, answers);
+      plan.record('${paper.id}:$i', score);
+    }
+    final ok = await widget.store.save(plan);
+    if (!ok && mounted) setState(() => failed = true);
+  }
+
   void finish() {
     if (done) return;
     ticker?.cancel();
     setState(() => done = true);
-    persist();
+    if (drill) {
+      if (widget.onChecked != null) {
+        widget.onChecked!(evaluatePart(paper.sections[section], answers));
+      } else {
+        unawaited(recordPractice());
+      }
+    } else {
+      persist();
+    }
     go(widget.drill ?? 0);
   }
 
   Future<void> submit() async {
     if (drill) {
+      final part = paper.sections[section];
+      if (widget.onChecked != null &&
+          answers
+              .skip(part.start)
+              .take(part.keys.length)
+              .any((a) => a.trim().isEmpty)) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('还有题目未作答，完成本组后再核对。')));
+        return;
+      }
       finish();
       return;
     }

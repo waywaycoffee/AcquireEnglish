@@ -5,18 +5,36 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
+import '../../daily_path/data/guided_plan_store.dart';
+import '../../daily_path/domain/guided_plan.dart';
+import '../../daily_path/presentation/guided_study_screen.dart';
+import '../../daily_path/presentation/study_planner_entry.dart';
+import '../../exam/domain/exam_profile.dart';
+import '../../exam/presentation/exam_profile_provider.dart';
+import '../../import_course/data/netdisk_local_download.dart';
+import '../../import_course/presentation/netdisk_import_sheet.dart';
 import '../../learn_loop/data/learn_loop_client.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../domain/cambridge_catalog.dart';
-import '../domain/cambridge_paper.dart';
 import '../domain/cambridge_lessons.dart';
+import '../domain/cambridge_mock.dart';
+import '../domain/cambridge_paper.dart';
+import '../domain/cambridge_plan.dart';
+import '../domain/cambridge_video_lesson.dart';
 
+import 'cambridge_short_lesson.dart';
+import 'cambridge_words_screen.dart';
+
+part 'cambridge_planner.dart';
+part 'cambridge_video.dart';
 part 'cambridge_attempt.dart';
 part 'cambridge_feedback.dart';
 
@@ -44,26 +62,11 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
   }
 
   Future<void> load() async {
-    final key = 'cambridge.papers.index.$id';
     try {
       prefs = await SharedPreferences.getInstance();
-      try {
-        final res =
-            await Dio(
-              BaseOptions(
-                connectTimeout: const Duration(seconds: 8),
-                receiveTimeout: const Duration(seconds: 15),
-              ),
-            ).get<String>(
-              '$base$id.json',
-              options: Options(responseType: ResponseType.plain),
-            );
-        sets = parseExams(res.data!, widget.level);
-        await prefs.setString(key, res.data!);
-      } catch (_) {
-        offline = true;
-        sets = parseExams(prefs.getString(key) ?? '', widget.level);
-      }
+      final loaded = await _loadPapers(prefs, widget.level, base);
+      sets = loaded.sets;
+      offline = loaded.offline;
     } catch (_) {
       offline = true;
     }
@@ -100,12 +103,18 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
       );
       if (ok != true || !mounted) return;
     }
+    final store = _planStore(
+      prefs,
+      widget.level,
+      ref.read(studyAccountProvider),
+    );
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => _Attempt(
           paper: paper,
           base: base,
           prefs: prefs,
+          store: store,
           previous: restart || drill != null ? null : prior,
           drill: drill,
         ),
@@ -310,6 +319,7 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
                   children: [
                     if (offline) const Text('使用本机目录，试卷图片和录音仍需联网。'),
                     report(),
+                    CambridgePlannerEntry(level: widget.level),
                     for (final (i, set) in sets.indexed) setCard(set, i),
                     const Text(
                       '来源为 Cambridge English 历年样卷与校园版资料，含改编口语练习。部分旧卷题型和时长与现行考试有差异。计时覆盖配套录音。',

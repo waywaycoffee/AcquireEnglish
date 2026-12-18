@@ -12,6 +12,7 @@ import '../domain/exam_profile.dart';
 import '../domain/exam_registry.dart';
 import '../domain/exam_weakness.dart';
 import 'exam_profile_provider.dart';
+import 'exam_planner_entry.dart';
 import 'exam_weakness_provider.dart';
 
 /// Dark-first exam home (v2): hero + one CTA + skill chips + calm today rows.
@@ -29,12 +30,12 @@ class ExamHomeScreen extends ConsumerWidget {
     final int errorCount = family == null
         ? 0
         : ref
-            .watch(examErrorBookProvider)
-            .where(
-              (ExamErrorItem e) =>
-                  e.familyId == family.id || e.familyId.isEmpty,
-            )
-            .length;
+              .watch(examErrorBookProvider)
+              .where(
+                (ExamErrorItem e) =>
+                    e.familyId == family.id || e.familyId.isEmpty,
+              )
+              .length;
     final int practiced = progress['practiced'] ?? 0;
     final int correct = progress['correct'] ?? 0;
     final double accuracy = practiced <= 0 ? 0 : correct / practiced;
@@ -48,7 +49,7 @@ class ExamHomeScreen extends ConsumerWidget {
         description: family == null
             ? '先选目标，再进入今日备考'
             : '${family.label} · CEFR ${profile.resolvedCefr}'
-                '${countdown.isEmpty ? '' : ' · $countdown'}',
+                  '${countdown.isEmpty ? '' : ' · $countdown'}',
         leading: padSidebarRevealLeading(ref),
       ),
       body: family == null
@@ -88,7 +89,21 @@ class ExamHomeScreen extends ConsumerWidget {
                   accuracy: accuracy,
                   onChange: () => context.push('/exam/select'),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                if (const {
+                  'ket',
+                  'pet',
+                  'fce',
+                  'kaoyan',
+                  'toefl',
+                  'ielts_ac',
+                  'ielts_gt',
+                  'zhongkao',
+                  'gaokao',
+                }.contains(family.id)) ...[
+                  ExamPlannerEntry(family),
+                  const SizedBox(height: 12),
+                ],
                 SizedBox(
                   width: double.infinity,
                   height: 54,
@@ -136,10 +151,7 @@ class ExamHomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                _TodayTaskList(
-                  errorCount: errorCount,
-                  weakness: weakness,
-                ),
+                _TodayTaskList(errorCount: errorCount, weakness: weakness),
                 const SizedBox(height: 18),
                 Row(
                   children: <Widget>[
@@ -195,10 +207,10 @@ String _countdownLabel(String? iso) {
 }
 
 Decoration _examSurfaceCard() => BoxDecoration(
-      color: AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: AppDesignTokens.borderGray),
-    );
+  color: AppDesignTokens.appWhite,
+  borderRadius: BorderRadius.circular(18),
+  border: Border.all(color: AppDesignTokens.borderGray),
+);
 
 class _EmptyTargetBody extends StatelessWidget {
   const _EmptyTargetBody({required this.ref});
@@ -233,7 +245,8 @@ class _EmptyTargetBody extends StatelessWidget {
           title: '高考英语',
           subtitle: '估分 · 真题专项',
           selected: true,
-          onTap: () => ref.read(examProfileProvider.notifier).setFamily('gaokao'),
+          onTap: () =>
+              ref.read(examProfileProvider.notifier).setFamily('gaokao'),
         ),
         const SizedBox(height: 10),
         _PickRow(
@@ -248,9 +261,8 @@ class _EmptyTargetBody extends StatelessWidget {
           title: '新概念英语',
           subtitle: '教材书架 · Book 1–4',
           selected: false,
-          onTap: () => context.push(
-            '/reading/textbooks?stage=curriculum&grade=nce',
-          ),
+          onTap: () =>
+              context.push('/reading/textbooks?stage=curriculum&grade=nce'),
         ),
         const SizedBox(height: 20),
         SizedBox(
@@ -494,13 +506,13 @@ class _SkillChipStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     const List<({String label, String route})> chips =
         <({String label, String route})>[
-      (label: '听力', route: '/exam/listening'),
-      (label: '阅读', route: '/exam/reading'),
-      (label: '完形', route: '/exam/cloze'),
-      (label: '语法', route: '/exam/grammar'),
-      (label: '写作', route: '/writing'),
-      (label: '整卷', route: '/exam/mock'),
-    ];
+          (label: '听力', route: '/exam/listening'),
+          (label: '阅读', route: '/exam/reading'),
+          (label: '完形', route: '/exam/cloze'),
+          (label: '语法', route: '/exam/grammar'),
+          (label: '写作', route: '/writing'),
+          (label: '整卷', route: '/exam/mock'),
+        ];
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -555,10 +567,7 @@ class _SkillChip extends StatelessWidget {
 }
 
 class _TodayTaskList extends StatelessWidget {
-  const _TodayTaskList({
-    required this.errorCount,
-    required this.weakness,
-  });
+  const _TodayTaskList({required this.errorCount, required this.weakness});
 
   final int errorCount;
   final ExamWeaknessReport? weakness;
@@ -609,8 +618,7 @@ class _TodayTaskList extends StatelessWidget {
       child: Column(
         children: <Widget>[
           for (int i = 0; i < tasks.length; i++) ...<Widget>[
-            if (i > 0)
-              Divider(height: 1, color: AppDesignTokens.borderGray),
+            if (i > 0) Divider(height: 1, color: AppDesignTokens.borderGray),
             _TaskRow(spec: tasks[i]),
           ],
         ],
@@ -696,14 +704,9 @@ class _SecondaryLink extends StatelessWidget {
         foregroundColor: AppDesignTokens.textPrimary,
         side: BorderSide(color: AppDesignTokens.borderGray),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
-      child: Text(
-        label,
-        style: const TextStyle(fontWeight: FontWeight.w800),
-      ),
+      child: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
     );
   }
 }

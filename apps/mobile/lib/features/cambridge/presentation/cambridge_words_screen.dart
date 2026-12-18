@@ -14,6 +14,8 @@ const _starter = {
     'ticket': '票',
     'journey': '旅程',
     'exhibition': '展览',
+    'platform': '站台',
+    'invitation': '邀请',
   },
   'pet': {
     'fortnight': '两周',
@@ -22,6 +24,8 @@ const _starter = {
     'destination': '目的地',
     'fare': '车费',
     'arrival': '到达',
+    'suitable': '合适的',
+    'volunteer': '志愿者',
   },
   'fce': {
     'impression': '印象',
@@ -30,6 +34,8 @@ const _starter = {
     'consultation': '咨询',
     'noticeable': '明显的',
     'criticism': '批评',
+    'perspective': '观点',
+    'reluctant': '不情愿的',
   },
 };
 
@@ -38,8 +44,16 @@ class CambridgeWordsScreen extends StatefulWidget {
     super.key,
     required this.level,
     required this.base,
+    this.onSpelling,
+    this.progressKey,
+    this.limit = 10,
+    this.excluded = const <String>{},
   });
   final String level, base;
+  final void Function(String, bool)? onSpelling;
+  final String? progressKey;
+  final int limit;
+  final Set<String> excluded;
   @override
   State<CambridgeWordsScreen> createState() => _WordsState();
 }
@@ -54,6 +68,7 @@ class _WordsState extends State<CambridgeWordsScreen> {
   final input = TextEditingController();
   final due = <String, int>{};
   late final key = 'cambridge.words.v1.${widget.level}';
+  late final dueKey = widget.progressKey ?? '$key.due';
   late List<CambridgeWord> words = _starter[widget.level]!.entries
       .map((e) => (word: e.key, meaning: e.value))
       .toList();
@@ -85,7 +100,7 @@ class _WordsState extends State<CambridgeWordsScreen> {
     try {
       final store = await SharedPreferences.getInstance();
       prefs = store;
-      final record = store.getString('$key.due');
+      final record = store.getString(dueKey);
       if (record != null)
         due.addAll(
           (jsonDecode(record) as Map<String, dynamic>).cast<String, int>(),
@@ -170,12 +185,13 @@ class _WordsState extends State<CambridgeWordsScreen> {
       }
       due[item.word] = ok ? now + const Duration(days: 1).inMilliseconds : 0;
     });
+    if (input.text.trim().isNotEmpty) widget.onSpelling?.call(item.word, ok);
     saveProgress();
   }
 
   Future<void> saveProgress() async {
     try {
-      if (await prefs?.setString('$key.due', jsonEncode(due)) == true) return;
+      if (await prefs?.setString(dueKey, jsonEncode(due)) == true) return;
     } catch (_) {}
     if (mounted)
       ScaffoldMessenger.of(
@@ -186,7 +202,15 @@ class _WordsState extends State<CambridgeWordsScreen> {
   @override
   Widget build(BuildContext context) {
     final batch = session;
-    final queue = practiceQueue(words, due, now);
+    final available = words
+        .where((w) => !widget.excluded.contains(w.word))
+        .toList();
+    final pending = practiceQueue(available, due, now);
+    final queue = [
+      ...pending,
+      if (widget.onSpelling != null)
+        ...available.where((w) => (due[w.word] ?? 0) > now),
+    ].take(widget.limit).toList();
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text('${widget.level.toUpperCase()} · 词汇练习')),
@@ -209,7 +233,7 @@ class _WordsState extends State<CambridgeWordsScreen> {
             Text(
               '已练 ${words.where((w) => due.containsKey(w.word)).length} · 待复习 ${words.where((w) => due.containsKey(w.word) && due[w.word]! <= now).length}',
             ),
-            const Text('每组最多 10 词，先看词卡，再默写。错词优先重练，答对的词隔天复习。'),
+            Text('每组最多 ${widget.limit} 词，先看词卡，再默写。错词优先重练，跳过不计任务。'),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: queue.isEmpty ? null : () => start(queue),
