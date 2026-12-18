@@ -5,18 +5,21 @@ import '../../navigation/presentation/navigation_destination.dart';
 import '../../player/presentation/widgets/study_shell_tokens.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 
-enum HomeInpageTab { study, recommend, settings }
+enum HomeInpageTab {
+  study('/home?tab=study'),
+  recommend('/home?tab=recommend'),
+  settings('/home?tab=config');
 
-/// 学习首页保留待办、推荐和配置，视频入口打开独立的浏览页。
+  const HomeInpageTab(this.route);
+  final String route;
+}
+
+/// 视频与学习面板共用「看看」的页内导航。
 class HomeInpageTabBar extends StatelessWidget {
-  const HomeInpageTabBar({
-    required this.value,
-    required this.onChanged,
-    super.key,
-  });
+  const HomeInpageTabBar({this.value, this.onChanged, super.key});
 
-  final HomeInpageTab value;
-  final ValueChanged<HomeInpageTab> onChanged;
+  final HomeInpageTab? value;
+  final ValueChanged<HomeInpageTab>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +28,18 @@ class HomeInpageTabBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Row(
         children: <Widget>[
+          Expanded(
+            flex: 2,
+            child: _TabButton(
+              label: '视频',
+              selected: value == null,
+              colors: colors,
+              onTap: () {
+                if (value != null) context.go(AppNavDestination.home.route);
+              },
+            ),
+          ),
+          const SizedBox(width: 10),
           for (int i = 0; i < HomeInpageTab.values.length; i++) ...<Widget>[
             if (i > 0) const SizedBox(width: 10),
             Expanded(
@@ -37,20 +52,18 @@ class HomeInpageTabBar extends StatelessWidget {
                 },
                 selected: value == HomeInpageTab.values[i],
                 colors: colors,
-                onTap: () => onChanged(HomeInpageTab.values[i]),
+                onTap: () {
+                  final HomeInpageTab tab = HomeInpageTab.values[i];
+                  if (tab == value) return;
+                  if (onChanged case final callback?) {
+                    callback(tab);
+                  } else {
+                    context.go(tab.route);
+                  }
+                },
               ),
             ),
           ],
-          const SizedBox(width: 10),
-          Expanded(
-            flex: 2,
-            child: _TabButton(
-              label: '视频',
-              selected: false,
-              colors: colors,
-              onTap: () => context.go(AppNavDestination.library.route),
-            ),
-          ),
         ],
       ),
     );

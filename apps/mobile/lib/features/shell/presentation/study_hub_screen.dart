@@ -229,7 +229,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
             ],
           ),
           TextButton.icon(
-            onPressed: () => context.push('/home'),
+            onPressed: () => context.push('/home?tab=study'),
             icon: const Icon(Icons.checklist),
             label: const Text('今日任务'),
           ),
