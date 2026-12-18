@@ -73,7 +73,6 @@ class ReadingBookshelfHome extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          const DoorPet(DoorPetMotion.read),
           IconButton(
             tooltip: '在线书库',
             onPressed: () => context.push('/reading/catalog'),
@@ -133,7 +132,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
             },
             tint: HubTint.purple,
             height: 156,
-            art: 'assets/img/growth-level-4.webp',
+            petMotion: DoorPetMotion.read,
           ),
           const PencilHeading('分类书架'),
           for (final category in _categories)

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../cambridge/presentation/cambridge_hub_screen.dart';
 import '../../grammar_level/presentation/grammar_path_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
@@ -142,7 +143,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
           action: '查看任务',
           tint: HubTint.blue,
           height: 144,
-          art: 'assets/img/growth-companion-confident.webp',
+          petMotion: DoorPetMotion.study,
           onPressed: () => context.push('/home'),
         ),
         const SizedBox(height: 12),

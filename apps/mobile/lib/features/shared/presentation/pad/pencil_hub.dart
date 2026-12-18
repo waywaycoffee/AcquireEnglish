@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../word_guard/presentation/pet_companion.dart';
 
 import 'arcade_hub_theme.dart';
 
@@ -24,7 +27,7 @@ enum HubTint {
   final int ink;
 }
 
-class PencilHero extends StatelessWidget {
+class PencilHero extends ConsumerWidget {
   const PencilHero({
     required this.title,
     required this.subtitle,
@@ -32,17 +35,19 @@ class PencilHero extends StatelessWidget {
     required this.onPressed,
     required this.tint,
     required this.height,
-    this.art = 'assets/img/growth-companion-daily.webp',
+    required this.petMotion,
     super.key,
   });
 
-  final String title, subtitle, action, art;
+  final String title, subtitle, action;
+  final DoorPetMotion petMotion;
   final VoidCallback onPressed;
   final HubTint tint;
   final double height;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool showPet = ref.watch(petCompanionEnabledProvider);
     final ArcadePalette palette = context.arcade;
     final Color accent = Color(tint.ink);
     return Container(
@@ -87,15 +92,22 @@ class PencilHero extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(
-            flex: 2,
-            child: Image.asset(
-              art,
-              height: height - 12,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
+          if (showPet)
+            Expanded(
+              flex: 2,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) =>
+                      Center(
+                        child: DoorPet(
+                          petMotion,
+                          size: constraints.maxWidth.clamp(0.0, 164.0),
+                        ),
+                      ),
+                ),
+              ),
             ),
-          ),
         ],
       ),
     );

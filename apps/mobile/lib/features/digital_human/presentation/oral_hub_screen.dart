@@ -1,3 +1,4 @@
+import '../../word_guard/presentation/pet_companion.dart';
 import '../../ai_tutor/presentation/fsrs_tutor_lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,6 +39,7 @@ class OralHubScreen extends ConsumerWidget {
             onPressed: openChat,
             tint: HubTint.teal,
             height: 198,
+            petMotion: DoorPetMotion.speak,
           ),
           const PencilHeading('口语练习'),
           PencilGrid(
