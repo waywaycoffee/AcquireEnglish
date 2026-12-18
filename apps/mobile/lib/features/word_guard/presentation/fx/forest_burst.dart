@@ -5,12 +5,19 @@ import 'mochu_media.dart';
 
 /// Painted behind the entire HUD. The lane still owns the exact hit sprites.
 class ForestBurst extends CustomPainter {
-  ForestBurst(this.clock, this.start, this.tint, this.sheets)
-    : super(repaint: clock);
+  ForestBurst(
+    this.clock,
+    this.start,
+    this.tint,
+    this.sheets, {
+    double? flashStart,
+  }) : flashStart = flashStart ?? start,
+       super(repaint: clock);
 
   static const double duration = .96;
   final ValueNotifier<double> clock;
   final double start;
+  final double flashStart;
   final Color tint;
   final Map<String, ui.Image> sheets;
 
@@ -112,4 +119,27 @@ class ForestBurst extends CustomPainter {
       oldDelegate.tint != tint ||
       oldDelegate.clock != clock ||
       oldDelegate.sheets != sheets;
+}
+
+/// One warm exposure pulse above the HUD, independent of atlas availability.
+class ForestFlash extends CustomPainter {
+  ForestFlash(this.burst) : super(repaint: burst.clock);
+  final ForestBurst burst;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final age = burst.clock.value - burst.flashStart;
+    if (age <= 0 || age >= .32) return;
+    final exposure = age < .08
+        ? age / .08
+        : 1 - Curves.easeOutQuad.transform(((age - .08) / .24).clamp(0.0, 1.0));
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..color = const Color(0xfffff7e6).withValues(alpha: .60 * exposure),
+    );
+  }
+
+  @override
+  bool shouldRepaint(ForestFlash oldDelegate) => oldDelegate.burst != burst;
 }

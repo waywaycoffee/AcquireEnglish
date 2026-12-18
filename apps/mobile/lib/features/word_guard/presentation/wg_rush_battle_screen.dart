@@ -257,13 +257,16 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   double _flash = 0;
   Color _flashColor = BrandPalette.gold;
   ForestBurst? _burst;
+  double _lastFlash = -10;
 
   void _burstLight(Color tint) {
     if (_quietFx) return;
     _flashColor = tint;
     _shake = 1;
     _flash = 1;
-    _burst = ForestBurst(_fxTime, _fxTime.value, tint, _sheets);
+    final now = _fxTime.value;
+    if (now - _lastFlash >= 1.2) _lastFlash = now;
+    _burst = ForestBurst(_fxTime, now, tint, _sheets, flashStart: _lastFlash);
   }
 
   int _kills = 0;
@@ -614,7 +617,10 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
           endless: widget.endless,
         );
     final factor = boss
-        ? (widget.endless ? 6.0 : 5.0)
+        ? ForestBossChallenge.healthFactor(
+            widget.stage.id,
+            endless: widget.endless,
+          )
         : ranged
         ? .9
         : forestHealthFactor(poolWord);
@@ -660,16 +666,26 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
   );
 
   void _chargeShot(_Mob m, double dt, bool frozen) {
-    if (!m.ranged || m.fired || m.progress < .18 || frozen) return;
-    if (m.charge == 0) {
-      _addFloat(x: m.x, y: _targetY(m), text: '远程蓄力', color: WgPalette.danger);
+    if (m.fired || frozen) return;
+    if (m.boss) {
+      if (_challenge.phase < 2) return;
+    } else if (!m.ranged || m.progress < .18) {
+      return;
     }
-    m.charge += dt / 2;
+    if (m.charge == 0) {
+      _addFloat(
+        x: m.x,
+        y: _targetY(m),
+        text: m.boss ? '首领蓄力 · 开盾格挡' : '远程蓄力',
+        color: WgPalette.danger,
+      );
+    }
+    m.charge += dt / (m.boss ? 2.4 : 2);
     if (m.charge < 1) return;
     m.fired = true;
     m.actionStart = m.age;
     final blocked = _shieldUntil > _clock;
-    final damage = blocked ? 0 : _incoming(ranged: true);
+    final damage = blocked ? 0 : _incoming(ranged: true) * (m.boss ? 2 : 1);
     _barrier = max(0, _barrier - damage);
     _beams.add(
       _Beam(
@@ -1177,7 +1193,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     if (m.kind == _MobKind.flyer && !ability) {
       taken = (taken * 0.6).ceil();
     }
-    m.hp -= taken;
+    m.hp = m.boss ? _challenge.remainingHp(m.hp, m.maxHp, taken) : m.hp - taken;
     m.lastHit = _fxTime.value;
     m.skillHit = ability;
     if (!_quietFx) {
@@ -1589,8 +1605,7 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
 
     final _Mob? boss = _boss;
     if (boss != null) {
-      final double ratio = (earned / 3).clamp(0.0, 1.0);
-      final double damage = 0.5 * (0.55 + 0.45 * ratio);
+      final damage = ForestBossChallenge.quizFraction(earned);
       setState(() {
         _burstLight(BrandPalette.gold);
         _audio.play(WgSfx.skill);
@@ -2174,6 +2189,12 @@ class _WgRushBattleScreenState extends ConsumerState<WgRushBattleScreen>
     children: [
       RepaintBoundary(child: CustomPaint(painter: _burst)),
       SafeArea(child: child),
+      if (_burst case final burst?)
+        IgnorePointer(
+          child: RepaintBoundary(
+            child: CustomPaint(painter: ForestFlash(burst)),
+          ),
+        ),
     ],
   );
 

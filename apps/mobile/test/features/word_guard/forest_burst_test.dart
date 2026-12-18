@@ -13,9 +13,9 @@ void main() {
       addTearDown(clock.dispose);
       final Map<String, ui.Image> sheets = <String, ui.Image>{};
       final ForestBurst effect = ForestBurst(clock, 0, Colors.amber, sheets);
-      Future<Uint8List> render() async {
+      Future<Uint8List> render([CustomPainter? painter]) async {
         final ui.PictureRecorder recorder = ui.PictureRecorder();
-        effect.paint(Canvas(recorder), const Size(120, 240));
+        (painter ?? effect).paint(Canvas(recorder), const Size(120, 240));
         final ui.Picture picture = recorder.endRecording();
         final ui.Image frame = await picture.toImage(120, 240);
         final ByteData? pixels = await frame.toByteData();
@@ -24,6 +24,15 @@ void main() {
         return pixels!.buffer.asUint8List();
       }
 
+      final flash = ForestFlash(effect);
+      clock.value = .08;
+      final peak = await render(flash);
+      for (final pixel in [0, 119, 120 * 120 + 60, 120 * 240 - 1]) {
+        expect(peak[pixel * 4 + 3], closeTo(153, 1));
+      }
+      clock.value = .33;
+      expect(await render(flash), everyElement(0));
+      clock.value = .16;
       final Uint8List offline = await render();
       for (final int index in <int>[0, 119, 239 * 120, 240 * 120 - 1]) {
         expect(offline[index * 4 + 3], greaterThan(0));

@@ -7,6 +7,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('boss scaling and quiz rewards preserve a combat phase', () {
+    expect(ForestBossChallenge.healthFactor(1, endless: false), 10);
+    expect(ForestBossChallenge.healthFactor(30, endless: false), 13);
+    expect(ForestBossChallenge.healthFactor(30, endless: true), 8);
+    expect(ForestBossChallenge.quizFraction(0), .10);
+    expect(ForestBossChallenge.quizFraction(2), closeTo(.22, .001));
+    expect(ForestBossChallenge.quizFraction(3), closeTo(.28, .001));
+  });
+
   test('通关后轮换六区首领且不收回地图权限', () {
     expect(recommendedStage(29).id, 30);
     final ids = <int>{
@@ -27,7 +36,9 @@ void main() {
         challenge.beginRound(hp: hp, maxHp: 101, deck: deck, nextWord: index);
     final List<WordGuardCard> first = check(101, 5)!;
     expect(check(51, 6), isNull);
+    expect(challenge.remainingHp(99, 101, 500), 50);
     final List<WordGuardCard> second = check(50, 7)!;
+    expect(challenge.remainingHp(50, 101, 500), 0);
     expect(<WordGuardCard>{...first, ...second}, unorderedEquals(deck));
     expect(check(1, 8), isNull);
     expect(check(0, 8), isNull);
