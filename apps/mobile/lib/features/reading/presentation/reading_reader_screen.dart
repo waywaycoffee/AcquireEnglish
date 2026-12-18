@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import '../../shared/presentation/mastery_fx.dart';
 import '../../phrases/presentation/chunk_studio.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
@@ -2056,6 +2057,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
       ).showSnackBar(SnackBar(content: Text('无法加入：$lexeme')));
       return;
     }
+    showFavoriteFlight(context, lexeme);
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text('已收藏 $lexeme · 正在生成 AI 解析')));

@@ -6,6 +6,7 @@ import '../../shared/presentation/perf/perf_ab.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../router/app_router.dart';
+import '../../home/presentation/home_inpage_tabs.dart';
 import '../../home/presentation/widgets/today_study_section.dart';
 import '../../library/data/video_home_taxonomy.dart';
 import '../../library/presentation/library_catalog_provider.dart';
@@ -85,28 +86,35 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         ],
       ),
       clearStatusBar: true,
-      child: _Feed(
-        lane: _lane,
-        fineId: _fine,
-        fines: watchFinesFor(_lane),
-        courses: courses,
-        preview: preview,
-        previewEpisode: previewEpisode,
-        onLane: (WatchLaneId lane) => setState(() {
-          _lane = lane;
-          _fine = 'all';
-        }),
-        onFine: (String id) => setState(() => _fine = id),
-        onOpen: (LibraryCourseData course) => _open(courses, course),
-        onSearch: () => context.go('/library?view=list'),
-        onImport: () => context.push(SGRoute.importCourse.route),
-        onResume: () {
-          if (recent.isEmpty) {
-            context.push('/library?view=list');
-          } else {
-            _open(recent, recent.first);
-          }
-        },
+      child: Column(
+        children: <Widget>[
+          const HomeInpageTabBar(),
+          Expanded(
+            child: _Feed(
+              lane: _lane,
+              fineId: _fine,
+              fines: watchFinesFor(_lane),
+              courses: courses,
+              preview: preview,
+              previewEpisode: previewEpisode,
+              onLane: (WatchLaneId lane) => setState(() {
+                _lane = lane;
+                _fine = 'all';
+              }),
+              onFine: (String id) => setState(() => _fine = id),
+              onOpen: (LibraryCourseData course) => _open(courses, course),
+              onSearch: () => context.go('/library?view=list'),
+              onImport: () => context.push(SGRoute.importCourse.route),
+              onResume: () {
+                if (recent.isEmpty) {
+                  context.push('/library?view=list');
+                } else {
+                  _open(recent, recent.first);
+                }
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -473,7 +481,7 @@ class _Feed extends StatelessWidget {
         _ResumeLink(
           icon: Icons.checklist,
           title: '今日待办',
-          onTap: () => context.push('/home'),
+          onTap: () => context.go(HomeInpageTab.study.route),
         ),
         const SizedBox(height: 12),
         if (PerfAb.isOff('watch.sections'))

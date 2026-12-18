@@ -1238,7 +1238,7 @@ NoTransitionPage<void> _railPage(GoRouterState state, Widget child) {
   return NoTransitionPage<void>(key: state.pageKey, child: child);
 }
 
-HomeInpageTab _homeTabFromState(GoRouterState state) {
+HomeInpageTab? _homeTabFromState(GoRouterState state) {
   if (state.uri.queryParameters['focus'] == 'vocab') {
     return HomeInpageTab.settings;
   }
@@ -1249,7 +1249,7 @@ HomeInpageTab _homeTabFromState(GoRouterState state) {
   if (tab == 'config' || tab == 'settings') {
     return HomeInpageTab.settings;
   }
-  return HomeInpageTab.study;
+  return tab == 'study' ? HomeInpageTab.study : null;
 }
 
 bool _homeFocusVocab(GoRouterState state) =>
@@ -1287,12 +1287,15 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: SGRoute.home.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
+              final HomeInpageTab? tab = _homeTabFromState(state);
               return _railPage(
                 state,
-                LearningHomeScreen(
-                  tab: _homeTabFromState(state),
-                  focusVocab: _homeFocusVocab(state),
-                ),
+                tab == null
+                    ? const WatchFeedScreen()
+                    : LearningHomeScreen(
+                        tab: tab,
+                        focusVocab: _homeFocusVocab(state),
+                      ),
               );
             },
           ),
@@ -1303,13 +1306,13 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: SGRoute.library.route,
             name: SGRoute.library.name,
+            redirect: (BuildContext context, GoRouterState state) =>
+                state.uri.queryParameters.isEmpty ? SGRoute.home.route : null,
             pageBuilder: (BuildContext context, GoRouterState state) {
               final String initialView =
                   state.uri.queryParameters['view'] ?? 'list';
-              final String tab = (state.uri.queryParameters['tab'] ?? '').trim();
-              if (state.uri.queryParameters.isEmpty) {
-                return _railPage(state, const WatchFeedScreen());
-              }
+              final String tab = (state.uri.queryParameters['tab'] ?? '')
+                  .trim();
               return _railPage(
                 state,
                 LibraryScreen(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../data/grammar_level_models.dart';
+import 'grammar_board.dart';
 import 'grammar_lesson_text.dart';
 import 'grammar_teacher.dart';
 import '../../../shared/presentation/learning_motion.dart';
@@ -94,106 +95,99 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
               },
             ),
           Expanded(
-            child: LessonSwap(
-              child: ListView(
-                key: ValueKey((index, challenge)),
-                padding: const EdgeInsets.all(20),
-                children: [
-                  Text(
-                    card?.title ?? widget.detail.pointTitle,
-                    style: Theme.of(context).textTheme.titleLarge,
+            child: card != null && (!challenge || !canQuiz)
+                ? GrammarBoard(
+                    key: ValueKey(index),
+                    busy: widget.busy,
+                    card: card,
+                  )
+                : LessonSwap(
+                    child: ListView(
+                      key: ValueKey((index, challenge)),
+                      padding: const EdgeInsets.all(20),
+                      children: [
+                        Text(
+                          card?.title ?? widget.detail.pointTitle,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 16),
+                        if (card == null)
+                          GrammarLessonText(widget.detail.summary)
+                        else ...[
+                          Text(
+                            '哪一句能表达下面的意思？',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.titleMedium?.copyWith(fontSize: 18),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            child: Text(
+                              target!.zh,
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ),
+                          for (final en in options)
+                            Card(
+                              color: choice != en
+                                  ? null
+                                  : won
+                                  ? colors.primaryContainer
+                                  : colors.errorContainer,
+                              child: ListTile(
+                                title: Text(
+                                  en,
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    height: 1.4,
+                                  ),
+                                ),
+                                trailing: choice != en
+                                    ? null
+                                    : Icon(
+                                        won
+                                            ? Icons.check_circle
+                                            : Icons.refresh,
+                                      ),
+                                onTap: won
+                                    ? null
+                                    : () => setState(() => choice = en),
+                              ),
+                            ),
+                          if (choice != null) ...[
+                            const SizedBox(height: 12),
+                            AnimatedSwitcher(
+                              duration: LearningMotion.feedback.of(context),
+                              child: Text(
+                                won ? '答对了！这一站完成啦！' : '再想一想，可以换个答案。',
+                                key: ValueKey(won),
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.titleMedium?.copyWith(fontSize: 18),
+                              ),
+                            ),
+                            if (card.pitfall?.isNotEmpty == true)
+                              GrammarLessonText(
+                                card.pitfall!,
+                                style: TextStyle(
+                                  color: colors.onSurface,
+                                  height: 1.5,
+                                ),
+                              ),
+                            if (!won)
+                              TextButton(
+                                onPressed: () => setState(() {
+                                  taught = false;
+                                  challenge = false;
+                                  choice = null;
+                                }),
+                                child: const Text('回看讲解'),
+                              ),
+                          ],
+                        ],
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  if (!challenge || !canQuiz) ...[
-                    GrammarLessonText(
-                      card?.bodyMd ?? widget.detail.summary,
-                      style: TextStyle(
-                        color: colors.onSurface,
-                        fontSize: 19,
-                        height: 1.55,
-                      ),
-                    ),
-                    for (final e in examples.take(
-                      canQuiz ? examples.length - 1 : examples.length,
-                    ))
-                      Card(
-                        child: ListTile(
-                          title: Text(
-                            e.en,
-                            style: const TextStyle(fontSize: 20),
-                          ),
-                          subtitle: Text(
-                            e.zh,
-                            style: const TextStyle(fontSize: 16),
-                          ),
-                        ),
-                      ),
-                  ] else ...[
-                    Text(
-                      '哪一句能表达下面的意思？',
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleMedium?.copyWith(fontSize: 18),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Text(
-                        target!.zh,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    for (final en in options)
-                      Card(
-                        color: choice != en
-                            ? null
-                            : won
-                            ? colors.primaryContainer
-                            : colors.errorContainer,
-                        child: ListTile(
-                          title: Text(
-                            en,
-                            style: const TextStyle(fontSize: 20, height: 1.4),
-                          ),
-                          trailing: choice != en
-                              ? null
-                              : Icon(won ? Icons.check_circle : Icons.refresh),
-                          onTap: won ? null : () => setState(() => choice = en),
-                        ),
-                      ),
-                    if (choice != null) ...[
-                      const SizedBox(height: 12),
-                      AnimatedSwitcher(
-                        duration: LearningMotion.feedback.of(context),
-                        child: Text(
-                          won ? '答对了！这一站完成啦！' : '再想一想，可以换个答案。',
-                          key: ValueKey(won),
-                          style: Theme.of(
-                            context,
-                          ).textTheme.titleMedium?.copyWith(fontSize: 18),
-                        ),
-                      ),
-                      if (card?.pitfall?.isNotEmpty == true)
-                        GrammarLessonText(
-                          card!.pitfall!,
-                          style: TextStyle(
-                            color: colors.onSurface,
-                            height: 1.5,
-                          ),
-                        ),
-                      if (!won)
-                        TextButton(
-                          onPressed: () => setState(() {
-                            taught = false;
-                            challenge = false;
-                            choice = null;
-                          }),
-                          child: const Text('回看讲解'),
-                        ),
-                    ],
-                  ],
-                ],
-              ),
-            ),
           ),
           Padding(
             padding: const EdgeInsets.all(16),

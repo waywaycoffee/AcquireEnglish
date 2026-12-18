@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 void main() {
-  test('startup retains required gates and lands on the study dashboard', () {
+  test('startup retains required gates and lands on the unified home', () {
     for (final bool splash in <bool>[false, true]) {
       for (final bool login in <bool>[false, true]) {
         for (final bool profile in <bool>[false, true]) {
@@ -28,7 +28,7 @@ void main() {
         }
       }
     }
-    expect(AppNavDestination.library.shellRoute, SGRoute.library.route);
+    expect(AppNavDestination.library.shellRoute, SGRoute.home.route);
     expect(AppNavDestination.library.route, '/library');
   });
 
@@ -42,40 +42,46 @@ void main() {
     final GoRouter router = GoRouter(
       initialLocation: '/vocab',
       routes: <RouteBase>[
-        for (final AppNavDestination d in <AppNavDestination>[
-          AppNavDestination.words,
-          AppNavDestination.home,
-          AppNavDestination.library,
-        ])
-          GoRoute(
-            path: d.route,
-            builder: (BuildContext context, GoRouterState state) => Scaffold(
-              body: d == AppNavDestination.home
-                  ? HomeInpageTabBar(
-                      value: HomeInpageTab.study,
-                      onChanged: (_) {},
-                    )
-                  : d == AppNavDestination.library
-                  ? TextButton(
-                      onPressed: () => context.push('/home'),
-                      child: const Text('今日待办'),
-                    )
-                  : Text(d.route),
-              bottomNavigationBar: ShellTabBar(current: d),
+        GoRoute(
+          path: '/vocab',
+          builder: (_, _) => const Scaffold(
+            bottomNavigationBar: ShellTabBar(current: AppNavDestination.words),
+          ),
+        ),
+        GoRoute(
+          path: '/home',
+          builder: (_, state) => Scaffold(
+            body: HomeInpageTabBar(
+              value: switch (state.uri.queryParameters['tab']) {
+                'study' => HomeInpageTab.study,
+                'recommend' => HomeInpageTab.recommend,
+                'config' => HomeInpageTab.settings,
+                _ => null,
+              },
+            ),
+            bottomNavigationBar: const ShellTabBar(
+              current: AppNavDestination.home,
             ),
           ),
+        ),
       ],
     );
     addTearDown(router.dispose);
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
     await tester.tap(find.text('看看'));
     await tester.pumpAndSettle();
-    expect(find.text('今日待办'), findsOneWidget);
-    await tester.tap(find.text('今日待办'));
-    await tester.pumpAndSettle();
-    expect(find.text('视频'), findsOneWidget);
-    await tester.tap(find.text('看看'));
-    await tester.pumpAndSettle();
-    expect(router.routeInformationProvider.value.uri.path, '/library');
+    expect(router.routeInformationProvider.value.uri.toString(), '/home');
+    for (final (String label, String path) in <(String, String)>[
+      ('今日待办', '/home?tab=study'),
+      ('推荐', '/home?tab=recommend'),
+      ('配置', '/home?tab=config'),
+      ('视频', '/home'),
+      ('今日待办', '/home?tab=study'),
+      ('看看', '/home'),
+    ]) {
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.toString(), path);
+    }
   });
 }

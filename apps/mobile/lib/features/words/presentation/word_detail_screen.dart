@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
 
@@ -402,9 +403,14 @@ class _WordDetailDialogState extends ConsumerState<WordDetailDialog> {
                     loading: _loadingOfflineDefinition,
                     speaking: _speakingText == entry.word,
                     onSpeak: _speak,
-                    onFavorite: () => ref
-                        .read(wordBookProvider.notifier)
-                        .toggleFavorite(entry.word),
+                    onFavorite: (origin) {
+                      if (ref
+                              .read(wordBookProvider.notifier)
+                              .toggleFavorite(entry.word) ==
+                          true) {
+                        showFavoriteFlight(origin, entry.word);
+                      }
+                    },
                   ),
                   const SizedBox(height: 12),
                   WordPhonemeHint(word: entry.word),
@@ -599,7 +605,7 @@ class _WordHeader extends StatelessWidget {
   final bool loading;
   final bool speaking;
   final Future<void> Function(String text) onSpeak;
-  final VoidCallback onFavorite;
+  final ValueChanged<BuildContext> onFavorite;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -677,13 +683,15 @@ class _WordHeader extends StatelessWidget {
             speaking ? Icons.volume_up_rounded : Icons.volume_up_outlined,
           ),
         ),
-        IconButton(
-          tooltip: entry.favorite ? '取消收藏' : '收藏单词',
-          onPressed: onFavorite,
-          icon: Icon(
-            entry.favorite
-                ? Icons.bookmark_rounded
-                : Icons.bookmark_border_rounded,
+        Builder(
+          builder: (origin) => IconButton(
+            tooltip: entry.favorite ? '取消收藏' : '收藏单词',
+            onPressed: () => onFavorite(origin),
+            icon: Icon(
+              entry.favorite
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_border_rounded,
+            ),
           ),
         ),
       ],

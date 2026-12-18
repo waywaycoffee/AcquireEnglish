@@ -550,21 +550,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                               ),
                             ],
                           ),
-                          HomeInpageTabBar(
-                            value: _homeTab,
-                            onChanged: (HomeInpageTab tab) {
-                              if (tab == _homeTab) return;
-                              final String route = switch (tab) {
-                                HomeInpageTab.study =>
-                                  AppNavDestination.home.route,
-                                HomeInpageTab.recommend =>
-                                  AppNavDestination.homeRecommend.route,
-                                HomeInpageTab.settings =>
-                                  AppNavDestination.homeConfig.route,
-                              };
-                              context.go(route);
-                            },
-                          ),
+                          HomeInpageTabBar(value: _homeTab),
                         ],
                       ),
                     ),

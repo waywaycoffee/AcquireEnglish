@@ -330,7 +330,7 @@ enum AppNavDestination {
   String get shellRoute {
     switch (shellTab) {
       case library:
-        return library.route;
+        return home.route;
       case reading:
         return reading.route;
       case oralCoach:

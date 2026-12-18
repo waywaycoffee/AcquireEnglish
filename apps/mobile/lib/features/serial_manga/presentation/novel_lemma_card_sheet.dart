@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -132,7 +133,9 @@ class _NovelLemmaCardSheetState extends ConsumerState<_NovelLemmaCardSheet> {
     setState(() => _starred = !_starred);
     widget.onStarChanged?.call(widget.lemma, _starred);
     if (_starred) {
-      ref.read(wordBookProvider.notifier).addFavoriteWord(
+      final saved = ref
+          .read(wordBookProvider.notifier)
+          .addFavoriteWord(
             rawWord: widget.lemma,
             episodeId: episodeId,
             course: (index?.storyTitle.isNotEmpty == true
@@ -155,6 +158,12 @@ class _NovelLemmaCardSheetState extends ConsumerState<_NovelLemmaCardSheet> {
             chinese: meaning,
             generatedDefinition: meaning.isEmpty ? null : meaning,
           );
+      if (!saved) {
+        setState(() => _starred = false);
+        widget.onStarChanged?.call(widget.lemma, false);
+        return;
+      }
+      showFavoriteFlight(context, widget.lemma);
       // Merge remaining novel scenes into the favorite card.
       if (index != null) {
         for (final SharedNovelLemmaOccurrence hit

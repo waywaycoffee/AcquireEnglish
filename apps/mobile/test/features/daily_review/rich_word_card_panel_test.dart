@@ -1,6 +1,7 @@
 import 'package:common_learn_english/features/daily_review/domain/daily_review.dart';
 import 'package:common_learn_english/features/daily_review/presentation/widgets/rich_word_card_panel.dart';
 import 'package:common_learn_english/features/shared/data/word_pronunciation_service.dart';
+import 'package:common_learn_english/features/shared/presentation/study_motion.dart';
 import 'package:common_learn_english/features/words/domain/word_review_settings.dart';
 import 'package:common_learn_english/features/words/presentation/word_review_settings_provider.dart';
 import 'package:flutter/material.dart';
@@ -80,6 +81,13 @@ void main() {
     );
     await tester.pump();
 
+    await tester.drag(find.byType(StudySwipe), const Offset(-140, 0));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TabBarView>(find.byType(TabBarView)).controller!.index, 1);
+    await tester.drag(find.byType(StudySwipe), const Offset(140, 0));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TabBarView>(find.byType(TabBarView)).controller!.index, 0);
+
     for (final index in [2, 3]) {
       final label = RichWordCardPanel.tabLabels[index];
       await tester.tap(find.byKey(Key('rich-word-tab-$label')));
@@ -99,6 +107,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    int reveals = 0;
     const ReviewSource source = ReviewSource(
       key: 'entry:perseverance:recognize',
       kind: ReviewKind.word,
@@ -119,7 +128,7 @@ void main() {
           revealed: false,
           answer: source.answer,
           speaking: false,
-          onReveal: () {},
+          onReveal: () => reveals++,
           onSpeakWord: () async {},
           onSpeakSentence: () async {},
           onSpeakText: (_) async {},
@@ -132,6 +141,9 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(const Key('daily-review-reveal')), findsOneWidget);
+    await tester.drag(find.byType(StudySwipe), const Offset(-140, 0));
+    await tester.pumpAndSettle();
+    expect(reveals, 1);
     expect(tester.takeException(), isNull);
   });
 

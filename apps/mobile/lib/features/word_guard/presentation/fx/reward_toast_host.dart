@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../home/presentation/learning_dashboard_provider.dart';
+import '../../../shared/audio/reward_preferences.dart';
+import '../../../shared/presentation/reward_presentations.dart';
 import '../forest_journal.dart';
 import '../pet_companion.dart';
 import '../word_guard_collectibles_provider.dart';
@@ -59,10 +61,27 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
   Timer? _hold;
   List<RewardEvent> _shown = const <RewardEvent>[];
   int _sequence = 0;
+  late final RewardPresentations _dialogs;
+
+  void _dialogChanged() {
+    if (!mounted) return;
+    if (_dialogs.busy.value) {
+      _merge?.cancel();
+      _hold?.cancel();
+      if (_shown.isNotEmpty) {
+        _pending.insertAll(0, _shown);
+        setState(() => _shown = const []);
+      }
+    } else if (_pending.isNotEmpty) {
+      _merge = Timer(const Duration(milliseconds: 100), _showNext);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _dialogs = ref.read(rewardPresentationsProvider);
+    _dialogs.busy.addListener(_dialogChanged);
     _sub = ref.read(rewardBusProvider).stream.listen(_receive);
     ref.listenManual(studyAccountProvider, (_, __) {
       _sub?.cancel();
@@ -94,15 +113,27 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
   void _receive(RewardEvent event) {
     if (!mounted || event.amount <= 0 || !ref.read(rewardToastEnabledProvider))
       return;
+    // Duplicate task notifications can arrive via the daily and lesson paths.
+    // Currency increments, even identical ones, are always counted.
+    if (event.kind == RewardKind.task &&
+        [
+          ..._shown,
+          ..._pending,
+        ].any((e) => e.kind == RewardKind.task && e.label == event.label))
+      return;
     _pending.add(event);
+    if (_dialogs.busy.value) return;
     if (_hold?.isActive == true || _merge?.isActive == true) return;
     _merge = Timer(const Duration(milliseconds: 220), _showNext);
   }
 
   void _showNext() {
-    if (!mounted) return;
-    final List<RewardEvent> batch = List<RewardEvent>.of(_pending);
-    _pending.clear();
+    if (!mounted || _dialogs.busy.value) return;
+    final bool reviewsOnly = _pending.every((e) => e.source == 'review');
+    final List<RewardEvent> batch = _pending
+        .where((e) => reviewsOnly || e.source != 'review')
+        .toList();
+    _pending.removeWhere((e) => reviewsOnly || e.source != 'review');
     setState(() {
       _shown = batch;
       _sequence++;
@@ -114,6 +145,7 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
 
   @override
   void dispose() {
+    _dialogs.busy.removeListener(_dialogChanged);
     _sub?.cancel();
     _merge?.cancel();
     _hold?.cancel();
@@ -123,7 +155,8 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
   @override
   Widget build(BuildContext context) {
     if (_shown.isEmpty) return const SizedBox.shrink();
-    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final bool quiet =
+        MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced;
     final bool small = _shown.every((RewardEvent e) => e.source == 'review');
     return Positioned.fill(
       child: IgnorePointer(
@@ -161,7 +194,13 @@ class _RewardToastHostState extends ConsumerState<RewardToastHost> {
                       ),
                       child: CustomPaint(
                         foregroundPainter: quiet || small ? null : _Sparkles(t),
-                        child: child,
+                        child: Transform.scale(
+                          scale: quiet || small
+                              ? 1
+                              : .9 + .1 * Curves.easeOutBack.transform(intro),
+                          alignment: Alignment.topCenter,
+                          child: child,
+                        ),
                       ),
                     ),
                   );
