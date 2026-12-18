@@ -7,6 +7,7 @@ import '../../sync/data/acquire_api_client.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/cambridge_catalog.dart';
+import 'cambridge_papers_screen.dart';
 import 'cambridge_training.dart';
 import 'cambridge_widgets.dart';
 import 'cambridge_words_screen.dart';
@@ -87,7 +88,15 @@ class CambridgeLevelScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 14),
+          FilledButton.tonalIcon(
+            icon: const Icon(Icons.assignment_outlined),
+            label: const Text('备考中心 · 题型课、套卷与报告'),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => CambridgePapersScreen(level)),
+            ),
+          ),
+          const SizedBox(height: 14),
           CambridgeSurface(
             onTap: () {
               final base = ref

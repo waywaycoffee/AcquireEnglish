@@ -28,7 +28,7 @@ class CambridgeHubScreen extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '选择 KET、PET 或 FCE，从词汇和专项训练开始，再做两套计时短模考，按解析重练错题。',
+          '选好级别，先用一套卷摸底。按薄弱题型补课、复习词汇，再用未做过的试卷计时检验。',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,
