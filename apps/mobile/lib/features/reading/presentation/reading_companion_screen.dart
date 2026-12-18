@@ -2820,11 +2820,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final last=_messages.lastOrNull;
     final previous=_messages.where((e)=>e.role=='ai').lastOrNull?.text;
     final status=live?call.status:_answeringRecording?'在听':_busy?'思考中':daily.finished?'请自评':_audioState.value==_TeacherAudio.playing?'讲解中':'等你说';
-    final learner=preview?DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes)):null;
+    final learner=preview?DailySelfView(key:ValueKey(shared),accepted:call?.framesAccepted??0,share:shared,send:(bytes)=>call?.sendFrame(bytes)):null;
     final video=DailyVideoPair(room:card.log.room,
       teacher:portrait,learner:learner,
       status:live?status:'$teacher · $status',
-      label:shared?'共享 ${call.framesAccepted}':'仅本机',
+      label:shared?(call.muted?'已暂停':call.framesAccepted==0?'连接画面':'共享 ${call.framesAccepted}'):'仅本机',
       toggleChat:toggleChat,
       history:card.log.hideChat?null:_dialogue(teacher),
       caption:ValueListenableBuilder<_TeacherAudio>(valueListenable:_audioState,builder:(_,audio,child)=>
@@ -2874,15 +2874,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 if(!live)tool('再听一次',Icons.replay,blocked||previous==null?null:()=>_playLine(previous)),
               ],
               if(live)...[
-                Expanded(child:Text(shared?'画面共享中 · 已转发 ${call.framesAccepted} 帧':call.status,style:TextStyle(color:green),textAlign:TextAlign.center)),
+                Expanded(child:Text(shared?(call.muted?'已静音 · 暂停共享':call.framesAccepted==0?'等待首帧转发，Mia 暂时看不到你':'已向 Qwen 转发 ${call.framesAccepted} 帧 · 画面变化时更新'):_sharing&&call.phase==MiaCallPhase.online?'画面未接通 · 仅语音':call.status,style:TextStyle(color:green),textAlign:TextAlign.center)),
                 tool(call.muted?'打开麦克风':'静音',call.muted?Icons.mic_off:Icons.mic,call.toggleMute),
                 FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffffdfda),foregroundColor:const Color(0xffa53e34)),onPressed:()=>call.finish(),icon:const Icon(Icons.call_end),label:const Text('挂断对练'))
               ]else...[
                 Expanded(child:IgnorePointer(ignoring:card.saving,child:simple?_buildInputBar():_controls())),
-                if(!keyboard&&!tiny&&daily.shown&&Platform.isAndroid)Padding(padding:const EdgeInsets.only(left:8),child:FilledButton.icon(
+                if(!keyboard&&!tiny&&(daily.shown||preview)&&Platform.isAndroid)Padding(padding:const EdgeInsets.only(left:8),child:FilledButton.icon(
                   style:FilledButton.styleFrom(backgroundColor:const Color(0xff006e59)),
                   onPressed:blocked?null:(){card.log.hideChat=true;_dialDaily(daily.item.text);},
-                  icon:const Icon(Icons.video_call_outlined),label:const Text('实时对练'))),
+                  icon:const Icon(Icons.video_call_outlined),label:Text(preview?'共享给 Mia':'实时对练'))),
               ],
             ]))))]);
       }))));

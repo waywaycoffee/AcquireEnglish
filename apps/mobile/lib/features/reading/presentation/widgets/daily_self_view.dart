@@ -6,8 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 
 class DailySelfView extends StatefulWidget {
-  const DailySelfView({super.key, required this.share, required this.send});
+  const DailySelfView({
+    super.key,
+    required this.share,
+    required this.accepted,
+    required this.send,
+  });
   final bool share;
+  final int accepted;
   final ValueChanged<Uint8List> send;
   @override
   State<DailySelfView> createState() => _View();
@@ -18,7 +24,17 @@ class _View extends State<DailySelfView> {
   bool failed = false, encoding = false;
   final clock = Stopwatch()..start();
   int next = 0;
-  List<int>? previous;
+  List<int>? previous, pending;
+  @override
+  void didUpdateWidget(DailySelfView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.accepted > oldWidget.accepted && pending != null) {
+      previous = pending;
+      pending = null;
+    }
+    if (!widget.share) previous = pending = null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -62,7 +78,7 @@ class _View extends State<DailySelfView> {
             p.bytes[(y * frame.height ~/ 24) * p.bytesPerRow +
                 x * frame.width ~/ 32],
       ];
-      if (previous != null) {
+      if (pending == null && previous != null) {
         int changed = 0;
         for (int i = 0; i < signature.length; i++) {
           if ((signature[i] - previous![i]).abs() > 20) changed++;
@@ -77,7 +93,7 @@ class _View extends State<DailySelfView> {
       final data = await compute(_encode, (frame, rotation));
       if (mounted && widget.share && data.length <= 64000) {
         widget.send(data);
-        previous = signature;
+        pending = signature;
       }
     } catch (_) {
       if (mounted) setState(() => failed = true);
@@ -104,7 +120,16 @@ class _View extends State<DailySelfView> {
               ? const Text('相机不可用', style: TextStyle(color: Colors.white))
               : c == null || !c.value.isInitialized
               ? const CircularProgressIndicator()
-              : CameraPreview(c),
+              : SizedBox.expand(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox(
+                      width: c.value.aspectRatio * 240,
+                      height: 240,
+                      child: CameraPreview(c),
+                    ),
+                  ),
+                ),
         ),
       ),
     );

@@ -71,40 +71,45 @@ class _PairState extends State<DailyVideoPair> {
     child: LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth, h = box.maxHeight;
-        final size = (w * .29).clamp(48.0, 118.0);
+        final size = (w * .41).clamp(48.0, 168.0);
         final small = Rect.fromLTWH(
           w - size - 8,
           8,
           size,
-          (size * .84).clamp(36.0, h * .48),
+          (size * .78).clamp(0.0, h * .48),
         );
         final big = Rect.fromLTWH(0, 0, w, h);
-        return Stack(
-          children: [
+        final surfaces = <Widget>[
+          if (widget.learner != null)
             Positioned.fromRect(
-              rect: showSelf ? small : big,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      'design/daily_private_assets/${widget.room}',
-                      fit: BoxFit.cover,
-                      alignment: widget.room == "studio.png"
-                          ? const Alignment(-.77, 0)
-                          : Alignment.center,
-                    ),
-                    IgnorePointer(child: widget.teacher),
-                  ],
-                ),
+              key: const ValueKey('self'),
+              rect: showSelf ? big : small,
+              child: widget.learner!,
+            ),
+          Positioned.fromRect(
+            key: const ValueKey('teacher-surface'),
+            rect: showSelf ? small : big,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    'design/daily_private_assets/${widget.room}',
+                    fit: BoxFit.cover,
+                    alignment: widget.room == "studio.png"
+                        ? const Alignment(-.77, 0)
+                        : Alignment.center,
+                  ),
+                  IgnorePointer(child: widget.teacher),
+                ],
               ),
             ),
-            if (widget.learner != null)
-              Positioned.fromRect(
-                rect: showSelf ? big : small,
-                child: widget.learner!,
-              ),
+          ),
+        ];
+        return Stack(
+          children: [
+            ...showSelf ? surfaces : surfaces.reversed,
             Positioned.fill(
               child: Semantics(
                 button: true,
