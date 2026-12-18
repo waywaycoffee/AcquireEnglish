@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
+import '../../phrases/presentation/chunk_studio.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
@@ -73,6 +74,27 @@ class OralHubScreen extends ConsumerWidget {
           const OralTeacherSelector(),
           const SizedBox(height: 18),
           Text(
+            '练一个说法',
+            style: TextStyle(
+              color: ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          _OralEntryCard(
+            card: card,
+            border: border,
+            accent: accent,
+            ink: ink,
+            muted: muted,
+            icon: Icons.auto_stories_outlined,
+            title: '语块情景课',
+            subtitle: '听例句、练搭配。带了互动稿的说法可以开亲子互动',
+            onTap: () => openChunkStudio(context),
+          ),
+          const SizedBox(height: 18),
+          Text(
             '接着刚才',
             style: TextStyle(
               color: accent,
@@ -120,7 +142,16 @@ class OralHubScreen extends ConsumerWidget {
             subtitle: '拍下身边的物品，跟 Mia 学表达、玩听音找物',
             onTap: () => context.push('/ai-tutor/photo'),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 18),
+          Text(
+            '其他开口',
+            style: TextStyle(
+              color: accent,
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 8),
           _OralEntryCard(
             card: card,
             border: border,

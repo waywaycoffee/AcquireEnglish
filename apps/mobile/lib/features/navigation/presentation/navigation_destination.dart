@@ -50,7 +50,7 @@ enum AppNavDestination {
     route: '/oral',
     label: '口语',
     title: '口语',
-    subtitle: '数字人陪练 · 核心句库 · 双人对练。',
+    subtitle: '语块情景课 · 数字人陪练 · 双人对练。',
     icon: Icons.record_voice_over_outlined,
     activeIcon: Icons.record_voice_over_rounded,
   ),

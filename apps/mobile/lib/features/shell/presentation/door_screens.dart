@@ -11,8 +11,6 @@ import '../../word_guard/domain/wg_rotating_games.dart';
 import '../../word_guard/presentation/wg_rotating_game_screen.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
-import '../../words/presentation/syllabus_book_browse_screen.dart';
-import '../../words/presentation/syllabus_books_provider.dart';
 import 'shell_page.dart';
 
 /// Bottom-bar「读读」— B「我的书架」概览（统计 / 继续阅读 / 四分类）.
@@ -73,150 +71,16 @@ kStudyCourses =
       ),
     ];
 
-/// 学学: 单词、语法、课本、测验、课程.
-class StudyDoorScreen extends ConsumerStatefulWidget {
-  const StudyDoorScreen({super.key});
-
-  @override
-  ConsumerState<StudyDoorScreen> createState() => _StudyDoorScreenState();
-}
-
-class _StudyDoorScreenState extends ConsumerState<StudyDoorScreen> {
-  int _index = 0;
-
-  static const List<String> _labels = <String>['单词', '语法', '课本', '测验', '课程'];
-
-  @override
-  Widget build(BuildContext context) {
-    return ShellPage(
-      destination: AppNavDestination.words,
-      title: '学学',
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-        children: <Widget>[
-          _Segment(
-            labels: _labels,
-            index: _index,
-            onChanged: (int value) => setState(() => _index = value),
-          ),
-          const SizedBox(height: 16),
-          switch (_index) {
-            0 => _WordSection(
-              bookTitle: ref.watch(syllabusBooksProvider).activeBook?.title,
-              onReview: () => context.go('/review/session?due=1'),
-              onPickBook: () => context.push('/words/syllabus'),
-              onFlashcards: () => context.push('/words/flashcards'),
-              onWordList: () {
-                final String id = ref.read(syllabusBooksProvider).activeBookId;
-                if (id.isEmpty) {
-                  context.push('/words/syllabus');
-                  return;
-                }
-                context.push(syllabusBookBrowseRoute(id));
-              },
-            ),
-            1 => _OpenCard(
-              eyebrow: '语法',
-              title: '知识点和图谱',
-              subtitle: '初高中语法，按路径往下走',
-              action: '打开语法',
-              onPressed: () => context.go('/grammar'),
-            ),
-            2 => _OpenCard(
-              eyebrow: '课本',
-              title: '教材',
-              subtitle: '人教、译林和新概念',
-              action: '打开课本',
-              onPressed: () => context.go('/reading/textbooks'),
-            ),
-            3 => _OpenCard(
-              eyebrow: '测验',
-              title: '专项、模考、错题本',
-              subtitle: '考试收在这里',
-              action: '去测验',
-              onPressed: () => context.go('/exam'),
-            ),
-            _ => const _CourseSection(),
-          },
-        ],
-      ),
-    );
-  }
-}
-
-class _WordSection extends StatelessWidget {
-  const _WordSection({
-    required this.bookTitle,
-    required this.onReview,
-    required this.onPickBook,
-    required this.onFlashcards,
-    required this.onWordList,
-  });
-
-  final String? bookTitle;
-  final VoidCallback onReview;
-  final VoidCallback onPickBook;
-  final VoidCallback onFlashcards;
-  final VoidCallback onWordList;
-
-  @override
-  Widget build(BuildContext context) {
-    final String title = (bookTitle ?? '').trim();
-    return Column(
-      children: <Widget>[
-        _OpenCard(
-          eyebrow: '富词卡',
-          title: '今天到期的词',
-          subtitle: '精讲、例句、词根、拼读，一张卡背完',
-          action: '开始背',
-          onPressed: onReview,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.menu_book_outlined,
-          title: '选词书',
-          subtitle: title.isEmpty ? '先挑一本正在背的' : '正在背「$title」',
-          onTap: onPickBook,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.style_outlined,
-          title: '单词闪卡',
-          subtitle: '视频、阅读里收藏的词',
-          onTap: onFlashcards,
-        ),
-        const SizedBox(height: 12),
-        _LinkRow(
-          icon: Icons.list_alt_rounded,
-          title: '词表',
-          subtitle: title.isEmpty ? '选好词书后看已学和未学' : '「$title」的已学和未学',
-          onTap: onWordList,
-        ),
-      ],
-    );
-  }
-}
-
-class _CourseSection extends StatelessWidget {
-  const _CourseSection();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        for (int i = 0; i < kStudyCourses.length; i++) ...<Widget>[
-          _LinkRow(
-            icon: kStudyCourses[i].icon,
-            title: kStudyCourses[i].title,
-            subtitle: kStudyCourses[i].subtitle,
-            onTap: () => context.push(kStudyCourses[i].route),
-          ),
-          if (i != kStudyCourses.length - 1) const SizedBox(height: 12),
-        ],
-      ],
-    );
-  }
-}
+/// 学学页签。背单词永远排在第一位。
+const List<String> kStudyHubTabs = <String>[
+  '背单词',
+  '语法闯关',
+  'K12教育',
+  '国际教材',
+  '大学',
+  '出国留学',
+  '剑桥英语',
+];
 
 /// 玩玩: 游戏系统、宠物系统、成长系统.
 class PlayDoorScreen extends StatelessWidget {
@@ -312,63 +176,6 @@ class MineDoorScreen extends StatelessWidget {
             onTap: () => context.go('/settings/preferences'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Segment extends StatelessWidget {
-  const _Segment({
-    required this.labels,
-    required this.index,
-    required this.onChanged,
-  });
-
-  final List<String> labels;
-  final int index;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppDesignTokens.borderGray),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Row(
-          children: <Widget>[
-            for (int i = 0; i < labels.length; i++)
-              Expanded(
-                child: Material(
-                  color: i == index
-                      ? AppDesignTokens.navAccentSoft
-                      : AppDesignTokens.appWhite,
-                  borderRadius: BorderRadius.circular(10),
-                  child: InkWell(
-                    onTap: () => onChanged(i),
-                    borderRadius: BorderRadius.circular(10),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        labels[i],
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: labels.length > 4 ? 12 : 13,
-                          fontWeight: FontWeight.w700,
-                          color: i == index
-                              ? AppDesignTokens.navAccent
-                              : AppDesignTokens.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }

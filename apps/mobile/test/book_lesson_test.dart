@@ -320,6 +320,15 @@ void main() {
     expect(direct.question, lesson.question);
   });
 
+  test('free sentence practice is not graded against facts in the story', () {
+    final lesson = _opinion()..skip();
+    expect(lesson.tutorPrompt('My green frog is thirsty.'), contains('自由造句'));
+    final line = lesson.answer('My green frog is thirsty.',
+        feedback: 'Good try, but the book says the frog is not green.');
+    expect(line, isNot(contains('not green')));
+    expect(line, contains('thirsty'));
+  });
+
   test('a missing target word prompts practice, then an echo, not a score', () {
     final BookLesson lesson = _opinion()..skip();
     expect(lesson.target.word, 'thirsty');

@@ -499,6 +499,8 @@ class BookLesson {
     }
     final String task = interrupt
         ? '孩子插问，先回答他的具体问题。解释词义时用本书例子，不给小测答案。'
+        : stage == LessonStage.words
+        ? '这是自由造句，只检查目标词的用法和语法。允许孩子添加颜色等个人想象，不以原文没有提及为由判错，不要求复述原文。'
         : '回应孩子刚说的一个具体细节。意思错时指出原文依据，语法有误只自然改述一个关键点。别假设他一定正确。沿用书中人物称呼与代词，不确定时用角色名。区分原文与孩子的猜想，先肯定有依据的部分。';
     final String instruction = chineseTeacher
         ? '你是陪孩子共读的中教。$task 用一句简短中文讲清一个知识点或回应具体细节。中文回答是有效回答，不翻译成英语判错。只在必要时引用英文目标词或示范原句。'
@@ -694,6 +696,11 @@ class BookLesson {
           _say('Let’s try a short example.', '先练一个简短的例子。'),
         );
       }
+    }
+    // An original sentence need not match the story verbatim.
+    if (stage == LessonStage.words &&
+        RegExp(r'\b(?:the book|the text|the story|the page|according to|actually says)\b|原文|书里|书中|文中', caseSensitive: false).hasMatch(response)) {
+      return _next(_say('You used “${target.word}” in your own sentence.', '你用“${target.word}”自己造了句。'));
     }
     if (stage == LessonStage.story &&
         response.isEmpty &&

@@ -5,6 +5,18 @@ import 'package:common_learn_english/features/words/presentation/syllabus_book_b
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('study hub leads with vocabulary', () {
+    expect(kStudyHubTabs, <String>[
+      '背单词',
+      '语法闯关',
+      'K12教育',
+      '国际教材',
+      '大学',
+      '出国留学',
+      '剑桥英语',
+    ]);
+  });
+
   test('study courses keep today learning and the phoneme lab', () {
     final List<String> routes = <String>[
       for (final item in kStudyCourses) item.route,

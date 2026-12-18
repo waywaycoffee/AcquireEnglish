@@ -15,7 +15,10 @@ import '../data/grammar_level_api.dart';
 
 /// Main grammar destination: learning path with reference material in each node.
 class GrammarPathScreen extends ConsumerWidget {
-  const GrammarPathScreen({super.key});
+  const GrammarPathScreen({super.key, this.embedded = false});
+
+  /// Body only, for the 学学「语法闯关」页签.
+  final bool embedded;
 
   Future<void> _openPoint(
     BuildContext context,
@@ -131,6 +134,71 @@ class GrammarPathScreen extends ConsumerWidget {
           (int s, GrammarPointNode p) => s + p.stars,
         ) ??
         0;
+    final Widget body = path.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (Object e, StackTrace _) => _ErrorState(
+        message: '$e',
+        onRetry: () => ref.invalidate(grammarPathProvider),
+      ),
+      data: (GrammarPath data) => RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(grammarPathProvider);
+          await ref.read(grammarPathProvider.future);
+        },
+        child: _PathBody(
+          data: data,
+          onPlay: (String id) => _play(context, ref, id),
+          onOpen: (GrammarPointNode point) => _openPoint(context, ref, point),
+        ),
+      ),
+    );
+    if (embedded) {
+      return ColoredBox(
+        color: GrammarTheme.bg,
+        child: Column(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 4, 0),
+              child: Row(
+                children: <Widget>[
+                  Text(
+                    '语法闯关',
+                    style: TextStyle(
+                      color: GrammarTheme.textPrimary,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const Spacer(),
+                  _TopPill(
+                    icon: Icons.star_rounded,
+                    value: '$stars',
+                    color: GrammarTheme.lime,
+                  ),
+                  IconButton(
+                    tooltip: '错题复习',
+                    onPressed: () => context.push('/grammar/review'),
+                    icon: Icon(
+                      Icons.history_edu_rounded,
+                      color: GrammarTheme.limeMuted,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: '情景练习',
+                    onPressed: () => context.push('/grammar/scenes'),
+                    icon: Icon(
+                      Icons.travel_explore_rounded,
+                      color: GrammarTheme.limeMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
     return PadScaffold(
       currentDestination: AppNavDestination.grammar,
       showContinueLearning: false,
@@ -162,24 +230,7 @@ class GrammarPathScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: path.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (Object e, StackTrace _) => _ErrorState(
-          message: '$e',
-          onRetry: () => ref.invalidate(grammarPathProvider),
-        ),
-        data: (GrammarPath data) => RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(grammarPathProvider);
-            await ref.read(grammarPathProvider.future);
-          },
-          child: _PathBody(
-            data: data,
-            onPlay: (id) => _play(context, ref, id),
-            onOpen: (GrammarPointNode point) => _openPoint(context, ref, point),
-          ),
-        ),
-      ),
+      body: body,
     );
   }
 }
