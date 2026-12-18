@@ -22,6 +22,7 @@ import '../../reading/domain/reading_doc.dart';
 import '../../reading/presentation/reading_iplus1_provider.dart';
 import '../../reading/presentation/reading_library_provider.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
 import '../../../router/app_router.dart';
@@ -130,9 +131,10 @@ class _StartupHomeShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return PadScaffold(
       currentDestination: destination,
+      arcadeHub: true,
       showContinueLearning: false,
       body: ColoredBox(
-        color: AppDesignTokens.softWhite,
+        color: Colors.transparent,
         child: SafeArea(
           bottom: false,
           child: Padding(
@@ -401,11 +403,11 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
       // Fallback while lexicon loads: keep a short builtin slice.
       return readingLibrary.builtin.take(3).toList(growable: false);
     }();
-    final Color bg = AppDesignTokens.softWhite;
-    final Color surface = AppDesignTokens.appWhite;
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color muted = AppDesignTokens.textSecondary;
-    final Color accent = AppDesignTokens.navAccent;
+    final ArcadePalette palette = context.arcade;
+    final Color surface = palette.panel;
+    final Color ink = palette.snow;
+    final Color muted = palette.mist;
+    final Color accent = palette.coral;
 
     Widget section(Widget child, {Color? color}) => Container(
       padding: const EdgeInsets.all(16),
@@ -447,9 +449,10 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
     return WelcomeProClaimHost(
       child: PadScaffold(
         currentDestination: _railDestination,
+        arcadeHub: true,
         showContinueLearning: false,
         body: ColoredBox(
-          color: bg,
+          color: Colors.transparent,
           child: SafeArea(
             bottom: false,
             child: Center(
@@ -489,6 +492,14 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                     fontSize: 16,
                                   ),
                                 ),
+                              ),
+                              IconButton(
+                                tooltip: '视频库',
+                                icon: Icon(
+                                  Icons.video_library_outlined,
+                                  color: accent,
+                                ),
+                                onPressed: () => context.push('/library'),
                               ),
                               const DoorPet(DoorPetMotion.watch),
                             ],
@@ -569,7 +580,9 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                             HomeInpageTab.study => <Widget>[
                               ListTile(
                                 key: const Key('home-study-grammar'),
-                                leading: const Icon(Icons.account_tree_outlined),
+                                leading: const Icon(
+                                  Icons.account_tree_outlined,
+                                ),
                                 title: const Text('语法闯关'),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => context.push('/grammar'),
@@ -688,10 +701,7 @@ class _LearningHomeScreenState extends ConsumerState<_LearningHomeLoaded> {
                                           ],
                                         ),
                                       ),
-                                      Icon(
-                                        Icons.chevron_right,
-                                        color: accent,
-                                      ),
+                                      Icon(Icons.chevron_right, color: accent),
                                     ],
                                   ),
                                 ),

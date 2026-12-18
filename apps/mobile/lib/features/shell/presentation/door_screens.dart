@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../config/theme/theme_logic.dart';
+import '../../season/presentation/season_screen.dart';
 import '../../word_guard/presentation/pet_companion.dart';
+import '../../word_guard/presentation/wg_pachinko_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/presentation/reading_bookshelf_home.dart';
 import '../../shared/presentation/media/cover_image.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../word_guard/domain/wg_rotating_games.dart';
 import '../../word_guard/presentation/wg_rotating_game_screen.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
@@ -136,6 +139,22 @@ class PlayDoorScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: 12),
+          _LinkRow(
+            icon: Icons.casino_outlined,
+            title: '弹珠台',
+            subtitle: '换弹珠，收集宠物进化道具',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WgPachinkoScreen()),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _LinkRow(
+            icon: Icons.emoji_events_outlined,
+            title: '赛季排行',
+            subtitle: '查看本赛季的战绩',
+            onTap: () => context.push(SeasonScreen.route),
+          ),
+          const SizedBox(height: 12),
           _OpenCard(
             eyebrow: '成长系统',
             title: '这周的收获',
@@ -150,15 +169,39 @@ class PlayDoorScreen extends StatelessWidget {
 }
 
 /// 我的: 资源（原社区）和设置.
-class MineDoorScreen extends StatelessWidget {
+class MineDoorScreen extends ConsumerWidget {
   const MineDoorScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ThemeMode mode = ref.watch(themeLogicProvider).themeMode;
     return ShellPage(
       destination: AppNavDestination.settings,
       title: '我的',
-      trailing: const DoorPet(DoorPetMotion.profile),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          const DoorPet(DoorPetMotion.profile),
+          PopupMenuButton<ThemeMode>(
+            tooltip: '界面外观',
+            initialValue: mode,
+            icon: Icon(Icons.brightness_6_outlined, color: context.arcade.mist),
+            onSelected: ref.read(themeLogicProvider.notifier).setThemeMode,
+            itemBuilder: (_) => <PopupMenuEntry<ThemeMode>>[
+              for (final ThemeMode value in ThemeMode.values)
+                CheckedPopupMenuItem<ThemeMode>(
+                  value: value,
+                  checked: value == mode,
+                  child: Text(switch (value) {
+                    ThemeMode.system => '跟随系统',
+                    ThemeMode.light => '浅色',
+                    ThemeMode.dark => '深色',
+                  }),
+                ),
+            ],
+          ),
+        ],
+      ),
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
@@ -175,6 +218,45 @@ class MineDoorScreen extends StatelessWidget {
             subtitle: '目标、水平、播放与界面',
             onTap: () => context.go('/settings/preferences'),
           ),
+          for (final (icon, title, subtitle, route)
+              in const <(IconData, String, String, String)>[
+                (Icons.replay, '复习中心', '继续今日复习', '/review'),
+                (
+                  Icons.bookmarks_outlined,
+                  '情景记忆',
+                  '回看学习过的情境',
+                  '/growth?tab=scene',
+                ),
+                (Icons.assessment_outlined, '学习报告', '查看练习进度', '/exam/report'),
+                (
+                  Icons.emoji_events_outlined,
+                  '徽章墙',
+                  '查看已获得的徽章',
+                  '/growth/badges',
+                ),
+                (Icons.timeline, '学习历程', '回顾学习记录', '/growth/milestones'),
+                (Icons.flag_outlined, '学习目标', '调整学习方向', '/learning-goal'),
+                (
+                  Icons.speed_outlined,
+                  '水平测试',
+                  '测一测当前词汇水平',
+                  '/vocabularyPlacement',
+                ),
+                (
+                  Icons.workspace_premium_outlined,
+                  '会员中心',
+                  '查看会员权益',
+                  '/membership',
+                ),
+              ]) ...<Widget>[
+            const SizedBox(height: 12),
+            _LinkRow(
+              icon: icon,
+              title: title,
+              subtitle: subtitle,
+              onTap: () => context.push(route),
+            ),
+          ],
         ],
       ),
     );
@@ -200,9 +282,9 @@ class _OpenCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
+        color: context.arcade.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        border: Border.all(color: context.arcade.edge),
       ),
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -212,7 +294,7 @@ class _OpenCard extends StatelessWidget {
             Text(
               eyebrow,
               style: TextStyle(
-                color: AppDesignTokens.navAccent,
+                color: context.arcade.coral,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),
@@ -221,7 +303,7 @@ class _OpenCard extends StatelessWidget {
             Text(
               title,
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
+                color: context.arcade.snow,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
@@ -229,10 +311,7 @@ class _OpenCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               subtitle,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: context.arcade.mist, fontSize: 13),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -241,8 +320,10 @@ class _OpenCard extends StatelessWidget {
               child: FilledButton(
                 onPressed: onPressed,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
+                  backgroundColor: context.arcade.coral,
+                  foregroundColor: (context.arcade.dark
+                      ? context.arcade.panel
+                      : Colors.white),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -278,7 +359,7 @@ class _LinkRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppDesignTokens.appWhite,
+      color: context.arcade.panel,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -287,12 +368,12 @@ class _LinkRow extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppDesignTokens.borderGray),
+            border: Border.all(color: context.arcade.edge),
           ),
           child: Row(
             children: <Widget>[
               if (coverUrl.trim().isEmpty)
-                Icon(icon, color: AppDesignTokens.navAccent, size: 20)
+                Icon(icon, color: context.arcade.coral, size: 20)
               else
                 SizedBox(
                   width: 40,
@@ -303,7 +384,7 @@ class _LinkRow extends StatelessWidget {
                       path: coverUrl,
                       fit: BoxFit.cover,
                       errorBuilder: (_, _, _) =>
-                          Icon(icon, color: AppDesignTokens.navAccent, size: 20),
+                          Icon(icon, color: context.arcade.coral, size: 20),
                     ),
                   ),
                 ),
@@ -315,7 +396,7 @@ class _LinkRow extends StatelessWidget {
                     Text(
                       title,
                       style: TextStyle(
-                        color: AppDesignTokens.textPrimary,
+                        color: context.arcade.snow,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -323,7 +404,7 @@ class _LinkRow extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: AppDesignTokens.textSecondary,
+                        color: context.arcade.mist,
                         fontSize: 12,
                       ),
                     ),

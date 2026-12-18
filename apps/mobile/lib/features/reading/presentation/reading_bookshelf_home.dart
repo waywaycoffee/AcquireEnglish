@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../shell/presentation/shell_page.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import '../data/reading_catalog.dart';
@@ -98,16 +98,13 @@ class ReadingBookshelfHome extends ConsumerWidget {
             onPressed: () => context.push('/reading/catalog'),
             icon: Icon(
               Icons.cloud_download_outlined,
-              color: AppDesignTokens.textSecondary,
+              color: context.arcade.mist,
             ),
           ),
           IconButton(
             tooltip: '词表与导入',
             onPressed: () => showReadingVocabListsSheet(context, ref),
-            icon: Icon(
-              Icons.upload_file_outlined,
-              color: AppDesignTokens.textSecondary,
-            ),
+            icon: Icon(Icons.upload_file_outlined, color: context.arcade.mist),
           ),
         ],
       ),
@@ -117,7 +114,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
           Text(
             '继续阅读',
             style: TextStyle(
-              color: AppDesignTokens.textPrimary,
+              color: context.arcade.snow,
               fontSize: 17,
               fontWeight: FontWeight.w800,
             ),
@@ -148,7 +145,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
           Text(
             '分类',
             style: TextStyle(
-              color: AppDesignTokens.textPrimary,
+              color: context.arcade.snow,
               fontSize: 17,
               fontWeight: FontWeight.w800,
             ),
@@ -179,7 +176,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
                   child: Text(
                     '适合你',
                     style: TextStyle(
-                      color: AppDesignTokens.textPrimary,
+                      color: context.arcade.snow,
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
                     ),
@@ -190,7 +187,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
                   child: Text(
                     '查看全部 >',
                     style: TextStyle(
-                      color: AppDesignTokens.navAccent,
+                      color: context.arcade.coral,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                     ),
@@ -200,10 +197,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
             ),
             Text(
               '难度刚刚好，每次多读懂一点',
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: context.arcade.mist, fontSize: 12),
             ),
             const SizedBox(height: 10),
             ReadingBookRow(
@@ -218,9 +212,9 @@ class ReadingBookshelfHome extends ConsumerWidget {
           const SizedBox(height: 20),
           DecoratedBox(
             decoration: BoxDecoration(
-              color: AppDesignTokens.appWhite,
+              color: context.arcade.panel,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppDesignTokens.borderGray),
+              border: Border.all(color: context.arcade.edge),
             ),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
@@ -251,9 +245,9 @@ class _EmptyContinueCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppDesignTokens.appWhite,
+        color: context.arcade.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppDesignTokens.borderGray),
+        border: Border.all(color: context.arcade.edge),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -263,7 +257,7 @@ class _EmptyContinueCard extends StatelessWidget {
             Text(
               '还没有在读的书',
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
+                color: context.arcade.snow,
                 fontWeight: FontWeight.w800,
                 fontSize: 16,
               ),
@@ -271,10 +265,7 @@ class _EmptyContinueCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               '从小说或绘本挑一本，读过的会出现在这里',
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: context.arcade.mist, fontSize: 13),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -283,8 +274,10 @@ class _EmptyContinueCard extends StatelessWidget {
               child: FilledButton(
                 onPressed: onBrowse,
                 style: FilledButton.styleFrom(
-                  backgroundColor: AppDesignTokens.navAccent,
-                  foregroundColor: AppDesignTokens.onAccent,
+                  backgroundColor: context.arcade.coral,
+                  foregroundColor: (context.arcade.dark
+                      ? context.arcade.panel
+                      : Colors.white),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -342,7 +335,7 @@ class _CategoryTile extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: AppDesignTokens.textPrimary,
+                color: context.arcade.snow,
                 fontWeight: FontWeight.w800,
                 fontSize: 15,
               ),
@@ -351,10 +344,7 @@ class _CategoryTile extends StatelessWidget {
               subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppDesignTokens.textSecondary,
-                fontSize: 11,
-              ),
+              style: TextStyle(color: context.arcade.mist, fontSize: 11),
             ),
           ],
         ),
@@ -391,17 +381,16 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
         kind: ReadingCatalogKind.contemporary,
         entry: entry,
       );
-      await ref.read(readingLibraryProvider.notifier).addDoc(
-            doc,
-            checkQuota: false,
-          );
+      await ref
+          .read(readingLibraryProvider.notifier)
+          .addDoc(doc, checkQuota: false);
       if (!mounted) return;
       await context.push('/reading/${Uri.encodeComponent(doc.id)}');
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('打开失败：$error')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('打开失败：$error')));
     } finally {
       if (mounted) setState(() => _busyId = null);
     }
@@ -415,7 +404,7 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
         Text(
           '哈利波特',
           style: TextStyle(
-            color: AppDesignTokens.textPrimary,
+            color: context.arcade.snow,
             fontSize: 17,
             fontWeight: FontWeight.w800,
           ),
@@ -423,14 +412,14 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
         const SizedBox(height: 4),
         Text(
           '1–7 · 已有配音',
-          style: TextStyle(color: AppDesignTokens.textSecondary, fontSize: 12),
+          style: TextStyle(color: context.arcade.mist, fontSize: 12),
         ),
         const SizedBox(height: 10),
         for (final ReadingCatalogEntry book in kContemporaryNovelEntries)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Material(
-              color: AppDesignTokens.appWhite,
+              color: context.arcade.panel,
               borderRadius: BorderRadius.circular(14),
               child: InkWell(
                 borderRadius: BorderRadius.circular(14),
@@ -446,7 +435,9 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
                           title: book.title,
                           subtitle: book.titleZh,
                           coverUrl:
-                              featuredReadingCoverRelativeForTitle(book.title) ??
+                              featuredReadingCoverRelativeForTitle(
+                                book.title,
+                              ) ??
                               featuredReadingCoverRelativeForTitle(
                                 book.titleZh,
                               ) ??
@@ -465,7 +456,7 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: AppDesignTokens.textPrimary,
+                                color: context.arcade.snow,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -473,7 +464,7 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
                             Text(
                               '$kReadingAudiobookBadge · ${book.level}',
                               style: TextStyle(
-                                color: AppDesignTokens.textSecondary,
+                                color: context.arcade.mist,
                                 fontSize: 12,
                               ),
                             ),
@@ -489,7 +480,7 @@ class _HarryPotterShelfState extends ConsumerState<_HarryPotterShelf> {
                       else
                         Icon(
                           Icons.chevron_right_rounded,
-                          color: AppDesignTokens.textSecondary,
+                          color: context.arcade.mist,
                         ),
                     ],
                   ),

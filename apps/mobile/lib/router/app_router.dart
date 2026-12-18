@@ -80,7 +80,6 @@ import '../features/library/presentation/library_screen.dart';
 import '../features/shell/presentation/door_screens.dart';
 import '../features/shell/presentation/study_hub_screen.dart';
 import '../features/shell/presentation/watch_feed_screen.dart';
-import '../features/word_guard/presentation/wg_hall_screen.dart';
 import '../features/phrases/presentation/phrases_screen.dart';
 import '../features/player/presentation/player_screen.dart';
 import '../features/tv/presentation/tv_home_screen.dart';
@@ -1463,8 +1462,7 @@ StatefulShellRoute _primaryRailShell() {
           GoRoute(
             path: AppNavDestination.battle.route,
             pageBuilder: (BuildContext context, GoRouterState state) {
-              // 游戏首屏 = 森林守卫大厅；关卡地图、弹珠台、宠物房都从这里进。
-              return _railPage(state, const WgHallScreen(asModule: true));
+              return _railPage(state, const PlayDoorScreen());
             },
           ),
         ],

@@ -7,7 +7,8 @@ class SentryConfig {
 
   static const String dsn = String.fromEnvironment(
     'SENTRY_DSN',
-    defaultValue: '',
+    defaultValue:
+        'https://96eab5732df6b483f8ffb8f42998378c@o4512619815043072.ingest.us.sentry.io/4512619827822592',
   );
 
   static bool get enabled => dsn.trim().isNotEmpty;
