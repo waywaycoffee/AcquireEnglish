@@ -110,8 +110,30 @@ v15 仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任�
 
 ECS 只读快照（2026-12-18 23:10 CST）：既有 `batch_wal.py` 与 `library_search.py` 进程仍存活，未重复启动或打断。来源状态 stored 1567、queued 3807、active 3、retry 3、excluded 13；素材 SHA 去重后资产 1376 个，资产对象与元数据对象均已完成上传后回读校验；搜索 docs 1377、errors 0。3 条 retry 为单次超时/连接超时，保留给既有退避轮次处理。
 
+## 增量五：匹配题人名噪声清理与可疑标记收严
+
+v17 对 mode 8 匹配题做两项保守清理：人名题干尾部的空答案框/括号噪声不再保留为题干；`Amy`、`Tom`、`Dan` 这类 2–3 字母短人名不再误报 `ocr_stem_suspect`。共享词库选项去掉前导下划线和波浪号噪声；若括号清理后得到空串，保留原“图片/版面试题”占位符，不把占位文本误判成有效题干。
+
+| 原因 | v15 | v17 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 108 | 108 |
+| `ocr_two_column_recovered` | 30 | 30 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 15 | 15 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 10 | 7 |
+| 开放复核合计 | 362 | 359 |
+
+v17 全新隔离目录复跑仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任务和 200 条音频关联；候选库位于 `.tmp/cambridge/run_ketpet8_v17/`，未上传 OSS、未更新线上索引。选项缺失、答案证据缺失和锚点恢复计数未扩大，7 条题干可疑项仍需对照原页或二次 OCR。
+
+当前完整工作区 `tools.question_bank` 测试为 **133/133 通过**；本增量直接相关的 `test_scan_extract` 为 **10/10 通过**。真实 17 套基线复跑为 62 papers、264 parts、1057 客观题、90 主观任务、445 音频关联，17 套完成、0 套阻断。
+
+ECS 只读快照（2026-12-18 23:17 CST）：PID `645277`、`645278` 仍存活。来源状态 stored 1658、queued 3716、active 3、retry 3、excluded 13；素材 SHA 去重后资产 1459 个，资产对象与元数据对象均完成上传后回读校验；搜索 docs 1452、errors 0。
+
 ## 未完成边界
 
 - 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
-- 37 条答案页证据缺失、123 条锚点恢复和 11 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
+- 37 条答案页证据缺失、123 条锚点恢复和 7 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
 - 本机无 OSS 凭据；本阶段未执行 OSS 上传、公网索引更新或 App 线上发布。

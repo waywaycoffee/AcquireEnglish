@@ -196,6 +196,35 @@ class ScanExtractTests(unittest.TestCase):
             for q in (21, 22, 23, 24, 25)))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
 
+    def test_matching_short_person_name_is_not_flagged_and_underscore_cleaned(self):
+        lines = [
+            (44, 53, 94, 90, "PART 5"),
+            (45, 118, 279, 136, "Which activity does each person choose?"),
+            (45, 166, 127, 191, "21"),
+            (92, 166, 127, 191, "Amy"),
+        ]
+        sports = [
+            (347, "A", "swimming"), (395, "B", "cycling"),
+            (436, "C", "running"), (471, "D", "football"),
+            (520, "E", "hockey"), (561, "F", "tennis"),
+            (595, "G", "_ teacher"), (643, "H", "volleyball"),
+        ]
+        for y, label, text in sports:
+            lines.extend([(345, y, 352, y + 12, label),
+                          (385, y, 435, y + 12, text)])
+        page = _page(1, width=595, height=842, lines=lines)
+        loc = {21: cp.QuestionLocation(21, 1, (45, 166, 127, 191))}
+        bank = scan_extract._matching_bank_fallback([page], [1], [21], loc, 8)
+        self.assertEqual(bank[21]["options"]["G"], "teacher")
+        view = scan_extract.RoleView([page], [6], 6, "ket5-listening.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=5, mode=8,
+            expected="G", numbers=[21], listening=True,
+            audio_files=[], audio_meta={}, part_count=5)
+        q = payload["questions"][0]
+        self.assertEqual(q["stem"], "Amy")
+        self.assertFalse(any(f["type"] == "ocr_stem_suspect" for f in flags))
+
     def test_option_matrix_recovers_noisy_choice_labels(self):
         rows = [
             (381, "21 A styles", "B types", "C ranges", "D contents"),

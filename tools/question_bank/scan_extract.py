@@ -544,6 +544,7 @@ def _option_matrix_fallback(
 def _clean_matching_stem(text: str) -> str:
     """Remove empty answer-box OCR noise from matching-part person stems."""
     value = _clean_ocr_line(text)
+    value = re.sub(r"\s*\[[^\]]*\]\s*$", "", value)
     value = re.sub(r"\s+[A-Z]{1,3}\](?:\s*[\[\]|])*$", "", value)
     value = re.sub(r"\s+[A-H]{1,2}\]?\s*$", "", value)
     value = re.sub(r"\s*[\[\]|][\[\]|\sA-H]*$", "", value)
@@ -656,6 +657,7 @@ def _matching_bank_fallback(
                         pieces.append((y0, x0, text))
             value = " ".join(t for _y, _x, t in sorted(pieces)).strip()
             value = _clean_option_footer(value)
+            value = re.sub(r"^[_~\s]+", "", value)
             if len(re.sub(r"[^A-Za-z0-9]+", "", value)) < 2:
                 valid = False
                 break
@@ -804,6 +806,10 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         elif "见第" in stem:
             stem = _map_placeholder(stem, local_to_phys)
         stem = _map_placeholder(stem, local_to_phys)
+        if mode == 8:
+            matching_cleaned = _clean_matching_stem(stem)
+            if matching_cleaned:
+                stem = matching_cleaned
         options, options_kind, missing = _fallbacks_for_options(
             q, mode, width, page_phys)
         column_recovered = None
@@ -829,7 +835,10 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
                 flags.append({"type": candidate.get(
                     "recovery_type", "ocr_two_column_recovered"),
                               "q_no": number, "page": page_phys})
-        if (len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4
+        short_name = (
+            mode == 8 and re.fullmatch(r"[A-Z][a-z]{1,2}", stem or ""))
+        if not short_name and (
+                len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4
                 or re.match(r"^\s*A[\s_.\-]", stem)):
             flags.append({"type": "ocr_stem_suspect", "q_no": number,
                           "page": page_phys, "preview": stem[:60]})
