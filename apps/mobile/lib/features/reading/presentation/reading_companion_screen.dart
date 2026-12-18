@@ -1,4 +1,5 @@
 import 'widgets/daily_self_view.dart';
+import 'widgets/daily_video_pair.dart';
 import '../../digital_human/data/mia_phone_call.dart';
 import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart' show CoachViseme;
@@ -2794,6 +2795,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     }
     final keyboard=MediaQuery.viewInsetsOf(context).bottom>0;
     final shown=daily.open&&!keyboard;
+    final teacherPanel=Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+      Flexible(child:AspectRatio(aspectRatio:.78,child:portrait)),
+      Text(teacher,maxLines:1,style:TextStyle(fontWeight:FontWeight.bold,color:_ink)),
+      Text(live?call.status:_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',maxLines:1,style:TextStyle(color:_accent)),
+    ]);
     return Scaffold(backgroundColor:_wash,
       appBar:keyboard?null:AppBar(toolbarHeight:44,backgroundColor:_paper,foregroundColor:_ink,
         titleSpacing:0,
@@ -2820,17 +2826,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 setState((){daily.hinted=true;daily.move=TeachingMove.hint;});
               },
               reveal:(){_endHandsFree();unawaited(_deliver(daily.reveal()));}))),
-          if(!keyboard&&!short)Expanded(flex:shown?20:46,child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-            Flexible(child:AspectRatio(aspectRatio:.78,child:portrait)),
-            Text(teacher,style:TextStyle(fontWeight:FontWeight.bold,color:_ink)),
-            Text(live?call.status:_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',style:TextStyle(color:_accent)),
-          ])),
-          Expanded(flex:shown?43:54,child:Column(children:[
-            if(preview&&!short&&!keyboard)Expanded(flex:2,child:Column(children:[
-              Expanded(child:DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes))),
-              Text(shared?'共享中 · 已转发 ${call.framesAccepted} 帧':'我的画面 · 仅本机',style:TextStyle(color:_accent,fontSize:12)),
-            ])),
-            if(!short&&(!card.log.hideChat||keyboard)) Expanded(child:_dialogue(teacher)),
+          if(!keyboard&&!short&&!preview)Expanded(flex:shown?20:46,child:teacherPanel),
+          Expanded(flex:preview&&!keyboard?63:shown?43:54,child:Column(children:[
+            if(preview&&!short&&!keyboard)Expanded(child:DailyVideoPair(
+              teacher:teacherPanel,
+              learner:DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes)),
+              label:shared?'共享中 · ${call.framesAccepted} 帧':'仅本机',
+              history:card.log.hideChat?null:_dialogue(teacher),
+            )),
+            if(!short&&((!preview&&!card.log.hideChat)||keyboard)) Expanded(child:_dialogue(teacher)),
             if(card.log.hideChat&&!preview&&!short&&!keyboard)Expanded(child:Center(child:Text(_messages.lastOrNull?.text??'',maxLines:3,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center))),
             if(live)FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.red.shade700),onPressed:()=>call.finish(),icon:const Icon(Icons.call_end),label:const Text('挂断实时对练')),
             if(!live)...[
