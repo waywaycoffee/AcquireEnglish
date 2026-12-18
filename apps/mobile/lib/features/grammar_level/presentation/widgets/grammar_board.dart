@@ -2,12 +2,34 @@ import 'package:flutter/material.dart';
 import '../../data/grammar_level_models.dart';
 import 'grammar_lesson_text.dart';
 
-typedef _Slide = ({
-  String title,
-  String label,
-  String text,
-  String translation,
-});
+typedef _Example = ({String en, String zh});
+
+class _Slide {
+  _Slide(this.title, this.text);
+  final String title;
+  final String text;
+  final List<_Example> examples = <_Example>[];
+  String note = '';
+  String get label => text.isNotEmpty
+      ? '讲解'
+      : examples.isNotEmpty
+      ? '例句'
+      : '易错点';
+  int get weight =>
+      _weight(text) +
+      examples.fold<int>(0, (int n, _Example e) => n + _weight(e.en) + 18);
+}
+
+// English occupies less horizontal space. Charge short lines at least one row.
+int _weight(String text) => text.isEmpty
+    ? 0
+    : text.split('\n').fold<int>(0, (int n, String line) {
+        final int units = line.runes.fold<int>(
+          0,
+          (int sum, int c) => sum + (c < 128 ? 1 : 2),
+        );
+        return n + (units < 26 ? 26 : units);
+      });
 
 Iterable<String> _sections(String body) sync* {
   final StringBuffer line = StringBuffer();
@@ -26,7 +48,7 @@ Iterable<String> _sections(String body) sync* {
       }
     }
     if (marker.isEmpty &&
-        (char == '\n' || (line.length >= 48 && '。！？；'.contains(char)))) {
+        (char == '\n' || (line.length >= 80 && '。！？'.contains(char)))) {
       if (line.toString().trim().isNotEmpty) yield line.toString().trim();
       line.clear();
     }
@@ -36,30 +58,67 @@ Iterable<String> _sections(String body) sync* {
 
 List<_Slide> _pages(TeachCard card) {
   final List<_Slide> pages = <_Slide>[];
-  final String title = card.title;
-  for (final String part in _sections(card.bodyMd)) {
-    pages.add((title: title, label: '讲解', text: part, translation: ''));
+  final List<String> lines = <String>[];
+  void flush() {
+    if (lines.isEmpty) return;
+    pages.add(_Slide(card.title, lines.join('\n')));
+    lines.clear();
   }
-  for (final ({String en, String zh}) ex in card.examples) {
-    if (ex.en.trim().isEmpty && ex.zh.trim().isEmpty) continue;
-    pages.add((
-      title: title,
-      label: '例句',
-      text: ex.en.trim().isEmpty ? ex.zh : ex.en,
-      translation: ex.en.trim().isEmpty ? '' : ex.zh.trim(),
-    ));
+
+  // Keep short introductions with their list, and start a fresh board
+  // for a new heading with its own examples.
+  final RegExp bullet = RegExp(r'^(?:[-•]|\d+[.、])\s*');
+  final RegExp heading = RegExp(r'^\*\*\d+[.、]');
+  for (final String paragraph in card.bodyMd.split(
+    RegExp(r'\r?\n[ \t]*\r?\n'),
+  )) {
+    final List<String> group = _sections(paragraph).toList();
+    if (group.isEmpty) continue;
+    final bool introduced =
+        lines.isNotEmpty && RegExp(r'[:：]$').hasMatch(lines.last);
+    if (!introduced &&
+        (heading.hasMatch(group.first) ||
+            (group.length > 1 &&
+                !bullet.hasMatch(group.first) &&
+                group.first.startsWith('**')) ||
+            _weight(lines.join('\n')) + _weight(group.join('\n')) > 210)) {
+      flush();
+    }
+    for (final String part in group) {
+      if (lines.length >= 2 &&
+          !RegExp(r'[:：]$').hasMatch(lines.last) &&
+          _weight(lines.join('\n')) + _weight(part) > 235) {
+        flush();
+      }
+      lines.add(part);
+    }
   }
-  for (final String part in _sections(card.pitfall ?? '')) {
-    pages.add((title: title, label: '易错点', text: part, translation: ''));
+  flush();
+  final List<_Example> examples = card.examples
+      .where((_Example e) => e.en.trim().isNotEmpty || e.zh.trim().isNotEmpty)
+      .toList();
+  for (final _Example ex in examples) {
+    final String en = ex.en.trim();
+    final String zh = ex.zh.trim();
+    final _Example example = (
+      en: en.isEmpty ? zh : en,
+      zh: en.isEmpty ? '' : zh,
+    );
+    if (pages.isEmpty ||
+        pages.last.examples.length >= 3 ||
+        pages.last.weight + _weight(example.en) + 18 > 220) {
+      pages.add(_Slide(card.title, ''));
+    }
+    pages.last.examples.add(example);
   }
-  if (pages.isEmpty) {
-    pages.add((
-      title: card.title,
-      label: '讲解',
-      text: '点右上角的书本查看知识讲解。',
-      translation: '',
-    ));
+  final String note = card.pitfall?.trim() ?? '';
+  if (note.isNotEmpty && !note.startsWith('TODO')) {
+    if (pages.isEmpty || pages.last.weight + _weight(note) > 260) {
+      pages.add(_Slide(card.title, ''));
+    }
+    pages.last.note = note;
   }
+  if (pages.isEmpty) pages.add(_Slide(card.title, '点右上角的书本查看知识讲解。'));
   return pages;
 }
 
@@ -209,7 +268,7 @@ class _SheetState extends State<_Sheet> {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: bounds.maxHeight),
           child: Padding(
-            padding: EdgeInsets.all(wide ? 42 : 22),
+            padding: EdgeInsets.all(wide ? 32 : 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -224,42 +283,73 @@ class _SheetState extends State<_Sheet> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.symmetric(vertical: 20),
+                  margin: const EdgeInsets.symmetric(vertical: 12),
                   width: 52,
                   height: 3,
                   color: const Color(0xffffdf93),
                 ),
-                GrammarLessonText(
-                  page.text,
-                  style: TextStyle(
-                    fontSize:
-                        (wide ? 24.0 : 19.0) + (page.label == '例句' ? 6 : 0),
-                    height: 1.65,
-                    color: page.label == '易错点'
-                        ? const Color(0xffffc5ad)
-                        : Colors.white,
+                if (page.text.isNotEmpty)
+                  GrammarLessonText(
+                    page.text,
+                    style: TextStyle(
+                      fontSize: wide ? 23 : 18,
+                      height: 1.5,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-                if (page.translation.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 16),
+                for (final _Example ex in page.examples)
+                  Container(
+                    margin: const EdgeInsets.only(top: 12),
+                    padding: const EdgeInsets.only(left: 12),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: Color(0xff78cbb4), width: 3),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        GrammarLessonText(
+                          ex.en,
+                          style: TextStyle(
+                            fontSize: wide ? 24 : 20,
+                            height: 1.35,
+                            color: const Color(0xffcafaec),
+                          ),
+                        ),
+                        if (reveal && ex.zh.isNotEmpty)
+                          GrammarLessonText(
+                            ex.zh,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              height: 1.5,
+                              color: Colors.white70,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                if (page.examples.any((_Example e) => e.zh.isNotEmpty))
                   TextButton.icon(
                     style: TextButton.styleFrom(
                       foregroundColor: const Color(0xffa3e8cc),
                     ),
                     onPressed: () => setState(() => reveal = !reveal),
-                    icon: const Icon(Icons.translate_rounded),
+                    icon: const Icon(Icons.translate_rounded, size: 18),
                     label: Text(reveal ? '收起译文' : '查看译文'),
                   ),
-                  if (reveal)
-                    Text(
-                      page.translation,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        height: 1.5,
-                        color: Colors.white,
+                if (page.note.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: GrammarLessonText(
+                      '${page.label == "易错点" ? "" : "**易错点**  "}${page.note}',
+                      style: TextStyle(
+                        fontSize: wide ? 20 : 17,
+                        height: 1.45,
+                        color: const Color(0xffffc5ad),
                       ),
                     ),
-                ],
+                  ),
               ],
             ),
           ),
