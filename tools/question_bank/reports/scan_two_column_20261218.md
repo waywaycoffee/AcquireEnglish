@@ -64,6 +64,30 @@ v5 仍为 28 papers、120 parts、448 客观题行、40 主观任务行、200 �
 
 当前完整工作区 `tools.question_bank` 测试为 **130/130 通过**，其中包含另一项未提交的 `library_import.py` 并行改动及其测试；本增量直接相关的 `test_scan_extract` 为 7/7 通过。
 
+## 增量三：听力匹配词库与并发 OCR 实测
+
+v8 增加 KET Listening Part5 一类“左侧人物/类别 + 右侧 A–H 共享词库”的整页匹配恢复。恢复器要求标签按 A–H 连续、每个选项文本非空且去重合理，并清理答案括号和页脚页码；成功时写入 `ocr_shared_matching_bank_recovered`，不把恢复标记等同于人工验收。
+
+| 原因 | v5 | v8 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 99 | 84 |
+| `ocr_shared_matching_bank_recovered` | — | 15 |
+| `ocr_two_column_recovered` | 33 | 33 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 11 | 11 |
+
+v8 仍写入 28 papers、120 parts、448 条客观题候选行、40 条主观任务和 200 条音频关联；开放复核总数仍为 326，因为 15 条恢复痕迹也进入审计队列。回读 ket4/ket5/ket6 Listening Part5 各首题，A–H 选项分别为运动、活动和形容词词库，题干中的空答案框/OCR 括号噪声已清理；ket5 q22 等题号锚点或人名识别异常仍保留复核，未标记通过。
+
+DirectML 并发小批实测：内存恢复后物理可用约 15.6GB、提交余量约 10.8GB；2 个 worker、每个 2 线程并行处理 ket4 reading/listening，分别为 10 页 5.9 秒和 6 页 3.3 秒，启动时提交余量最低约 9.6GB。未终止用户进程，未修改驱动或系统设置。
+
+实验性 DML 覆盖层没有作为默认解析缓存：ket3/ket4 小批 v6 中选项缺失为 73、锚点恢复为 39、题干可疑为 11，差于 Codex 坐标缓存同两套的约 21、20、6。原因是当前 DML 词框由行宽按字符比例估算，多栏和题号坐标精度不足。DML 缓存仅保留在 `.tmp/cambridge/ocr_dml`，用于疑难页二次草稿，不提交 Git。
+
+ECS 只读快照（2026-12-18 22:38 CST）：`job.pid=645277`、`search.pid=645278` 均存活约 23 分钟；`stored 1192`、`queued 4182`、`active 3`、`retry 3`、`excluded 13`，资产 PDF 589、音频 433。未重复启动或打断远端进程。
+
+当前完整工作区 `tools.question_bank` 测试为 **131/131 通过**；其中本增量直接相关的 `test_scan_extract` 为 8/8 通过。
+
 ## 未完成边界
 
 - 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。

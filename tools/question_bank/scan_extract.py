@@ -431,6 +431,127 @@ def _two_column_choice_fallbacks(
     return out
 
 
+def _clean_matching_stem(text: str) -> str:
+    """Remove empty answer-box OCR noise from matching-part person stems."""
+    value = _clean_ocr_line(text)
+    value = re.sub(r"\s+[A-Z]{1,3}\](?:\s*[\[\]|])*$", "", value)
+    value = re.sub(r"\s+[A-H]{1,2}\]?\s*$", "", value)
+    value = re.sub(r"\s*[\[\]|][\[\]|\sA-H]*$", "", value)
+    return value.strip(" \t\r\n-—~·")
+
+
+def _clean_option_footer(value: str) -> str:
+    """Cut printed answer-sheet page references accidentally joined to a bank."""
+    value = _clean_ocr_line(value)
+    value = re.split(r"\s*[>|@\]\[»]{0,3}\s*p\s*\.\s*\d+", value, maxsplit=1)[0]
+    value = re.sub(r"[\s»|@\[\]\d]+$", "", value)
+    return value.strip(" \t\r\n-—~·>|")
+
+
+def _matching_bank_fallback(
+        pages: list[cp.PageLayout], span_local: list[int],
+        numbers: list[int],
+        locations: dict[int, cp.QuestionLocation],
+        width: int) -> dict[int, dict[str, object]]:
+    """Recover a part-wide A-H option bank (KET Listening Part 5 style).
+
+    The bank is printed once in a right column while each left-column item is
+    a person/category.  Options are not repeated beside every question, so the
+    per-question y-window parser reports missing C/D/... labels.  Only complete
+    sequential banks are accepted; callers retain review placeholders otherwise.
+    """
+    if width < 5 or not span_local:
+        return {}
+    labels = [chr(ord("A") + i) for i in range(width)]
+    bare_re = re.compile(r"^([A-H])(?:\1)?[.)]?$", re.I)
+    skip_re = re.compile(
+        r"^(?:PART|QUESTIONS?|For each|You will hear|You now have|"
+        r"Listening test audio|Example:?)\b", re.I)
+
+    for p in span_local:
+        pg = pages[p - 1]
+        label_rows = []
+        for ln in pg.lines:
+            text = _clean_ocr_line(ln.text)
+            m = bare_re.match(text)
+            if not m:
+                continue
+            x0, y0, x1, y1 = ln.bbox
+            # Matching banks occupy a right-hand column.  This avoids treating
+            # left answer brackets or question letters as the option bank.
+            if x0 < pg.width * 0.42 or y0 < 100:
+                continue
+            label_rows.append((y0, x0, x1, y1, m.group(1).upper(), ln))
+        label_rows.sort(key=lambda r: (r[0], r[1]))
+
+        chosen = None
+        for start in range(0, max(0, len(label_rows) - width + 1)):
+            window = label_rows[start:start + width]
+            if [r[4] for r in window] == labels:
+                ys = [r[0] for r in window]
+                if all(b - a >= 8 for a, b in zip(ys, ys[1:])):
+                    chosen = window
+                    break
+        if chosen is None:
+            continue
+
+        options: dict[str, str] = {}
+        valid = True
+        for i, (_y0, lx0, lx1, _ly1, lab, label_line) in enumerate(chosen):
+            cy = (label_line.bbox[1] + label_line.bbox[3]) / 2.0
+            next_y = chosen[i + 1][0] if i + 1 < width else pg.height - 48.0
+            pieces: list[tuple[float, float, str]] = []
+            for ln in pg.lines:
+                if ln is label_line:
+                    continue
+                x0, y0, x1, y1 = ln.bbox
+                text = _clean_ocr_line(ln.text)
+                if not text or skip_re.match(text):
+                    continue
+                if y0 > pg.height - 85:
+                    continue
+                if y1 < label_line.bbox[1] - 4 or y0 > next_y + 2:
+                    continue
+                line_cy = (y0 + y1) / 2.0
+                same_row = (
+                    abs(line_cy - cy) <= max(7.0, (label_line.bbox[3] - label_line.bbox[1]) * 0.7)
+                    and x0 >= lx1 - 3 and x0 - lx1 <= 48)
+                wrapped_below = (
+                    x0 >= lx0 + 14 and y0 >= label_line.bbox[3] - 3 and y1 <= next_y + 2
+                    and not bare_re.match(text))
+                if same_row or wrapped_below:
+                    text = re.sub(r"\s*[>|]\s*p\.\d+.*$", "", text).strip()
+                    if text:
+                        pieces.append((y0, x0, text))
+            value = " ".join(t for _y, _x, t in sorted(pieces)).strip()
+            value = _clean_option_footer(value)
+            if len(re.sub(r"[^A-Za-z0-9]+", "", value)) < 2:
+                valid = False
+                break
+            options[lab] = value
+
+        values = list(options.values())
+        if not valid or len(options) != width or len(set(values)) < width - 1:
+            continue
+
+        question_numbers = [
+            n for n in numbers
+            if n in locations and locations[n].page == p
+        ]
+        if len(question_numbers) != len(numbers):
+            continue
+        return {
+            n: {
+                "stem_cleaner": "matching",
+                "options": dict(options),
+                "options_kind": "shared_material",
+                "recovery_type": "ocr_shared_matching_bank_recovered",
+            }
+            for n in question_numbers
+        }
+    return {}
+
+
 def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
                        mode: int, expected: Any, numbers: list[int],
                        listening: bool, audio_files: list[str],
@@ -520,6 +641,11 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
     column_choices = (_two_column_choice_fallbacks(
         pages, span_local, numbers, locations, width)
         if width >= 3 else {})
+    if width >= 5:
+        matching_choices = _matching_bank_fallback(
+            pages, span_local, numbers, locations, width)
+        for number, candidate in matching_choices.items():
+            column_choices.setdefault(number, candidate)
     extracted = extractor.extract_part(
         pages, layout, mode=mode, expected_keys=expected)
 
@@ -553,8 +679,14 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
                     recovered_q, mode, width, page_phys))
             if not still_missing:
                 column_recovered = candidate
-                stem = candidate["stem"]
-                stem_kind = "text"
+                if candidate.get("stem"):
+                    stem = candidate["stem"]
+                    stem_kind = "text"
+                elif candidate.get("stem_cleaner") == "matching":
+                    cleaned_stem = _clean_matching_stem(stem)
+                    if len(re.sub(r"[^A-Za-z0-9]+", "", cleaned_stem)) >= 2:
+                        stem = cleaned_stem
+                        stem_kind = "text"
                 options = recovered_options
                 options_kind = candidate.get("options_kind", "text")
                 missing = []

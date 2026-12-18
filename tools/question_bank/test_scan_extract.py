@@ -138,6 +138,64 @@ class ScanExtractTests(unittest.TestCase):
             f["type"] == "ocr_shared_option_bank_recovered" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
 
+    def test_shared_matching_bank_recovers_ket_listening_part5(self):
+        lines = [
+            (44, 53, 94, 90, "PART 5"),
+            (45, 118, 279, 136, "For each question, choose the correct answer."),
+            (45, 166, 494, 178, "Which team is each person in?"),
+        ]
+        people = [
+            (347, "21", "Sofia"), (409, "22", "Aidan"),
+            (471, "23", "Tina"), (533, "24", "Nick"),
+            (595, "25", "Katrina"),
+        ]
+        brackets = ["[]", "[]", "FS]", "[]", "[ |"]
+        sports = [
+            (347, "A", "baseball"), (395, "B", "basketball"),
+            (436, "Cc", "cycling"), (471, "D", "football"),
+            (520, "E", "hockey"), (561, "F", "swimming"),
+            (595, "G", "tennis"), (643, "H", "volleyball"),
+        ]
+        for (y, number, name), bracket in zip(people, brackets):
+            lines.extend([
+                (45, y, 60, y + 25, number),
+                (92, y, 127, y + 25, name),
+                (188, y, 214, y + 25, bracket),
+            ])
+        for y, label, sport in sports:
+            lines.extend([
+                (345, y, 352, y + 12, label),
+                (385, y, 435, y + 12, sport),
+            ])
+        lines.append((368, 762, 494, 782, ">| p.96||G"))
+        page = _page(1, width=595, height=842, lines=lines)
+        view = scan_extract.RoleView([page], [6], 6, "ket4-listening.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=5, mode=8,
+            expected="ABCDE", numbers=[21, 22, 23, 24, 25], listening=True,
+            audio_files=[], audio_meta={}, part_count=5)
+        expected_options = {
+            "A": "baseball", "B": "basketball", "C": "cycling",
+            "D": "football", "E": "hockey", "F": "swimming",
+            "G": "tennis", "H": "volleyball",
+        }
+        self.assertEqual([q["q_no"] if "q_no" in q else q["number"]
+                          for q in payload["questions"]], [21, 22, 23, 24, 25])
+        for q in payload["questions"]:
+            self.assertEqual(q["options"], expected_options)
+            self.assertEqual(q["options_kind"], "shared_material")
+            self.assertNotIn("[OCR选项", q["stem"])
+        self.assertEqual(payload["questions"][0]["stem"], "Sofia")
+        self.assertEqual(payload["questions"][1]["stem"], "Aidan")
+        self.assertEqual(payload["questions"][2]["stem"], "Tina")
+        self.assertEqual(payload["questions"][4]["stem"], "Katrina")
+        self.assertEqual(payload["questions"][0]["options"]["H"], "volleyball")
+        self.assertTrue(all(
+            any(f["type"] == "ocr_shared_matching_bank_recovered"
+                and f["q_no"] == q for f in flags)
+            for q in (21, 22, 23, 24, 25)))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
     def test_listening_audio_refs_mapped_and_answer_variants(self):
         page = _page(1, lines=[
             (20, 90, 220, 102, "1 Where is the park?"),
