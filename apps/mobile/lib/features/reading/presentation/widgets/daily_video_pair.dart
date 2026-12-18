@@ -1,9 +1,45 @@
+import 'dart:async';
+import 'package:hive_ce/hive.dart';
 import 'package:flutter/material.dart';
+
+class DailyRooms {
+  static const scenes = [
+    'studio.png',
+    'greenhouse.webp',
+    'coast.webp',
+    'chalet.webp',
+    'art.webp',
+    'music.webp',
+    'stars.webp',
+    'library.webp',
+    'garden.webp',
+    'loft.webp',
+  ];
+  static final _remaining = <String>[];
+  static String? _last;
+  static String next() {
+    final prefs = Hive.isBoxOpen('prefs') ? Hive.box<String>('prefs') : null;
+    const key = 'dailyClass.lastRoom';
+    _last ??= prefs?.get(key);
+    if (_remaining.isEmpty) {
+      _remaining.addAll(scenes);
+      _remaining.shuffle();
+      if (_remaining.last == _last)
+        _remaining.insert(0, _remaining.removeLast());
+    }
+    final scene = _remaining.removeLast();
+    _last = scene;
+    if (prefs != null)
+      unawaited(prefs.put(key, scene).catchError((Object _) {}));
+    return scene;
+  }
+}
 
 /// Both surfaces stay mounted through a swap or a visit to the transcript.
 class DailyVideoPair extends StatefulWidget {
   const DailyVideoPair({
     super.key,
+    this.room = 'studio.png',
     required this.teacher,
     this.learner,
     required this.label,
@@ -14,6 +50,7 @@ class DailyVideoPair extends StatefulWidget {
   });
   final Widget teacher, caption;
   final Widget? learner, history;
+  final String room;
   final String label, status;
   final VoidCallback toggleChat;
   @override
@@ -52,9 +89,11 @@ class _PairState extends State<DailyVideoPair> {
                   fit: StackFit.expand,
                   children: [
                     Image.asset(
-                      'design/daily_private_assets/studio.png',
+                      'design/daily_private_assets/${widget.room}',
                       fit: BoxFit.cover,
-                      alignment: const Alignment(-.77, 0),
+                      alignment: widget.room == "studio.png"
+                          ? const Alignment(-.77, 0)
+                          : Alignment.center,
                     ),
                     IgnorePointer(child: widget.teacher),
                   ],

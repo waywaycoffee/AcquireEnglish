@@ -3,6 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:common_learn_english/features/reading/presentation/widgets/daily_video_pair.dart';
 
 void main() {
+  test('ten distinct classrooms per cycle with no repeats at boundaries', () {
+    String? last;
+    for (var cycle = 0; cycle < 20; cycle++) {
+      final seen = <String>{};
+      for (var i = 0; i < 10; i++) {
+        final room = DailyRooms.next();
+        expect(room, isNot(last));
+        expect(seen.add(room), isTrue);
+        last = room;
+      }
+      expect(seen, unorderedEquals(DailyRooms.scenes));
+    }
+  });
   testWidgets('small self view swaps twice without recreating the camera', (
     tester,
   ) async {

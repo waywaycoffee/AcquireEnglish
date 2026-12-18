@@ -2821,7 +2821,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final previous=_messages.where((e)=>e.role=='ai').lastOrNull?.text;
     final status=live?call.status:_answeringRecording?'在听':_busy?'思考中':daily.finished?'请自评':_audioState.value==_TeacherAudio.playing?'讲解中':'等你说';
     final learner=preview?DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes)):null;
-    final video=DailyVideoPair(
+    final video=DailyVideoPair(room:card.log.room,
       teacher:portrait,learner:learner,
       status:live?status:'$teacher · $status',
       label:shared?'共享 ${call.framesAccepted}':'仅本机',

@@ -5312,6 +5312,179 @@
               "fill": "#FFFFFF"
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "QpvmH",
+          "x": 0,
+          "y": 1520,
+          "name": "Mia · 十间教室",
+          "width": 1970,
+          "height": 510,
+          "fill": "#EAF2EE",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "rPuGH",
+              "x": 12,
+              "y": 12,
+              "name": "教室 1",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/studio.png",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "cWe4f",
+              "x": 404,
+              "y": 12,
+              "name": "教室 2",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/greenhouse.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "XMlAy",
+              "x": 796,
+              "y": 12,
+              "name": "教室 3",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/coast.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "d5Ly5",
+              "x": 1188,
+              "y": 12,
+              "name": "教室 4",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/chalet.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "oN4c0",
+              "x": 1580,
+              "y": 12,
+              "name": "教室 5",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/art.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "EUy76",
+              "x": 12,
+              "y": 262,
+              "name": "教室 6",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/music.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "bHsnh",
+              "x": 404,
+              "y": 262,
+              "name": "教室 7",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/stars.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "EywRS",
+              "x": 796,
+              "y": 262,
+              "name": "教室 8",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/library.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "K13dR",
+              "x": 1188,
+              "y": 262,
+              "name": "教室 9",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/garden.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            },
+            {
+              "type": "rectangle",
+              "id": "rEmo7",
+              "x": 1580,
+              "y": 262,
+              "name": "教室 10",
+              "width": 378,
+              "height": 236,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "daily_private_assets/loft.webp",
+                "mode": "cover"
+              },
+              "cornerRadius": 14
+            }
+          ]
         }
       ]
     }
