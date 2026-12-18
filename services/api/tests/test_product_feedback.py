@@ -110,7 +110,7 @@ async def test_diagnostic_access_consent_and_retention(monkeypatch):
                     kind="http",
                     area="speech",
                     code=503,
-                    stack=["lib/foo.dart:1:2", "virt 0000ab32"],
+                    stack=["lib/foo.dart:1:2", "virt 0000ab32"],event_id="a"*32,sdk_frames=["sdk.dart:2:1"],sdk_depth=4,
                 )
             ],
         )
@@ -158,7 +158,7 @@ async def test_diagnostic_access_consent_and_retention(monkeypatch):
                 assert (
                     "trace" not in payload
                     and '"at"' not in payload
-                    and "foo.dart" in payload
+                    and "foo.dart" in payload and "sdk.dart" in payload and "a"*32 not in payload
                 )
                 return httpx.Response(
                     200,

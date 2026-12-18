@@ -1288,10 +1288,25 @@
       <button class="btn" id="diagAnalyze">云端 AI 分析</button>
       <p style="white-space:pre-wrap" id="diagResult"></p>
       <pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>`;
+    const links = document.createElement("p");
+    links.textContent = "会话 " + (r.session_id || "旧版未记录") +
+      (r.frames ? " · 慢帧 " + r.slow + "/" + r.frames : "");
+    for (const e of r.events) {
+      if (!/^[0-9a-f]{32}$/.test(e.event_id || "")) continue;
+      const link = document.createElement("a");
+      link.href = "https://edu-aeenglish.sentry.io/issues/?query=" + e.event_id;
+      link.textContent = " Sentry 事件 " + e.event_id;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      links.append(document.createElement("br"), link);
+    }
+    panel.prepend(links);
     panel.querySelector("pre").textContent = r.events.map(e =>
       [new Date(e.at).toLocaleString(), e.kind, e.area, e.error,
         e.kind === "http" ? "HTTP " + (e.code || "连接失败") + " · " + e.ms + "ms" : "",
-        e.trace, ...e.stack].filter(Boolean).join("  ")).join("\n");
+        e.kind === "frames" ? "最慢帧 " + e.ms + "ms" : "",
+        e.trace, e.event_id, ...e.stack,
+        e.sdk_depth ? "Sentry SDK 栈深 " + e.sdk_depth : "", ...(e.sdk_frames || [])].filter(Boolean).join("  ")).join("\n");
     $("diagDownload").onclick = () => {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:"application/json"}));

@@ -3,6 +3,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 void main() {
+  test('unapproved SDK events cannot leave the device', () {
+    expect(
+      authorizedEvent(SentryEvent(message: SentryMessage('sensitive')), Hint()),
+      isNull,
+    );
+  });
+  test('strip exception text and local variables', () {
+    final SentryEvent event = SentryEvent(
+      exceptions: <SentryException>[
+        SentryException(
+          type: 'StateError',
+          value: 'secret',
+          stackTrace: SentryStackTrace(
+            frames: <SentryStackFrame>[
+              SentryStackFrame(
+                fileName: '/secret/app.dart',
+                contextLine: 'secret',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+    final SentryEvent? clean = scrubSentryPii(event, Hint());
+    expect(clean!.toJson().toString(), isNot(contains('secret')));
+  });
   test('scrubSentryPii removes user identity and auth headers', () {
     final SentryEvent event = SentryEvent(
       message: SentryMessage('boom'),
@@ -35,8 +61,10 @@ void main() {
   });
 
   test('scrubSentryPii keeps events without request or user', () {
-    final SentryEvent? scrubbed =
-        scrubSentryPii(SentryEvent(message: SentryMessage('plain')), Hint());
+    final SentryEvent? scrubbed = scrubSentryPii(
+      SentryEvent(message: SentryMessage('plain')),
+      Hint(),
+    );
     expect(scrubbed, isNotNull);
     expect(scrubbed!.user, isNull);
     expect(scrubbed.request, isNull);

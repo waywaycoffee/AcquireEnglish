@@ -9,6 +9,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'constants/endpoints.dart';
@@ -60,6 +61,10 @@ List<String> sourceLocations(StackTrace stack) =>
 class BetaDiagnostics {
   final List<EventData> _events = <EventData>[];
   final Random _random = Random.secure();
+  String sessionId = '';
+  int _worst = 0;
+  String _id() => SentryId.newId().toString();
+  bool get allowed => ready && auto;
   String _key = '';
   String _token = '';
   String _area = 'app';
@@ -89,6 +94,9 @@ class BetaDiagnostics {
     };
     WidgetsBinding.instance.addTimingsCallback((List<FrameTiming> timings) {
       if (!auto && !active) return;
+      for (final FrameTiming frame in timings) {
+        _worst = max(_worst, frame.totalSpan.inMilliseconds.clamp(0, 3600000));
+      }
       _frames += timings.length;
       _slow += timings
           .where((FrameTiming t) => t.totalSpan.inMilliseconds > 32)
@@ -120,6 +128,8 @@ class BetaDiagnostics {
         : 'diagnostics.${sha256.convert(utf8.encode(email))}';
     if (key == _key) return;
     _key = key;
+    sessionId = key.isEmpty ? '' : _id();
+    _worst = 0;
     _timer?.cancel();
     _events.clear();
     _area = 'app';
@@ -189,15 +199,15 @@ class BetaDiagnostics {
     _ticks++;
     if (auto) unawaited(_retry());
     if (active) {
-      _record('frames');
+      _record('frames', fields: <String, dynamic>{'ms': _worst});
       unawaited(_send('remote'));
     } else if (auto && _ticks % 5 == 0 && _frames > 0) {
-      _record('frames');
+      _record('frames', fields: <String, dynamic>{'ms': _worst});
       unawaited(_send('performance'));
     } else {
       return;
     }
-    _frames = _slow = 0;
+    _worst = _frames = _slow = 0;
   }
 
   void playback({required bool video, bool failed = false}) {
@@ -231,6 +241,29 @@ class BetaDiagnostics {
     if (_events.length > 120) _events.removeAt(0);
   }
 
+  final Map<String, Completer<EventData>> _waiting =
+      <String, Completer<EventData>>{};
+  void attachSdkFrames(SentryEvent event) {
+    final Completer<EventData>? pending = _waiting[event.eventId.toString()];
+    if (pending == null || pending.isCompleted) return;
+    final List<SentryStackFrame> frames =
+        event.exceptions?.lastOrNull?.stackTrace?.frames ??
+        <SentryStackFrame>[];
+    final List<String> locations = <String>[];
+    for (final SentryStackFrame f in frames.reversed) {
+      final String location = '${f.fileName}:${f.lineNo ?? 0}:${f.colNo ?? 0}';
+      if (RegExp(
+        r'^[A-Za-z0-9_.-]{1,100}\.dart:\d{1,7}:\d{1,6}$',
+      ).hasMatch(location))
+        locations.add(location);
+      if (locations.length >= 8) break;
+    }
+    pending.complete(<String, dynamic>{
+      'sdk_depth': frames.length.clamp(0, 9999),
+      'sdk_frames': locations,
+    });
+  }
+
   void _error(String kind, Object e, StackTrace s) {
     if (!ready) return;
     final String name = e.runtimeType.toString().replaceAll(
@@ -244,7 +277,27 @@ class BetaDiagnostics {
         'stack': sourceLocations(s),
       },
     );
-    if (auto) unawaited(_send(kind, persist: true));
+    if (allowed) {
+      final String id = _id();
+      _events.last['event_id'] = id;
+      _waiting[id] = Completer<EventData>();
+      unawaited(_send(kind, persist: true));
+      unawaited(
+        Sentry.captureEvent(
+          SentryEvent(
+            eventId: SentryId.fromId(id),
+            throwable: e,
+            level: SentryLevel.error,
+            tags: <String, String>{
+              'diagnostic_session': sessionId,
+              'diagnostic_event': id,
+              'area': _area,
+            },
+          ),
+          stackTrace: s,
+        ),
+      );
+    }
   }
 
   Interceptor get interceptor => InterceptorsWrapper(
@@ -282,6 +335,20 @@ class BetaDiagnostics {
         'trace': o.headers['X-Diagnostic-Id'],
       },
     );
+    if (allowed && Sentry.isEnabled) {
+      final ISentrySpan span = Sentry.startTransaction(
+        'api.${diagnosticArea(o.uri.path)}',
+        'diagnostic.http',
+        startTimestamp: DateTime.fromMillisecondsSinceEpoch(
+          o.extra['diagStart'] as int,
+          isUtc: true,
+        ),
+      );
+      span.setTag('diagnostic_session', sessionId);
+      span.setTag('diagnostic_request', o.headers['X-Diagnostic-Id'] as String);
+      span.setTag('status', code.toString());
+      unawaited(span.finish());
+    }
     if (auto && (code >= 400 || code == 0) && _now - _last > 60000) {
       _last = _now;
       unawaited(_send('http'));
@@ -298,6 +365,7 @@ class BetaDiagnostics {
     final String key = _key;
     final EventData body = <String, dynamic>{
       'kind': kind,
+      'session_id': sessionId,
       if (feedback != null) 'feedback': feedback,
       'events': _events.reversed
           .take(kind == 'remote' ? 120 : 60)
@@ -316,6 +384,19 @@ class BetaDiagnostics {
     try {
       if (persist) {
         await _prefs?.setString('$key.pending', jsonEncode(body));
+        final String id = events.last['event_id'] as String;
+        final Completer<EventData>? pending = _waiting[id];
+        if (pending != null) {
+          final EventData snapshot = await pending.future.timeout(
+            const Duration(seconds: 2),
+            onTimeout: () => <String, dynamic>{},
+          );
+          _waiting.remove(id);
+          if (key != _key || !auto) return false;
+          events.last.addAll(snapshot);
+          if (_prefs?.getString('$key.pending')?.contains(id) == true)
+            await _prefs?.setString('$key.pending', jsonEncode(body));
+        }
         if (key == _key && auto) await _retry();
         return true;
       }
@@ -402,7 +483,9 @@ class _DiagnosticSettingsState extends State<DiagnosticSettings> {
         ),
         SwitchListTile(
           title: const Text('自动上报异常与性能'),
-          subtitle: const Text('未送达的最近一次异常可在下次打开时补传'),
+          subtitle: const Text(
+            '开启后同时向 Sentry 发送脱敏错误栈、随机关联编号和约 1% 的接口性能样本。关闭后停止新上报。',
+          ),
           value: diagnostics.auto,
           onChanged: !diagnostics.ready
               ? null

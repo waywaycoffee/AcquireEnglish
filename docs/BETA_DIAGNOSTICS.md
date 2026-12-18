@@ -30,3 +30,9 @@ python3 scripts/dev/diagnostic_locations.py ~/Downloads/diagnostic-123.json
 ```
 
 工具按报告版本在本机私有符号目录中查找符号，调用 Android NDK 的 llvm-addr2line，输出函数名和可用的源码行号。它不会上传报告或符号。若返回行号 0，请结合上下层调用检查，不要把 0 当成实际行号。
+
+## Sentry 联调
+
+新版客户端开启自动上报后，Flutter 与 Dart 异常在两端共用随机事件号和会话号。后台报告提供 Sentry 搜索链接，需要单独登录对应项目。存在编号不代表 Sentry 一定收到事件。SDK 脱敏帧摘要会随报告进入 AI 分析，不会读取 Sentry 私有备注或服务端后处理结果。关闭开关后停止产生新上报。原生自动采集关闭。共享 API 客户端按 1% 采样，最慢帧与慢帧计数在自建后台查看。
+
+构建机使用已授权的 Sentry CLI v4。队列上传缺失的 Dart 与 R8 文件并回查项目 UUID，详情见版本符号目录的 sentry-upload.log。默认失败告警并允许装机，公测发布可设置 SENTRY_REQUIRE_VERIFIED=1 强制校验。需要重试时运行 python3 scripts/dev/verify_sentry_symbols.py 并传入本次版本符号目录。
