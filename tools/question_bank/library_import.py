@@ -15,6 +15,7 @@ import re
 import sqlite3
 import subprocess
 import tempfile
+import time
 import zipfile
 from xml.etree import ElementTree
 
@@ -204,6 +205,18 @@ async def download(client, http, path, size, file):
         raise ValueError("short read")
     return h.hexdigest()
 
+def open_library(path):
+    # Search and status queries can hold long-lived read snapshots during OCR.
+    db = sqlite3.connect(path, timeout=60)
+    if db.execute("PRAGMA journal_mode=WAL").fetchone()[0] != "wal":
+        db.close()
+        raise RuntimeError("library requires WAL on local storage")
+    db.execute("""CREATE TABLE IF NOT EXISTS ingest_events(
+               path TEXT PRIMARY KEY, sha TEXT, bytes INTEGER, finished_at REAL,
+               elapsed REAL, worker TEXT)""")
+    return db
+
+
 async def run(args):
     import fcntl
     import httpx
@@ -218,7 +231,7 @@ async def run(args):
         storage.settings.oss_internal_endpoint = args.endpoint
     if storage._bucket().get_bucket_acl().acl != "private":
         raise RuntimeError("requires a private bucket")
-    db = sqlite3.connect(args.work / "library.sqlite")
+    db = open_library(args.work / "library.sqlite")
     rows, errors = json.loads(args.inventory.read_text(encoding="utf8"))
     if errors:
         raise ValueError("incomplete snapshot")
@@ -235,6 +248,7 @@ async def run(args):
         async def worker():
             client = OpenListClient()
             for path, size, ext in work:
+                started = time.monotonic()
                 with db:
                     db.execute("UPDATE sources SET status='active',attempts=attempts+1 WHERE path=?", (path,))
                 try:
@@ -251,6 +265,8 @@ async def run(args):
                             with db:
                                 db.execute("UPDATE sources SET status='stored',sha=?,error=NULL WHERE path=?",
                                            (sha, path))
+                                db.execute("INSERT OR REPLACE INTO ingest_events VALUES(?,?,?,?,?,?)",
+                                           (path, sha, size, time.time(), time.monotonic()-started, "ecs"))
                 except Exception as exc:
                     with db:
                         db.execute("UPDATE sources SET status='retry',error=? WHERE path=?",

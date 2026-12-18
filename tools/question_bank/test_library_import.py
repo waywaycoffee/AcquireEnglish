@@ -40,6 +40,26 @@ class DownloadTests(unittest.IsolatedAsyncioTestCase):
 
 
 class LibraryTests(unittest.TestCase):
+    def test_progress_reader_does_not_block_ingest_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "library.sqlite"
+            writer = lib.open_library(path)
+            reader = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+            try:
+                lib.initialize(writer, [("KET/a.pdf", 20)])
+                writer.execute("PRAGMA busy_timeout=100")
+                reader.execute("BEGIN")
+                sql = "SELECT status FROM sources"
+                self.assertEqual(reader.execute(sql).fetchone(), ("queued",))
+                with writer:
+                    writer.execute("UPDATE sources SET status='stored'")
+                self.assertEqual(reader.execute(sql).fetchone(), ("queued",))
+                reader.commit()
+                self.assertEqual(reader.execute(sql).fetchone(), ("stored",))
+            finally:
+                reader.close()
+                writer.close()
+
     def test_cross_page_drafts_are_separate_from_keys(self):
         pages = [(1, "Test 1\nPart 2\nQuestion 6. First line"), (2, "continues\n7. Next\nAnswer key\n6 B")]
         rows = list(search.fragments(pages))
