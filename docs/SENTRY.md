@@ -4,9 +4,8 @@ App 已接入 `sentry_flutter` 10.x，只上报崩溃与 Dart/原生错误，不
 
 ## 1. 创建项目并填 DSN
 
-1. 在 https://sentry.io 注册并新建项目，平台选 **Flutter**（免费 Developer 档即可）。
-2. 项目 Settings → Client Keys (DSN) 复制 DSN，填到 `apps/mobile/lib/constants/sentry_config.dart` 的 `dsn` 默认值（或构建时传 `--dart-define=SENTRY_DSN=...`）。
-3. DSN 是客户端写入地址，可以随安装包分发；**不要**把 Auth Token 写进代码或仓库。
+1. 项目已创建：组织 `edu-aeenglish`、项目 `acquire-english`（平台 Flutter），DSN 已写入 `apps/mobile/lib/constants/sentry_config.dart` 的 `dsn` 默认值（构建时也可用 `--dart-define=SENTRY_DSN=...` 覆盖）。
+2. DSN 是客户端写入地址，可以随安装包分发；**不要**把 Auth Token 写进代码或仓库。
 
 DSN 为空时 `startWithSentry` 直接跳过初始化，本地调试、单测、未配置的构建都不受影响。
 
