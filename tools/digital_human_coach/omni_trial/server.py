@@ -138,7 +138,7 @@ class _QuietHelp:
             self.pending = False
 
 
-async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
+async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visual=False):
     meter = RealtimeUsage(
         os.getenv("QWEN_REALTIME_MODEL", "qwen-audio-3.1-realtime-flash").strip(),
         os.getenv("QWEN_REALTIME_URL", ""),
@@ -158,7 +158,19 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
         # to 3 s of actual network stalls without backing up the microphone.
         credit = 12.0
         last = None
+        last_image = float("-inf")
         async for packet in client:
+            if (visual and packet.type == WSMsgType.BINARY and
+                    packet.data.startswith(b"MIA\xff\xd8") and packet.data.endswith(b"\xff\xd9")):
+                now = monotonic()
+                if (cloud is None or last is None or now - last > 1 or
+                        now - last_image < 4.9 or closing):
+                    continue
+                last_image = now
+                await cloud.send_json({"type": "input_image_buffer.append",
+                                       "image": base64.b64encode(packet.data[3:]).decode("ascii")})
+                await client.send_json({"type": "frame"})
+                continue
             if help_turn and packet.type == WSMsgType.TEXT:
                 if cloud is not None and not active and not closing:
                     await help_turn.acknowledge(packet, cloud, last)
@@ -189,7 +201,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False):
         async with connection as upstream:
             ready_at = monotonic()
             cloud = upstream
-            await client.send_json({"type": "ready"})
+            await client.send_json({"type": "ready", "visual": True} if visual else {"type": "ready"})
             if greeting:
                 await greet(upstream)
             async for packet in upstream:

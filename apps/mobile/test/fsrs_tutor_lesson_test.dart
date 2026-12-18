@@ -443,6 +443,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.textContaining('每日精品私教课'), findsOneWidget);
       expect(find.text('记得'), findsNothing);
+      await tester.tap(find.byTooltip('收起聊天记录'));
+      await tester.pump();
+      expect(find.byTooltip('展开聊天记录'), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      await tester.tap(find.byTooltip('展开聊天记录'));
+      await tester.pump();
       await tester.tap(find.byTooltip('收起课件'));
       await tester.pump();
       expect(find.text('给我提示'), findsNothing);

@@ -11,7 +11,7 @@ import '../../../constants/endpoints.dart';
 import '../domain/mia_speech.dart';
 
 /// This client is built only into the opt-in Android pilot. It carries an app
-/// session, never a model secret. No camera, file recorder or device TTS.
+/// session, never a model secret. Optional classroom frames require a negotiated visual session.
 bool get miaPhonePilot =>
     const bool.fromEnvironment('MIA_PHONE_TRIAL') &&
     !kIsWeb &&
@@ -77,13 +77,30 @@ class MiaPhoneCall extends ChangeNotifier {
     return '不用按住麦克风，直接说英语就好。';
   }
 
+  bool visualReady = false;
+  int framesAccepted = 0;
+  void Function(String role, String line)? onLine;
+
+  void sendFrame(Uint8List jpeg) {
+    if (!visualReady ||
+        muted ||
+        phase != MiaCallPhase.online ||
+        jpeg.length > 64000)
+      return;
+    _socket?.add(Uint8List.fromList([0x4d, 0x49, 0x41, ...jpeg]));
+  }
+
   Future<void> start(
     String token, {
     required bool patient,
     bool cafe = false,
+    String? lesson,
+    bool visual = false,
   }) async {
     if (busy || _disposed) return;
     final id = ++_generation;
+    visualReady = false;
+    framesAccepted = 0;
     phase = MiaCallPhase.connecting;
     note = null;
     muted = speaking = listening = thinking = _everPlayed = false;
@@ -156,11 +173,18 @@ class MiaPhoneCall extends ChangeNotifier {
           if (_valid(id)) finish('实时连接已断开，可以重新拨打。');
         },
       );
-      socket.add(jsonEncode({
-        'type': 'start',
-        'patient': patient,
-        if (cafe) 'scenario': 'cafe',
-      }));
+      socket.add(
+        jsonEncode({
+          'type': 'start',
+          'patient': patient,
+          if (cafe) 'scenario': 'cafe',
+          if (lesson != null) ...{
+            'scenario': 'lesson',
+            'topic': String.fromCharCodes(lesson.runes.take(120)),
+            'visual': visual,
+          },
+        }),
+      );
     } on WebSocketException catch (e) {
       if (_valid(id)) {
         finish(switch (e.httpStatusCode) {
@@ -257,7 +281,10 @@ class MiaPhoneCall extends ChangeNotifier {
 
   void _message(Map<String, dynamic> packet) {
     switch (packet['type']) {
+      case 'frame':
+        framesAccepted++;
       case 'ready':
+        visualReady = packet['visual'] == true;
         if (phase != MiaCallPhase.connecting) return;
         _expiry?.cancel();
         _clock
@@ -293,9 +320,11 @@ class MiaPhoneCall extends ChangeNotifier {
         if (!listening) _lastSpeechEnd = _now;
       case 'teacher':
         teacher = (packet['text'] as String).trim();
+        if (teacher.isNotEmpty) onLine?.call('ai', teacher);
         thinking = false;
       case 'learner':
         learner = (packet['text'] as String).trim();
+        if (learner.isNotEmpty) onLine?.call('child', learner);
       case 'error':
         finish(packet['text'] as String? ?? '语音服务未能回应。');
         return;

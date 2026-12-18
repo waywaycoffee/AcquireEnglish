@@ -130,6 +130,25 @@ class TrialTests(unittest.IsolatedAsyncioTestCase):
             relay.cancel()
             await asyncio.gather(relay, return_exceptions=True)
 
+    async def test_visual_requires_audio_and_throttles_frames(self):
+        client = Provider()
+        relay = asyncio.create_task(server._relay(client, "lesson", 5, visual=True))
+        try:
+            self.assertEqual(await asyncio.wait_for(client.sent.get(), 1),
+                             {"type": "ready", "visual": True})
+            jpeg = bytes.fromhex("ffd80102ffd9")
+            for data in (b"MIA" + jpeg, bytes(1280), b"MIA" + jpeg, b"MIA" + jpeg, bytes(1280)):
+                client.events.put_nowait(data)
+            first, image, last = [await asyncio.wait_for(self.cloud.sent.get(), 1) for _ in range(3)]
+            self.assertEqual(first["type"], "input_audio_buffer.append")
+            self.assertEqual(image, {"type": "input_image_buffer.append",
+                                     "image": base64.b64encode(jpeg).decode()})
+            self.assertEqual(last, first)
+            self.assertEqual(await asyncio.wait_for(client.sent.get(), 1), {"type": "frame"})
+        finally:
+            relay.cancel()
+            await asyncio.gather(relay, return_exceptions=True)
+
     async def test_rejected_phone_hint_keeps_voice_and_usage(self):
         client = Provider()
         client.send_bytes = AsyncMock()
