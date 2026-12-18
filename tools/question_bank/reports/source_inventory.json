@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-18 (UTC+8)",
+  "scope": "KET/PET/FCE 剑桥真题素材覆盖与待入库阻塞分级（脱敏）",
+  "ingested": {
+    "sets": 16,
+    "papers": 58,
+    "parts": 248,
+    "objective_questions": 1000,
+    "subjective_tasks": 84,
+    "audio_links": 420,
+    "source_files_dedup": 128,
+    "review_open": 326,
+    "levels": {
+      "ket": {"sets": 6, "papers": 18, "parts": 84, "objective": 330, "subjective": 24},
+      "pet": {"sets": 6, "papers": 24, "parts": 96, "objective": 342, "subjective": 36},
+      "fce": {"sets": 4, "papers": 16, "parts": 68, "objective": 328, "subjective": 24}
+    },
+    "public_readback": {
+      "ket": "6 sets, 330 objective items",
+      "pet": "6 sets, 342 objective items",
+      "fce": "4 sets, 328 objective items"
+    }
+  },
+  "candidate_groups": [
+    {
+      "id": "fce_standard_1_5",
+      "level": "FCE",
+      "label": "标准版 1–5 合订真题",
+      "structure": "每本为一个 4 套合订 PDF，旁附 4 套分套听力音频；无独立 reading/writing/listening/keys 件",
+      "blockers": ["未按套拆分页码", "未定位每套答案页", "题号与答案变体未独立核对", "未在 papers.py 补对应定义"],
+      "estimated_sets_per_book": 4
+    },
+    {
+      "id": "fce_school_1_5",
+      "level": "FCE",
+      "label": "校园版 1–5 合订真题",
+      "structure": "每本为一个 4 套合订 PDF，旁附分套听力音频；无独立角色件",
+      "blockers": ["未按套拆分页码", "未定位每套答案页", "题号与答案变体未独立核对", "未在 papers.py 补对应定义", "校园版2 音频目录混入一个非真题音频文件，入库前需剔除"],
+      "estimated_sets_per_book": 4
+    },
+    {
+      "id": "ket_compilations",
+      "level": "KET",
+      "label": "标准版 1/2、青少版 1/2、Trainer 1/2",
+      "structure": "真题合订本 + 分套音频；Trainer 为精讲精练合订，答案在教师注释部分；无独立角色件",
+      "blockers": ["未按套拆分页码", "答案页位置未核对", "题号与答案变体未独立核对", "Trainer 编排与真题不同，不能套用现有页码切片", "未在 papers.py 补对应定义"],
+      "estimated_sets_per_book": 4
+    },
+    {
+      "id": "pet_compilations",
+      "level": "PET",
+      "label": "标准版 1/2、校园版 1/2、Trainer 1/2",
+      "structure": "标准版为合订 PDF；校园版每套为合卷 PDF + 口语图片 + 分套音频；Trainer 为精讲精练合订",
+      "blockers": ["合卷需按 reading/writing/listening/speaking 重新划分页码", "答案页位置未核对", "题号与答案变体未独立核对", "未在 papers.py 补对应定义"],
+      "estimated_sets_per_book": 4
+    },
+    {
+      "id": "fce_2022_sample",
+      "level": "FCE",
+      "label": "FCE 青少版 2022 官方样题",
+      "structure": "听力 PDF + 阅读写作 PDF；答案为两张 PNG 图片；听力音频为 ZIP；未见独立口语件",
+      "blockers": ["答案为图片，需 OCR 或人工逐题核对", "音频 ZIP 待解包并按 Part 对齐", "缺口语件", "未在 papers.py 补对应定义"],
+      "estimated_sets_per_book": 1
+    }
+  ],
+  "local_unreferenced": [
+    {
+      "file": "38.pdf",
+      "size": 20024017,
+      "note": "183 页扫描合订，无文本层；与 ECS FCE 标准版1 合订本大小一致，当前未入库。需离线 OCR、拆套、答案核对后才可定义入库。"
+    },
+    {
+      "file": "pet3-speaking.pdf / pet4-speaking.pdf / pet5-speaking.pdf / pet6-speaking.pdf",
+      "size": "250438 / 212490 / 233682 / 261315",
+      "note": "口语图片件；当前 papers 设计未引用，口语部分以题干要求入库。是否引用图片件需在 schema 层面确认。"
+    }
+  ],
+  "prerequisites_for_next_batch": [
+    "逐套从授权 ECS 读取原卷/答案/音频，校验 SHA-256 与来源，不落地凭据",
+    "在授权开发机离线生成 OCR 缓存；重型识别不在生产 ECS 并发",
+    "按套拆分页码并定位答案页，题号与答案变体逐条独立核对，疑点进复核",
+    "在 papers.py 补对应套卷定义（角色页码、模式、预期键值、音频/脚本映射）",
+    "47 型样本验收覆盖后，事务内写入并逐字段回读",
+    "OSS 按哈希增量上传、逐对象公网回读，再更新索引"
+  ],
+  "notes": [
+    "本轮未将未核对答案的合订本/Trainer 批量写入正式库",
+    "未提交原卷、音频、OCR 缓存、数据库、.env 或签名链接"
+  ]
+}
