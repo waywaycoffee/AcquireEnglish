@@ -51,11 +51,7 @@ class OralHubScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              (
-                label: '每日精品私教课',
-                icon: Icons.school_outlined,
-                open: () => chooseDailyTutor(context),
-              ),
+              hubLink(context, '私教课', Icons.school_outlined, '/private-tutor'),
               hubLink(context, '双人对练', Icons.people_outline, '/peer-oral'),
               hubLink(
                 context,
@@ -111,6 +107,12 @@ class OralHubScreen extends ConsumerWidget {
           const PencilHeading('更多练习'),
           PencilGrid(
             actions: <HubAction>[
+              (
+                label: '每日精品私教课',
+                icon: Icons.psychology_outlined,
+                open: () => chooseDailyTutor(context),
+              ),
+
               (
                 label: '语块情景课',
                 icon: Icons.auto_stories_outlined,
