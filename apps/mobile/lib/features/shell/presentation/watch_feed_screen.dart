@@ -445,6 +445,7 @@ class _Feed extends StatelessWidget {
           action: '打开视频库',
           tint: HubTint.blue,
           height: 172,
+          art: 'assets/img/growth-level-7.webp',
           onPressed: onSearch,
         ),
         const SizedBox(height: 12),

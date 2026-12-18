@@ -133,6 +133,7 @@ class ReadingBookshelfHome extends ConsumerWidget {
             },
             tint: HubTint.purple,
             height: 156,
+            art: 'assets/img/growth-level-4.webp',
           ),
           const PencilHeading('分类书架'),
           for (final category in _categories)
