@@ -13,7 +13,7 @@ import '../../library/presentation/library_mock_data.dart';
 import '../../library/presentation/widgets/library_course_poster.dart';
 import '../../library/presentation/widgets/video_level_label.dart';
 import '../../navigation/presentation/navigation_destination.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import 'shell_page.dart';
 import 'watch_shelf_grid.dart';
@@ -63,7 +63,17 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
     return ShellPage(
       destination: AppNavDestination.library,
       title: '看看',
-      trailing: const DoorPet(DoorPetMotion.watch),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          IconButton(
+            tooltip: '磨耳朵',
+            icon: Icon(Icons.headphones_rounded, color: context.arcade.mint),
+            onPressed: () => context.push('/ear-grind'),
+          ),
+          const DoorPet(DoorPetMotion.watch),
+        ],
+      ),
       clearStatusBar: true,
       child: _Feed(
         lane: _lane,
@@ -243,7 +253,8 @@ bool _matchesCategory(LibraryCourseData course, String id) {
 }
 
 String _blob(LibraryCourseData course) {
-  return '${course.category} ${course.title} ${course.description}'.toLowerCase();
+  return '${course.category} ${course.title} ${course.description}'
+      .toLowerCase();
 }
 
 bool _isCartoon(LibraryCourseData course) {
@@ -388,7 +399,7 @@ class _Feed extends StatelessWidget {
             padding: const EdgeInsets.only(top: 48),
             child: Text(
               '这个分类还没有视频',
-              style: TextStyle(color: AppDesignTokens.textSecondary),
+              style: TextStyle(color: context.arcade.mist),
             ),
           )
         else
@@ -457,7 +468,7 @@ class _FeedActions extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         _ActionButton(
-            icon: Icons.file_upload_outlined,
+          icon: Icons.file_upload_outlined,
           label: '导入视频',
           onTap: onImport,
         ),
@@ -480,7 +491,7 @@ class _ActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppDesignTokens.appWhite,
+      color: context.arcade.panel,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
@@ -490,12 +501,12 @@ class _ActionButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              Icon(icon, size: 18, color: AppDesignTokens.textSecondary),
+              Icon(icon, size: 18, color: context.arcade.mist),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: TextStyle(
-                  color: AppDesignTokens.textPrimary,
+                  color: context.arcade.snow,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
@@ -521,9 +532,7 @@ class _TopTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = selected
-        ? AppDesignTokens.textPrimary
-        : AppDesignTokens.textSecondary;
+    final Color color = selected ? context.arcade.snow : context.arcade.mist;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -550,7 +559,7 @@ class _TopTab extends StatelessWidget {
               width: 16,
               height: 3,
               decoration: BoxDecoration(
-                color: selected ? AppDesignTokens.navAccent : Colors.transparent,
+                color: selected ? context.arcade.coral : Colors.transparent,
                 borderRadius: BorderRadius.circular(99),
               ),
             ),
@@ -575,9 +584,7 @@ class _LaneChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected
-          ? AppDesignTokens.navAccentSoft
-          : AppDesignTokens.appWhite,
+      color: selected ? context.arcade.tile : context.arcade.panel,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
@@ -589,9 +596,7 @@ class _LaneChip extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: selected
-                  ? AppDesignTokens.navAccent
-                  : AppDesignTokens.textSecondary,
+              color: selected ? context.arcade.coral : context.arcade.mist,
             ),
           ),
         ),

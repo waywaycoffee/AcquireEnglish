@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,7 +6,7 @@ import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../phrases/presentation/chunk_studio.dart';
-import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../data/mia_phone_call.dart';
@@ -20,16 +20,16 @@ class OralHubScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Color ink = AppDesignTokens.textPrimary;
-    final Color muted = AppDesignTokens.textSecondary;
-    final Color accent = AppDesignTokens.navAccent;
-    final Color card = AppDesignTokens.appWhite;
-    final Color border = AppDesignTokens.borderGray;
+    final Color ink = context.arcade.snow;
+    final Color muted = context.arcade.mist;
+    final Color accent = context.arcade.coral;
+    final Color card = context.arcade.panel;
+    final Color border = context.arcade.edge;
 
     return PadScaffold(
       currentDestination: AppNavDestination.oralCoach,
       showContinueLearning: false,
-      backgroundColor: AppDesignTokens.softWhite,
+      arcadeHub: true,
       topBar: const PadTopBar(
         title: '说说',
         trailing: DoorPet(DoorPetMotion.speak),
@@ -39,18 +39,16 @@ class OralHubScreen extends ConsumerWidget {
         children: <Widget>[
           if (miaPhonePilot) ...<Widget>[
             _OralEntryCard(
-              card: const Color(0xffe2f7f1),
-              border: const Color(0xffb3e4d9),
-              accent: const Color(0xff107560),
+              card: context.arcade.tile,
+              border: context.arcade.edge,
+              accent: context.arcade.mint,
               ink: ink,
               muted: muted,
               icon: Icons.call_rounded,
               title: 'Mia 实时通话',
               subtitle: '直接开口，随时插话 · 免按说话',
               onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const MiaPhoneScreen(),
-                ),
+                MaterialPageRoute<void>(builder: (_) => const MiaPhoneScreen()),
               ),
             ),
             const SizedBox(height: 12),

@@ -11,22 +11,31 @@ class ShellTabBar extends StatelessWidget {
     required this.current,
     super.key,
     this.attachTourKeys = false,
+    this.arcade = false,
   });
 
   final AppNavDestination current;
   final bool attachTourKeys;
+  final bool arcade;
 
   @override
   Widget build(BuildContext context) {
     final AppNavDestination selected = current.shellTab;
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
     final double bottom = MediaQuery.paddingOf(context).bottom;
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 12 + bottom),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: AppDesignTokens.appWhite,
+          color: arcade
+              ? (dark ? const Color(0xff1c1729) : Colors.white)
+              : AppDesignTokens.appWhite,
           borderRadius: BorderRadius.circular(32),
-          border: Border.all(color: AppDesignTokens.borderGray),
+          border: Border.all(
+            color: arcade
+                ? (dark ? const Color(0xff403456) : const Color(0xffd8cfea))
+                : AppDesignTokens.borderGray,
+          ),
         ),
         child: SizedBox(
           height: 64,
@@ -40,6 +49,7 @@ class ShellTabBar extends StatelessWidget {
                     child: _ShellTab(
                       key: attachTourKeys ? _tourKey(destination) : null,
                       destination: destination,
+                      arcade: arcade,
                       selected: destination == selected,
                       onTap: () => context.go(destination.shellRoute),
                     ),
@@ -66,21 +76,34 @@ class _ShellTab extends StatelessWidget {
   const _ShellTab({
     required this.destination,
     required this.selected,
+    required this.arcade,
     required this.onTap,
     super.key,
   });
 
   final AppNavDestination destination;
   final bool selected;
+  final bool arcade;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final Color accent = AppDesignTokens.navAccent;
-    final Color muted = AppDesignTokens.textSecondary;
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color accent = arcade
+        ? (dark ? const Color(0xffffb5a2) : const Color(0xffb3372c))
+        : AppDesignTokens.navAccent;
+    final Color muted = arcade
+        ? (dark ? const Color(0xffbcb9cf) : const Color(0xff625a77))
+        : AppDesignTokens.textSecondary;
     return Material(
-      color: selected ? AppDesignTokens.navAccentSoft : AppDesignTokens.appWhite,
-      borderRadius: BorderRadius.circular(22),
+      color: arcade
+          ? Colors.transparent
+          : selected
+          ? AppDesignTokens.navAccentSoft
+          : AppDesignTokens.appWhite,
+      shape: StadiumBorder(
+        side: arcade && selected ? BorderSide(color: accent) : BorderSide.none,
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
@@ -89,12 +112,15 @@ class _ShellTab extends StatelessWidget {
           children: <Widget>[
             Icon(
               destination.shellIcon,
-              size: 18,
+              size: arcade ? 20 : 18,
               color: selected ? accent : muted,
             ),
             const SizedBox(height: 2),
             Text(
               destination.shellLabel,
+              textScaler: MediaQuery.textScalerOf(
+                context,
+              ).clamp(maxScaleFactor: 1.4),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w700,

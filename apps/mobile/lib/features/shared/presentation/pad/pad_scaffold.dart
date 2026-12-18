@@ -14,6 +14,7 @@ import '../../../onboarding/presentation/feature_tour_overlay.dart';
 import '../../../onboarding/presentation/feature_tour_provider.dart';
 import '../continue_learning_button.dart';
 import 'app_design_tokens.dart';
+import 'arcade_hub_theme.dart';
 
 class PadScaffold extends ConsumerStatefulWidget {
   const PadScaffold({
@@ -26,6 +27,7 @@ class PadScaffold extends ConsumerStatefulWidget {
     this.showContinueLearning = true,
     this.backgroundColor,
     this.autoCollapseSidebar,
+    this.arcadeHub = false,
   });
 
   final AppNavDestination currentDestination;
@@ -39,6 +41,7 @@ class PadScaffold extends ConsumerStatefulWidget {
 
   /// Flat canvas override (e.g. library parchment). Skips bubble backdrop.
   final Color? backgroundColor;
+  final bool arcadeHub;
 
   /// When null, non-home destinations auto-collapse the left rail.
   /// Only 学习首页 (`AppNavDestination.home`) keeps manual expand/collapse.
@@ -81,8 +84,9 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 
   void _maybeAutoCollapse() {
     if (!mounted) return;
-    final SidebarCollapsedNotifier rail =
-        ref.read(sidebarCollapsedProvider.notifier);
+    final SidebarCollapsedNotifier rail = ref.read(
+      sidebarCollapsedProvider.notifier,
+    );
     rail.noteDestination(
       widget.currentDestination,
       autoCollapse: _shouldAutoCollapse,
@@ -104,12 +108,14 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 
   Widget _buildScaffold(BuildContext context) {
     final Color scaffoldColor =
-        widget.backgroundColor ?? AppDesignTokens.softWhite;
+        widget.backgroundColor ??
+        (widget.arcadeHub ? context.arcade.night : AppDesignTokens.softWhite);
     final bool tourActive = ref.watch(
       featureTourProvider.select((FeatureTourState state) => state.active),
     );
     final Widget content = _PadBackdrop(
       flatColor: widget.backgroundColor,
+      arcade: widget.arcadeHub,
       child: Column(
         children: <Widget>[
           if (widget.topBar != null) widget.topBar!,
@@ -118,8 +124,9 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
       ),
     );
 
-    final bool earGrindActive =
-        ref.watch(earGrindProvider.select((EarGrindState s) => s.session != null));
+    final bool earGrindActive = ref.watch(
+      earGrindProvider.select((EarGrindState s) => s.session != null),
+    );
     final Widget scaffold = Scaffold(
       backgroundColor: scaffoldColor,
       floatingActionButton: widget.showContinueLearning && !earGrindActive
@@ -131,6 +138,7 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
           ? ShellTabBar(
               current: widget.currentDestination,
               attachTourKeys: tourActive,
+              arcade: widget.arcadeHub,
             )
           : null,
       body: SafeArea(top: false, bottom: false, child: content),
@@ -151,13 +159,21 @@ class _PadScaffoldState extends ConsumerState<PadScaffold> {
 }
 
 class _PadBackdrop extends StatelessWidget {
-  const _PadBackdrop({required this.child, this.flatColor});
+  const _PadBackdrop({
+    required this.child,
+    this.flatColor,
+    required this.arcade,
+  });
 
   final Widget child;
   final Color? flatColor;
+  final bool arcade;
 
   @override
   Widget build(BuildContext context) {
+    if (arcade) {
+      return CustomPaint(painter: ArcadeSky(context.arcade.dark), child: child);
+    }
     if (flatColor != null) {
       return ColoredBox(color: flatColor!, child: child);
     }
