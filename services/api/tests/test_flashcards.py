@@ -14,6 +14,7 @@ os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_TMP_DB}"
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
+from app.database import engine  # noqa: E402
 from app.deps import get_current_user  # noqa: E402
 from app.main import app  # noqa: E402
 from app.services import flashcard_story  # noqa: E402
@@ -358,11 +359,19 @@ def test_illustration_failure_refund_is_idempotent(client, monkeypatch):
     assert again.json()["quota"]["free_used"] == 1
 
 
+def _test_db_path() -> str:
+    # Full-suite collection can initialize the API engine before this module
+    # sets DATABASE_URL. Seed the same SQLite file the test client queries.
+    assert engine.url.get_backend_name() == "sqlite"
+    assert engine.url.database and engine.url.database != ":memory:"
+    return engine.url.database
+
+
 def _seed_pack(user_id: int, quantity: int = 10) -> None:
     """直接写库塞一张加量包权益（跳过支付链路）。"""
     import sqlite3
 
-    conn = sqlite3.connect(_TMP_DB)
+    conn = sqlite3.connect(_test_db_path())
     try:
         conn.execute(
             "INSERT OR REPLACE INTO user_entitlements "
@@ -423,7 +432,7 @@ def _seed_monthly(user_id: int, month_limit: int = 1) -> None:
     expires = (datetime.now() + timedelta(days=365)).strftime(
         "%Y-%m-%d %H:%M:%S.000000+00:00"
     )
-    conn = sqlite3.connect(_TMP_DB)
+    conn = sqlite3.connect(_test_db_path())
     try:
         conn.execute(
             "INSERT INTO user_flashcard_quotas "

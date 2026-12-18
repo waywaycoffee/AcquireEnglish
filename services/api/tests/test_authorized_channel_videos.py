@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlsplit
+
 from app.schemas import DailyFeedItemOut
 from app.services.authorized_channel_videos import (
     list_authorized_feed_items,
@@ -15,19 +17,20 @@ def test_authorized_catalog_has_bob_and_volka_cleared():
     assert sum(1 for item in items if item.authorId == "bob") == 30
     assert sum(1 for item in items if item.authorId == "volka") == 20
     assert all(item.source == "authorized" for item in items)
-    # V1.3: play from YouTube; OSS holds subs/covers (mp4 optional fallback)
+    # The curated 50 are mirrored on OSS. Mobile needs an absolute URL.
     assert all(
-        item.watchUrl.startswith("https://www.youtube.com/watch?v=")
-        or item.watchUrl.startswith("/api/content/media/oss-redirect?")
+        urlsplit(item.watchUrl).scheme == "https"
+        and urlsplit(item.watchUrl).path == "/api/content/media/oss-redirect"
         for item in items
     )
-    assert sum(1 for item in items if "youtube.com/watch" in item.watchUrl) >= 45
+    assert all(parse_qs(urlsplit(item.watchUrl).query)["rel"][0].endswith(".mp4") for item in items)
     assert all("authorized" in item.tags for item in items)
 
 
 def test_oss_redirect_path_encodes_rel():
     path = oss_redirect_path("misc/word_clips/samples/bob/0fSCTS6gftw.mp4")
-    assert path.startswith("/api/content/media/oss-redirect?rel=")
+    assert urlsplit(path).path == "/api/content/media/oss-redirect"
+    assert parse_qs(urlsplit(path).query) == {"rel": ["misc/word_clips/samples/bob/0fSCTS6gftw.mp4"]}
     assert "0fSCTS6gftw" in path
 
 
