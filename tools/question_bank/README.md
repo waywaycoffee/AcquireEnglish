@@ -30,8 +30,13 @@ KET / PET / FCE 题库的样本结构、结构校验与逐项校对台账。与 
 | `ocr_backend.py` | PaddleOCR-VL 封装（扫描页 OCR、版面块转 PDF 点坐标），记录第三方许可证元数据；懒加载，CPU 推理很慢，按需单页调用 |
 | `fixtures/specimens_47.json` | 47 个 Part 的独立预期值：原卷/答案/原文 SHA-256、页码、题号、题页、选项数、答案原文、字数/分钟、音频文件与时长；不含题干正文、原文或原卷 |
 | `specimens.py` | 逐项验收并生成 JSON/Markdown 报告；缺原件、校验失败或未验证均不计通过 |
-| `batch.py` | 批量入口门槛：仅当报告 `total=47` 且 `passed=47`、无失败/阻塞时放行，否则抛 `BatchBlocked`；当前只输出阶段计划，不执行下载/入库/发布 |
+| `extractor.py` | 从解析版面提取题干、选项、选项库（匹配题）、共用材料、主观题要求；图片题如实标注页码引用，不编造文本 |
+| `bank_store.py` | SQLite 题库（papers/parts/questions/media/audio_links/review_queue/ingest_runs），单事务写库并逐字段回读校验，失败回滚 |
+| `batch_processor.py` | 批量处理：按级别/套卷/分卷/Part 与题号关联跨页材料、答案、变体、音轨与原文；缓存隔离/哈希去重/扫描件转复核/断点续跑；仅校验并回读成功后计入库 |
+| `batch.py` | 批量入口门槛：仅当报告 `total=47` 且 `passed=47`、无失败/阻塞时放行；`--execute` 执行真实解析、校验、入库与复核任务 |
+| `oss_publish.py` | 复用 `tools/cambridge/papers.py` 生成索引与媒体；按内容哈希增量上传、逐对象回读、索引最后写入并校验；默认不覆盖既有 FCE 索引 |
 | `reports/specimens_report.md` | 本次 47/47 验收报告存档（JSON 版同目录） |
+| `reports/batch_report.md` | 真实批量入库、去重、复核与 OSS 发布脱敏报告（JSON 版同目录） |
 
 第三方组件（详见 `ocr_backend.py` 的 `THIRD_PARTY`）：
 
@@ -44,10 +49,16 @@ KET / PET / FCE 题库的样本结构、结构校验与逐项校对台账。与 
 # 47 题型逐项验收（真实授权样本）
 python -X utf8 -m tools.question_bank.specimens --samples .tmp/cambridge/samples --out .tmp/cambridge/acceptance
 
-# 批量入口门槛（仅检查并输出阶段计划；--execute 需要授权 ECS 环境传入 processor）
-python -X utf8 -m tools.question_bank.batch --samples .tmp/cambridge/samples
+# 批量入口门槛与真实入库（--execute；不带 --execute 仅演练计划）
+python -X utf8 -m tools.question_bank.batch --samples .tmp/cambridge/samples --inventory .tmp/cambridge/samples/inventory.json --report .tmp/cambridge/acceptance/specimens_report.json --work-dir .tmp/cambridge/batch_v2 --db .tmp/cambridge/batch_v2/bank.sqlite --execute
 
-# 解析、验收、门槛与既有流水线单测
+# 断点续跑：同一 --work-dir/--db 再跑一次，已完成的套卷凭 state.json 跳过，只重试未完成项
+python -X utf8 -m tools.question_bank.batch --samples .tmp/cambridge/samples --inventory .tmp/cambridge/samples/inventory.json --report .tmp/cambridge/acceptance/specimens_report.json --work-dir .tmp/cambridge/batch_v2 --db .tmp/cambridge/batch_v2/bank.sqlite --execute
+
+# OSS 增量发布（在已配置项目 .env 的运行环境中执行；KET/PET 发布，保护既有 FCE 索引）
+python -X utf8 -m tools.question_bank.oss_publish --samples .tmp/cambridge/samples --work-dir .tmp/cambridge/publish-work --levels ket pet --preserve-existing fce
+
+# 解析、验收、门槛与批量/OSS 流水线单测
 python -X utf8 -m unittest discover -s tools/question_bank -p "test_*.py"
 ```
 

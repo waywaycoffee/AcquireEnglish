@@ -18,10 +18,37 @@ from pathlib import Path
 
 LETTERS = "ABCDEFGH"
 
-# "Reading and Use of English ● Part 1", "Listening \uf09f Part 2", "Part 1"
+# "Reading and Use of English ● Part 1", "Listening \uf09f Part 2",
+# "Reading and Use of English y Part 5" (FCE4 uses a stray glyph word).
 HEADING_RE = re.compile(
-    r"^\s*(?:(?:Reading and Use of English|Writing|Listening)\s*[^\w\s]?\s*)?"
+    r"^\s*(?:(?:Reading and Use of English|Writing|Listening)"
+    r"\s*(?:[^\w\s]+|[a-zA-Z](?=\s))\s*)?"
     r"Parts?\s+(\d+(?:\s*(?:and|&|,)\s*\d+)*)\b", re.I)
+
+
+def _normalize_text(text: str) -> str:
+    """Decode PDFs that store Latin glyphs in the Private Use Area.
+
+    Some FCE sample PDFs encode every character as U+F020..U+F07E (ASCII
+    shifted by 0xF000).  Mapping that range back to ASCII keeps the text layer
+    usable without OCR.
+    """
+    if not text:
+        return text
+    out = []
+    special = {
+        0xF085: ".", 0xF091: '"', 0xF092: "'", 0xF093: "\u201c",
+        0xF094: "\u201d", 0xF096: "\u2013", 0xF097: "\u2014",
+    }
+    for ch in text:
+        code = ord(ch)
+        if 0xF020 <= code <= 0xF07E:
+            out.append(chr(code - 0xF000))
+        elif code in special:
+            out.append(special[code])
+        else:
+            out.append(ch)
+    return "".join(out)
 
 QRANGE_RE = re.compile(r"Questions?\s+(\d+)\s*[–\-—]\s*(\d+)", re.I)
 QSINGLE_RE = re.compile(r"\bQuestion\s+(\d+)\b")
@@ -107,6 +134,32 @@ def _lines_from_words(words, page_no: int = 0) -> list[Line]:
     return lines
 
 
+def _split_rotated_line(line: Line) -> Line:
+    """Rebuild word tokens for rotated pages where PyMuPDF returns one word.
+
+    On 90/270-degree pages PyMuPDF's word extractor treats a whole visual line
+    as a single token (because the baseline runs vertically).  Splitting the
+    decoded line and distributing the x extent keeps anchors/options usable.
+    """
+    if len(line.tokens) != 1 or " " not in line.text:
+        return line
+    parts = line.text.split()
+    if len(parts) < 2:
+        return line
+    total = sum(len(p) for p in parts) + len(parts) - 1
+    x0, y0, x1, y1 = line.bbox
+    usable = max(1.0, x1 - x0)
+    unit = usable / total
+    cur = x0
+    toks = []
+    for part in parts:
+        w = max(0.5, unit * len(part))
+        toks.append((part, cur, y0, cur + w, y1))
+        cur += w + unit
+    return Line(line.page, line.bbox, line.text,
+                tuple(toks))
+
+
 def load_pdf_pages(pdf_path: Path | str, *, ocr_engine=None,
                    min_chars: int = 40) -> list[PageLayout]:
     """Read a PDF into page layouts (text layer first, OCR only if empty).
@@ -122,17 +175,41 @@ def load_pdf_pages(pdf_path: Path | str, *, ocr_engine=None,
     pages: list[PageLayout] = []
     with pymupdf.open(str(pdf_path)) as doc:
         for i, page in enumerate(doc, start=1):
-            text = page.get_text()
+            raw_text = page.get_text()
+            text = _normalize_text(raw_text)
             width, height = float(page.rect.width), float(page.rect.height)
             if len(text.strip()) < min_chars and ocr_engine is not None:
                 pages.append(_ocr_page(ocr_engine, pdf_path, i, width, height))
                 continue
+            rot = page.rotation_matrix if page.rotation else None
             blocks = []
             for raw in page.get_text("blocks"):
                 x0, y0, x1, y1, btxt = raw[:5]
-                blocks.append(Block(i, (float(x0), float(y0), float(x1),
-                                        float(y1)), str(btxt).strip()))
-            lines = _lines_from_words(page.get_text("words"), i)
+                rect = (float(x0), float(y0), float(x1), float(y1))
+                if rot is not None:
+                    r = pymupdf.Rect(rect) * rot
+                    rect = (float(r.x0), float(r.y0), float(r.x1),
+                            float(r.y1))
+                blocks.append(Block(i, rect,
+                                    _normalize_text(str(btxt)).strip()))
+            words = page.get_text("words")
+            if rot is not None:
+                # FCE2 sample PDFs have rotated pages; word boxes come back
+                # in unrotated page space.
+                fixed = []
+                for w in words:
+                    r = pymupdf.Rect(w[:4]) * rot
+                    fixed.append((float(r.x0), float(r.y0), float(r.x1),
+                                  float(r.y1), str(w[4]), *w[5:]))
+                words = fixed
+            if text != raw_text:
+                # PUA glyphs are decoded per word so token anchors stay in
+                # sync with the decoded page text.
+                words = [(*w[:4], _normalize_text(str(w[4])), *w[5:])
+                         for w in words]
+            lines = _lines_from_words(words, i)
+            if rot is not None:
+                lines = [_split_rotated_line(ln) for ln in lines]
             blocks.sort(key=lambda b: (b.bbox[1], b.bbox[0]))
             for order, b in enumerate(blocks):
                 b.order = order
@@ -275,7 +352,7 @@ def _anchor_number(line: Line, wanted: set[int]) -> int | None:
     if not text or not line.tokens:
         return None
     low = text.lower()
-    if ("question" in low or re.search(r"\bpart\s+\d", low)
+    if (re.search(r"\bquestions?\b", low) or re.search(r"\bpart\s+\d", low)
             or "answer sheet" in low):
         return None
     first = line.tokens[0][0].strip()
@@ -320,7 +397,8 @@ def locate_questions(pages: list[PageLayout], span: list[int],
             if _is_page_number(line, pg):
                 continue
             low = line.text.lower()
-            if ("question" in low or re.search(r"\bpart\s+\d", low)
+            if (re.search(r"\bquestions?\b", low)
+                    or re.search(r"\bpart\s+\d", low)
                     or "answer sheet" in low):
                 continue
             toks = line.tokens
@@ -330,11 +408,16 @@ def locate_questions(pages: list[PageLayout], span: list[int],
                 if t.isdigit() and len(t) <= 3:
                     n = int(t)
                     at_start = (i == 0)
+                    next_tok = (toks[i + 1][0].strip()
+                                if i + 1 < len(toks) else "")
+                    is_range = (at_start and next_tok in {"-", "–", "—", "−"}
+                                and i + 2 < len(toks)
+                                and toks[i + 2][0].strip().rstrip(",").isdigit())
                     next_is_x = (
                         i + 1 < len(toks)
                         and re.fullmatch(r"[xX]+", toks[i + 1][0].strip())
                         is not None)
-                    if n in wanted and (at_start or next_is_x):
+                    if n in wanted and ((at_start and not is_range) or next_is_x):
                         cand = n
                 else:
                     mp = re.fullmatch(r"\((\d{1,3})\)\.?", t)

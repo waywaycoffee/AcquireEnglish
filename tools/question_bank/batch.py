@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 from . import specimens, spec
@@ -83,21 +84,73 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", type=Path,
                         help="reuse an existing specimens_report.json")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--inventory", type=Path,
+                        help="OpenList inventory snapshot for the batch run")
+    parser.add_argument("--work-dir", type=Path,
+                        help="working cache / pipeline ledger directory")
+    parser.add_argument("--db", type=Path,
+                        help="local SQLite question bank path (default under work dir)")
+    parser.add_argument("--root", default="",
+                        help="OpenList mount root used by the batch client")
+    parser.add_argument("--limit", type=int,
+                        help="process at most N new sets in this invocation")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args(argv)
     report = None
     if args.report:
         report = json.loads(args.report.read_text(encoding="utf-8"))
+
+    processor = None
+    report_obj = report
+    if args.execute:
+        from . import batch_processor
+
+        work_dir = args.work_dir or Path(".tmp/cambridge/batch")
+        work_dir.mkdir(parents=True, exist_ok=True)
+        client = None
+        storage = None
+        try:  # optional OpenList client when the authorized API env is present
+            from app.services import openlist_client, oss_storage
+            if args.root:
+                client = openlist_client.OpenListClient()
+            if args.inventory is None:
+                storage = oss_storage
+        except Exception:
+            pass
+        if args.inventory and not (work_dir / "inventory.json").exists():
+            shutil.copy2(args.inventory, work_dir / "inventory.json")
+        proc = batch_processor.PipelineProcessor(
+            work_dir, samples_dir=args.samples,
+            inventory_path=args.inventory or (work_dir / "inventory.json"),
+            db_path=args.db, root=args.root, client=client, storage=storage)
+        processor = lambda plan: proc.run(  # noqa: E731
+            report_obj, execute=True, limit=args.limit)
+
     try:
-        result = run_batch(samples_dir=args.samples, fixture=args.fixture,
-                           report=report, out_dir=args.out,
-                           execute=args.execute)
+        if processor is not None:
+            if report_obj is None:
+                report_obj = specimens.accept_all(
+                    args.samples, fixture=args.fixture)
+            result = run_batch(samples_dir=args.samples, fixture=args.fixture,
+                               report=report_obj, out_dir=args.out,
+                               execute=True, processor=processor)
+        else:
+            result = run_batch(samples_dir=args.samples, fixture=args.fixture,
+                               report=report, out_dir=args.out,
+                               execute=args.execute, processor=None)
     except BatchBlocked as exc:
         print(f"BLOCKED: {exc}")
         return 1
-    print(f"gate open: specimens {result['plan']['specimens_passed']}/"
-          f"{result['plan']['specimens_total']}; executed="
-          f"{result['executed']}")
+    plan = result.get("plan") or {"specimens_passed": report_obj.get("passed"),
+                                  "specimens_total": report_obj.get("total")}
+    print(f"gate open: specimens {plan['specimens_passed']}/"
+          f"{plan['specimens_total']}; executed={result['executed']}")
+    if result.get("executed") and result.get("result"):
+        out = result["result"]
+        if out.get("totals"):
+            print(json.dumps(out["totals"], ensure_ascii=False))
+        if out.get("db_stats"):
+            print(json.dumps(out["db_stats"], ensure_ascii=False))
     return 0
 
 
