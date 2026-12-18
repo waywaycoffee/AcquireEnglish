@@ -1,3 +1,4 @@
+import '../../../constants/strings.dart';
 import '../../shared/presentation/study_motion.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import 'package:flutter/services.dart';
@@ -196,7 +197,7 @@ class _AiTutorPhotoChatScreenState
           style: TextStyle(color: CompanionCourseTokens.text),
         ),
         content: Text(
-          '免费额度 $_freeQuota 次/天已用尽。开通会员后可继续拍照认物。',
+          '免费额度 $_freeQuota 次/天已用尽。开通会员后可继续使用「${Strings.photoChat}」。',
           style: const TextStyle(color: CompanionCourseTokens.muted),
         ),
         actions: <Widget>[
@@ -988,7 +989,7 @@ class _AiTutorPhotoChatScreenState
                   },
                 ),
                 Expanded(
-                  child: Text('拍照识物', style: theme.textTheme.titleLarge),
+                  child: Text(Strings.photoChat, style: theme.textTheme.titleLarge),
                 ),
                 TextButton.icon(
                   onPressed: _busy ? null : () => _openLab(album: true),
@@ -1251,7 +1252,7 @@ class _PhotoStage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             const Text(
-                              '点击拍照认物',
+                              '点击拍照，开始聊天',
                               style: TextStyle(
                                 color: CompanionCourseTokens.text,
                                 fontSize: 16,
@@ -1260,7 +1261,7 @@ class _PhotoStage extends StatelessWidget {
                             ),
                             const SizedBox(height: 6),
                             const Text(
-                              '拍桌面 / 文具 / 路牌开始识词',
+                              '试试桌上的书、铅笔或水杯',
                               style: TextStyle(
                                 color: CompanionCourseTokens.muted,
                                 fontSize: 12,

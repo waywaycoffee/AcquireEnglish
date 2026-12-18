@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../word_guard/presentation/pet_companion.dart';
 import '../../cambridge/presentation/cambridge_hub_screen.dart';
+import '../../flashcards/presentation/recent_flashcards.dart';
 import '../../grammar_level/presentation/grammar_path_screen.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../reading/domain/intl_course_catalog.dart';
@@ -156,6 +157,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
             petMotion: DoorPetMotion.study,
             onPressed: () => _select(0),
           ),
+          const RecentFlashcards(),
           const SizedBox(height: 12),
           PencilGrid(
             actions: <HubAction>[

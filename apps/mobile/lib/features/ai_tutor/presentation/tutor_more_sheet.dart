@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../constants/strings.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import 'level_probe_screen.dart';
 
@@ -60,7 +61,7 @@ Future<void> showTutorMoreSheet(
             ),
             ListTile(
               leading: Icon(Icons.photo_camera_outlined, color: AppDesignTokens.navAccent),
-              title: const Text('拍照识物'),
+              title: const Text(Strings.photoChat),
               onTap: () {
                 Navigator.of(ctx).pop();
                 context.push('/ai-tutor/photo');

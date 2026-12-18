@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../constants/strings.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../daily_path/domain/today_pickups.dart';
@@ -486,8 +487,8 @@ class _AiTutorScreenState extends ConsumerState<AiTutorScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: _MiniActionCard(
-                            title: '拍照识物',
-                            subtitle: '拍实物，学英语',
+                            title: Strings.photoChat,
+                            subtitle: '拍实物，聊英语',
                             imageAsset: persona.assetPath,
                             icon: Icons.photo_camera_outlined,
                             onTap: () =>

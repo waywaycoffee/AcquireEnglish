@@ -1,13 +1,16 @@
-import '../../word_guard/presentation/pet_companion.dart';
-import '../../ai_tutor/presentation/fsrs_tutor_lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../constants/strings.dart';
+import '../../ai_tutor/presentation/fsrs_tutor_lesson.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
 import '../../phrases/presentation/chunk_studio.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../shared/presentation/pad/pencil_hub.dart';
 import '../../shell/presentation/shell_page.dart';
+import '../../word_guard/presentation/pet_companion.dart';
 import '../data/mia_phone_call.dart';
 import 'mia_phone_screen.dart';
 import 'oral_session_flow.dart';
@@ -18,6 +21,8 @@ class OralHubScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final ArcadePalette palette = context.arcade;
+    void openPhoto() => context.push('/ai-tutor/photo');
     void openChat() => openOralSession(
       context,
       const OralSessionRequest(title: '跟外教说', subtitle: '从刚才那一句接着聊'),
@@ -32,15 +37,39 @@ class OralHubScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         children: <Widget>[
-          PencilHero(
-            title: '每日精品私教课',
-            subtitle: '用收藏、错题和薄弱表达练一节课',
-            action: '查看今日课程',
-            onPressed: () => chooseDailyTutor(context),
-            previewIcon: Icons.school_outlined,
-            tint: HubTint.teal,
-            height: 198,
-            petMotion: DoorPetMotion.speak,
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTap: openPhoto,
+            child: PencilHero(
+              title: Strings.photoChat,
+              subtitle: '拍下身边的物品，用英语聊一聊',
+              action: '拍照开聊',
+              onPressed: openPhoto,
+              previewIcon: Icons.photo_camera_rounded,
+              tint: HubTint.teal,
+              height: 172,
+              petMotion: DoorPetMotion.speak,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Material(
+            color: palette.panel,
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: Icon(Icons.school_rounded, color: palette.mint),
+              title: Text(
+                '每日精品私教课',
+                style: TextStyle(
+                  color: palette.snow,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              subtitle: Text('查看今日课程', style: TextStyle(color: palette.mist)),
+              trailing: Icon(Icons.chevron_right_rounded, color: palette.mist),
+              onTap: () => chooseDailyTutor(context),
+            ),
           ),
           const PencilHeading('口语练习'),
           PencilGrid(
@@ -62,12 +91,7 @@ class OralHubScreen extends ConsumerWidget {
                 Icons.menu_book_outlined,
                 '/courses/oral-core-9000',
               ),
-              hubLink(
-                context,
-                '拍照识物',
-                Icons.photo_camera_outlined,
-                '/ai-tutor/photo',
-              ),
+              (label: '开口聊一聊', icon: Icons.mic_none, open: openChat),
               hubLink(context, '音素示范', Icons.graphic_eq, '/phoneme-lab'),
               hubLink(context, '场景对话', Icons.forum_outlined, '/learn/dialogue'),
               hubLink(
@@ -110,7 +134,6 @@ class OralHubScreen extends ConsumerWidget {
           const PencilHeading('更多练习'),
           PencilGrid(
             actions: <HubAction>[
-              (label: '开口聊一聊', icon: Icons.mic_none, open: openChat),
               (
                 label: '语块情景课',
                 icon: Icons.auto_stories_outlined,
@@ -118,11 +141,7 @@ class OralHubScreen extends ConsumerWidget {
               ),
               (label: '用刚才那句说', icon: Icons.mic_none, open: openChat),
               if (miaPhonePilot)
-                (
-                  label: 'Mia 实时通话',
-                  icon: Icons.call_outlined,
-                  open: () => phone(),
-                ),
+                (label: 'Mia 实时通话', icon: Icons.call_outlined, open: phone),
               if (miaPhonePilot)
                 (
                   label: '咖啡店点单',

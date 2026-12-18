@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../../../constants/strings.dart';
 import '../../../shared/presentation/study_motion.dart';
 import '../../domain/scene_word_label.dart';
 import '../../domain/scene_word_label_layout.dart';
@@ -128,7 +129,7 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         const Text(
-                          '拍照识物',
+                          Strings.photoChat,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 17,

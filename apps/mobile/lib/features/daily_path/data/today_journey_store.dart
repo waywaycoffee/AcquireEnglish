@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
 
+import '../../../constants/strings.dart';
+
 enum JourneyStage { review, learn, tomorrow, done }
 
 enum TodayStudyTrack { video, vocab, reading }
@@ -13,7 +15,7 @@ enum TodayLearningStep {
   reviewWords('复习单词'),
   reading('阅读书籍'),
   guidedOrTutor('数字人/伴学'),
-  photoChat('拍照聊天');
+  photoChat(Strings.photoChat);
 
   const TodayLearningStep(this.label);
   final String label;
