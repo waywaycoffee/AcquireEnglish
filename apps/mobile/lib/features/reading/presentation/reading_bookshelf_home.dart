@@ -58,6 +58,9 @@ class ReadingBookshelfHome extends ConsumerWidget {
         .whereType<ReadingDoc>()
         .take(12)
         .toList();
+    final ReadingDoc? preview = opened.isNotEmpty
+        ? opened.first
+        : (library.builtin.isNotEmpty ? library.builtin.first : null);
     void openBook(ReadingDoc doc) =>
         context.push('/reading/${Uri.encodeComponent(doc.id)}');
     final AsyncValue<List<ReadingIPlus1Match>> iPlus1 = ref.watch(
@@ -121,13 +124,15 @@ class ReadingBookshelfHome extends ConsumerWidget {
           const SizedBox(height: 16),
           PencilHero(
             title: opened.isEmpty ? '找一本喜欢的书' : '继续阅读',
-            subtitle: opened.isEmpty ? '读过的书会出现在这里' : opened.first.title,
-            action: opened.isEmpty ? '去选小说' : '打开上次的书',
+            subtitle: preview?.title ?? '读过的书会出现在这里',
+            previewIcon: Icons.menu_book_outlined,
+            coverPath: preview?.coverUrl ?? '',
+            action: preview == null ? '去选小说' : '打开阅读',
             onPressed: () {
-              if (opened.isEmpty) {
+              if (preview == null) {
                 context.push('/reading/novels');
               } else {
-                openBook(opened.first);
+                openBook(preview);
               }
             },
             tint: HubTint.purple,

@@ -16,6 +16,8 @@ import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../shared/presentation/pad/pencil_hub.dart';
 import '../../grammar/presentation/grammar_hub_screen.dart';
 import 'shell_page.dart';
+import '../../words/presentation/syllabus_books_provider.dart';
+import '../../words/domain/syllabus_book.dart';
 import 'door_screens.dart';
 
 /// `/vocab` — 学学页签。第一页是背单词。
@@ -126,103 +128,126 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
     );
   }
 
-  Widget _overview(BuildContext context) => ShellPage(
-    destination: AppNavDestination.words,
-    title: '学学',
-    trailing: IconButton(
-      tooltip: '学习配置',
-      icon: const Icon(Icons.tune),
-      onPressed: () => context.push('/home/config'),
-    ),
-    child: ListView(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
-      children: <Widget>[
-        PencilHero(
-          title: '今日学习',
-          subtitle: '任务、推荐和学习日志',
-          action: '查看任务',
-          tint: HubTint.blue,
-          height: 144,
-          petMotion: DoorPetMotion.study,
-          onPressed: () => context.push('/home'),
-        ),
-        const SizedBox(height: 12),
-        PencilGrid(
-          actions: <HubAction>[
-            (label: '单词', icon: Icons.abc, open: () => _select(0)),
-            hubLink(context, '复习', Icons.replay, '/review'),
-            (label: '语法闯关', icon: Icons.flag_outlined, open: () => _select(1)),
-            hubLink(context, '考试备考', Icons.assignment_outlined, '/exam'),
-            hubLink(
-              context,
-              '选词书',
-              Icons.menu_book_outlined,
-              '/words/syllabus',
-            ),
-            hubLink(context, '单词闪卡', Icons.style_outlined, '/words/flashcards'),
-            (
-              label: '语法图谱',
-              icon: Icons.hub_outlined,
-              open: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const GrammarHubScreen(initialTab: 1),
+  Widget _overview(BuildContext context) {
+    final SyllabusBook? book = ref.watch(
+      syllabusBooksProvider.select((state) => state.activeBook),
+    );
+    return ShellPage(
+      destination: AppNavDestination.words,
+      title: '学学',
+      trailing: IconButton(
+        tooltip: '学习配置',
+        icon: const Icon(Icons.tune),
+        onPressed: () => context.push('/home/config'),
+      ),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+        children: <Widget>[
+          PencilHero(
+            title: '今日单词',
+            subtitle: book?.title ?? '按当前计划背单词',
+            action: '开始背词',
+            previewIcon: Icons.abc,
+            coverPath: book?.coverUrl.isNotEmpty == true
+                ? book!.coverUrl
+                : 'assets/img/word_books/current_word_book_cover.jpg',
+            tint: HubTint.blue,
+            height: 144,
+            petMotion: DoorPetMotion.study,
+            onPressed: () => _select(0),
+          ),
+          const SizedBox(height: 12),
+          PencilGrid(
+            actions: <HubAction>[
+              (label: '单词', icon: Icons.abc, open: () => _select(0)),
+              hubLink(context, '复习', Icons.replay, '/review'),
+              (
+                label: '语法闯关',
+                icon: Icons.flag_outlined,
+                open: () => _select(1),
+              ),
+              hubLink(context, '考试备考', Icons.assignment_outlined, '/exam'),
+              hubLink(
+                context,
+                '选词书',
+                Icons.menu_book_outlined,
+                '/words/syllabus',
+              ),
+              hubLink(
+                context,
+                '单词闪卡',
+                Icons.style_outlined,
+                '/words/flashcards',
+              ),
+              (
+                label: '语法图谱',
+                icon: Icons.hub_outlined,
+                open: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GrammarHubScreen(initialTab: 1),
+                  ),
                 ),
               ),
-            ),
-            hubLink(context, '写作训练', Icons.edit_outlined, '/writing'),
-          ],
-        ),
-        const PencilHeading('测验与巩固'),
-        PencilGrid(
-          actions: <HubAction>[
-            hubLink(
-              context,
-              '听力小测',
-              Icons.headphones,
-              '/skill-probe?skill=listening',
-            ),
-            hubLink(
-              context,
-              '阅读小测',
-              Icons.chrome_reader_mode_outlined,
-              '/skill-probe?skill=reading',
-            ),
-            hubLink(
-              context,
-              '错题本',
-              Icons.fact_check_outlined,
-              '/exam/errorbook',
-            ),
-            hubLink(context, '整卷模考', Icons.timer_outlined, '/exam/mock'),
-          ],
-        ),
-        const PencilHeading('课程'),
-        PencilGrid(
-          actions: <HubAction>[
-            for (final course in kStudyCourses)
-              hubLink(context, course.title, course.icon, course.route),
-            hubLink(
-              context,
-              '素材课程',
-              Icons.folder_open_outlined,
-              '/material-courses',
-            ),
-          ],
-        ),
-        const PencilHeading('学习分栏'),
-        PencilGrid(
-          actions: <HubAction>[
-            for (int index = 2; index < kStudyHubTabs.length; index++)
-              (
-                label: kStudyHubTabs[index],
-                icon: Icons.school_outlined,
-                open: () => _select(index),
+              hubLink(context, '写作训练', Icons.edit_outlined, '/writing'),
+            ],
+          ),
+          const PencilHeading('测验与巩固'),
+          PencilGrid(
+            actions: <HubAction>[
+              hubLink(
+                context,
+                '听力小测',
+                Icons.headphones,
+                '/skill-probe?skill=listening',
               ),
-          ],
-        ),
-      ],
-    ),
-  );
+              hubLink(
+                context,
+                '阅读小测',
+                Icons.chrome_reader_mode_outlined,
+                '/skill-probe?skill=reading',
+              ),
+              hubLink(
+                context,
+                '错题本',
+                Icons.fact_check_outlined,
+                '/exam/errorbook',
+              ),
+              hubLink(context, '整卷模考', Icons.timer_outlined, '/exam/mock'),
+            ],
+          ),
+          const PencilHeading('课程'),
+          PencilGrid(
+            actions: <HubAction>[
+              for (final course in kStudyCourses)
+                hubLink(context, course.title, course.icon, course.route),
+              hubLink(
+                context,
+                '素材课程',
+                Icons.folder_open_outlined,
+                '/material-courses',
+              ),
+            ],
+          ),
+          TextButton.icon(
+            onPressed: () => context.push('/home'),
+            icon: const Icon(Icons.checklist),
+            label: const Text('今日任务'),
+          ),
+          const PencilHeading('学习分栏'),
+          PencilGrid(
+            actions: <HubAction>[
+              for (int index = 2; index < kStudyHubTabs.length; index++)
+                (
+                  label: kStudyHubTabs[index],
+                  icon: Icons.school_outlined,
+                  open: () => _select(index),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _pane(int index) {
     return switch (index) {

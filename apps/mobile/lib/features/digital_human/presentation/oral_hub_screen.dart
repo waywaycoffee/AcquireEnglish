@@ -33,10 +33,11 @@ class OralHubScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         children: <Widget>[
           PencilHero(
-            title: '开口聊一聊',
-            subtitle: '选个话题，和 AI 练英语',
-            action: '开始对话',
-            onPressed: openChat,
+            title: '每日精品私教课',
+            subtitle: '用收藏、错题和薄弱表达练一节课',
+            action: '查看今日课程',
+            onPressed: () => chooseDailyTutor(context),
+            previewIcon: Icons.school_outlined,
             tint: HubTint.teal,
             height: 198,
             petMotion: DoorPetMotion.speak,
@@ -109,12 +110,7 @@ class OralHubScreen extends ConsumerWidget {
           const PencilHeading('更多练习'),
           PencilGrid(
             actions: <HubAction>[
-              (
-                label: '每日精品私教课',
-                icon: Icons.psychology_outlined,
-                open: () => chooseDailyTutor(context),
-              ),
-
+              (label: '开口聊一聊', icon: Icons.mic_none, open: openChat),
               (
                 label: '语块情景课',
                 icon: Icons.auto_stories_outlined,
