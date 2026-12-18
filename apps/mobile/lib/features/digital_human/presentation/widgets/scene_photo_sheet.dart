@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../../shared/presentation/study_motion.dart';
 import '../../domain/scene_word_label.dart';
 import '../../domain/scene_word_label_layout.dart';
 
@@ -205,74 +206,87 @@ class _ScenePhotoSheetState extends State<ScenePhotoSheet> {
                               ),
                             ),
                           if (_showLabels)
-                            ...widget.labels.map((SceneWordLabel label) {
+                            ...widget.labels.indexed.map((
+                              (int, SceneWordLabel) item,
+                            ) {
+                              final (int index, SceneWordLabel label) = item;
                               final bool saved = _saved.contains(label.word);
                               final Offset position =
                                   _labelPositions[label.word] ??
                                   autoCenters[label.word] ??
                                   Offset(label.anchorX, label.anchorY);
                               return Align(
-                                key: ValueKey<String>(label.word),
+                                key: ValueKey((widget.imagePath, label.word)),
                                 alignment: Alignment(
                                   position.dx.clamp(0.0, 1.0) * 2 - 1,
                                   position.dy.clamp(0.0, 1.0) * 2 - 1,
                                 ),
-                                child: Builder(
-                                  builder: (BuildContext chipContext) =>
-                                      GestureDetector(
-                                        onPanUpdate: blocked
-                                            ? null
-                                            : (DragUpdateDetails details) {
-                                                final Size chipSize =
-                                                    chipContext.size!;
-                                                _moveLabel(
-                                                  label,
-                                                  details.delta,
-                                                  Offset(
-                                                    constraints.maxWidth -
-                                                        chipSize.width,
-                                                    constraints.maxHeight -
-                                                        chipSize.height,
-                                                  ),
-                                                  position,
-                                                );
-                                              },
-                                        child: _FloatingWordChip(
-                                          label: label,
-                                          showPhonetic: _showPhonetic,
-                                          saved: saved,
-                                          saving: _savingWord == label.word,
-                                          onTap: blocked
+                                child: LabelReveal(
+                                  index: index,
+                                  child: Builder(
+                                    builder: (BuildContext chipContext) =>
+                                        GestureDetector(
+                                          onPanUpdate: blocked
                                               ? null
-                                              : () async {
-                                                  setState(
-                                                    () => _savingWord =
-                                                        label.word,
+                                              : (DragUpdateDetails details) {
+                                                  final Size chipSize =
+                                                      chipContext.size!;
+                                                  _moveLabel(
+                                                    label,
+                                                    details.delta,
+                                                    Offset(
+                                                      constraints.maxWidth -
+                                                          chipSize.width,
+                                                      constraints.maxHeight -
+                                                          chipSize.height,
+                                                    ),
+                                                    position,
                                                   );
-                                                  try {
-                                                    await widget.onAddWord(
-                                                      label,
-                                                    );
-                                                    if (mounted) {
-                                                      setState(
-                                                        () => _saved.add(
-                                                          label.word,
-                                                        ),
-                                                      );
-                                                    }
-                                                  } catch (_) {
-                                                    // The caller reports save failures.
-                                                  } finally {
-                                                    if (mounted) {
-                                                      setState(
-                                                        () =>
-                                                            _savingWord = null,
-                                                      );
-                                                    }
-                                                  }
                                                 },
+                                          child: _FloatingWordChip(
+                                            label: label,
+                                            showPhonetic: _showPhonetic,
+                                            saved: saved,
+                                            saving: _savingWord == label.word,
+                                            onTap: blocked
+                                                ? null
+                                                : () async {
+                                                    setState(
+                                                      () => _savingWord =
+                                                          label.word,
+                                                    );
+                                                    try {
+                                                      await widget.onAddWord(
+                                                        label,
+                                                      );
+                                                      if (mounted &&
+                                                          chipContext.mounted) {
+                                                        if (!saved) {
+                                                          showFavoriteFlight(
+                                                            chipContext,
+                                                            label.word,
+                                                          );
+                                                        }
+                                                        setState(
+                                                          () => _saved.add(
+                                                            label.word,
+                                                          ),
+                                                        );
+                                                      }
+                                                    } catch (_) {
+                                                      // The caller reports save failures.
+                                                    } finally {
+                                                      if (mounted) {
+                                                        setState(
+                                                          () => _savingWord =
+                                                              null,
+                                                        );
+                                                      }
+                                                    }
+                                                  },
+                                          ),
                                         ),
-                                      ),
+                                  ),
                                 ),
                               );
                             }),

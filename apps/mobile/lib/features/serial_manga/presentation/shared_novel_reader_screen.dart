@@ -1,3 +1,5 @@
+import '../../shared/presentation/study_motion.dart';
+import '../../shared/presentation/learning_motion.dart';
 import 'dart:async';
 import '../../ai_tutor/presentation/page_companion.dart';
 
@@ -287,9 +289,7 @@ class _SharedNovelReaderScreenState
         _detail = detail;
         _error = AcquireApiClient.sharedNovelLoadError(error);
       });
-      if (detail != null) {
-        _armProgressPoll(detail);
-      }
+      _armProgressPoll(detail);
       return;
     }
     if (!mounted) return;
@@ -301,9 +301,7 @@ class _SharedNovelReaderScreenState
             : '章节内容为空，请稍后重试';
         _detail = detail;
       });
-      if (detail != null) {
-        _armProgressPoll(detail);
-      }
+      _armProgressPoll(detail);
       return;
     }
     setState(() {
@@ -313,7 +311,7 @@ class _SharedNovelReaderScreenState
       _loading = false;
     });
     _recordRecentChapter(chapter, retryN);
-    if (detail != null) _armProgressPoll(detail);
+    _armProgressPoll(detail);
   }
 
   void _recordRecentChapter(SharedNovelChapterContent chapter, int number) {
@@ -336,18 +334,15 @@ class _SharedNovelReaderScreenState
 
   Future<void> _goChapter(int n) async {
     final SharedNovelDetail? detail = _detail;
-    if (detail == null && _chapter == null) return;
-    final int maxN = _maxReadableChapter(detail);
-    final int next = n.clamp(1, maxN);
+    if (_loading || (detail == null && _chapter == null)) return;
+    final int next = n.clamp(1, _maxReadableChapter(detail));
+    if (next == _chapterNum) return;
     setState(() {
       _loading = true;
       _error = null;
-      _chapterNum = next;
-      _wordQuery = '';
-      _searchCtrl.clear();
     });
     try {
-      final SharedNovelChapterContent? chapter = await ref
+      final chapter = await ref
           .read(acquireApiClientProvider)
           .fetchSharedNovelChapter(
             bookId: widget.bookId,
@@ -355,23 +350,31 @@ class _SharedNovelReaderScreenState
             chapterNum: next,
           );
       if (!mounted) return;
-      setState(() {
-        _chapter = chapter;
-        _loading = false;
-        _resetToFirstPage();
-        if (chapter == null) {
-          _error = detail?.isGenerating == true
-              ? '章节还在生成，请稍后再试'
-              : '章节内容为空，请稍后重试';
-        }
-      });
-      if (chapter != null) _recordRecentChapter(chapter, next);
+      if (chapter == null) {
+        _error = detail?.isGenerating == true ? '章节还在生成，请稍后再试' : '章节内容为空，请稍后重试';
+      } else {
+        setState(() {
+          _chapter = chapter;
+          _chapterNum = next;
+          _wordQuery = '';
+          _searchCtrl.clear();
+          _focusLemma = null;
+          _focusOffset = null;
+          _resetToFirstPage();
+        });
+        _recordRecentChapter(chapter, next);
+      }
     } catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _error = AcquireApiClient.sharedNovelLoadError(error);
-      });
+      if (mounted) _error = AcquireApiClient.sharedNovelLoadError(error);
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
+        if (_error != null) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(_error!)));
+        }
+      }
     }
   }
 
@@ -408,7 +411,7 @@ class _SharedNovelReaderScreenState
   }) async {
     if (_chapterNum != hit.chapterNum) {
       await _goChapter(hit.chapterNum);
-      if (!mounted || _chapter == null) return;
+      if (!mounted || _chapter == null || _chapterNum != hit.chapterNum) return;
     }
     setState(() {
       _focusLemma = lemma.toLowerCase();
@@ -427,18 +430,19 @@ class _SharedNovelReaderScreenState
     });
   }
 
-  void _toggleStar(String lemma) {
+  void _toggleStar(String lemma, BuildContext source) {
     final String key = lemma.trim().toLowerCase();
     if (key.isEmpty) return;
-    setState(() {
-      if (!_starred.add(key)) {
-        _starred.remove(key);
-      }
-    });
+    if (_starred.contains(key)) {
+      setState(() => _starred.remove(key));
+      return;
+    }
     // Persist into 情景记忆 / favorites as soon as user stars.
     final SharedNovelChapterContent? chapter = _chapter;
     final String meaning = chapter?.meaningFor(key) ?? '';
-    ref.read(wordBookProvider.notifier).addFavoriteWord(
+    final saved = ref
+        .read(wordBookProvider.notifier)
+        .addFavoriteWord(
           rawWord: key,
           episodeId: 'novel:${widget.bookId}:${widget.genre}',
           course: _detail?.title.isNotEmpty == true
@@ -451,6 +455,10 @@ class _SharedNovelReaderScreenState
           chinese: meaning,
           generatedDefinition: meaning.isEmpty ? null : meaning,
         );
+    if (saved) {
+      setState(() => _starred.add(key));
+      showFavoriteFlight(source, key);
+    }
   }
 
   Future<void> _finishChapter() async {
@@ -733,7 +741,9 @@ class _SharedNovelReaderScreenState
               separatorBuilder: (_, __) => const SizedBox(height: 8),
               itemBuilder: (BuildContext context, int i) {
                 final SharedNovelVocabItem v = words[i];
-                final bool starred = _starred.contains(v.word);
+                final bool starred = _starred.contains(
+                  v.word.trim().toLowerCase(),
+                );
                 return Material(
                   color: AppDesignTokens.softWhite,
                   borderRadius: BorderRadius.circular(12),
@@ -780,7 +790,7 @@ class _SharedNovelReaderScreenState
                                   minHeight: 28,
                                 ),
                                 tooltip: starred ? '已收藏' : '收藏并进入复习',
-                                onPressed: () => _toggleStar(v.word),
+                                onPressed: () => _toggleStar(v.word, context),
                                 icon: Icon(
                                   starred
                                       ? Icons.star_rounded
@@ -835,12 +845,15 @@ class _SharedNovelReaderScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                '第$_chapterNum章 · ${chapter?.chapterTitle ?? ''}',
-                style: const TextStyle(
-                  color: Color(0xFFF5F5F5),
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
+              LessonSwap(
+                child: Text(
+                  '第$_chapterNum章 · ${chapter?.chapterTitle ?? ''}',
+                  key: ValueKey(_chapterNum),
+                  style: const TextStyle(
+                    color: Color(0xFFF5F5F5),
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                  ),
                 ),
               ),
               if ((chapter?.highlight ?? '').isNotEmpty) ...<Widget>[
@@ -922,123 +935,160 @@ class _SharedNovelReaderScreenState
             ],
           ),
         ),
+        SizedBox(
+          height: 2,
+          child: _loading && chapter != null
+              ? const LinearProgressIndicator()
+              : null,
+        ),
         Expanded(
           child: chapter == null
               ? const SizedBox.shrink()
               : LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints box) {
-                    _syncPages(
-                      chapter,
-                      box.maxWidth - 32,
-                      box.maxHeight - 40,
-                    );
+                    _syncPages(chapter, box.maxWidth - 32, box.maxHeight - 40);
                     final List<String> pages = _pages;
-                    return PageView.builder(
-                  controller: _pageController,
-                  itemCount: pages.length,
-                  onPageChanged: (int i) {
-                    if (!mounted || i == _pageIndex) return;
-                    setState(() {
-                      _pageIndex = i;
-                      _anchor = _ranges.isEmpty ? 0 : _ranges[i].start;
-                    });
-                  },
-                  itemBuilder: (BuildContext context, int i) {
-                    final bool last = i == pages.length - 1;
-                    return BookFlipPage(
-                      controller: _pageController,
-                      index: i,
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                        children: <Widget>[
-                          Text.rich(
-                            TextSpan(
-                              children: _buildSpans(
-                                chapter,
-                                overrideText: pages[i],
-                              ),
-                            ),
-                          ),
-                          if (last && chapter.cliffhanger.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 18),
-                            Text(
-                              '本章悬念：${chapter.cliffhanger}',
-                              style: TextStyle(
-                                color: muted,
-                                fontSize: 14,
-                                height: 1.45,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                          if (pages.length > 1)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 10),
-                              child: BookPageHint(
-                                index: i,
-                                total: pages.length,
-                                color: muted,
-                                onPrev: i == 0
-                                    ? null
-                                    : () => _pageController.previousPage(
-                                          duration: BookFlip.turnDuration,
-                                          curve: Curves.easeOutCubic,
+                    return NovelShot(
+                      chapter: _chapterNum,
+                      child: PageView.builder(
+                        controller: _pageController,
+                        itemCount: pages.length,
+                        onPageChanged: (int i) {
+                          if (!mounted || i == _pageIndex) return;
+                          setState(() {
+                            _pageIndex = i;
+                            _anchor = _ranges.isEmpty ? 0 : _ranges[i].start;
+                          });
+                        },
+                        itemBuilder: (BuildContext context, int i) {
+                          final bool last = i == pages.length - 1;
+                          return NovelPage(
+                            controller: _pageController,
+                            index: i,
+                            child: ListView(
+                              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                              children: <Widget>[
+                                Text.rich(
+                                  TextSpan(
+                                    children: _buildSpans(
+                                      chapter,
+                                      overrideText: pages[i],
+                                    ),
+                                  ),
+                                ),
+                                if (last &&
+                                    chapter.cliffhanger.isNotEmpty) ...<Widget>[
+                                  const SizedBox(height: 18),
+                                  Text(
+                                    '本章悬念：${chapter.cliffhanger}',
+                                    style: TextStyle(
+                                      color: muted,
+                                      fontSize: 14,
+                                      height: 1.45,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                                if (pages.length > 1)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 10),
+                                    child: BookPageHint(
+                                      index: i,
+                                      total: pages.length,
+                                      color: muted,
+                                      onPrev: i == 0
+                                          ? null
+                                          : () =>
+                                                MediaQuery.disableAnimationsOf(
+                                                  context,
+                                                )
+                                                ? _pageController.jumpToPage(
+                                                    i - 1,
+                                                  )
+                                                : _pageController.previousPage(
+                                                    duration:
+                                                        BookFlip.turnDuration,
+                                                    curve: Curves.easeOutCubic,
+                                                  ),
+                                      onNext: last
+                                          ? null
+                                          : () =>
+                                                MediaQuery.disableAnimationsOf(
+                                                  context,
+                                                )
+                                                ? _pageController.jumpToPage(
+                                                    i + 1,
+                                                  )
+                                                : _pageController.nextPage(
+                                                    duration:
+                                                        BookFlip.turnDuration,
+                                                    curve: Curves.easeOutCubic,
+                                                  ),
+                                    ),
+                                  ),
+                                if (!last) const SizedBox(height: 8),
+                                if (last) ...<Widget>[
+                                  const SizedBox(height: 20),
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                        child: OutlinedButton(
+                                          onPressed:
+                                              _chapterNum <= 1 || _loading
+                                              ? null
+                                              : () => unawaited(
+                                                  _goChapter(_chapterNum - 1),
+                                                ),
+                                          child: const Text('上一章'),
                                         ),
-                                onNext: last
-                                    ? null
-                                    : () => _pageController.nextPage(
-                                          duration: BookFlip.turnDuration,
-                                          curve: Curves.easeOutCubic,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: FilledButton(
+                                          onPressed: () {
+                                            if (_loading) return;
+                                            final int maxN =
+                                                _maxReadableChapter(detail);
+                                            if (_chapterNum < maxN) {
+                                              unawaited(
+                                                _goChapter(_chapterNum + 1),
+                                              );
+                                              return;
+                                            }
+                                            if (detail?.isGenerating == true) {
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                const SnackBar(
+                                                  content: Text('下一章还在生成，稍后再翻'),
+                                                ),
+                                              );
+                                              unawaited(_refreshProgress());
+                                            }
+                                          },
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: accent,
+                                          ),
+                                          child: Text(
+                                            detail != null &&
+                                                    _chapterNum >=
+                                                        _maxReadableChapter(
+                                                          detail,
+                                                        ) &&
+                                                    detail.isGenerating
+                                                ? '生成中…'
+                                                : '下一章',
+                                          ),
                                         ),
-                              ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ],
                             ),
-                          if (!last) const SizedBox(height: 8),
-                          if (last) ...<Widget>[
-              const SizedBox(height: 20),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: _chapterNum <= 1 || _loading
-                          ? null
-                          : () => unawaited(_goChapter(_chapterNum - 1)),
-                      child: const Text('上一章'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: () {
-                        if (_loading) return;
-                        final int maxN = _maxReadableChapter(detail);
-                        if (_chapterNum < maxN) {
-                          unawaited(_goChapter(_chapterNum + 1));
-                          return;
-                        }
-                        if (detail?.isGenerating == true) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('下一章还在生成，稍后再翻')),
                           );
-                          unawaited(_refreshProgress());
-                        }
-                      },
-                      style: FilledButton.styleFrom(backgroundColor: accent),
-                      child: Text(
-                        detail != null &&
-                                _chapterNum >= _maxReadableChapter(detail) &&
-                                detail.isGenerating
-                            ? '生成中…'
-                            : '下一章',
+                        },
                       ),
-                    ),
-                  ),
-                ],
-              ),
-                          ],
-                        ],
-                      ),
-                    );
-                  },
                     );
                   },
                 ),

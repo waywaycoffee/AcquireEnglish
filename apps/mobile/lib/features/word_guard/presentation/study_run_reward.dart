@@ -1,3 +1,4 @@
+import '../../shared/presentation/reward_presentations.dart';
 import '../../shared/presentation/prize_burst.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,40 +26,48 @@ Future<void> offerStudyRun(
               .map((s) => s.key)
         : ids;
     if (!await store.grant(source, keys, DateTime.now())) return;
-    if (!context.mounted ||
-        account != ref.read(studyAccountProvider) ||
-        ModalRoute.of(context)?.isCurrent != true)
-      return;
+    if (!context.mounted || account != ref.read(studyAccountProvider)) return;
     final words = runWords(
       ref.read(reviewSourcesProvider),
       ref.read(dailyReviewProvider).records,
       DateTime.now(),
     );
-    final play = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        scrollable: true,
-        icon: const Center(
-          child: PrizeBurst(style: PrizeStyle.ticket, child: _ForestTicket()),
-        ),
-        title: const Text('获得 1 次酷跑森林挑战！'),
-        content: Text(
-          words.isEmpty
-              ? '机会已保存。今天先背几个单词，再去「玩玩」开跑。'
-              : '用今天学过的 ${words.length} 个单词闯词门。还有 ${store.remaining} 次机会，开跑时才扣除。',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('稍后再玩'),
-          ),
-          if (words.isNotEmpty)
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('去跑酷'),
+    final play = await ref.read(rewardPresentationsProvider).present<bool>(
+      () async {
+        if (!context.mounted ||
+            account != ref.read(studyAccountProvider) ||
+            ModalRoute.of(context)?.isCurrent != true)
+          return false;
+        return showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            scrollable: true,
+            icon: const Center(
+              child: PrizeBurst(
+                style: PrizeStyle.ticket,
+                child: _ForestTicket(),
+              ),
             ),
-        ],
-      ),
+            title: const Text('获得 1 次酷跑森林挑战！'),
+            content: Text(
+              words.isEmpty
+                  ? '机会已保存。今天先背几个单词，再去「玩玩」开跑。'
+                  : '用今天学过的 ${words.length} 个单词闯词门。还有 ${store.remaining} 次机会，开跑时才扣除。',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('稍后再玩'),
+              ),
+              if (words.isNotEmpty)
+                FilledButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('去跑酷'),
+                ),
+            ],
+          ),
+        );
+      },
     );
     if (play == true &&
         context.mounted &&

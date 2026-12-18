@@ -37,6 +37,7 @@ void main() {
         ),
       ),
     );
+    await tester.pump(const Duration(milliseconds: 360));
     final fabric = find.text('fabric');
     final floor = find.text('floor');
     final origin = tester.getCenter(fabric);
@@ -49,5 +50,10 @@ void main() {
     await tester.tap(floor);
     await tester.pump();
     expect(saved, ['floor']);
+    await tester.pump();
+    expect(floor, findsNWidgets(2));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump();
+    expect(floor, findsOneWidget);
   });
 }

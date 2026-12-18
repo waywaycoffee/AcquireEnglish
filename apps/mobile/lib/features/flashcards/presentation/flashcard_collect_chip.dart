@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,8 +37,22 @@ class _FlashcardCollectChipState extends ConsumerState<FlashcardCollectChip> {
   bool _busy = false;
   bool _done = false;
 
+  int _request = 0;
+  @override
+  void didUpdateWidget(FlashcardCollectChip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.lemma != widget.lemma ||
+        oldWidget.refId != widget.refId ||
+        oldWidget.module != widget.module) {
+      _request++;
+      _busy = false;
+      _done = false;
+    }
+  }
+
   Future<void> _collect() async {
     if (_busy || _done) return;
+    final request = ++_request;
     setState(() => _busy = true);
     final bool ok = await ref
         .read(flashcardPoolProvider.notifier)
@@ -49,7 +64,8 @@ class _FlashcardCollectChipState extends ConsumerState<FlashcardCollectChip> {
           module: widget.module,
           refId: widget.refId,
         );
-    if (!mounted) return;
+    if (!mounted || request != _request) return;
+    if (ok) showFavoriteFlight(context, widget.lemma);
     setState(() {
       _busy = false;
       _done = ok;
@@ -86,7 +102,10 @@ class _FlashcardCollectChipState extends ConsumerState<FlashcardCollectChip> {
                 SizedBox(
                   width: 13,
                   height: 13,
-                  child: CircularProgressIndicator(strokeWidth: 1.6, color: tone),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 1.6,
+                    color: tone,
+                  ),
                 )
               else
                 Icon(

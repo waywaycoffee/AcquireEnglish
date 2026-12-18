@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import '../../words/presentation/syllabus_books_provider.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -250,7 +251,7 @@ class _AiTutorPhotoChatScreenState
         );
   }
 
-  void _collectPhotoWord(SceneWordLabel label) {
+  void _collectPhotoWord(SceneWordLabel label, BuildContext source) {
     final String lemma = normalizeWord(label.word);
     if (lemma.isEmpty) return;
     final bool already = _isInWordbook(lemma);
@@ -260,6 +261,7 @@ class _AiTutorPhotoChatScreenState
       _toast('无法收藏「$lemma」');
       return;
     }
+    if (!already) showFavoriteFlight(source, lemma);
     setState(() => _saved.add(label.word));
     if (ref.read(authSessionProvider).isLoggedIn) {
       unawaited(_wordLesson(lemma, ref.read(coachExplainStyleProvider)));
@@ -267,13 +269,13 @@ class _AiTutorPhotoChatScreenState
     _toast(already ? '已在生词本：$lemma（已保留开课）' : '已收藏「$lemma」到生词本');
   }
 
-  void _toggleRetainWord(SceneWordLabel label) {
+  void _toggleRetainWord(SceneWordLabel label, BuildContext source) {
     final String key = label.word;
     if (_saved.contains(key)) {
       setState(() => _saved.remove(key));
       return;
     }
-    _collectPhotoWord(label);
+    _collectPhotoWord(label, source);
   }
 
   void _openWordCard(SceneWordLabel label) {
@@ -299,7 +301,7 @@ class _AiTutorPhotoChatScreenState
               final SceneWordLabel enriched = label.copyWith(
                 chinese: gloss.isEmpty ? label.chinese : gloss,
               );
-              _collectPhotoWord(enriched);
+              _collectPhotoWord(enriched, ctx);
             },
           ),
         );
@@ -1104,17 +1106,23 @@ class _AiTutorPhotoChatScreenState
                       Wrap(
                         spacing: 6,
                         children: [
-                          for (final l in _labels)
-                            InputChip(
-                              label: Text(l.word),
-                              onPressed: () => _openWordCard(l),
-                              deleteIcon: Icon(
-                                _saved.contains(l.word)
-                                    ? Icons.star
-                                    : Icons.star_border,
+                          for (final (i, l) in _labels.indexed)
+                            LabelReveal(
+                              key: ValueKey((_imagePath, l.word)),
+                              index: i,
+                              child: Builder(
+                                builder: (source) => InputChip(
+                                  label: Text(l.word),
+                                  onPressed: () => _openWordCard(l),
+                                  deleteIcon: Icon(
+                                    _saved.contains(l.word)
+                                        ? Icons.star
+                                        : Icons.star_border,
+                                  ),
+                                  deleteButtonTooltipMessage: '收藏或取消',
+                                  onDeleted: () => _toggleRetainWord(l, source),
+                                ),
                               ),
-                              deleteButtonTooltipMessage: '收藏或取消',
-                              onDeleted: () => _toggleRetainWord(l),
                             ),
                         ],
                       ),
@@ -1179,7 +1187,7 @@ class _PhotoStage extends StatelessWidget {
   final String status;
   final bool Function(String word) isInWordbook;
   final void Function(SceneWordLabel label) onOpenWord;
-  final void Function(SceneWordLabel label) onToggle;
+  final void Function(SceneWordLabel label, BuildContext source) onToggle;
   final VoidCallback onCamera;
   final VoidCallback onGallery;
   final bool fill;
@@ -1292,72 +1300,86 @@ class _PhotoStage extends StatelessWidget {
                       color: CompanionCourseTokens.cyan.withValues(alpha: 0.7),
                     ),
                   ),
-                for (final PlacedSceneWordLabel item in placed)
-                  Positioned(
+                for (final (i, item) in placed.indexed)
+                  AnimatedPositioned(
+                    key: ValueKey((imagePath, item.label.word)),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 180),
+                    curve: Curves.easeOutCubic,
                     left: item.rect.left,
                     top: item.rect.top,
                     width: item.rect.width,
                     height: item.rect.height,
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: busy ? null : () => onOpenWord(item.label),
-                        onLongPress: busy ? null : () => onToggle(item.label),
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          alignment: Alignment.center,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: CompanionCourseTokens.cyan.withValues(
-                              alpha: saved.contains(item.label.word)
-                                  ? 0.95
-                                  : 0.78,
-                            ),
+                    child: LabelReveal(
+                      index: i,
+                      child: Builder(
+                        builder: (BuildContext source) => Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            onTap: busy ? null : () => onOpenWord(item.label),
+                            onLongPress: busy
+                                ? null
+                                : () => onToggle(item.label, source),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: saved.contains(item.label.word)
-                                  ? CompanionCourseTokens.star
-                                  : CompanionCourseTokens.cyan,
-                              width: saved.contains(item.label.word)
-                                  ? 1.6
-                                  : 1.2,
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              Flexible(
-                                child: Text(
-                                  item.label.chinese.isEmpty
-                                      ? item.label.word
-                                      : '${item.label.word} · ${item.label.chinese}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    color: Color(0xFF102018),
-                                    fontWeight: FontWeight.w800,
-                                    fontSize: 12,
+                            child: Container(
+                              alignment: Alignment.center,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: CompanionCourseTokens.cyan.withValues(
+                                  alpha: saved.contains(item.label.word)
+                                      ? 0.95
+                                      : 0.78,
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: saved.contains(item.label.word)
+                                      ? CompanionCourseTokens.star
+                                      : CompanionCourseTokens.cyan,
+                                  width: saved.contains(item.label.word)
+                                      ? 1.6
+                                      : 1.2,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Flexible(
+                                    child: Text(
+                                      item.label.chinese.isEmpty
+                                          ? item.label.word
+                                          : '${item.label.word} · ${item.label.chinese}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: Color(0xFF102018),
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 12,
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  const SizedBox(width: 4),
+                                  GestureDetector(
+                                    onTap: busy
+                                        ? null
+                                        : () => onToggle(item.label, source),
+                                    child: Icon(
+                                      (saved.contains(item.label.word) ||
+                                              isInWordbook(item.label.word))
+                                          ? Icons.star_rounded
+                                          : Icons.star_border_rounded,
+                                      size: 14,
+                                      color: const Color(0xFF102018),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 4),
-                              GestureDetector(
-                                onTap: busy ? null : () => onToggle(item.label),
-                                child: Icon(
-                                  (saved.contains(item.label.word) ||
-                                          isInWordbook(item.label.word))
-                                      ? Icons.star_rounded
-                                      : Icons.star_border_rounded,
-                                  size: 14,
-                                  color: const Color(0xFF102018),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),

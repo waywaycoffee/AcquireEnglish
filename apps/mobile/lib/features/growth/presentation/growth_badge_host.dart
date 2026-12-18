@@ -1,4 +1,6 @@
 import 'medal_art.dart';
+import '../../shared/presentation/reward_presentations.dart';
+import '../../authentication/presentation/account_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +33,7 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
     ) {
       final GrowthBadgeView? active = next.activeCelebration;
       if (active != null && !_celebrationBusy) {
+        final String account = ref.read(studyAccountProvider);
         _celebrationBusy = true;
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           if (!mounted) return;
@@ -39,11 +42,27 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
               router.routerDelegate.navigatorKey.currentState?.overlay?.context;
           try {
             if (dialogContext == null || !dialogContext.mounted) return;
-            final String action = await showBadgeUnlockCelebration(
-              dialogContext,
-              badge: active,
-            );
-            if (!mounted) return;
+            final String? action = await ref
+                .read(rewardPresentationsProvider)
+                .present<String>(() async {
+                  if (!mounted ||
+                      !dialogContext.mounted ||
+                      ref.read(studyAccountProvider) != account ||
+                      ref
+                              .read(growthBadgeControllerProvider)
+                              .activeCelebration
+                              ?.id !=
+                          active.id)
+                    return null;
+                  return showBadgeUnlockCelebration(
+                    dialogContext,
+                    badge: active,
+                  );
+                }, badge: true);
+            if (!mounted ||
+                action == null ||
+                ref.read(studyAccountProvider) != account)
+              return;
             await ref
                 .read(growthBadgeControllerProvider.notifier)
                 .markCelebrated(active.id);
@@ -54,8 +73,9 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
             _celebrationBusy = false;
           }
           if (!mounted) return;
-          final GrowthBadgeView? nextBadge =
-              ref.read(growthBadgeControllerProvider).activeCelebration;
+          final GrowthBadgeView? nextBadge = ref
+              .read(growthBadgeControllerProvider)
+              .activeCelebration;
           if (nextBadge != null) {
             // Re-enter listen path for the next queued badge.
             ref
@@ -85,7 +105,9 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
   }
 
   void _showProgressToast(GrowthBadgeView badge) {
-    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(context);
+    final ScaffoldMessengerState? messenger = ScaffoldMessenger.maybeOf(
+      context,
+    );
     if (messenger == null) {
       unawaitedAck(badge);
       return;
@@ -148,6 +170,8 @@ class _GrowthBadgeHostState extends ConsumerState<GrowthBadgeHost> {
 
   void unawaitedAck(GrowthBadgeView badge) {
     // ignore: discarded_futures
-    ref.read(growthBadgeControllerProvider.notifier).acknowledgeProgressHint(badge);
+    ref
+        .read(growthBadgeControllerProvider.notifier)
+        .acknowledgeProgressHint(badge);
   }
 }

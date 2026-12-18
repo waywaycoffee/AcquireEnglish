@@ -1,3 +1,4 @@
+import '../../shared/presentation/study_motion.dart';
 import '../../shared/presentation/learning_palette.dart';
 import '../../ai_tutor/presentation/page_companion.dart';
 import 'dart:async';
@@ -262,25 +263,33 @@ class _CardBodyState extends ConsumerState<_CardBody>
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: <Widget>[
-        AnimatedBuilder(
-          animation: _flip,
-          builder: (BuildContext context, Widget? _) {
-            final double angle = Curves.easeInOutCubic.transform(_flip.value) * math.pi;
-            final bool backVisible = angle > math.pi / 2;
-            return Transform(
-              alignment: Alignment.center,
-              transform: Matrix4.identity()
-                ..setEntry(3, 2, 0.0012)
-                ..rotateY(angle),
-              child: backVisible
-                  ? Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()..rotateY(math.pi),
-                      child: back,
-                    )
-                  : front,
-            );
+        StudySwipe(
+          key: ValueKey(card.id),
+          enabled: !_submitting,
+          onSwipe: (_) {
+            if (!_flip.isAnimating) _toggle();
           },
+          child: AnimatedBuilder(
+            animation: _flip,
+            builder: (BuildContext context, Widget? _) {
+              final double angle =
+                  Curves.easeInOutCubic.transform(_flip.value) * math.pi;
+              final bool backVisible = angle > math.pi / 2;
+              return Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.0012)
+                  ..rotateY(angle),
+                child: backVisible
+                    ? Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.identity()..rotateY(math.pi),
+                        child: back,
+                      )
+                    : front,
+              );
+            },
+          ),
         ),
         const SizedBox(height: 14),
         Row(

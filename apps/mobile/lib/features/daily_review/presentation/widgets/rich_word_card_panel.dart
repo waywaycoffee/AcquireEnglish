@@ -1,3 +1,4 @@
+import '../../../shared/presentation/study_motion.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/presentation/card_motion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,123 +148,142 @@ class _RichWordCardPanelState extends ConsumerState<RichWordCardPanel>
       identity: widget.source.key,
       revealed: widget.revealed,
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        if (!widget.revealed) ...<Widget>[
-          AtlasIllustrationCard(
-            word: lemma,
-            imageUrl: widget.source.imageUrl,
-            gloss: '',
-            showWord: false,
-            showScenarioChrome: true,
-            cefr: cefr,
-            height: 200,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '看插画联想词义，英文已隐藏；揭晓后可浏览精讲、例句/影视等页签。',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.45,
-              color: AppDesignTokens.textSecondary,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (!widget.revealed) ...<Widget>[
+            StudySwipe(
+              key: ValueKey(widget.source.key),
+              onSwipe: (_) => widget.onReveal(),
+              child: AtlasIllustrationCard(
+                word: lemma,
+                imageUrl: widget.source.imageUrl,
+                gloss: '',
+                showWord: false,
+                showScenarioChrome: true,
+                cefr: cefr,
+                height: 200,
+              ),
             ),
-          ),
-          if (widget.showRevealControls) ...<Widget>[
             const SizedBox(height: 12),
-            FilledButton(
-              key: const Key('daily-review-reveal'),
-              onPressed: widget.onReveal,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppDesignTokens.brandGreenDark,
-                foregroundColor: AppDesignTokens.onAccent,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: const Text(
-                '揭晓释义',
-                style: TextStyle(fontWeight: FontWeight.w800),
+            Text(
+              '左右滑动插画揭晓释义，滑动单词切换讲解和例句。',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.45,
+                color: AppDesignTokens.textSecondary,
               ),
             ),
-          ],
-        ] else ...<Widget>[
-          _WordHeroHeader(
-            word: lemma,
-            ipa: ipa,
-            speaking: widget.speaking,
-            cefr: cefr,
-            bookBadgeTitle: bookBadgeTitle,
-            progressLabel: widget.progressLabel,
-            onSpeakUs: widget.onSpeakWord,
-            onSpeakUk: widget.onSpeakWordLocale != null
-                ? () => widget.onSpeakWordLocale!('en-GB')
-                : widget.onSpeakWord,
-          ),
-          if (lemma.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 10),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FlashcardCollectChip(
-                lemma: lemma,
+            if (widget.showRevealControls) ...<Widget>[
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('daily-review-reveal'),
+                onPressed: widget.onReveal,
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppDesignTokens.brandGreenDark,
+                  foregroundColor: AppDesignTokens.onAccent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: const Text(
+                  '揭晓释义',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ] else ...<Widget>[
+            StudySwipe(
+              key: ValueKey(('header', widget.source.key)),
+              onSwipe: (int step) {
+                final int next = (_tabs.index + step).clamp(
+                  0,
+                  _tabs.length - 1,
+                );
+                if (MediaQuery.disableAnimationsOf(context)) {
+                  _tabs.index = next;
+                } else {
+                  _tabs.animateTo(
+                    next,
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                  );
+                }
+              },
+              child: _WordHeroHeader(
+                word: lemma,
                 ipa: ipa,
-                gloss: gloss,
-                module: 'vocab',
-                refId: widget.source.key,
+                speaking: widget.speaking,
+                cefr: cefr,
+                bookBadgeTitle: bookBadgeTitle,
+                progressLabel: widget.progressLabel,
+                onSpeakUs: widget.onSpeakWord,
+                onSpeakUk: widget.onSpeakWordLocale != null
+                    ? () => widget.onSpeakWordLocale!('en-GB')
+                    : widget.onSpeakWord,
+              ),
+            ),
+            if (lemma.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FlashcardCollectChip(
+                  lemma: lemma,
+                  ipa: ipa,
+                  gloss: gloss,
+                  module: 'vocab',
+                  refId: widget.source.key,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            _RichTabBar(controller: _tabs, locked: false),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: widget.tabViewHeight,
+              child: TabBarView(
+                controller: _tabs,
+                children: <Widget>[
+                  _GlossTab(
+                    gloss: gloss,
+                    source: widget.source,
+                    lemma: lemma,
+                    morphology: morphology,
+                    nextReviewLabel: widget.nextReviewLabel,
+                    shadowingStatLabel: widget.shadowingStatLabel,
+                  ),
+                  _ExamplesClipTab(
+                    source: widget.source,
+                    word: lemma,
+                    speaking: widget.speaking,
+                    hasContext: _hasClipContext,
+                    letterCase: widget.letterCase,
+                    onLaunchClip: widget.onLaunchClip,
+                    onSpeakSentence: widget.onSpeakSentence,
+                    onSpeakText: widget.onSpeakText,
+                    onSelectRelatedSource: widget.onSelectRelatedSource,
+                  ),
+                  if (_isName(gloss))
+                    const Center(child: Text('人名请结合人物和原句记忆。'))
+                  else
+                    _RootsAssocTab(word: lemma),
+                  _PhonicsTab(
+                    word: lemma,
+                    gloss: gloss,
+                    ipa: ipa,
+                    speaking: widget.speaking,
+                    lastScoreLabel: widget.shadowingStatLabel,
+                    onSpeak: widget.onSpeakText,
+                    onAssess: widget.onAssessPronunciation,
+                    onSpell: widget.onSpellPractice,
+                  ),
+                ],
               ),
             ),
           ],
-          const SizedBox(height: 12),
-          _RichTabBar(
-            controller: _tabs,
-            locked: false,
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: widget.tabViewHeight,
-            child: TabBarView(
-              controller: _tabs,
-              children: <Widget>[
-                _GlossTab(
-                  gloss: gloss,
-                  source: widget.source,
-                  lemma: lemma,
-                  morphology: morphology,
-                  nextReviewLabel: widget.nextReviewLabel,
-                  shadowingStatLabel: widget.shadowingStatLabel,
-                ),
-                _ExamplesClipTab(
-                  source: widget.source,
-                  word: lemma,
-                  speaking: widget.speaking,
-                  hasContext: _hasClipContext,
-                  letterCase: widget.letterCase,
-                  onLaunchClip: widget.onLaunchClip,
-                  onSpeakSentence: widget.onSpeakSentence,
-                  onSpeakText: widget.onSpeakText,
-                  onSelectRelatedSource: widget.onSelectRelatedSource,
-                ),
-                if (_isName(gloss))
-                  const Center(child: Text('人名请结合人物和原句记忆。'))
-                else
-                  _RootsAssocTab(word: lemma),
-                _PhonicsTab(
-                  word: lemma,
-                  gloss: gloss,
-                  ipa: ipa,
-                  speaking: widget.speaking,
-                  lastScoreLabel: widget.shadowingStatLabel,
-                  onSpeak: widget.onSpeakText,
-                  onAssess: widget.onAssessPronunciation,
-                  onSpell: widget.onSpellPractice,
-                ),
-              ],
-            ),
-          ),
         ],
-      ],
-    ),
+      ),
     );
   }
 }
