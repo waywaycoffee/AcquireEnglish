@@ -84,6 +84,36 @@ class ScanExtractTests(unittest.TestCase):
         self.assertTrue(any(f["type"] == "ocr_options_incomplete" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_reference" for f in flags))
 
+    def test_two_column_notice_and_choices_are_split_by_coordinates(self):
+        page = _page(1, width=595, height=842, lines=[
+            (78, 170, 121, 181, "PART 1"),
+            (78, 264, 82, 276, "1"),
+            (272, 264, 435, 276, "The club wants to find people who"),
+            (140, 294, 189, 306, "Bored with computer games?"),
+            (272, 294, 435, 306, "A like playing a variety of games."),
+            (128, 325, 202, 344, "Looking for a different hobby?"),
+            (272, 325, 475, 344, "B are interested in trying something new."),
+            (114, 353, 214, 367, "Join us at chess club!"),
+            (272, 353, 503, 367, "C have experience of computer chess."),
+        ])
+        view = scan_extract.RoleView([page], [1], 1, "ket3-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="A", numbers=[1], listening=False,
+            audio_files=[], audio_meta={}, part_count=1)
+        q = payload["questions"][0]
+        self.assertIn("Join us at chess club!", q["stem"])
+        self.assertIn("The club wants to find people who", q["stem"])
+        self.assertNotIn("A like playing", q["stem"])
+        self.assertEqual(q["options"], {
+            "A": "like playing a variety of games.",
+            "B": "are interested in trying something new.",
+            "C": "have experience of computer chess.",
+        })
+        self.assertEqual(q["options_kind"], "text")
+        self.assertTrue(any(f["type"] == "ocr_two_column_recovered" for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
     def test_listening_audio_refs_mapped_and_answer_variants(self):
         page = _page(1, lines=[
             (20, 90, 220, 102, "1 Where is the park?"),

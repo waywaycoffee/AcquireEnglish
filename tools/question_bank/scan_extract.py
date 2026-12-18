@@ -241,6 +241,143 @@ def _map_placeholder(text: str, local_to_phys: dict[int, int]) -> str:
     return re.sub(r"见第(\d+)页", repl, text)
 
 
+def _clean_ocr_line(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def _two_column_choice_fallbacks(
+        pages: list[cp.PageLayout], span_local: list[int],
+        numbers: list[int],
+        locations: dict[int, cp.QuestionLocation],
+        width: int) -> dict[int, dict[str, str]]:
+    """Recover per-question choices from a left-material/right-options layout.
+
+    Scanned KET/PET pages often place the source notice and A/B/C choices in
+    two visual columns.  Generic row grouping merges lines sharing a y band,
+    so a line can start with left-column text and defeat the option regex.
+    This helper uses OCR word/line boxes and only returns a result when every
+    expected label has non-empty text; otherwise the caller keeps an explicit
+    review placeholder.
+    """
+    if width < 3 or not span_local:
+        return {}
+    labels = [chr(ord("A") + i) for i in range(width)]
+    label_re = re.compile(r"^([A-H])\s*(?:[.)]\s*|\s+)(.*)$")
+    bare_re = re.compile(r"^([A-H])[.)]?$")
+
+    # Option labels share a column x.  Estimate it per page, falling back to a
+    # part-wide median so continuation pages still have a split threshold.
+    page_splits: dict[int, float] = {}
+    all_label_x: list[float] = []
+    for p in span_local:
+        xs: list[float] = []
+        for ln in pages[p - 1].lines:
+            text = _clean_ocr_line(ln.text)
+            m = label_re.match(text) or bare_re.match(text)
+            if m and m.group(1) in labels:
+                xs.append(float(ln.bbox[0]))
+        if xs:
+            xs.sort()
+            split = xs[len(xs) // 2] - 16.0
+            page_splits[p] = split
+            all_label_x.extend(xs)
+    if not all_label_x:
+        return {}
+    all_label_x.sort()
+    global_split = all_label_x[len(all_label_x) // 2] - 16.0
+
+    ordered = sorted((loc for loc in locations.values()
+                     if loc.page in span_local),
+                    key=lambda q: (q.page, q.bbox[1], q.number))
+    out: dict[int, dict[str, str]] = {}
+    for number in numbers:
+        loc = locations.get(number)
+        if loc is None or loc.page not in span_local:
+            continue
+        try:
+            pos = next(i for i, q in enumerate(ordered)
+                       if q.number == number and q.page == loc.page
+                       and q.bbox == loc.bbox)
+        except StopIteration:
+            pos = next((i for i, q in enumerate(ordered)
+                        if q.number == number), None)
+        nxt = ordered[pos + 1] if pos is not None and pos + 1 < len(ordered) else None
+
+        right_lines: list[tuple[float, str]] = []
+        left_lines: list[tuple[float, float, str]] = []
+        for p in span_local:
+            if p < loc.page:
+                continue
+            if nxt is not None and p > nxt.page:
+                break
+            pg = pages[p - 1]
+            if p == loc.page:
+                y_lo = max(45.0, loc.bbox[1] - 5.0)
+            else:
+                y_lo = 45.0
+            if nxt is not None and p == nxt.page:
+                y_hi = nxt.bbox[1] - 2.0
+            else:
+                y_hi = pg.height - 42.0
+            split_x = page_splits.get(p, global_split)
+            for ln in pg.lines:
+                x0, y0, x1, y1 = ln.bbox
+                if y1 < y_lo or y0 > y_hi:
+                    continue
+                text = _clean_ocr_line(ln.text)
+                if not text:
+                    continue
+                if (p == loc.page and abs(y0 - loc.bbox[1]) < 3.0
+                        and text == str(number)):
+                    continue
+                center_x = (x0 + x1) / 2.0
+                if center_x >= split_x:
+                    right_lines.append((y0, text))
+                else:
+                    # Keep the left source material, but drop a leading printed
+                    # question number when OCR merged it into the first line.
+                    if p == loc.page and abs(y0 - loc.bbox[1]) < 6.0:
+                        text = re.sub(rf"^{number}\s*[.)]?\s+", "", text)
+                        if not text or text == str(number):
+                            continue
+                    if re.match(r"^(?:PART|QUESTIONS?)\b", text, re.I):
+                        continue
+                    left_lines.append((y0, x0, text))
+
+        prompt: list[str] = []
+        options: dict[str, str] = {}
+        current: str | None = None
+        expected_idx = 0
+        for _y, text in sorted(right_lines, key=lambda item: item[0]):
+            m = label_re.match(text)
+            bare = bare_re.match(text)
+            if expected_idx < width and (
+                    (m and m.group(1) == labels[expected_idx]) or
+                    (bare and bare.group(1) == labels[expected_idx])):
+                lab = labels[expected_idx]
+                content = m.group(2).strip() if m else ""
+                options[lab] = content
+                current = lab
+                expected_idx += 1
+            elif current is not None:
+                options[current] = (options[current] + " " + text).strip()
+            else:
+                prompt.append(text)
+
+        if expected_idx != width or any(
+                len(options.get(lab, "").strip()) < 2 for lab in labels):
+            continue
+
+        left_text = " ".join(
+            text for _y, _x, text in sorted(left_lines, key=lambda t: (t[0], t[1])))
+        prompt_text = " ".join(prompt).strip()
+        stem = "\n".join(t for t in (left_text.strip(), prompt_text) if t).strip()
+        if len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4:
+            continue
+        out[number] = {"stem": stem[:4000], "options": options}
+    return out
+
+
 def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
                        mode: int, expected: Any, numbers: list[int],
                        listening: bool, audio_files: list[str],
@@ -327,6 +464,9 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         part=part_no, pages=span_local, question_numbers=list(numbers),
         locations=locations, choices=width, word_limit=wl,
         heading_minutes=[minutes] if minutes else None, heading=heading)
+    column_choices = (_two_column_choice_fallbacks(
+        pages, span_local, numbers, locations, width)
+        if width >= 3 else {})
     extracted = extractor.extract_part(
         pages, layout, mode=mode, expected_keys=expected)
 
@@ -349,12 +489,28 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         elif "见第" in stem:
             stem = _map_placeholder(stem, local_to_phys)
         stem = _map_placeholder(stem, local_to_phys)
+        options, options_kind, missing = _fallbacks_for_options(
+            q, mode, width, page_phys)
+        column_recovered = None
+        if missing and column_choices.get(number):
+            candidate = column_choices[number]
+            recovered_q = {**q, "options": dict(candidate["options"])}
+            recovered_options, recovered_kind, still_missing = (
+                _fallbacks_for_options(
+                    recovered_q, mode, width, page_phys))
+            if not still_missing:
+                column_recovered = candidate
+                stem = candidate["stem"]
+                stem_kind = "text"
+                options = recovered_options
+                options_kind = "text"
+                missing = []
+                flags.append({"type": "ocr_two_column_recovered",
+                              "q_no": number, "page": page_phys})
         if (len(re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", stem)) < 4
                 or re.match(r"^\s*A[\s_.\-]", stem)):
             flags.append({"type": "ocr_stem_suspect", "q_no": number,
                           "page": page_phys, "preview": stem[:60]})
-        options, options_kind, missing = _fallbacks_for_options(
-            q, mode, width, page_phys)
         if missing:
             flags.append({"type": "ocr_options_incomplete", "q_no": number,
                           "page": page_phys, "labels": missing})
