@@ -1,0 +1,2039 @@
+{
+  "schema": 1,
+  "created": "2026-12-18",
+  "source": "Authorized Cambridge sample papers cached locally from ECS /tmp/ae-samples-y7sjkw5i (OpenList read-only copy); values transcribed directly from the PDFs and answer key pages.",
+  "parts": [
+    {
+      "id": "ket-1-1",
+      "level": "ket",
+      "paper": 1,
+      "part": 1,
+      "skill": "reading",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3
+      },
+      "answers": {
+        "1": "B",
+        "2": "C",
+        "3": "B",
+        "4": "A",
+        "5": "B",
+        "6": "C"
+      },
+      "key_pdf": "ket-rk.pdf",
+      "key_sha256": "e793ea01e1d497a2beb6f45930cb17acfface2ac93106f20c32915245b269ac9",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-2",
+      "level": "ket",
+      "paper": 1,
+      "part": 2,
+      "skill": "reading",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        4,
+        5
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "question_pages": {
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4
+      },
+      "answers": {
+        "7": "C",
+        "8": "B",
+        "9": "A",
+        "10": "B",
+        "11": "C",
+        "12": "C",
+        "13": "A"
+      },
+      "key_pdf": "ket-rk.pdf",
+      "key_sha256": "e793ea01e1d497a2beb6f45930cb17acfface2ac93106f20c32915245b269ac9",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-3",
+      "level": "ket",
+      "paper": 1,
+      "part": 3,
+      "skill": "reading",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        6,
+        7
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "question_pages": {
+        "14": 7,
+        "15": 7,
+        "16": 7,
+        "17": 7,
+        "18": 7
+      },
+      "answers": {
+        "14": "B",
+        "15": "A",
+        "16": "C",
+        "17": "B",
+        "18": "A"
+      },
+      "key_pdf": "ket-rk.pdf",
+      "key_sha256": "e793ea01e1d497a2beb6f45930cb17acfface2ac93106f20c32915245b269ac9",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-4",
+      "level": "ket",
+      "paper": 1,
+      "part": 4,
+      "skill": "grammar",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        8
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "question_pages": {
+        "19": 8,
+        "20": 8,
+        "21": 8,
+        "22": 8,
+        "23": 8,
+        "24": 8
+      },
+      "answers": {
+        "19": "B",
+        "20": "B",
+        "21": "A",
+        "22": "B",
+        "23": "C",
+        "24": "C"
+      },
+      "key_pdf": "ket-rk.pdf",
+      "key_sha256": "e793ea01e1d497a2beb6f45930cb17acfface2ac93106f20c32915245b269ac9",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-5",
+      "level": "ket",
+      "paper": 1,
+      "part": 5,
+      "skill": "grammar",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        9
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "question_pages": {
+        "25": 9,
+        "26": 9,
+        "27": 9,
+        "28": 9,
+        "29": 9,
+        "30": 9
+      },
+      "answers": {
+        "25": "a / this",
+        "26": "in / during",
+        "27": "of",
+        "28": "go",
+        "29": "play / watch",
+        "30": "when / after"
+      },
+      "key_pdf": "ket-rk.pdf",
+      "key_sha256": "e793ea01e1d497a2beb6f45930cb17acfface2ac93106f20c32915245b269ac9",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-6",
+      "level": "ket",
+      "paper": 1,
+      "part": 6,
+      "skill": "writing",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        10
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 25,
+        "max": null
+      },
+      "speaking_minutes": null,
+      "requirement": "Write 25 words or more.",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-1-7",
+      "level": "ket",
+      "paper": 1,
+      "part": 7,
+      "skill": "writing",
+      "role_pdf": "ket-reading.pdf",
+      "pdf_sha256": "ea9a760874c18f9c63eafdf465bf2eb185a6a6106af6b6815403f61fc4db032a",
+      "pages": [
+        11
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 35,
+        "max": null
+      },
+      "speaking_minutes": null,
+      "requirement": "Write 35 words or more.",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-2-1",
+      "level": "ket",
+      "paper": 2,
+      "part": 1,
+      "skill": "listening",
+      "role_pdf": "ket-listening.pdf",
+      "pdf_sha256": "65ff08acd3aaa2349810f8dca60b19882134cc7f1388ba2738ab8e5e8b293f1e",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "answers": {
+        "1": "A",
+        "2": "C",
+        "3": "C",
+        "4": "A",
+        "5": "A"
+      },
+      "key_pdf": "ket-lk.pdf",
+      "key_sha256": "ef809eded91d7c39fb9265f9352442e065dec03402d8968111da16e5c576dae2",
+      "audio_files": [
+        "ket-audio.mp3"
+      ],
+      "audio_durations": {
+        "ket-audio.mp3": 1786.682
+      },
+      "transcript_file": "ket-script.pdf",
+      "transcript_sha256": "a828075dc4e651bb74cec57c492800248cdc0fbdebf224f88f68ae690f95be20",
+      "transcript_end_page": 2
+    },
+    {
+      "id": "ket-2-2",
+      "level": "ket",
+      "paper": 2,
+      "part": 2,
+      "skill": "listening",
+      "role_pdf": "ket-listening.pdf",
+      "pdf_sha256": "65ff08acd3aaa2349810f8dca60b19882134cc7f1388ba2738ab8e5e8b293f1e",
+      "pages": [
+        4
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "question_pages": {
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4
+      },
+      "answers": {
+        "6": "August",
+        "7": "19",
+        "8": "drive",
+        "9": "65",
+        "10": "photograph"
+      },
+      "key_pdf": "ket-lk.pdf",
+      "key_sha256": "ef809eded91d7c39fb9265f9352442e065dec03402d8968111da16e5c576dae2",
+      "audio_files": [
+        "ket-audio.mp3"
+      ],
+      "audio_durations": {
+        "ket-audio.mp3": 1786.682
+      },
+      "transcript_file": "ket-script.pdf",
+      "transcript_sha256": "a828075dc4e651bb74cec57c492800248cdc0fbdebf224f88f68ae690f95be20",
+      "transcript_end_page": 3
+    },
+    {
+      "id": "ket-2-3",
+      "level": "ket",
+      "paper": 2,
+      "part": 3,
+      "skill": "listening",
+      "role_pdf": "ket-listening.pdf",
+      "pdf_sha256": "65ff08acd3aaa2349810f8dca60b19882134cc7f1388ba2738ab8e5e8b293f1e",
+      "pages": [
+        5
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "question_pages": {
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5
+      },
+      "answers": {
+        "11": "B",
+        "12": "A",
+        "13": "C",
+        "14": "B",
+        "15": "B"
+      },
+      "key_pdf": "ket-lk.pdf",
+      "key_sha256": "ef809eded91d7c39fb9265f9352442e065dec03402d8968111da16e5c576dae2",
+      "audio_files": [
+        "ket-audio.mp3"
+      ],
+      "audio_durations": {
+        "ket-audio.mp3": 1786.682
+      },
+      "transcript_file": "ket-script.pdf",
+      "transcript_sha256": "a828075dc4e651bb74cec57c492800248cdc0fbdebf224f88f68ae690f95be20",
+      "transcript_end_page": 4
+    },
+    {
+      "id": "ket-2-4",
+      "level": "ket",
+      "paper": 2,
+      "part": 4,
+      "skill": "listening",
+      "role_pdf": "ket-listening.pdf",
+      "pdf_sha256": "65ff08acd3aaa2349810f8dca60b19882134cc7f1388ba2738ab8e5e8b293f1e",
+      "pages": [
+        6
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "question_pages": {
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 6,
+        "20": 6
+      },
+      "answers": {
+        "16": "A",
+        "17": "B",
+        "18": "C",
+        "19": "B",
+        "20": "A"
+      },
+      "key_pdf": "ket-lk.pdf",
+      "key_sha256": "ef809eded91d7c39fb9265f9352442e065dec03402d8968111da16e5c576dae2",
+      "audio_files": [
+        "ket-audio.mp3"
+      ],
+      "audio_durations": {
+        "ket-audio.mp3": 1786.682
+      },
+      "transcript_file": "ket-script.pdf",
+      "transcript_sha256": "a828075dc4e651bb74cec57c492800248cdc0fbdebf224f88f68ae690f95be20",
+      "transcript_end_page": 6
+    },
+    {
+      "id": "ket-2-5",
+      "level": "ket",
+      "paper": 2,
+      "part": 5,
+      "skill": "listening",
+      "role_pdf": "ket-listening.pdf",
+      "pdf_sha256": "65ff08acd3aaa2349810f8dca60b19882134cc7f1388ba2738ab8e5e8b293f1e",
+      "pages": [
+        7
+      ],
+      "choices": 8,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "question_pages": {
+        "21": 7,
+        "22": 7,
+        "23": 7,
+        "24": 7,
+        "25": 7
+      },
+      "answers": {
+        "21": "F",
+        "22": "C",
+        "23": "A",
+        "24": "D",
+        "25": "H"
+      },
+      "key_pdf": "ket-lk.pdf",
+      "key_sha256": "ef809eded91d7c39fb9265f9352442e065dec03402d8968111da16e5c576dae2",
+      "audio_files": [
+        "ket-audio.mp3"
+      ],
+      "audio_durations": {
+        "ket-audio.mp3": 1786.682
+      },
+      "transcript_file": "ket-script.pdf",
+      "transcript_sha256": "a828075dc4e651bb74cec57c492800248cdc0fbdebf224f88f68ae690f95be20",
+      "transcript_end_page": 7
+    },
+    {
+      "id": "ket-3-1",
+      "level": "ket",
+      "paper": 3,
+      "part": 1,
+      "skill": "speaking",
+      "role_pdf": "ket-speaking.pdf",
+      "pdf_sha256": "3c880590d2a684d23a97ab442179abd7afa8247f61e99d0e30f9a53aeef574d9",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        3,
+        4
+      ],
+      "requirement": "Part 1 (3-4 minutes)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "ket-3-2",
+      "level": "ket",
+      "paper": 3,
+      "part": 2,
+      "skill": "speaking",
+      "role_pdf": "ket-speaking.pdf",
+      "pdf_sha256": "3c880590d2a684d23a97ab442179abd7afa8247f61e99d0e30f9a53aeef574d9",
+      "pages": [
+        4,
+        5
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        5,
+        6
+      ],
+      "requirement": "Part 2 (5-6 minutes)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-1",
+      "level": "pet",
+      "paper": 1,
+      "part": 1,
+      "skill": "reading",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3
+      },
+      "answers": {
+        "1": "A",
+        "2": "C",
+        "3": "C",
+        "4": "B",
+        "5": "A"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-2",
+      "level": "pet",
+      "paper": 1,
+      "part": 2,
+      "skill": "reading",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        4,
+        5
+      ],
+      "choices": 8,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "question_pages": {
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4
+      },
+      "answers": {
+        "6": "F",
+        "7": "G",
+        "8": "B",
+        "9": "C",
+        "10": "H"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-3",
+      "level": "pet",
+      "paper": 1,
+      "part": 3,
+      "skill": "reading",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        6,
+        7
+      ],
+      "choices": 4,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "question_pages": {
+        "11": 7,
+        "12": 7,
+        "13": 7,
+        "14": 7,
+        "15": 7
+      },
+      "answers": {
+        "11": "C",
+        "12": "C",
+        "13": "D",
+        "14": "A",
+        "15": "B"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-4",
+      "level": "pet",
+      "paper": 1,
+      "part": 4,
+      "skill": "reading",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        8,
+        9
+      ],
+      "choices": 8,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "question_pages": {
+        "16": 8,
+        "17": 8,
+        "18": 8,
+        "19": 8,
+        "20": 8
+      },
+      "answers": {
+        "16": "G",
+        "17": "E",
+        "18": "F",
+        "19": "B",
+        "20": "D"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-5",
+      "level": "pet",
+      "paper": 1,
+      "part": 5,
+      "skill": "grammar",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        10
+      ],
+      "choices": 4,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "question_pages": {
+        "21": 10,
+        "22": 10,
+        "23": 10,
+        "24": 10,
+        "25": 10,
+        "26": 10
+      },
+      "answers": {
+        "21": "C",
+        "22": "A",
+        "23": "B",
+        "24": "A",
+        "25": "C",
+        "26": "D"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-1-6",
+      "level": "pet",
+      "paper": 1,
+      "part": 6,
+      "skill": "grammar",
+      "role_pdf": "pet-reading.pdf",
+      "pdf_sha256": "cc6b517e373844bdbed0f48a8d6dae0fcb8677ad72b71aaf434f4e75b024fb9a",
+      "pages": [
+        11
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "question_pages": {
+        "27": 11,
+        "28": 11,
+        "29": 11,
+        "30": 11,
+        "31": 11,
+        "32": 11
+      },
+      "answers": {
+        "27": "every / each",
+        "28": "if",
+        "29": "to",
+        "30": "so",
+        "31": "of",
+        "32": "your"
+      },
+      "key_pdf": "pet-rk.pdf",
+      "key_sha256": "8f66b47313ee67a82142e26a9e4eb0d4a4cafdbeed2ca3ba8a777d6bdfe01e28",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-2-1",
+      "level": "pet",
+      "paper": 2,
+      "part": 1,
+      "skill": "writing",
+      "role_pdf": "pet-writing.pdf",
+      "pdf_sha256": "dec9b0ce330693c9117d89f458caead8b01edf7e2a7065444acd408246eb9075",
+      "pages": [
+        2
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 100,
+        "max": null
+      },
+      "speaking_minutes": null,
+      "requirement": "Write your answer in about 100 words on the answer sheet.",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-2-2",
+      "level": "pet",
+      "paper": 2,
+      "part": 2,
+      "skill": "writing",
+      "role_pdf": "pet-writing.pdf",
+      "pdf_sha256": "dec9b0ce330693c9117d89f458caead8b01edf7e2a7065444acd408246eb9075",
+      "pages": [
+        3
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 100,
+        "max": null
+      },
+      "speaking_minutes": null,
+      "requirement": "Write your answer in about 100 words on the answer sheet.",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-3-1",
+      "level": "pet",
+      "paper": 3,
+      "part": 1,
+      "skill": "listening",
+      "role_pdf": "pet-listening.pdf",
+      "pdf_sha256": "ab2bf78e7fc58736f889b566c5af3f2554d5a4c5ed6313f88131385c7584cfca",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3
+      },
+      "answers": {
+        "1": "B",
+        "2": "B",
+        "3": "A",
+        "4": "C",
+        "5": "B",
+        "6": "B",
+        "7": "C"
+      },
+      "key_pdf": "pet-lk.pdf",
+      "key_sha256": "e99f03d9685e33ecf2f7a0173ba83d747db5e84db6aa3efe24439a4ae2786597",
+      "audio_files": [
+        "pet-audio.mp3"
+      ],
+      "audio_durations": {
+        "pet-audio.mp3": 2200.14
+      },
+      "transcript_file": "pet-script.pdf",
+      "transcript_sha256": "12ba862ab85d6f2ce54857abfc69bd06ef048039405d63e879f19d1e510d25b7",
+      "transcript_end_page": 3
+    },
+    {
+      "id": "pet-3-2",
+      "level": "pet",
+      "paper": 3,
+      "part": 2,
+      "skill": "listening",
+      "role_pdf": "pet-listening.pdf",
+      "pdf_sha256": "ab2bf78e7fc58736f889b566c5af3f2554d5a4c5ed6313f88131385c7584cfca",
+      "pages": [
+        4,
+        5
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "question_pages": {
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 5,
+        "13": 5
+      },
+      "answers": {
+        "8": "A",
+        "9": "B",
+        "10": "C",
+        "11": "A",
+        "12": "A",
+        "13": "A"
+      },
+      "key_pdf": "pet-lk.pdf",
+      "key_sha256": "e99f03d9685e33ecf2f7a0173ba83d747db5e84db6aa3efe24439a4ae2786597",
+      "audio_files": [
+        "pet-audio.mp3"
+      ],
+      "audio_durations": {
+        "pet-audio.mp3": 2200.14
+      },
+      "transcript_file": "pet-script.pdf",
+      "transcript_sha256": "12ba862ab85d6f2ce54857abfc69bd06ef048039405d63e879f19d1e510d25b7",
+      "transcript_end_page": 6
+    },
+    {
+      "id": "pet-3-3",
+      "level": "pet",
+      "paper": 3,
+      "part": 3,
+      "skill": "listening",
+      "role_pdf": "pet-listening.pdf",
+      "pdf_sha256": "ab2bf78e7fc58736f889b566c5af3f2554d5a4c5ed6313f88131385c7584cfca",
+      "pages": [
+        6
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "question_pages": {
+        "14": 6,
+        "15": 6,
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 6
+      },
+      "answers": {
+        "14": "(a/an/the) (fantastic) waterfall(s) | waterfal",
+        "15": "(a/an/the) shark(s)",
+        "16": "(a/an/the/her) horse",
+        "17": "(a/an/the) musical (show/play)",
+        "18": "sugar | suger",
+        "19": "(some) ring(s)"
+      },
+      "key_pdf": "pet-lk.pdf",
+      "key_sha256": "e99f03d9685e33ecf2f7a0173ba83d747db5e84db6aa3efe24439a4ae2786597",
+      "audio_files": [
+        "pet-audio.mp3"
+      ],
+      "audio_durations": {
+        "pet-audio.mp3": 2200.14
+      },
+      "transcript_file": "pet-script.pdf",
+      "transcript_sha256": "12ba862ab85d6f2ce54857abfc69bd06ef048039405d63e879f19d1e510d25b7",
+      "transcript_end_page": 7
+    },
+    {
+      "id": "pet-3-4",
+      "level": "pet",
+      "paper": 3,
+      "part": 4,
+      "skill": "listening",
+      "role_pdf": "pet-listening.pdf",
+      "pdf_sha256": "ab2bf78e7fc58736f889b566c5af3f2554d5a4c5ed6313f88131385c7584cfca",
+      "pages": [
+        7
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "question_pages": {
+        "20": 7,
+        "21": 7,
+        "22": 7,
+        "23": 7,
+        "24": 7,
+        "25": 7
+      },
+      "answers": {
+        "20": "C",
+        "21": "A",
+        "22": "B",
+        "23": "A",
+        "24": "A",
+        "25": "C"
+      },
+      "key_pdf": "pet-lk.pdf",
+      "key_sha256": "e99f03d9685e33ecf2f7a0173ba83d747db5e84db6aa3efe24439a4ae2786597",
+      "audio_files": [
+        "pet-audio.mp3"
+      ],
+      "audio_durations": {
+        "pet-audio.mp3": 2200.14
+      },
+      "transcript_file": "pet-script.pdf",
+      "transcript_sha256": "12ba862ab85d6f2ce54857abfc69bd06ef048039405d63e879f19d1e510d25b7",
+      "transcript_end_page": 8
+    },
+    {
+      "id": "pet-4-1",
+      "level": "pet",
+      "paper": 4,
+      "part": 1,
+      "skill": "speaking",
+      "role_pdf": "pet-speaking.pdf",
+      "pdf_sha256": "7a30d7417d3974684b1229f11e6eff54bd50915065aafcaaed18db4ab8f368fe",
+      "pages": [
+        4,
+        5
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        2,
+        3
+      ],
+      "requirement": "Part 1 (2–3 minutes)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-4-2",
+      "level": "pet",
+      "paper": 4,
+      "part": 2,
+      "skill": "speaking",
+      "role_pdf": "pet-speaking.pdf",
+      "pdf_sha256": "7a30d7417d3974684b1229f11e6eff54bd50915065aafcaaed18db4ab8f368fe",
+      "pages": [
+        6,
+        7
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        2,
+        3
+      ],
+      "requirement": "Part 2 (2–3 minutes)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-4-3",
+      "level": "pet",
+      "paper": 4,
+      "part": 3,
+      "skill": "speaking",
+      "role_pdf": "pet-speaking.pdf",
+      "pdf_sha256": "7a30d7417d3974684b1229f11e6eff54bd50915065aafcaaed18db4ab8f368fe",
+      "pages": [
+        8,
+        9
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        6
+      ],
+      "requirement": "Parts 3 and 4  (6 minutes)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "pet-4-4",
+      "level": "pet",
+      "paper": 4,
+      "part": 4,
+      "skill": "speaking",
+      "role_pdf": "pet-speaking.pdf",
+      "pdf_sha256": "7a30d7417d3974684b1229f11e6eff54bd50915065aafcaaed18db4ab8f368fe",
+      "pages": [
+        8,
+        9
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        6
+      ],
+      "requirement": "Part 4",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-1",
+      "level": "fce",
+      "paper": 1,
+      "part": 1,
+      "skill": "grammar",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 4,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2
+      },
+      "answers": {
+        "1": "A",
+        "2": "B",
+        "3": "A",
+        "4": "D",
+        "5": "A",
+        "6": "D",
+        "7": "C",
+        "8": "A"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-2",
+      "level": "fce",
+      "paper": 1,
+      "part": 2,
+      "skill": "grammar",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        4
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "question_pages": {
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4
+      },
+      "answers": {
+        "9": "which/that",
+        "10": "up",
+        "11": "or",
+        "12": "like",
+        "13": "so",
+        "14": "are",
+        "15": "fact",
+        "16": "what"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-3",
+      "level": "fce",
+      "paper": 1,
+      "part": 3,
+      "skill": "grammar",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        5
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "question_pages": {
+        "17": 5,
+        "18": 5,
+        "19": 5,
+        "20": 5,
+        "21": 5,
+        "22": 5,
+        "23": 5,
+        "24": 5
+      },
+      "answers": {
+        "17": "concentration",
+        "18": "success",
+        "19": "effectively",
+        "20": "solutions",
+        "21": "patience",
+        "22": "carefully",
+        "23": "punishment",
+        "24": "disadvantage"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-4",
+      "level": "fce",
+      "paper": 1,
+      "part": 4,
+      "skill": "grammar",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        6,
+        7
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "question_pages": {
+        "25": 6,
+        "26": 6,
+        "27": 6,
+        "28": 7,
+        "29": 7,
+        "30": 7
+      },
+      "answers": {
+        "25": "have not/haven’t seen | | Dan/him/her for/in",
+        "26": "even though | it is/ | was/had been OR | even after/when it | started/had started",
+        "27": "accused Paul/him/ | her | of taking/having | taken/eating/having | eaten",
+        "28": "didn’t/did not | turn | up",
+        "29": "wouldn’t/would not | have | gone/been",
+        "30": "to pay | in advance"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-5",
+      "level": "fce",
+      "paper": 1,
+      "part": 5,
+      "skill": "reading",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        8,
+        9
+      ],
+      "choices": 4,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "question_pages": {
+        "31": 9,
+        "32": 9,
+        "33": 9,
+        "34": 9,
+        "35": 9,
+        "36": 9
+      },
+      "answers": {
+        "31": "C",
+        "32": "D",
+        "33": "B",
+        "34": "B",
+        "35": "A",
+        "36": "C"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-6",
+      "level": "fce",
+      "paper": 1,
+      "part": 6,
+      "skill": "reading",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        10,
+        11
+      ],
+      "choices": 7,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "question_pages": {
+        "37": 10,
+        "38": 10,
+        "39": 10,
+        "40": 10,
+        "41": 10,
+        "42": 10
+      },
+      "answers": {
+        "37": "C",
+        "38": "G",
+        "39": "E",
+        "40": "D",
+        "41": "A",
+        "42": "F"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-1-7",
+      "level": "fce",
+      "paper": 1,
+      "part": 7,
+      "skill": "reading",
+      "role_pdf": "fce-reading.pdf",
+      "pdf_sha256": "8401cf39259bf14bc5a36f67a1adf65ba579451014ef0437de26034eb6afc2fe",
+      "pages": [
+        12,
+        13
+      ],
+      "choices": 4,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "question_pages": {
+        "43": 12,
+        "44": 12,
+        "45": 12,
+        "46": 12,
+        "47": 12,
+        "48": 12,
+        "49": 12,
+        "50": 12,
+        "51": 12,
+        "52": 12
+      },
+      "answers": {
+        "43": "B",
+        "44": "A",
+        "45": "D",
+        "46": "A",
+        "47": "C",
+        "48": "D",
+        "49": "C",
+        "50": "A",
+        "51": "B",
+        "52": "C"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-2-1",
+      "level": "fce",
+      "paper": 2,
+      "part": 1,
+      "skill": "writing",
+      "role_pdf": "fce-writing.pdf",
+      "pdf_sha256": "779891b55875085e2384f80086d8ee2aacb65d04215fa1a253a7b931defe73d8",
+      "pages": [
+        2
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 140,
+        "max": 190
+      },
+      "speaking_minutes": null,
+      "requirement": "You must answer this question. Write your answer in 140 – 190 words in an appropriate style on",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-2-2",
+      "level": "fce",
+      "paper": 2,
+      "part": 2,
+      "skill": "writing",
+      "role_pdf": "fce-writing.pdf",
+      "pdf_sha256": "779891b55875085e2384f80086d8ee2aacb65d04215fa1a253a7b931defe73d8",
+      "pages": [
+        3
+      ],
+      "choices": 0,
+      "word_limit": {
+        "min": 140,
+        "max": 190
+      },
+      "speaking_minutes": null,
+      "requirement": "Write an answer to one of the questions 2 – 5 in this part. Write your answer in 140 – 190 words",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-3-1",
+      "level": "fce",
+      "paper": 3,
+      "part": 1,
+      "skill": "listening",
+      "role_pdf": "fce-listening.pdf",
+      "pdf_sha256": "e015428a41912b595ad3b48411877ca59783f25080c14b86b78712ce1ff745dc",
+      "pages": [
+        2,
+        3
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "question_pages": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3
+      },
+      "answers": {
+        "1": "B",
+        "2": "A",
+        "3": "C",
+        "4": "B",
+        "5": "C",
+        "6": "C",
+        "7": "B",
+        "8": "A"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [
+        "fce-00.mp3",
+        "fce-01.mp3",
+        "fce-02.mp3",
+        "fce-03.mp3",
+        "fce-04.mp3",
+        "fce-05.mp3",
+        "fce-06.mp3",
+        "fce-07.mp3"
+      ],
+      "audio_durations": {
+        "fce-00.mp3": 148.48,
+        "fce-01.mp3": 72.229,
+        "fce-02.mp3": 87.536,
+        "fce-03.mp3": 84.193,
+        "fce-04.mp3": 92.16,
+        "fce-05.mp3": 85.969,
+        "fce-06.mp3": 83.827,
+        "fce-07.mp3": 83.069
+      },
+      "transcript_file": "fce-handbook.pdf",
+      "transcript_sha256": "57e9b59577129307dc61c2a5b943638aff39709380879c5f588c091b1bb73331",
+      "transcript_end_page": 61
+    },
+    {
+      "id": "fce-3-2",
+      "level": "fce",
+      "paper": 3,
+      "part": 2,
+      "skill": "listening",
+      "role_pdf": "fce-listening.pdf",
+      "pdf_sha256": "e015428a41912b595ad3b48411877ca59783f25080c14b86b78712ce1ff745dc",
+      "pages": [
+        4
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "question_pages": {
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4
+      },
+      "answers": {
+        "9": "funny",
+        "10": "feet",
+        "11": "holes",
+        "12": "(a) cow",
+        "13": "being hungry | hunger | (rather than loneliness) | (not loneliness)",
+        "14": "(the) stars",
+        "15": "(the) (dark) gardens | (with (lurking) cats)",
+        "16": "(upturned) umbrella",
+        "17": "(local) museum",
+        "18": "(puffin) mouse(-)mat"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [
+        "fce-08.mp3"
+      ],
+      "audio_durations": {
+        "fce-08.mp3": 549.799
+      },
+      "transcript_file": "fce-handbook.pdf",
+      "transcript_sha256": "57e9b59577129307dc61c2a5b943638aff39709380879c5f588c091b1bb73331",
+      "transcript_end_page": 61
+    },
+    {
+      "id": "fce-3-3",
+      "level": "fce",
+      "paper": 3,
+      "part": 3,
+      "skill": "listening",
+      "role_pdf": "fce-listening.pdf",
+      "pdf_sha256": "e015428a41912b595ad3b48411877ca59783f25080c14b86b78712ce1ff745dc",
+      "pages": [
+        5
+      ],
+      "choices": 8,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "question_pages": {
+        "19": 5,
+        "20": 5,
+        "21": 5,
+        "22": 5,
+        "23": 5
+      },
+      "answers": {
+        "19": "E",
+        "20": "C",
+        "21": "H",
+        "22": "F",
+        "23": "A"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [
+        "fce-09.mp3"
+      ],
+      "audio_durations": {
+        "fce-09.mp3": 491.18
+      },
+      "transcript_file": "fce-handbook.pdf",
+      "transcript_sha256": "57e9b59577129307dc61c2a5b943638aff39709380879c5f588c091b1bb73331",
+      "transcript_end_page": 62
+    },
+    {
+      "id": "fce-3-4",
+      "level": "fce",
+      "paper": 3,
+      "part": 4,
+      "skill": "listening",
+      "role_pdf": "fce-listening.pdf",
+      "pdf_sha256": "e015428a41912b595ad3b48411877ca59783f25080c14b86b78712ce1ff745dc",
+      "pages": [
+        6,
+        7
+      ],
+      "choices": 3,
+      "word_limit": null,
+      "speaking_minutes": null,
+      "requirement": "",
+      "question_numbers": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "question_pages": {
+        "24": 6,
+        "25": 6,
+        "26": 6,
+        "27": 6,
+        "28": 6,
+        "29": 7,
+        "30": 7
+      },
+      "answers": {
+        "24": "C",
+        "25": "A",
+        "26": "C",
+        "27": "A",
+        "28": "C",
+        "29": "B",
+        "30": "B"
+      },
+      "key_pdf": "fce-keys.pdf",
+      "key_sha256": "d3087f3534d344b92f92d8e30c3c20879557fafa2a42b7d8250282aa6d043d92",
+      "audio_files": [
+        "fce-10.mp3"
+      ],
+      "audio_durations": {
+        "fce-10.mp3": 916.114
+      },
+      "transcript_file": "fce-handbook.pdf",
+      "transcript_sha256": "57e9b59577129307dc61c2a5b943638aff39709380879c5f588c091b1bb73331",
+      "transcript_end_page": 63
+    },
+    {
+      "id": "fce-4-1",
+      "level": "fce",
+      "paper": 4,
+      "part": 1,
+      "skill": "speaking",
+      "role_pdf": "fce-speaking.pdf",
+      "pdf_sha256": "85b2113bdf5dc5e715f8ee812a0fc46790f3e14f54a3d4ed14d1bdcbc3433718",
+      "pages": [
+        1
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        2
+      ],
+      "requirement": "Part 1",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-4-2",
+      "level": "fce",
+      "paper": 4,
+      "part": 2,
+      "skill": "speaking",
+      "role_pdf": "fce-speaking.pdf",
+      "pdf_sha256": "85b2113bdf5dc5e715f8ee812a0fc46790f3e14f54a3d4ed14d1bdcbc3433718",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        4
+      ],
+      "requirement": "Part 2",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-4-3",
+      "level": "fce",
+      "paper": 4,
+      "part": 3,
+      "skill": "speaking",
+      "role_pdf": "fce-speaking.pdf",
+      "pdf_sha256": "85b2113bdf5dc5e715f8ee812a0fc46790f3e14f54a3d4ed14d1bdcbc3433718",
+      "pages": [
+        5,
+        6
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        4
+      ],
+      "requirement": "Part 3 4 minutes  (5 minutes for groups of three)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    },
+    {
+      "id": "fce-4-4",
+      "level": "fce",
+      "paper": 4,
+      "part": 4,
+      "skill": "speaking",
+      "role_pdf": "fce-speaking.pdf",
+      "pdf_sha256": "85b2113bdf5dc5e715f8ee812a0fc46790f3e14f54a3d4ed14d1bdcbc3433718",
+      "pages": [
+        5,
+        6
+      ],
+      "choices": 0,
+      "word_limit": null,
+      "speaking_minutes": [
+        4
+      ],
+      "requirement": "Part 4 4 minutes  (6 minutes for groups of three)",
+      "question_numbers": [],
+      "question_pages": {},
+      "answers": null,
+      "key_pdf": null,
+      "key_sha256": null,
+      "audio_files": [],
+      "audio_durations": {},
+      "transcript_file": null,
+      "transcript_sha256": null,
+      "transcript_end_page": null
+    }
+  ]
+}

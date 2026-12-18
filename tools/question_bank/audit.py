@@ -19,7 +19,7 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from . import catalog_audit, items, spec, validate
+from . import catalog_audit, items, pipeline, spec, validate
 
 
 def candidate_index(level_id: str) -> dict:
@@ -83,11 +83,14 @@ def _result_payload(result: validate.Result) -> dict:
 
 def audit(levels: list[str], *, index_dir: Path | None = None,
           records_dir: Path | None = None,
+          pipeline_path: Path | None = None,
           expect_sets: int | None = None) -> dict:
     records = items.load_records(records_dir) if records_dir else {}
+    ledger = pipeline.load(pipeline_path) if pipeline_path else []
     catalog_problems = catalog_audit.differences()
     report = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "pipeline": pipeline.summarize(ledger),
         "spec": {
             "total_parts": spec.TOTAL_PARTS,
             "levels": {
@@ -176,6 +179,20 @@ def _markdown(report: dict) -> str:
             f"{proof['parts']} | {proof['passed']}/"
             f"{proof['records_total']} | "
             f"{spec_block['objective_questions_per_set']} |")
+    stage_labels = {
+        pipeline.DISCOVERED: "发现文件",
+        pipeline.PARSED: "已解析",
+        pipeline.DEDUPED: "去重",
+        pipeline.MISSING: "缺失",
+        pipeline.INGESTED: "入库",
+        pipeline.PUBLISHED: "发布",
+        pipeline.ACCESSIBLE: "可访问",
+    }
+    lines += ["", "## 流水线计数", "",
+              "| 阶段 | 数量 |", "| --- | --- |"]
+    for stage in pipeline.STAGES:
+        lines.append(f"| {stage_labels[stage]} | "
+                     f"{report['pipeline']['total'][stage]} |")
     lines += ["", "## 问题", ""]
     any_problem = False
     for level_id, block in report["levels"].items():
@@ -227,6 +244,9 @@ def main(argv: list[str] | None = None) -> int:
                              "candidate definitions")
     parser.add_argument("--records", type=Path,
                         help="folder of per-part proofreading records")
+    parser.add_argument("--pipeline", type=Path,
+                        help="pipeline ledger JSON (discovered/parsed/... "
+                             "counts); missing defaults to an empty ledger")
     parser.add_argument("--out", type=Path, default=Path(".tmp/cambridge/acceptance"),
                         help="where report.json / report.md go")
     parser.add_argument("--expect-sets", type=int,
@@ -243,7 +263,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     report = audit(args.levels, index_dir=args.index_dir,
-                   records_dir=args.records, expect_sets=args.expect_sets)
+                   records_dir=args.records, pipeline_path=args.pipeline,
+                   expect_sets=args.expect_sets)
     json_path, md_path = write(report, args.out)
     gate = report["gate"]
     print(f"structural {gate['parts_structurally_ok']}/{gate['parts_total']} parts, "

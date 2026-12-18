@@ -1,0 +1,3043 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-18T14:37:13",
+  "samples_dir": ".tmp\\cambridge\\samples",
+  "total": 47,
+  "passed": 47,
+  "failed": 0,
+  "blocked": 0,
+  "all_passed": true,
+  "levels": {
+    "ket": {
+      "passed": 14,
+      "failed": 0,
+      "blocked": 0,
+      "total": 14
+    },
+    "pet": {
+      "passed": 16,
+      "failed": 0,
+      "blocked": 0,
+      "total": 16
+    },
+    "fce": {
+      "passed": 17,
+      "failed": 0,
+      "blocked": 0,
+      "total": 17
+    }
+  },
+  "specimens": [
+    {
+      "id": "ket-1-1",
+      "level": "ket",
+      "paper": 1,
+      "part": 1,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (1..6)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e793ea01e1d4)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "choices": 3,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-2",
+      "level": "ket",
+      "paper": 1,
+      "part": 2,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4, 5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [4, 5]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "7/7 anchors (7..13)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "7 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "7 answers match variants (key e793ea01e1d4)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          4,
+          5
+        ],
+        "question_numbers": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "choices": 3,
+        "answers_checked": 7
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-3",
+      "level": "ket",
+      "paper": 1,
+      "part": 3,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6, 7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [6, 7]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (14..18)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key e793ea01e1d4)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          6,
+          7
+        ],
+        "question_numbers": [
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "choices": 3,
+        "answers_checked": 5
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-4",
+      "level": "ket",
+      "paper": 1,
+      "part": 4,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [8]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (19..24)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e793ea01e1d4)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          8
+        ],
+        "question_numbers": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "choices": 3,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-5",
+      "level": "ket",
+      "paper": 1,
+      "part": 5,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [9]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (25..30)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e793ea01e1d4)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          9
+        ],
+        "question_numbers": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "choices": 0,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-6",
+      "level": "ket",
+      "paper": 1,
+      "part": 6,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [10]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 25..None :: Write 25 words or more."
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          10
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 25,
+          "max": null,
+          "text": "Write 25 words or more."
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-1-7",
+      "level": "ket",
+      "paper": 1,
+      "part": 7,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [11]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 35..None :: Write 35 words or more."
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ea9a760874c18f9c",
+        "pages": [
+          11
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 35,
+          "max": null,
+          "text": "Write 35 words or more."
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-2-1",
+      "level": "ket",
+      "paper": 2,
+      "part": 1,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (1..5)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key ef809eded91d)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "ket-audio.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "ket-script.pdf Part 1 ends p2"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "65ff08acd3aaa234",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "choices": 3,
+        "answers_checked": 5,
+        "audio_files": [
+          "ket-audio.mp3"
+        ],
+        "transcript_end_page": 2
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-2-2",
+      "level": "ket",
+      "paper": 2,
+      "part": 2,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (6..10)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key ef809eded91d)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "ket-audio.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "ket-script.pdf Part 2 ends p3"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "65ff08acd3aaa234",
+        "pages": [
+          4
+        ],
+        "question_numbers": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "choices": 0,
+        "answers_checked": 5,
+        "audio_files": [
+          "ket-audio.mp3"
+        ],
+        "transcript_end_page": 3
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-2-3",
+      "level": "ket",
+      "paper": 2,
+      "part": 3,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (11..15)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key ef809eded91d)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "ket-audio.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "ket-script.pdf Part 3 ends p4"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "65ff08acd3aaa234",
+        "pages": [
+          5
+        ],
+        "question_numbers": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "choices": 3,
+        "answers_checked": 5,
+        "audio_files": [
+          "ket-audio.mp3"
+        ],
+        "transcript_end_page": 4
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-2-4",
+      "level": "ket",
+      "paper": 2,
+      "part": 4,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (16..20)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key ef809eded91d)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "ket-audio.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "ket-script.pdf Part 4 ends p6"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "65ff08acd3aaa234",
+        "pages": [
+          6
+        ],
+        "question_numbers": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "choices": 3,
+        "answers_checked": 5,
+        "audio_files": [
+          "ket-audio.mp3"
+        ],
+        "transcript_end_page": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-2-5",
+      "level": "ket",
+      "paper": 2,
+      "part": 5,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (21..25)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=8"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key ef809eded91d)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "ket-audio.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "ket-script.pdf Part 5 ends p7"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "65ff08acd3aaa234",
+        "pages": [
+          7
+        ],
+        "question_numbers": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "choices": 8,
+        "answers_checked": 5,
+        "audio_files": [
+          "ket-audio.mp3"
+        ],
+        "transcript_end_page": 7
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-3-1",
+      "level": "ket",
+      "paper": 3,
+      "part": 1,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [3, 4] :: Part 1 (3-4 minutes)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "3c880590d2a684d2",
+        "pages": [
+          2,
+          3
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          3,
+          4
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ket-3-2",
+      "level": "ket",
+      "paper": 3,
+      "part": 2,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4, 5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [4, 5]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [5, 6] :: Part 2 (5-6 minutes)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "3c880590d2a684d2",
+        "pages": [
+          4,
+          5
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          5,
+          6
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-1",
+      "level": "pet",
+      "paper": 1,
+      "part": 1,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (1..5)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "choices": 3,
+        "answers_checked": 5
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-2",
+      "level": "pet",
+      "paper": 1,
+      "part": 2,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4, 5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [4, 5]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (6..10)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=8"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          4,
+          5
+        ],
+        "question_numbers": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "choices": 8,
+        "answers_checked": 5
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-3",
+      "level": "pet",
+      "paper": 1,
+      "part": 3,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6, 7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [6, 7]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (11..15)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=4"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          6,
+          7
+        ],
+        "question_numbers": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "choices": 4,
+        "answers_checked": 5
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-4",
+      "level": "pet",
+      "paper": 1,
+      "part": 4,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [8, 9]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [8, 9]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (16..20)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=8"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          8,
+          9
+        ],
+        "question_numbers": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "choices": 8,
+        "answers_checked": 5
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-5",
+      "level": "pet",
+      "paper": 1,
+      "part": 5,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [10]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (21..26)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=4"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          10
+        ],
+        "question_numbers": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "choices": 4,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-1-6",
+      "level": "pet",
+      "paper": 1,
+      "part": 6,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [11]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (27..32)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key 8f66b47313ee)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "cc6b517e373844bd",
+        "pages": [
+          11
+        ],
+        "question_numbers": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "choices": 0,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-2-1",
+      "level": "pet",
+      "paper": 2,
+      "part": 1,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 100..None :: Write your answer in about 100 words on the answ"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "dec9b0ce330693c9",
+        "pages": [
+          2
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 100,
+          "max": null,
+          "text": "Write your answer in about 100 words on the answer sheet."
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-2-2",
+      "level": "pet",
+      "paper": 2,
+      "part": 2,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 100..None :: Write your answer in about 100 words on the answ"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "dec9b0ce330693c9",
+        "pages": [
+          3
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 100,
+          "max": null,
+          "text": "Write your answer in about 100 words on the answer sheet."
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-3-1",
+      "level": "pet",
+      "paper": 3,
+      "part": 1,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "7/7 anchors (1..7)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "7 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "7 answers match variants (key e99f03d9685e)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "pet-audio.mp3, 7 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "pet-script.pdf Part 1 ends p3"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ab2bf78e7fc58736",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "choices": 3,
+        "answers_checked": 7,
+        "audio_files": [
+          "pet-audio.mp3"
+        ],
+        "transcript_end_page": 3
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-3-2",
+      "level": "pet",
+      "paper": 3,
+      "part": 2,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4, 5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [4, 5]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (8..13)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e99f03d9685e)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "pet-audio.mp3, 6 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "pet-script.pdf Part 2 ends p6"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ab2bf78e7fc58736",
+        "pages": [
+          4,
+          5
+        ],
+        "question_numbers": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "choices": 3,
+        "answers_checked": 6,
+        "audio_files": [
+          "pet-audio.mp3"
+        ],
+        "transcript_end_page": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-3-3",
+      "level": "pet",
+      "paper": 3,
+      "part": 3,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (14..19)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e99f03d9685e)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "pet-audio.mp3, 6 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "pet-script.pdf Part 3 ends p7"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ab2bf78e7fc58736",
+        "pages": [
+          6
+        ],
+        "question_numbers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "choices": 0,
+        "answers_checked": 6,
+        "audio_files": [
+          "pet-audio.mp3"
+        ],
+        "transcript_end_page": 7
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-3-4",
+      "level": "pet",
+      "paper": 3,
+      "part": 4,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (20..25)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key e99f03d9685e)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "pet-audio.mp3, 6 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "pet-script.pdf Part 4 ends p8"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "ab2bf78e7fc58736",
+        "pages": [
+          7
+        ],
+        "question_numbers": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "choices": 3,
+        "answers_checked": 6,
+        "audio_files": [
+          "pet-audio.mp3"
+        ],
+        "transcript_end_page": 8
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-4-1",
+      "level": "pet",
+      "paper": 4,
+      "part": 1,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4, 5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [4, 5]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [2, 3] :: Part 1 (2–3 minutes)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "7a30d7417d397468",
+        "pages": [
+          4,
+          5
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          2,
+          3
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-4-2",
+      "level": "pet",
+      "paper": 4,
+      "part": 2,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6, 7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [6, 7]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [2, 3] :: Part 2 (2–3 minutes)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "7a30d7417d397468",
+        "pages": [
+          6,
+          7
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          2,
+          3
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-4-3",
+      "level": "pet",
+      "paper": 4,
+      "part": 3,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [8, 9]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [8, 9]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [6] :: Parts 3 and 4  (6 minutes)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "7a30d7417d397468",
+        "pages": [
+          8,
+          9
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          6
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pet-4-4",
+      "level": "pet",
+      "paper": 4,
+      "part": 4,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [8, 9]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [8, 9]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [6] :: Part 4"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "7a30d7417d397468",
+        "pages": [
+          8,
+          9
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          6
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-1",
+      "level": "fce",
+      "paper": 1,
+      "part": 1,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "8/8 anchors (1..8)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "8 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=4"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "8 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "choices": 4,
+        "answers_checked": 8
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-2",
+      "level": "fce",
+      "paper": 1,
+      "part": 2,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "8/8 anchors (9..16)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "8 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "8 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          4
+        ],
+        "question_numbers": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "choices": 0,
+        "answers_checked": 8
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-3",
+      "level": "fce",
+      "paper": 1,
+      "part": 3,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "8/8 anchors (17..24)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "8 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "8 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          5
+        ],
+        "question_numbers": [
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "choices": 0,
+        "answers_checked": 8
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-4",
+      "level": "fce",
+      "paper": 1,
+      "part": 4,
+      "skill": "grammar",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6, 7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [6, 7]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (25..30)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          6,
+          7
+        ],
+        "question_numbers": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "choices": 0,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-5",
+      "level": "fce",
+      "paper": 1,
+      "part": 5,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [8, 9]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [8, 9]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (31..36)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=4"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          8,
+          9
+        ],
+        "question_numbers": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "choices": 4,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-6",
+      "level": "fce",
+      "paper": 1,
+      "part": 6,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [10, 11]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [10, 11]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "6/6 anchors (37..42)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "6 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=7"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "6 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          10,
+          11
+        ],
+        "question_numbers": [
+          37,
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "choices": 7,
+        "answers_checked": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-1-7",
+      "level": "fce",
+      "paper": 1,
+      "part": 7,
+      "skill": "reading",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [12, 13]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [12, 13]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "10/10 anchors (43..52)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "10 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=4"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "10 answers match variants (key d3087f3534d3)"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "8401cf39259bf14b",
+        "pages": [
+          12,
+          13
+        ],
+        "question_numbers": [
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "choices": 4,
+        "answers_checked": 10
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-2-1",
+      "level": "fce",
+      "paper": 2,
+      "part": 1,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 140..190 :: You must answer this question. Write your answer"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "779891b55875085e",
+        "pages": [
+          2
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 140,
+          "max": 190,
+          "text": "You must answer this question. Write your answer in 140 – 190 words in an appropriate style on"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-2-2",
+      "level": "fce",
+      "paper": 2,
+      "part": 2,
+      "skill": "writing",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (writing)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "words 140..190 :: Write an answer to one of the questions 2 – 5 in"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "779891b55875085e",
+        "pages": [
+          3
+        ],
+        "choices": 0,
+        "word_limit": {
+          "min": 140,
+          "max": 190,
+          "text": "Write an answer to one of the questions 2 – 5 in this part. Write your answer in 140 – 190 words"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-3-1",
+      "level": "fce",
+      "paper": 3,
+      "part": 1,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "8/8 anchors (1..8)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "8 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "8 answers match variants (key d3087f3534d3)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "fce-00.mp3 +7, 8 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "fce-handbook.pdf Part 1 ends p61"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "e015428a41912b59",
+        "pages": [
+          2,
+          3
+        ],
+        "question_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "choices": 3,
+        "answers_checked": 8,
+        "audio_files": [
+          "fce-00.mp3",
+          "fce-01.mp3",
+          "fce-02.mp3",
+          "fce-03.mp3",
+          "fce-04.mp3",
+          "fce-05.mp3",
+          "fce-06.mp3",
+          "fce-07.mp3"
+        ],
+        "transcript_end_page": 61
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-3-2",
+      "level": "fce",
+      "paper": 3,
+      "part": 2,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [4]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "10/10 anchors (9..18)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "10 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "10 answers match variants (key d3087f3534d3)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "fce-08.mp3, 10 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "fce-handbook.pdf Part 2 ends p61"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "e015428a41912b59",
+        "pages": [
+          4
+        ],
+        "question_numbers": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "choices": 0,
+        "answers_checked": 10,
+        "audio_files": [
+          "fce-08.mp3"
+        ],
+        "transcript_end_page": 61
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-3-3",
+      "level": "fce",
+      "paper": 3,
+      "part": 3,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [5]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "5/5 anchors (19..23)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "5 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=8"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "5 answers match variants (key d3087f3534d3)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "fce-09.mp3, 5 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "fce-handbook.pdf Part 3 ends p62"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "e015428a41912b59",
+        "pages": [
+          5
+        ],
+        "question_numbers": [
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "choices": 8,
+        "answers_checked": 5,
+        "audio_files": [
+          "fce-09.mp3"
+        ],
+        "transcript_end_page": 62
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-3-4",
+      "level": "fce",
+      "paper": 3,
+      "part": 4,
+      "skill": "listening",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [6, 7]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [6, 7]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "7/7 anchors (24..30)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "7 anchors on printed pages"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=3"
+        },
+        {
+          "name": "answer_key",
+          "status": "passed",
+          "detail": "7 answers match variants (key d3087f3534d3)"
+        },
+        {
+          "name": "audio",
+          "status": "passed",
+          "detail": "fce-10.mp3, 7 questions mapped"
+        },
+        {
+          "name": "transcript",
+          "status": "passed",
+          "detail": "fce-handbook.pdf Part 4 ends p63"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "e015428a41912b59",
+        "pages": [
+          6,
+          7
+        ],
+        "question_numbers": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "choices": 3,
+        "answers_checked": 7,
+        "audio_files": [
+          "fce-10.mp3"
+        ],
+        "transcript_end_page": 63
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-4-1",
+      "level": "fce",
+      "paper": 4,
+      "part": 1,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [1]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "single page"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [2] :: Part 1"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "85b2113bdf5dc5e7",
+        "pages": [
+          1
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          2
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-4-2",
+      "level": "fce",
+      "paper": 4,
+      "part": 2,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [2, 3, 4]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [2, 3, 4]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [4] :: Part 2"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "85b2113bdf5dc5e7",
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          4
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-4-3",
+      "level": "fce",
+      "paper": 4,
+      "part": 3,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [5, 6]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [5, 6]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [4] :: Part 3 4 minutes  (5 minutes for groups of three"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "85b2113bdf5dc5e7",
+        "pages": [
+          5,
+          6
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          4
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "fce-4-4",
+      "level": "fce",
+      "paper": 4,
+      "part": 4,
+      "skill": "speaking",
+      "checks": [
+        {
+          "name": "source_pdf",
+          "status": "passed",
+          "detail": "sha256 matches fixture"
+        },
+        {
+          "name": "part_pages",
+          "status": "passed",
+          "detail": "pages [5, 6]"
+        },
+        {
+          "name": "cross_page",
+          "status": "passed",
+          "detail": "shared material pages [5, 6]"
+        },
+        {
+          "name": "question_order",
+          "status": "passed",
+          "detail": "subjective task (speaking)"
+        },
+        {
+          "name": "question_pages",
+          "status": "passed",
+          "detail": "no numbered objective items"
+        },
+        {
+          "name": "options",
+          "status": "passed",
+          "detail": "choices=0"
+        },
+        {
+          "name": "subjective_requirement",
+          "status": "passed",
+          "detail": "minutes [4] :: Part 4 4 minutes  (6 minutes for groups of three"
+        }
+      ],
+      "evidence": {
+        "pdf_sha256": "85b2113bdf5dc5e7",
+        "pages": [
+          5,
+          6
+        ],
+        "choices": 0,
+        "speaking_minutes": [
+          4
+        ]
+      },
+      "status": "passed"
+    }
+  ]
+}

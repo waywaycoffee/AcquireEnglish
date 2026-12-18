@@ -12,14 +12,46 @@ KET / PET / FCE 题库的样本结构、结构校验与逐项校对台账。与 
 - `items.py`：每个 Part 的校对记录（来源摘要、页码、区域、共用材料、题干选项、接受的答案变体、音轨区间、主观题要求、校对结论）。
 - `audit.py`：汇总两个门槛并输出报告。
 
-## 两个门槛
+## 门槛
 
 | 门槛 | 含义 | 当前 |
 | --- | --- | --- |
 | 结构 | 16 套、58 份分卷、47 个 Part 与目录一致，答案与模式自洽 | 47/47 |
-| 校对 | 每个套卷的每个 Part 都有 `passed` 记录，逐项对照原卷 | 0/248 |
+| 47 题型标准样本 | 每个 Part 至少一组真实授权原卷/答案/音轨/原文逐项核对通过 | 47/47（KET 14、PET 16、FCE 17） |
+| 逐套逐 Part 校对 | 每个套卷的每个 Part 都有 `passed` 记录，逐项对照原卷 | 0/248 |
 
-结构通过只说明数据成形，不说明答案对。发布与批量导入必须等校对门槛满。
+结构通过只说明数据成形，不说明答案对。批量拆题、入库与发布以“47 题型标准样本”门槛为入口，由 `batch.py` 强制检查；全部 248 个套卷 Part 的校对记录仍需后续逐套补齐。
+
+## 剑桥解析与 47 题型样本验收
+
+| 文件 | 作用 |
+| --- | --- |
+| `cambridge_parse.py` | 解析原卷与答案 PDF 文本层：Part 页跨度、跨页材料、题号与题页定位、选项检测、答案变体、字数限制、口语时长、听力音轨与原文结束页 |
+| `ocr_backend.py` | PaddleOCR-VL 封装（扫描页 OCR、版面块转 PDF 点坐标），记录第三方许可证元数据；懒加载，CPU 推理很慢，按需单页调用 |
+| `fixtures/specimens_47.json` | 47 个 Part 的独立预期值：原卷/答案/原文 SHA-256、页码、题号、题页、选项数、答案原文、字数/分钟、音频文件与时长；不含题干正文、原文或原卷 |
+| `specimens.py` | 逐项验收并生成 JSON/Markdown 报告；缺原件、校验失败或未验证均不计通过 |
+| `batch.py` | 批量入口门槛：仅当报告 `total=47` 且 `passed=47`、无失败/阻塞时放行，否则抛 `BatchBlocked`；当前只输出阶段计划，不执行下载/入库/发布 |
+| `reports/specimens_report.md` | 本次 47/47 验收报告存档（JSON 版同目录） |
+
+第三方组件（详见 `ocr_backend.py` 的 `THIRD_PARTY`）：
+
+- PaperCutter-VL：MIT，commit `8838a5fd432de9e37b0ce7bdc7b47b3bdad88326`；仅参考/预留其题目级 JSON 字段，尚未接入其 LLM 抽取阶段。
+- PaddleOCR：Apache-2.0，`paddleocr 3.8.0` + `paddlepaddle 3.3.0`（CPU），PP-DocLayoutV2 + PaddleOCR-VL 权重，`pipeline_version="v1"`；已在开发机对 FCE Reading 第 2 页单页实跑通过，尚未对全部样本启用 OCR。
+
+真实样本与验收命令（样本在 `.tmp/cambridge/samples`，不入 Git；需 Python 内置 `pymupdf`、`mutagen`）：
+
+```powershell
+# 47 题型逐项验收（真实授权样本）
+python -X utf8 -m tools.question_bank.specimens --samples .tmp/cambridge/samples --out .tmp/cambridge/acceptance
+
+# 批量入口门槛（仅检查并输出阶段计划；--execute 需要授权 ECS 环境传入 processor）
+python -X utf8 -m tools.question_bank.batch --samples .tmp/cambridge/samples
+
+# 解析、验收、门槛与既有流水线单测
+python -X utf8 -m unittest discover -s tools/question_bank -p "test_*.py"
+```
+
+已知差异：`papers.py` 中口语页多借用其他文件或为空，实际原卷页码以解析结果为准（KET P1 `[2,3]`/P2 `[4,5]`；PET P1 `[4,5]`/P2 `[6,7]`/P3–4 `[8,9]`；FCE P1 `[1]`/P2 `[2,3,4]`/P3–4 `[5,6]`）。KET/PET 听力为整卷单文件 MP3，无逐题时间戳；FCE 为 11 个分段文件（Part1 `fce-00..07`、Part2 `fce-08`、Part3 `fce-09`、Part4 `fce-10`）。FCE 听力原文取自授权教材 `B2 First for Schools Handbook.pdf` 第 60–63 页。
 
 ## 用法
 
@@ -36,10 +68,13 @@ python -X utf8 -B -m tools.question_bank --init-records .tmp/cambridge/records
 # 4. 带台账复查
 python -X utf8 -B -m tools.question_bank --records .tmp/cambridge/records
 
-# 5. 单测
-python -X utf8 -B -m unittest tools.question_bank.test_spec tools.question_bank.test_validate tools.question_bank.test_items
+# 5. 流水线计数台账（发现/解析/去重/缺失/入库/发布/可访问）
+python -X utf8 -B -m tools.question_bank --records .tmp/cambridge/records --pipeline .tmp/cambridge/pipeline.json
 
-# 6. 只核对目录转写
+# 6. 单测
+python -X utf8 -B -m unittest tools.question_bank.test_spec tools.question_bank.test_validate tools.question_bank.test_items tools.question_bank.test_pipeline
+
+# 7. 只核对目录转写
 python -X utf8 -B -m tools.question_bank.catalog_audit
 ```
 
@@ -70,6 +105,10 @@ python -X utf8 -B -m tools.question_bank.catalog_audit
 - 听力题必须给 `audio`：`{"file": "ket2-listening-1.mp3", "start": 12.0, "end": 55.5}`，同 Part 内按题号递增，不允许重叠。
 - 写作/口语题给 `subjective`：`{"min_words": 25, "max_words": null, "requirement": "…"}`，口语另需 `seconds`。
 - 跨页材料、PET 讨论图等共用素材登记在 `shared_material`，题目通过同名键引用。
+
+## 流水线台账
+
+`pipeline.json` 按素材文件记录流转阶段（一个文件一条，`inventory_path` 去重），验收报告据此汇总七类计数：发现、已解析、去重、缺失、入库、发布、可访问。条目只存来源、阶段和备注，不存题目内容；台账在 `.tmp/` 下，不随 Git 同步。
 
 ## 边界
 
