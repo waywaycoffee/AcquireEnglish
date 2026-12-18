@@ -970,6 +970,7 @@ class _TapPictureBookReaderScreenState
         title: book.title,
         number: page.index,
         total: book.pages.length,
+        words: page.isCreditsPage ? const [] : page.words,
         imageUrl: page.imageUrl,
       );
     },

@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/fsrs_tutor_lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -106,6 +107,12 @@ class OralHubScreen extends ConsumerWidget {
           const PencilHeading('更多练习'),
           PencilGrid(
             actions: <HubAction>[
+              (
+                label: '每日精品私教课',
+                icon: Icons.psychology_outlined,
+                open: () => chooseDailyTutor(context),
+              ),
+
               (
                 label: '语块情景课',
                 icon: Icons.auto_stories_outlined,

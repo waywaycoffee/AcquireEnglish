@@ -1,4 +1,6 @@
 import 'dart:async';
+import '../../shared/presentation/app_orientation.dart';
+import '../domain/daily_teaching.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -79,6 +81,50 @@ final Provider<int> fsrsTutorCountProvider = Provider<int>((Ref ref) {
   return count >= minFsrsTutorItems ? count : 0;
 });
 
+Future<void> chooseDailyTutor(BuildContext context) async {
+  final start = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => Consumer(
+      builder: (context, ref, _) {
+        final count = ref.watch(fsrsTutorItemsProvider).length;
+        final ready = count >= minFsrsTutorItems;
+        final minutes = ref.watch(tutorMinutesProvider);
+        final cards = count.clamp(0, fsrsTutorCardLimit(minutes));
+        return AlertDialog(
+          title: const Text('每日精品私教课'),
+          scrollable: true,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                ready
+                    ? '本节精选 $cards 项 · 优先复习纠错和薄弱表达'
+                    : '已积累 $count 项，满 $minFsrsTutorItems 项即可开课。可以先收藏单词、例句或加入复习的错题。',
+              ),
+              const SizedBox(height: 14),
+              const TutorDurationPicker(),
+              const SizedBox(height: 12),
+              const Text('横屏上课 · 说完自动发送 · 自评后更新复习计划'),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('返回'),
+            ),
+            FilledButton(
+              onPressed: ready ? () => Navigator.pop(ctx, true) : null,
+              child: const Text('开始上课'),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+  if (start == true && context.mounted) await openFsrsTutorLesson(context);
+}
+
 Future<void> openFsrsTutorLesson(BuildContext context) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final available = container.refresh(fsrsTutorItemsProvider);
@@ -91,14 +137,20 @@ Future<void> openFsrsTutorLesson(BuildContext context) async {
   final int minutes = container.read(tutorMinutesProvider);
   final items = available.take(fsrsTutorCardLimit(minutes)).toList();
   final account = container.read(studyAccountProvider);
-  await Navigator.of(context).push<void>(
-    MaterialPageRoute<void>(
-      settings: const RouteSettings(name: '/private-tutor/fsrs'),
-      builder: (_) => CoachSurface(
-        child: _TutorLesson(items: items, account: account, minutes: minutes),
+  final rotation = unlockFullscreenLandscapeOrientation();
+  try {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/private-tutor/fsrs'),
+        builder: (_) => CoachSurface(
+          child: _TutorLesson(items: items, account: account, minutes: minutes),
+        ),
       ),
-    ),
-  );
+    );
+  } finally {
+    await rotation;
+    await lockPortraitOrientation();
+  }
 }
 
 class _TutorLesson extends ConsumerStatefulWidget {
@@ -131,6 +183,8 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
   bool _speaking = false;
   MaterialPageRoute<void>? _practiceRoute;
   bool get _inPractice => _practiceRoute != null;
+  final _log = DailyClassLog();
+  late DailyTeaching _teaching = DailyTeaching(_item);
   bool _automatic = true;
   String? _notice;
 
@@ -148,12 +202,20 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted &&
+          MediaQuery.orientationOf(context) == Orientation.portrait &&
           _automatic &&
           !_shown &&
           ModalRoute.isCurrentOf(context) == true) {
         unawaited(_listen(cue: _item.spokenCue));
       }
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.orientationOf(context) == Orientation.landscape && _speaking)
+      _stop();
   }
 
   @override
@@ -288,11 +350,13 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
       final previousCue = _item.spokenCue;
       setState(() {
         _index++;
+        _teaching = DailyTeaching(_item);
         _shown = false;
         _hint = false;
         _notice = null;
       });
-      if (_automatic &&
+      if (MediaQuery.orientationOf(context) == Orientation.portrait &&
+          _automatic &&
           previousCue != _item.spokenCue &&
           ModalRoute.isCurrentOf(context) == true &&
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
@@ -303,7 +367,12 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
 
   Future<void> _rate(fsrs.Rating rating) async {
     _left.refresh();
-    if (!_shown || _saving || _done || _inPractice || !_sameAccount) return;
+    if ((!_shown && !_teaching.shown) ||
+        _saving ||
+        _done ||
+        _inPractice ||
+        !_sameAccount)
+      return;
     final item = _item;
     final key = item.source.key;
     if (_grades.containsKey(key)) return;
@@ -347,12 +416,38 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
         body: const Center(child: Text('账号已切换，请重新进入课堂。')),
       );
     }
+    if (!_done && MediaQuery.orientationOf(context) == Orientation.landscape) {
+      return PopScope(
+        canPop: !_saving,
+        child: ReadingCompanionScreen(
+          key: ValueKey(_item.source.key),
+          materialId: companionKey(['review', _item.source.key, _item.passage]),
+          materialType: 'review',
+          source: '每日精品私教课',
+          conversation: true,
+          reviewPrompt: _item.practicePrompt,
+          chunkText: _item.passage,
+          daily: DailyClassCard(
+            teaching: _teaching,
+            log: _log,
+            clock: _left,
+            index: _index,
+            total: widget.items.length,
+            saving: _saving,
+            notice: _notice,
+            finish: _finish,
+            skip: _advance,
+            rate: _rate,
+          ),
+        ),
+      );
+    }
     final colors = Theme.of(context).colorScheme;
     return PopScope(
       canPop: _done || !_saving,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('私教复习课'),
+          title: const Text('每日精品私教课'),
           actions: [
             if (!_done)
               IconButton(
@@ -383,10 +478,10 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
                 children: [
                   if (!_done) ...[
-                    Row(
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
                       children: [
                         Text('第 ${_index + 1} / ${widget.items.length} 项'),
-                        const Spacer(),
                         ValueListenableBuilder<int>(
                           valueListenable: _left,
                           builder: (_, int value, _) {
@@ -594,6 +689,7 @@ class _TutorLessonState extends ConsumerState<_TutorLesson>
           item.text,
     ];
     return [
+      if (_log.turns > 0) Text('开口练习 ${_log.turns} 次 · 纠错 ${_log.errors} 处'),
       Text(
         _left.value == 0 ? '${widget.minutes} 分钟到了' : '本次复习结束',
         style: Theme.of(context).textTheme.headlineSmall,
