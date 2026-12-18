@@ -167,12 +167,16 @@ class ReadingBookshelfHome extends ConsumerWidget {
               },
             ),
           ],
-          ListTile(
-            key: const Key('reading-ai-drama'),
-            leading: const Icon(Icons.movie_outlined),
-            title: const Text('剧集视频'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('/drama'),
+          Material(
+            color: context.arcade.panel,
+            borderRadius: BorderRadius.circular(16),
+            child: ListTile(
+              key: const Key('reading-ai-drama'),
+              leading: const Icon(Icons.movie_outlined),
+              title: const Text('剧集视频'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/drama'),
+            ),
           ),
           const _HarryPotterShelf(),
           if (suited.isNotEmpty) ...<Widget>[
