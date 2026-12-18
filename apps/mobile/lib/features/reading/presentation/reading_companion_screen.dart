@@ -1,7 +1,7 @@
 import 'widgets/daily_self_view.dart';
 import 'widgets/daily_video_pair.dart';
 import '../../digital_human/data/mia_phone_call.dart';
-import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
+import '../../digital_human/presentation/widgets/mia_face.dart';
 import '../../digital_human/domain/coach_animation_timeline.dart' show CoachViseme;
 import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
@@ -1640,6 +1640,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       await player.stop();
     }
 
+    if(_daily!=null)_subtitle.value='';
     _audioState.value = _TeacherAudio.preparing;
     _stopVoice = stop;
     try {
@@ -1840,7 +1841,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
     });
     try {
-      if(widget.daily case final daily?) {
+      if(!retry && widget.daily!=null) {
+        final daily=widget.daily!;
         final turn=daily.teaching;
         final local=turn.respond(spoken,help:asksForReadingHelp(spoken)||intent==ReadingIntent.help,
           question:intent==ReadingIntent.question||intent==ReadingIntent.word,
@@ -1961,7 +1963,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             tutorVoiceStyle: _chineseTeacher ? 'cn_teacher' : 'native_teacher',
             withTts: false,
           )
-          .timeout(Duration(seconds: _hasBook || widget.photoLesson != null ? 9 : 18), onTimeout: () {
+          .timeout(Duration(seconds: _daily!=null ? 10 : _hasBook || widget.photoLesson != null ? 9 : 18), onTimeout: () {
             token.cancel();
             throw TimeoutException('Reading turn timed out');
           });
@@ -1996,16 +1998,22 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         await _deliver('', endStory: true);
         return;
       }
+      if(_daily!=null){
+        _translatedLine=reply;
+        _translation=(result['subtitle_zh'] as String?)?.trim()??'';
+      }
       await _deliver(_daily?.polish(reply) ?? widget.photoLesson?.guide(reply, _photoTurns) ?? reply);
     } catch (_) {
       if (!mounted || generation != _turnGeneration || (_hasBook && !_sameLearner)) return;
       _waitingForTutor = false;
       if (_daily case final daily?) {
-        _voiceNotice='网络暂不可用，先听示范';
-        if(daily.shown) {
-          daily.move=TeachingMove.finish;
-          await _deliver('Here’s our example. ${daily.item.passage}');
-        } else {await _deliver(daily.reveal());}
+        _endHandsFree();
+        setState((){
+          _busy=false;
+          daily.open=true;
+          _failedLine=spoken;
+          _error='回复未送达，已保留你的回答。可重试或听示范。';
+        });
         return;
       }
       if (widget.photoLesson != null) {
@@ -2553,7 +2561,16 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         ),
       ),
     );
-    if(widget.daily case final daily?) return _dailyView(daily,portrait,teacher.displayName);
+    if(widget.daily case final daily?) {
+      final live=_live?.busy==true?_live:null;
+      final isMia=live!=null||teacher.id=='mia';
+      final face=isMia?ValueListenableBuilder<CoachViseme?>(valueListenable:_mouth,builder:(_,mouth,child)=>
+        MiaFace.forSpeaker(context:context,personaId:'mia',speech:live?.speech??_mia,
+          mouth:mouth??CoachViseme.closed,motion:(_answeringRecording||live?.listening==true)?CoachMotion.listening:
+          (mouth!=null||live?.speaking==true)?CoachMotion.speaking:_busy?CoachMotion.thinking:CoachMotion.idle,
+          motionScale:.4,fallback:Image.asset('assets/img/digital_human/mia/teacher_waist.webp',fit:BoxFit.contain,alignment:Alignment.bottomCenter))):portrait;
+      return _dailyView(daily,face,isMia?'Mia':teacher.displayName);
+    }
     return Scaffold(
       backgroundColor: _wash,
       appBar: AppBar(
@@ -2720,6 +2737,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     );
   }
 
+  String _translation='',_translatedLine='';
   bool _dailyZoom=false;
   DialogRoute<String>? _cameraRoute;
 
@@ -2789,67 +2807,99 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final shared=live&&_sharing&&call.visualReady;
     final preview=shared||_selfView;
     final blocked=_busy||_micActive||card.saving||live;
-    if(live){
-      portrait=CoachAvatarStage(pulse:const AlwaysStoppedAnimation<double>(0),speaking:call.speaking,listening:call.listening,thinking:call.thinking,faceGridChar:'mia',speech:call.speech,mouth:CoachViseme.closed,label:call.status,displayName:'Mia',immersive:true);
-      teacher='Mia';
-    }
     final keyboard=MediaQuery.viewInsetsOf(context).bottom>0;
     final shown=daily.open&&!keyboard;
-    final teacherPanel=Column(mainAxisAlignment:MainAxisAlignment.center,children:[
-      Flexible(child:AspectRatio(aspectRatio:.78,child:portrait)),
-      Text(teacher,maxLines:1,style:TextStyle(fontWeight:FontWeight.bold,color:_ink)),
-      Text(live?call.status:_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',maxLines:1,style:TextStyle(color:_accent)),
-    ]);
-    return Scaffold(backgroundColor:_wash,
-      appBar:keyboard?null:AppBar(toolbarHeight:44,backgroundColor:_paper,foregroundColor:_ink,
-        titleSpacing:0,
-        title:Text('每日精品私教课  ·  ${card.index+1}/${card.total}',style:const TextStyle(fontSize:16,fontWeight:FontWeight.w700)),
-        actions:[
-          ValueListenableBuilder<int>(valueListenable:card.clock,builder:(_,value,child)=>Text(card.clock.label)),
-          IconButton(tooltip:card.log.hideChat?'展开聊天记录':'收起聊天记录',onPressed:()=>setState(()=>card.log.hideChat=!card.log.hideChat),icon:Icon(card.log.hideChat?Icons.chat_bubble_outline:Icons.forum)),
-          if(!live)IconButton(tooltip:_selfView?'关闭我的画面':'我的画面（仅本机）',onPressed:()=>setState(()=>_selfView=!_selfView),icon:Icon(_selfView?Icons.videocam:Icons.videocam_off_outlined)),
-          if(daily.shown&&!live&&Platform.isAndroid)IconButton(tooltip:'Qwen 实时对练',onPressed:blocked?null:()=>_dialDaily(daily.item.text),icon:const Icon(Icons.video_call_outlined)),
-          IconButton(tooltip:daily.open?'收起课件':'展开课件',onPressed:()=>setState(()=>daily.open=!daily.open),icon:Icon(daily.open?Icons.chrome_reader_mode_outlined:Icons.menu_book)),
-          if(daily.shown&&!daily.finished&&!preview&&!live)IconButton(tooltip:'实物练习',onPressed:blocked?null:_dailyCamera,icon:const Icon(Icons.camera_alt_outlined)),
-          if(!live)IconButton(tooltip:_handsFree?'结束对话':'连续对话',onPressed:_handsFree?_stopHandsFree:blocked?null:_startHandsFree,icon:Icon(_handsFree?Icons.stop_circle:Icons.graphic_eq)),
-          TextButton(onPressed:card.saving?null:card.finish,child:const Text('提前结束'))
-        ]),
-      body:SafeArea(child:LayoutBuilder(builder:(context,box){
-        final short=box.maxHeight<148;
-        return Row(children:[
-          if(shown) Expanded(flex:_dailyZoom?60:47,child:Padding(padding:const EdgeInsets.all(8),
-            child:_DailyBoard(card:card,blocked:blocked,zoom:_dailyZoom,toggleZoom:()=>setState(()=>_dailyZoom=!_dailyZoom),
-              advance:(rating)=>_dailyAdvance(card,rating),
-              listen:()=>_playLine(daily.item.text),
-              hint:(){
-                if(daily.hinted){_endHandsFree();unawaited(_deliver(daily.reveal()));return;}
-                setState((){daily.hinted=true;daily.move=TeachingMove.hint;});
-              },
-              reveal:(){_endHandsFree();unawaited(_deliver(daily.reveal()));}))),
-          if(!keyboard&&!short&&!preview)Expanded(flex:shown?20:46,child:teacherPanel),
-          Expanded(flex:preview&&!keyboard?63:shown?43:54,child:Column(children:[
-            if(preview&&!short&&!keyboard)Expanded(child:DailyVideoPair(
-              teacher:teacherPanel,
-              learner:DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes)),
-              label:shared?'共享中 · ${call.framesAccepted} 帧':'仅本机',
-              history:card.log.hideChat?null:_dialogue(teacher),
-            )),
-            if(!short&&((!preview&&!card.log.hideChat)||keyboard)) Expanded(child:_dialogue(teacher)),
-            if(card.log.hideChat&&!preview&&!short&&!keyboard)Expanded(child:Center(child:Text(_messages.lastOrNull?.text??'',maxLines:3,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center))),
-            if(live)FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.red.shade700),onPressed:()=>call.finish(),icon:const Icon(Icons.call_end),label:const Text('挂断实时对练')),
-            if(!live)...[
-            if(!short&&!keyboard)ValueListenableBuilder<String>(valueListenable:_subtitle,builder:(_,line,child)=>
-              ValueListenableBuilder<_TeacherAudio>(valueListenable:_audioState,builder:(_,audio,child)=>
-                audio==_TeacherAudio.playing && line.isNotEmpty ? Padding(padding:const EdgeInsets.symmetric(horizontal:8),child:
-                  Text(line,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(fontWeight:FontWeight.w700,color:_accent))) :const SizedBox.shrink())),
-            ConstrainedBox(constraints:BoxConstraints(maxHeight:short?box.maxHeight:box.maxHeight*.67),
-              child:SingleChildScrollView(reverse:true,child:IgnorePointer(ignoring:card.saving,child:_controls())))
-            ]
-          ]))
-        ]);
-      })));
+    final dark=Theme.of(context).brightness==Brightness.dark;
+    final green=dark?const Color(0xffa8f1cc):const Color(0xff006e59);
+    final bg=dark?_wash:const Color(0xffeff4ef);
+    void toggleChat()=>setState(()=>card.log.hideChat=!card.log.hideChat);
+    void hint(){
+      if(daily.hinted){_endHandsFree();unawaited(_deliver(daily.reveal()));return;}
+      setState((){daily.open=true;daily.hinted=true;daily.move=TeachingMove.hint;});
+    }
+    final last=_messages.lastOrNull;
+    final previous=_messages.where((e)=>e.role=='ai').lastOrNull?.text;
+    final status=live?call.status:_answeringRecording?'在听':_busy?'思考中':daily.finished?'请自评':_audioState.value==_TeacherAudio.playing?'讲解中':'等你说';
+    final learner=preview?DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes)):null;
+    final video=DailyVideoPair(
+      teacher:portrait,learner:learner,
+      status:live?status:'$teacher · $status',
+      label:shared?'共享 ${call.framesAccepted}':'仅本机',
+      toggleChat:toggleChat,
+      history:card.log.hideChat?null:_dialogue(teacher),
+      caption:ValueListenableBuilder<_TeacherAudio>(valueListenable:_audioState,builder:(_,audio,child)=>
+        ValueListenableBuilder<String>(valueListenable:_subtitle,builder:(_,line,child){
+          final text=!live&&audio==_TeacherAudio.playing&&line.isNotEmpty?line:last?.text??'';
+          final zh=last?.role!='ai'||live?'':_dailyTranslation(text,daily);
+          return _DailyCaption(text:text,zh:zh);
+        })),
+    );
+    final board=_DailyBoard(card:card,blocked:blocked,zoom:_dailyZoom,toggleZoom:()=>setState(()=>_dailyZoom=!_dailyZoom),
+      advance:(rating)=>_dailyAdvance(card,rating),listen:()=>_playLine(daily.item.text),hint:hint,
+      reveal:(){_endHandsFree();unawaited(_deliver(daily.reveal()));});
+    final compact=MediaQuery.sizeOf(context).width<750;
+    Widget tool(String label, IconData icon,VoidCallback? action,{bool active=false})=>IconButton(
+      tooltip:label,onPressed:action,style:IconButton.styleFrom(visualDensity:VisualDensity.compact,
+        backgroundColor:active?green.withValues(alpha:.12):null,foregroundColor:green),icon:Icon(icon,size:21));
+    return Scaffold(backgroundColor:bg,body:SafeArea(child:Padding(padding:const EdgeInsets.symmetric(horizontal:12),
+      child:LayoutBuilder(builder:(context,box){
+        final tiny=box.maxHeight<160;
+        final simple=!_busy&&!_answeringRecording&&_reviewReason==null&&_error==null&&_voiceNotice==null&&!_handsFree;
+        return Column(children:[
+          if(!keyboard&&!tiny)SizedBox(height:46,child:Row(children:[
+            BackButton(onPressed:card.saving?null:card.finish),
+            Expanded(child:FittedBox(fit:BoxFit.scaleDown,alignment:Alignment.centerLeft,child:Row(children:[
+              Text('每日精品私教课',style:TextStyle(fontSize:17,color:_ink,fontWeight:FontWeight.bold)),
+              const SizedBox(width:14),Text('${card.index+1} / ${card.total}',style:TextStyle(fontWeight:FontWeight.bold,color:green)),
+              if(!compact)...[const SizedBox(width:10),for(int j=0;j<card.total;j++)Container(width:10,height:4,margin:const EdgeInsets.only(right:3),decoration:BoxDecoration(color:j<=card.index?green:green.withValues(alpha:.16),borderRadius:BorderRadius.circular(3)))]
+            ]))),
+            Icon(Icons.timer_outlined,size:17,color:green),const SizedBox(width:4),
+            ValueListenableBuilder<int>(valueListenable:card.clock,builder:(_,value,child)=>Text(card.clock.label,style:TextStyle(fontWeight:FontWeight.w600,color:_ink))),
+            const SizedBox(width:8),
+            tool(shown?'收起课件':'展开课件',Icons.menu_book_outlined,()=>setState(()=>daily.open=!daily.open),active:shown),
+            tool(card.log.hideChat?'展开聊天记录':'收起聊天记录',Icons.forum_outlined,toggleChat,active:!card.log.hideChat),
+            if(!live)tool(_selfView?'关闭我的画面':'我的画面（仅本机）',_selfView?Icons.videocam:Icons.videocam_off_outlined,(){setState((){_selfView=!_selfView;card.log.hideChat=true;});},active:_selfView),
+            if(daily.shown&&!daily.finished&&!preview&&!live)tool('实物练习',Icons.camera_alt_outlined,blocked?null:_dailyCamera),
+            if(!live)tool(_handsFree?'结束连续对话':'连续对话',_handsFree?Icons.stop_circle:Icons.graphic_eq,_handsFree?_stopHandsFree:blocked?null:_startHandsFree,active:_handsFree),
+            TextButton(onPressed:card.saving?null:card.finish,child:const Text('结束课堂',style:TextStyle(color:Color(0xffc74b41)))),
+          ])),
+          if(!tiny)Expanded(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
+            if(shown)...[Expanded(flex:_dailyZoom?76:68,child:board),const SizedBox(width:10)],
+            Expanded(key:const ValueKey('daily-surface'),flex:_dailyZoom?24:32,child:video),
+          ])),
+          ConstrainedBox(constraints:BoxConstraints(maxHeight:tiny?box.maxHeight:box.maxHeight*.46),child:SingleChildScrollView(reverse:true,child:
+            Padding(padding:const EdgeInsets.symmetric(vertical:5),child:Row(children:[
+              if(!keyboard&&!tiny)...[
+                if(!live&&!daily.shown)tool('提示',Icons.lightbulb_outline,blocked?null:hint),
+                if(!live)tool('再听一次',Icons.replay,blocked||previous==null?null:()=>_playLine(previous)),
+              ],
+              if(live)...[
+                Expanded(child:Text(shared?'画面共享中 · 已转发 ${call.framesAccepted} 帧':call.status,style:TextStyle(color:green),textAlign:TextAlign.center)),
+                tool(call.muted?'打开麦克风':'静音',call.muted?Icons.mic_off:Icons.mic,call.toggleMute),
+                FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:const Color(0xffffdfda),foregroundColor:const Color(0xffa53e34)),onPressed:()=>call.finish(),icon:const Icon(Icons.call_end),label:const Text('挂断对练'))
+              ]else...[
+                Expanded(child:IgnorePointer(ignoring:card.saving,child:simple?_buildInputBar():_controls())),
+                if(!keyboard&&!tiny&&daily.shown&&Platform.isAndroid)Padding(padding:const EdgeInsets.only(left:8),child:FilledButton.icon(
+                  style:FilledButton.styleFrom(backgroundColor:const Color(0xff006e59)),
+                  onPressed:blocked?null:(){card.log.hideChat=true;_dialDaily(daily.item.text);},
+                  icon:const Icon(Icons.video_call_outlined),label:const Text('实时对练'))),
+              ],
+            ]))))]);
+      }))));
   }
 
+  String _dailyTranslation(String text,DailyTeaching daily){
+    final item=daily.item;
+    if(text.isEmpty)return '';
+    if(text.endsWith(item.spokenCue))return item.prompt.split('\n').first;
+    if(text.endsWith(item.practicePrompt))return item.practice;
+    if(text.contains('clue'))return '慢慢想，课件上有提示。';
+    if(text.startsWith('Take your time'))return '慢慢想，我在听。';
+    if(text.startsWith('Choose how easy'))return '请给这次回忆评分，或跳过。';
+    if(text==item.text)return item.gloss;
+    if(_translatedLine.contains(text))return _translation;
+    return '';
+  }
   Widget _stage(Widget portrait, String name, bool fullBody) => LayoutBuilder(
     builder: (context, box) {
       final width = box.maxWidth.clamp(0.0, 620.0);
@@ -3548,7 +3598,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Widget _buildInputBar() {
     final canSend =
         !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
-    final hint = _answeringRecording
+    final hint = _daily!=null&&!_answeringRecording&&!_confirmAll ? '点麦克风说话，停顿后自动发送' : _answeringRecording
         ? _handsFree ? '正在听，说完稍停就好' : '说完稍停自动发送，也可点停止'
         : _confirmAll
         ? '逐句确认已开，转写后由你发送'
