@@ -8,10 +8,16 @@ import 'domain/flashcard_models.dart';
 /// 闪卡客户端：跟随云端 API 地址与登录 token 重建。
 final Provider<FlashcardsClient> flashcardsClientProvider =
     Provider<FlashcardsClient>((Ref ref) {
-      final String base = ref
-          .watch(learningSettingsProvider)
-          .resolvedCloudApiBaseUrl;
-      final String token = ref.watch(authSessionProvider).accessToken;
+      final String base = ref.watch(
+        learningSettingsProvider.select(
+          (LearningSettingsState settings) => settings.resolvedCloudApiBaseUrl,
+        ),
+      );
+      final String token = ref.watch(
+        authSessionProvider.select(
+          (AuthSessionState session) => session.accessToken,
+        ),
+      );
       final FlashcardsClient client = FlashcardsClient(
         apiBaseUrl: base,
         accessToken: token,
@@ -38,7 +44,20 @@ class FlashcardPoolState {
 class FlashcardPool extends Notifier<FlashcardPoolState> {
   @override
   FlashcardPoolState build() {
-    Future<void>.microtask(refresh);
+    // The study home can stay mounted while accounts change.
+    if (!ref.watch(
+      authSessionProvider.select(
+        (AuthSessionState session) => session.isLoggedIn,
+      ),
+    )) {
+      return const FlashcardPoolState();
+    }
+    final FlashcardsClient client = ref.watch(flashcardsClientProvider);
+    Future<void>.microtask(() {
+      if (ref.mounted && client == ref.read(flashcardsClientProvider)) {
+        return refresh();
+      }
+    });
     return const FlashcardPoolState(loading: true);
   }
 
@@ -47,10 +66,10 @@ class FlashcardPool extends Notifier<FlashcardPoolState> {
     state = FlashcardPoolState(words: state.words, loading: true);
     try {
       final List<PoolWord> words = await client.listPool();
-      if (!ref.mounted) return;
+      if (!ref.mounted || client != ref.read(flashcardsClientProvider)) return;
       state = FlashcardPoolState(words: words);
     } catch (error) {
-      if (!ref.mounted) return;
+      if (!ref.mounted || client != ref.read(flashcardsClientProvider)) return;
       state = FlashcardPoolState(
         words: state.words,
         error: flashcardErrorMessage(error),
@@ -101,8 +120,10 @@ class FlashcardPool extends Notifier<FlashcardPoolState> {
   }
 }
 
-final NotifierProvider<FlashcardPool, FlashcardPoolState> flashcardPoolProvider =
-    NotifierProvider<FlashcardPool, FlashcardPoolState>(FlashcardPool.new);
+final NotifierProvider<FlashcardPool, FlashcardPoolState>
+flashcardPoolProvider = NotifierProvider<FlashcardPool, FlashcardPoolState>(
+  FlashcardPool.new,
+);
 
 /// 额度：免费 3 张 / 包月 30 张。
 final FutureProvider<FlashcardQuota> flashcardQuotaProvider =

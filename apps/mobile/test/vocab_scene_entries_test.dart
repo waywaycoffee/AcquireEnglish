@@ -32,7 +32,7 @@ void main() {
       );
       for (final pair in [
         ('AI 漫剧', '/serial-manga'),
-        ('拍照识物', '/ai-tutor/photo'),
+        ('见物能聊', '/ai-tutor/photo'),
       ]) {
         await tester.tap(find.text(pair.$1));
         await tester.pumpAndSettle();

@@ -359,3 +359,27 @@ def test_cn_reading_does_not_capture_other_tutor_requests(direct, case):
         ask(body)
     assert exc.value.status_code == 503
     client.assert_not_called()
+
+
+@pytest.mark.parametrize("feedback", [False, True])
+def test_daily_review_never_waits_for_sidecar_memory(turn, monkeypatch, feedback):
+    body, config, client = turn
+    body.material_type = "review"
+    body.session_id = ""
+    body.context_excerpt = "英语口语私教。抓住细节追问。学习材料：driver"
+    body.message = "My uncle is a driver."
+    body.reading_feedback = feedback
+    start = AsyncMock(return_value={"session_id": "daily"})
+    monkeypatch.setattr(api.loop, "start_tutor_session", start)
+    post = client.return_value.__aenter__.return_value.post
+    post.return_value = httpx.Response(200, request=httpx.Request("POST", "https://test"),
+        json={"choices": [{"message": {"content": "What does he drive?\n[[ZH]]他开什么车？"}}]})
+    result = ask(body)
+    assert result["reply"] == "What does he drive?"
+    assert result["subtitle_zh"] == "他开什么车？"
+    assert result["source"] == "deepseek"
+    assert start.call_args.kwargs["fetch_memory"] is False
+    api.deeptutor.ask.assert_not_awaited()
+    api._tutor_memory_excerpt.assert_not_awaited()
+    assert client.call_args.kwargs["timeout"] <= 7
+    assert post.call_args.kwargs["json"]["messages"][-1]["content"] == body.message

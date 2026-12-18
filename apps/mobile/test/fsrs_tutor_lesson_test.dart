@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:common_learn_english/features/learn_loop/data/learn_loop_client.dart';
 import 'package:common_learn_english/features/ai_tutor/domain/daily_teaching.dart';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -397,8 +399,16 @@ void main() {
       DateTime clock = now;
       final _Voice voice = _Voice();
       final List<String> heard = <String>[];
+      final requests = <Map>[];
+      final dio = Dio()..interceptors.add(InterceptorsWrapper(onRequest:(options,handler){
+        requests.add(options.data as Map);
+        handler.resolve(Response(requestOptions:options,statusCode:200,data:requests.length==1?
+          {'source':'fallback','reply':''}:
+          {'source':'deepseek','reply':'Where does he work?', 'subtitle_zh':'他在哪里工作？'}));
+      }));
       final ProviderContainer container = ProviderContainer(
         overrides: [
+          readingTutorProvider.overrideWithValue(LearnLoopClient(dio:dio)),
           reviewClockProvider.overrideWithValue(() => clock),
           reviewSourcesProvider.overrideWithValue(cards),
           wordBookProvider.overrideWith(_Book.new),
@@ -443,7 +453,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.textContaining('每日精品私教课'), findsOneWidget);
       expect(find.text('记得'), findsNothing);
-      await tester.tap(find.byTooltip('收起聊天记录'));
+      expect(find.byTooltip('展开聊天记录'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel(RegExp('查看课堂对话')));
+      await tester.pump();
+      expect(find.text('课堂对话'),findsOneWidget);
+      await tester.tap(find.byTooltip('返回视频'));
       await tester.pump();
       expect(find.byTooltip('展开聊天记录'), findsOneWidget);
       expect(find.byType(TextField), findsOneWidget);
@@ -460,6 +474,19 @@ void main() {
       await press('看答案并练习');
       expect(find.text('记得'), findsOneWidget);
       expect(container.read(dailyReviewProvider).days, isEmpty);
+      await tester.tap(find.byTooltip('收起聊天记录'));
+      await tester.pump();
+      await tester.enterText(find.byType(TextField),'My uncle drives a bus.');
+      await tester.pump();
+      await tester.tap(find.byTooltip('发送作答'));
+      await tester.pump(const Duration(milliseconds:500));
+      await press('重试');
+      await tester.pump(const Duration(milliseconds:500));
+      expect(requests.length,2);
+      expect(requests.first['history'],requests.last['history']);
+      expect(requests.last['message'],'My uncle drives a bus.');
+      expect(find.text('他在哪里工作？'),findsOneWidget);
+      expect(container.read(dailyReviewProvider).days,isEmpty);
       await press('记得');
       expect(
         container.read(dailyReviewProvider).days[reviewDayKey(clock)]?.reviews,

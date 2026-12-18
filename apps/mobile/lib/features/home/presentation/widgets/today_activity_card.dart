@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../constants/strings.dart';
 import '../../../ai_tutor/data/companion_teach_queue_store.dart';
 import '../../../ai_tutor/presentation/companion_ball_controller.dart';
 import '../../../ai_tutor/presentation/companion_jingjiang_batch.dart';
 import '../../../authentication/presentation/account_storage.dart';
 import '../../../community/data/english_browse_actions.dart';
-import '../../../../constants/assets.dart';
 import '../../../daily_path/data/journey_reminder.dart';
 import '../../../daily_path/data/today_journey_store.dart';
 import '../../../daily_path/domain/today_task.dart';
@@ -908,7 +908,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_camera_outlined),
-                title: const Text('拍照认物'),
+                title: const Text(Strings.photoChat),
                 onTap: () => Navigator.pop(sheetContext, '/ai-tutor/photo'),
               ),
             ],
@@ -1458,17 +1458,16 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
 
   Widget _buildPhotoModuleTile(({int shotsToday, int collectedWords}) stats) {
     return _TodayModuleTile(
-      label: '拍照认物',
-      subtitle: '拍桌面 / 文具 / 路牌',
+      label: Strings.photoChat,
+      subtitle: '拍下物品，聊几句英语',
       progressLabel: '今日 ${stats.shotsToday} 张 · 收藏 ${stats.collectedWords}',
       progress: 0,
       showBar: false,
       cta: '去拍照 ›',
       onTap: () => context.push('/ai-tutor/photo'),
-      cover: Image.asset(
-        Assets.photoOcrCover,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.medium,
+      cover: const _TodayModuleCoverPlaceholder(
+        icon: Icons.photo_camera_rounded,
+        tint: Color(0xFF007C73),
       ),
     );
   }

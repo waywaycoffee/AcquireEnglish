@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../constants/strings.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
@@ -405,7 +406,7 @@ class _DigitalHumanPickerState extends ConsumerState<DigitalHumanPicker> {
                     if (mounted) await _refreshVoices();
                   },
                   icon: const Icon(Icons.photo_camera_outlined, size: 18),
-                  label: const Text('拍照识物'),
+                  label: const Text(Strings.photoChat),
                 ),
               ),
               const SizedBox(width: 8),

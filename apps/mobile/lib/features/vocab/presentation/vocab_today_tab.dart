@@ -1,3 +1,4 @@
+import '../../../constants/strings.dart';
 import '../../shared/presentation/learning_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -883,8 +884,8 @@ class VocabSceneEntries extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         entry(
-          '拍照识物',
-          '拍实物，听音找物',
+          Strings.photoChat,
+          '拍实物，聊英语',
           Icons.photo_camera_rounded,
           '/ai-tutor/photo',
           colors.tertiaryContainer,
