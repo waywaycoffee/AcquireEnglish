@@ -45,7 +45,7 @@ class _BattleFxPainter extends CustomPainter {
       final bool frozen = m.slowUntil > battle._clock;
       final bool armored = m.kind == _MobKind.shield && m.hp * 2 > m.maxHp;
       final bool summoning = m.kind == _MobKind.summon && m.age > 2;
-      final charging = m.ranged && !m.fired;
+      final charging = (m.ranged || (m.boss && m.charge > 0)) && !m.fired;
       if (!frozen && !armored && !summoning && !charging) continue;
       final Offset center = Offset(
         m.x * size.width,
