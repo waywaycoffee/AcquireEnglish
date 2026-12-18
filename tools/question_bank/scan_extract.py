@@ -257,8 +257,18 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
 
     if mode < 0:
         prompt_text = "\n".join(pages[p - 1].text for p in span_local).strip()
-        requirement = prompt_text[:4000] if len(prompt_text) >= 20 else str(
-            expected[0] if isinstance(expected, (list, tuple)) and expected else expected)
+        summary = ""
+        if isinstance(expected, (list, tuple)) and expected:
+            summary = " ".join(str(x) for x in expected).strip()
+        elif expected:
+            summary = str(expected).strip()
+        # Speaking prompts keep the independently authored task summary as the
+        # requirement; the full OCR page stays in prompt_text/material_text.
+        # Writing parts keep the OCR page requirement unless it is too short.
+        if mode == -2 and summary:
+            requirement = summary
+        else:
+            requirement = prompt_text[:4000] if len(prompt_text) >= 20 else summary
         if not wl and mode == -1:
             m = re.search(r"(\d+)\s*(?:[–\-—]\s*(\d+))?\s*words?\b",
                           requirement, re.I)

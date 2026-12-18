@@ -294,6 +294,11 @@ def _option_bank(pages: list[cp.PageLayout], span: list[int],
                     continue
                 if _bare_label(ln.text):
                     continue
+                # The label row itself was already captured as inline_title;
+                # do not collect the same row a second time.
+                if (abs(ln.bbox[1] - meta["y"]) <= 3
+                        and _label_and_inline_title(ln.text, labels)[0] == lab):
+                    continue
                 pieces.append((ln.bbox[1], ln.bbox[0], ln.bbox[2],
                                ln.text.strip()))
         pieces.sort()

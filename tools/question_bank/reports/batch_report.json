@@ -671,6 +671,16 @@
       "unit_passed": 114,
       "specimens": "47/47"
     },
+    "closed_items": [
+      "口语 4 条 requirement 改用定义内独立任务摘要，整页 OCR 保留在 prompt_text",
+      "选项 bank 去重：标签行不再被二次收集，消除选项文本整段重复（基线与 pet7 同受益）"
+    ],
+    "remaining_ocr_limited": [
+      "22 道长文句/图片题题干为图片引用占位，锚点未聚到句子",
+      "17 条题号锚点为位置插值恢复；3 条答案页 OCR 证据未对上（答案值已人工核对）",
+      "三选图/人物匹配题部分选项标签漏识别；单题 Q23 缺 A/C 标签",
+      "以上受限于现有词级 OCR 质量，抽取层无法可靠闭环；需 PaddleOCR-VL 二次识别（本机 CPU 单页约 227s，仅适合疑难页慢速跑）或后续 GPU/ECS 处理"
+    ],
     "oss_publish": {
       "executed": false,
       "reason": "本机开发环境无 OSS 凭据；OSS 配置位于授权 ECS，ECS 已可回读现有 pet.json",
