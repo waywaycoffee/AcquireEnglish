@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>爱快英语 · 动效实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--paper:#f3f5f1;--panel:#fff;--ink:#142f31;--muted:#546765;--line:#dae3df;--green:#006956;--mint:#ddf6ea;--gold:#ffca53;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+body.dark{--paper:#0d191e;--panel:#182b31;--ink:#effff7;--line:#355052;--green:#8de9c2;--mint:#21483f;--muted:#b1cac3}
+main{max-width:1160px;margin:auto;padding:26px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}b{font-weight:750}small,.sub{color:var(--muted);font-size:13px}button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 15px;cursor:pointer}button:hover,button:focus-visible{border-color:var(--green)}button[aria-pressed=true],.primary{background:var(--ink);color:var(--panel)}h1{letter-spacing:-1px;font-size:32px;margin:15px 0 0}nav{margin:22px 0}nav button{flex:1;white-space:nowrap}.logo{background:#006956;color:white;border-radius:11px;padding:7px 10px;margin-right:9px}.grid{display:grid;grid-template-columns:1fr 1.38fr 1.03fr;gap:18px;align-items:start}.box{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px}#list{display:grid;gap:10px}#list button{text-align:left;padding:14px;display:flex;justify-content:space-between;align-items:center}#list span{opacity:.76;font-size:12px}#list button[aria-pressed=true]{color:var(--green);background:var(--mint);border-color:var(--green)}#stage{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;height:408px;background:linear-gradient(150deg,#094e4d,#082832);color:white;padding:22px;display:flex;align-items:center;flex-direction:column}
+#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(#fff3 1px,transparent 1px) 0 0/20px 20px;z-index:-1}
+#stage .row{justify-content:space-between;width:100%;font-size:13px}#track{margin:12px 0;height:5px;width:100%;background:#ffffff32;border-radius:6px;overflow:hidden}#fill{height:100%;width:68%;background:#abffb7;transform-origin:left}#actor{width:119px;height:110px;transform-origin:50% 90%;flex-shrink:0;z-index:2}#card{background:var(--panel);color:var(--ink);padding:21px 12px;text-align:center;border-radius:22px;width:100%;box-shadow:0 14px 25px #00161935;position:relative}#tag{display:inline-block;background:var(--mint);color:var(--green);padding:3px 13px;border-radius:20px;font-weight:650;font-size:13px}#word{font-size:clamp(23px,2.4vw,32px);margin:9px 0 2px;font-weight:800;line-height:1.28}#gloss{font-size:16px;color:var(--muted)}#cue{margin-top:17px;font-size:14px;color:#bcf8d6}#stage i{position:absolute;z-index:4;font-style:normal;color:var(--gold);pointer-events:none}#medal{font-size:19px;color:var(--gold)}#time{width:100%;accent-color:var(--green);margin:18px 0 10px}.play{display:flex;gap:6px;align-items:center}.play button{flex:1;padding:8px 4px}.play select{padding:8px 4px}h2{font-size:23px;line-height:1.4;margin:12px 0}hr{border:0;border-top:1px solid var(--line);margin:17px 0}.num{font-size:12px;color:var(--green);font-weight:750;letter-spacing:1px}#desc{min-height:72px}#notes{background:var(--mint);border-radius:14px;padding:14px;font-size:14px;margin-top:16px}#info p{margin:4px 0 12px}footer{margin:20px 0;color:var(--muted);font-size:13px}
+@media(max-width:920px){.grid{grid-template-columns:1fr 1fr}#info{grid-column:1/-1}nav{gap:5px}nav button{padding:8px}#desc{min-height:0}}
+@media(max-width:650px){main{padding:14px}.grid{display:flex;flex-direction:column;gap:10px}.box{padding:12px;width:100%}#list{grid-template-columns:repeat(3,1fr);width:100%;gap:5px}#list button{font-size:13px;padding:8px 3px;text-align:center;display:block}#list span{display:none}h1{font-size:25px}nav{margin:12px 0}nav button{flex-basis:30%;font-size:13px}#stage{height:367px;padding:15px}#actor{height:95px}#card{padding:16px 8px}header button{font-size:12px;padding:6px}header{gap:12px}}
+</style>
+<main><header><b><span class="logo">A⁺</span>爱快英语　<small>MOTION LAB / 01</small></b><div class="row"><button id="theme">深色</button><button id="reduce">减少动态</button><button id="sound">提示音</button></div></header>
+<h1>从翻开第一张卡，到拿下最后一颗星</h1><div class="sub">36 个动效样例 · 选择动作即时预览，拖动时间轴拆解节奏</div>
+<nav id="tabs"></nav><div class="grid"><div id="list"></div>
+<section class="box"><div id="stage"><div class="row"><b id="scene"></b><b id="medal">★ 12</b></div><div id="track"><div id="fill"></div></div>
+<svg id="actor" viewBox="0 0 120 110" aria-label="示意角色小芽"><ellipse cx="60" cy="101" rx="35" ry="5" fill="#001c24" opacity=".36"/><g stroke="#153c3a" stroke-width="3" stroke-linejoin="round"><path fill="#7ce096" d="M59 30Q24 31 30 7Q53 6 59 22Q65 1 91 6Q90 29 59 30Z"/><path fill="#a4f0ab" d="M22 60Q12 19 61 22Q105 20 100 61L93 87Q90 103 60 100Q29 103 26 87Z"/><path fill="#fff9e9" d="M29 58Q31 31 59 38Q90 30 92 58Q90 78 60 77Q30 77 29 58"/><path fill="#ffc456" d="M37 79Q60 84 83 79L79 92Q58 97 41 92Z"/><path id="hand" d="M91 82Q119 47 111 78Q103 95 91 91" fill="#a4f0ab"/><g fill="#153c3a"><ellipse cx="45" cy="54" rx="2.5" ry="4"/><ellipse cx="76" cy="54" rx="2.5" ry="4"/></g><path d="M55 61Q60 67 66 61" stroke-linecap="round" fill="none"/></g></svg>
+<div id="card"><div id="tag"></div><div id="word"></div><div id="gloss"></div></div><b id="cue"></b></div>
+<input id="time" type="range" min="0" max="1000" value="0" aria-label="动效进度"><div class="play"><button id="play" class="primary">重播</button><button id="pause">暂停</button><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select><button id="next">下一项</button></div></section>
+<section class="box" id="info"><div class="num" id="serial"></div><h2 id="title"></h2><div id="desc"></div><hr><small>时间轴</small><p><b id="clock"></b></p><small>触发条件</small><p id="trigger"></p><small>动作分解</small><p id="steps"></p><div id="notes"></div></section></div>
+<footer>交互设计样例 · 小芽为示意角色，正式课堂使用 Mia。提示音默认关闭，减少动态时直接显示结果。所有示例均在本地运行，不写入学习记录。</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const groups=[
+['导航转场','场景英语','At the park','在公园里','进入学习场景','地标和标题保持连续，减少方向感丢失。',[
+['卡片展开',320,'从首页点开课程','卡片从左下角移入并放大，随后显出说明。','expand'],
+['原路收回',260,'返回课程目录','正文先退场，卡片缩回原位。','back'],
+['层级推进',220,'进入二级或更深页面','标题先出现，内容从右侧短距离滑入。','slide'],
+['松手回弹',280,'返回拖动距离不足','页面轻移后恢复，保持原有阅读位置。','snap'],
+['底部抽屉',300,'查看例句或讲义','内容从底部升起，接近终点时减速。','sheet'],
+['章节切换',380,'跨到下一章','旧章节退远，新标题与正文依次出现。','depth']]],
+['单词与语块','今日新词','take a walk','散步 · 饭后一起走走','记住整段表达','词形和释义分层出现，给主动回忆留时间。',[
+['抽取新卡',235,'下一张单词卡','右侧滑入 24 px，缩放从 98% 回到正常。','deal'],
+['翻开释义',260,'主动点开答案','沿横轴展开释义，英文留在原位。','flip'],
+['词组聚焦',210,'切换语块','英文上浮淡入，舞台与进度保持不动。','rise'],
+['跟读扫光',780,'开始播放例句','下划线跟随朗读进度移动，结束后淡去。','read'],
+['收藏入袋',440,'收藏成功','词组缩成标签飞往右上角，数值轻弹。','fly'],
+['进度续接',360,'保存本题评分','从旧进度增加到新进度，保留词卡位置。','progress']]],
+['数字人课堂','Mia · 第 1 站','Birds fly.','鸟儿飞翔。主语 + 谓语','先看谁在做动作','角色提示只在关键时刻出现，讲解时让出文字区域。',[
+['老师招手',640,'首次进入课堂','角色短暂抬手两次，随后收回。','wave'],
+['倾听等待',420,'老师讲完，等待作答','角色微倾，提示文字跟着出现。','listen'],
+['重点点头',340,'讲到核心规则','角色点头一次，目标词同步放大。','nod'],
+['板书展开',500,'第一次展示句型','先出英文，再展开解释，最后给出提示。','board'],
+['课堂换站',200,'前往下一站','卡片轻微上浮，进度条同步推进。','step'],
+['鼓励再试',460,'第一次答错','老师微倾，给出提示，避免红屏和强震动。','care']]],
+['实景与阅读','实景英语','a little bird','一只小鸟 · 听音找物','观察眼前的线索','保留照片与绘本的视觉位置，让标签和视线引导学习。',[
+['对焦确认',260,'拍照成功','四角合拢后显出目标标签。','focus'],
+['识物标记',370,'识别结果返回','标签从目标附近弹出，随后显示英文。','mark'],
+['声音波纹',520,'点击重听','声波从发音按钮扩散一次。','ripple'],
+['找到物品',480,'点中正确物体','标记点亮，绿色光圈确认，显示词义。','found'],
+['绘本翻页',460,'翻到下一页','从书脊展开新页，固定页眉。','page'],
+['漫剧对白',360,'轮到角色发言','气泡从说话者方向长出，接着显示下一句。','bubble']]],
+['闯关与跑酷','酷跑森林','jump over','跳过去 · 越过障碍','越过正确的词门','优先保证操作跟手，反馈不阻断下一次输入。',[
+['起跑蓄力',410,'开跑授权成功','先下蹲压缩，再迅速前倾起跑。','dash'],
+['轻跳落地',540,'向上滑动','抛物线腾空，落地轻微压缩。','jump'],
+['侧向换道',170,'滑到另一条车道','横移并短暂侧倾，结束后回正。','lane'],
+['穿过词门',300,'选对词门','词门放大淡出，下一道题随即出现。','gate'],
+['命中反馈',190,'命中正确目标','局部收缩、弹回与短粒子同步。','hit'],
+['连击加速',560,'首次达到连击阈值','徽标升级，侧边出现速度线，中央保持清晰。','combo']]],
+['成就与奖励','今日收获','Well done!','完成一节课 · 获得 1 次跑酷','继续保持好奇心','奖励必须由真实学习事件触发，重播动画不会重复发奖。',[
+['答对确认',180,'普通正确回答','答案轻弹，出现确认标记。','correct'],
+['星星归位',580,'关卡结算','星星划弧飞向顶部计数器。','star'],
+['勋章揭晓',820,'首次获得新勋章','徽章旋入，短暂闪光后停稳。','badge'],
+['解锁下一关',530,'服务端确认解锁','锁扣上提，露出下一步入口。','unlock'],
+['跑酷券到账',640,'课程或词组完成','奖励卡从下方升起，带短促星屑。','ticket'],
+['通关庆祝',1040,'完成章节','角色欢呼，两侧彩屑落下，保留继续按钮。','final']]]];
+let group=0,item=0,elapsed=0,playing=false,prev=0,tracks=[],raf,audio;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let reduced=motion.matches,beep=false;
+const current=()=>groups[group][6][item];
+function toggles(){for(const [id,v] of [['reduce',reduced],['sound',beep],['theme',document.body.classList.contains('dark')]])$(id).setAttribute('aria-pressed',v)}
+function button(label,active,action){let b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',active);b.onclick=action;return b}
+function choose(g,i){
+ group=g;item=i;
+ const [name,scene,word,gloss,cue,notes,items]=groups[g], [title,d,trigger,steps,k]=current();
+ $('tabs').replaceChildren(...groups.map((a,j)=>button(a[0],j===g,()=>choose(j,0))));
+ $('list').replaceChildren(...items.map((a,j)=>button(a[0]+' <span>'+a[1]+' ms</span>',j===i,()=>choose(g,j))));
+ Object.entries({title,scene,word,gloss,cue,notes,steps,trigger,desc:notes,serial:'MOTION  /  '+String(g*6+i+1).padStart(2,'0')+'  ·  '+name,tag:group===5?'★ 学习奖励':title}).forEach(([id,v])=>$(id).textContent=v);
+ $('notes').textContent='减少动态时 · '+['直接切换页面，焦点移到新标题。','直接更新单词、释义及进度。','保留字幕、音频和当前步骤。','静态标记目标，保留朗读。','取消震屏和粒子，保留必要位移。','静态显示奖励及次数。'][g];
+ if(k==='care'){$('cue').textContent='再试试，看看动词在哪里？'}
+ if(k==='combo')$('tag').textContent='⚡ 连击 × 5';
+ if(k==='correct')$('tag').textContent='✓ 回答正确';
+ if(k==='badge')$('word').textContent='🏅 语法探险家';
+ if(k==='unlock')$('word').textContent='第 2 站已解锁';
+ if(k==='star')$('medal').textContent='★ 13';else $('medal').textContent='★ 12';
+ replay();
+}
+const key=(transform='none',opacity=1)=>({transform,opacity});
+function compose(k){
+ for(const a of tracks)a.cancel();tracks=[];document.querySelectorAll('#stage i').forEach(e=>e.remove());
+ if(reduced)return;
+ const end=key(),fade=key('none',0),scale=n=>key('scale('+n+')'),x=n=>key('translateX('+n+'px)'),y=n=>key('translateY('+n+'px)'),r=n=>key('rotate('+n+'deg)');
+ function add(el,frames,start=0,len=1-start,ease='cubic-bezier(.2,.75,.25,1)'){
+ let a=(typeof el==='string'?$(el):el).animate(frames,{duration:len*1000,delay:start*1000,easing:ease,fill:'both'});a.pause();a.currentTime=0;tracks.push(a)}
+ const pop=(el,t=0)=>add(el,[scale(.78),scale(1.1),end],t);
+ const reveal=(el,t=0)=>add(el,[key('translateY(12px)',0),end],t);
+ const progress=()=>add('fill',[key('scaleX(.48)'),end]);
+ function fx(text,left,top,css=''){let el=document.createElement('i');el.textContent=text;el.style.cssText='left:'+left+'%;top:'+top+'%;'+css;$('stage').append(el);return el}
+ function burst(n,confetti=false){
+ for(let j=0;j<n;j++){let a=j*2*Math.PI/n,u=Math.cos(a)*105,v=Math.sin(a)*68;
+ let p=fx(confetti?'▰':'✦',confetti?5+90*j/n:49,confetti?6:60,'font-size:'+(12+j%4*3)+'px;color:'+['#ffb329','#00ce91','#fe816d','#6dcfff'][j%4]);
+ add(p,[key('scale(.1)',0),key('translate('+u*.5+'px,'+(confetti?90:v*.5)+'px) rotate(45deg)'),key('translate('+(confetti?u*.27:u)+'px,'+(confetti?340:v)+'px) rotate(195deg)',0)],.08+(j%4)*.04, .76,'ease-out')}}
+ function ring(){add(fx('',44,54,'width:42px;height:42px;border-radius:99px;border:2px solid #16d7a0'),[scale(.1),key('scale(5)',0)])}
+ switch(k){
+ case'expand':add('card',[key('translate(-27%,55%) scale(.44)',.3),end]);reveal('gloss',.44);break;
+ case'back':add('card',[end,key('translate(-26%,35%) scale(.55)',.8)]);add('gloss',[end,fade],0,.45);break;
+ case'slide':add('card',[key('translateX(34%)',0),end]);reveal('scene');break;
+ case'snap':add('card',[end,x(70),x(-4),end],0,1,'ease-in-out');break;
+ case'sheet':add('card',[y(240),end]);reveal('cue',.4);break;
+ case'depth':add('card',[end,key('scale(.82)',.2),end]);reveal('word',.48);break;
+ case'deal':add('card',[key('translateX(24px) scale(.98)',.25),end]);break;
+ case'flip':add('gloss',[key('perspective(300px) rotateX(-90deg)',0),end]);break;
+ case'rise':reveal('word');break;
+ case'read':add(fx('',22,66,'height:4px;width:56%;background:#13caaa;transform-origin:left'),[key('scaleX(0)'),key('scaleX(1)'),fade],0,1,'linear');break;
+ case'fly':case'star':add(fx(k==='star'?'★':'✓',48,60,'font-size:32px'),[scale(.5),key('translate(30px,-130px) scale(1.2)'),key('translate(130px,-208px) scale(.45)',0)],0,.83,'ease-in-out');pop('medal',.74);break;
+ case'progress':progress();break;
+ case'wave':$('hand').style.transformOrigin='92px 88px';add('hand',[r(0),r(-42),r(8),r(-42),end],0,1,'ease-in-out');break;
+ case'listen':add('actor',[end,r(-10),r(-5)]);reveal('cue',.35);break;
+ case'nod':add('actor',[end,key('scaleY(.84)'),end]);pop('word',.25);break;
+ case'board':reveal('word');reveal('gloss',.33);reveal('cue',.62);break;
+ case'step':reveal('card');progress();break;
+ case'care':add('actor',[end,r(9),end]);reveal('cue',.2);break;
+ case'focus':add(fx('',19,50,'width:62%;height:23%;border:3px dashed #15c593;border-radius:20px'),[scale(1.65),scale(1),fade]);pop('tag',.45);break;
+ case'mark':pop('tag');reveal('word',.35);break;
+ case'ripple':ring();break;
+ case'found':ring();pop('tag');reveal('gloss',.4);break;
+ case'page':add('card',[{...key('perspective(700px) rotateY(-85deg)',0),transformOrigin:'left'}, {...end,transformOrigin:'left'}]);break;
+ case'bubble':add('card',[key('translateY(-44px) scale(.25)',0),scale(1.03),end]);reveal('gloss',.46);break;
+ case'dash':add('actor',[end,key('scale(1.2,.72)'),key('translate(22px,-12px) rotate(12deg)'),end]);break;
+ case'jump':add('actor',[end,y(-35),y(-46),y(-35),key('scale(1.15,.83)'),end],0,1,'linear');break;
+ case'lane':add('actor',[x(-78),key('translateX(-28px) rotate(12deg)'),end]);break;
+ case'gate':add('card',[end,key('scale(1.38)',0),key('scale(.68)',0),end]);break;
+ case'hit':add('card',[end,scale(.94),scale(1.04),end]);burst(6);break;
+ case'combo':pop('tag');for(let i=0;i<8;i++)add(fx('',i%2?94:4,15+i*7,'width:3px;height:52px;background:#ffca53'),[y(-80),key('translateY(95px)',0)],i*.04);break;
+ case'correct':pop('tag');break;
+ case'badge':add('word',[key('rotate(-18deg) scale(.24)',0),scale(1.15),end]);burst(12);break;
+ case'unlock':add(fx('🔒',45,54,'font-size:42px'),[end,r(13),key('translateY(-72px)',0)],0,.56);reveal('word',.4);break;
+ case'ticket':add('card',[key('translateY(160px) rotate(-8deg)',0),y(-8),end]);burst(10);break;
+ case'final':add('actor',[end,y(-35),end,y(-18),end],0,1,'ease-in-out');burst(20,true);break;
+ }}
+function draw(){let d=current()[1];elapsed=Math.min(elapsed,d);$('time').value=elapsed/d*1000;$('clock').textContent=Math.round(elapsed)+' / '+d+' ms';for(const a of tracks)a.currentTime=Number($('time').value);$('pause').textContent=playing?'暂停':'继续'}
+function tick(now){if(!playing)return;elapsed+=(now-prev)*Number($('speed').value);prev=now;playing=elapsed<current()[1];draw();if(playing)raf=requestAnimationFrame(tick)}
+function start(){cancelAnimationFrame(raf);playing=true;prev=performance.now();raf=requestAnimationFrame(tick)}
+function replay(){cancelAnimationFrame(raf);compose(current()[4]);playing=false;elapsed=reduced?current()[1]:0;draw();if(!reduced)start();
+ if(beep&&group>=4&&audio){let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.connect(g);g.connect(audio.destination);o.frequency.value=group===5?740:480;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.start();o.stop(t+.16)}}
+$('pause').onclick=()=>{if(playing){playing=false;cancelAnimationFrame(raf);draw()}else if(elapsed>=current()[1])replay();else start()};
+$('time').oninput=()=>{playing=false;cancelAnimationFrame(raf);elapsed=$('time').value/1000*current()[1];draw()};
+$('play').onclick=replay;$('next').onclick=()=>choose((group+(item===5?1:0))%6,(item+1)%6);
+$('theme').onclick=()=>{document.body.classList.toggle('dark');$('theme').textContent=document.body.classList.contains('dark')?'浅色':'深色';toggles()};
+$('reduce').onclick=()=>{reduced=!reduced;$('time').disabled=$('pause').disabled=reduced;toggles();replay()};
+$('sound').onclick=()=>{beep=!beep;if(beep){audio??=new AudioContext();audio.resume()}toggles()};
+$('time').disabled=$('pause').disabled=reduced;toggles();choose(0,0);
+</script></html>
