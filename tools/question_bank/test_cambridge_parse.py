@@ -4,6 +4,24 @@ import unittest
 
 from tools.question_bank import cambridge_parse as cp
 from tools.question_bank import ocr_backend
+from tools.question_bank import extractor
+
+
+class ClozeTests(unittest.TestCase):
+    def test_table_preserves_question_numbers(self):
+        lines = [("12", 10)]
+        for n in (19, 20):
+            row = [str(n), "A", f"a{n}", "B", f"b{n}", "C", f"c{n}"]
+            lines.extend((word, n * 20, i * 50) for i, word in enumerate(row))
+        self.assertEqual(extractor._question_option_tables([page(1, lines)], [1], 3),
+                         {n: {"A": f"a{n}", "B": f"b{n}", "C": f"c{n}"}
+                          for n in (19, 20)})
+
+    def test_only_target_marker_is_blank(self):
+        pg = page(1, [("An (0) ... example (1) ... here", 30)])
+        loc = cp.QuestionLocation(1, 1, (50, 30, 200, 40))
+        self.assertEqual(extractor._context_around_marker([pg], loc),
+                         "An (0) ... example ______ here")
 
 
 def page(no, lines, width=595.0, height=842.0, source="text"):

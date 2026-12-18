@@ -138,21 +138,14 @@ def _anchor_is_inline(line: cp.Line, loc: cp.QuestionLocation) -> bool:
 def _context_around_marker(pages: list[cp.PageLayout],
                            loc: cp.QuestionLocation) -> str:
     pg = pages[loc.page - 1]
-    best = None
     for ln in pg.lines:
         for pat in MARKER_RES:
-            m = pat.search(ln.text)
-            if m and int(m.group(1)) == loc.number:
-                best = ln
-                break
-        if best is not None:
-            break
-    if best is None:
-        return ""
-    text = best.text
-    for pat in MARKER_RES:
-        text = pat.sub(" ______ ", text)
-    return re.sub(r"\s+", " ", text).strip()
+            for match in pat.finditer(ln.text):
+                if int(match.group(1)) == loc.number:
+                    tail = re.sub(r"^\s*[.…_]{2,}", "", ln.text[match.end():])
+                    text = ln.text[:match.start()] + " ______ " + tail
+                    return re.sub(r"\s+", " ", text).strip()
+    return ""
 
 
 def _parse_options(rows: list[dict[str, Any]], width: int) -> tuple[str, dict]:
@@ -353,7 +346,10 @@ def _question_option_tables(pages: list[cp.PageLayout], span: list[int],
     tables: dict[int, dict[str, str]] = {}
     for p in span:
         pg = pages[p - 1]
-        lines = [ln for ln in pg.lines if not _noise(ln.text, pg)]
+        # Standalone numbers are row keys here. The generic page-noise
+        # filter drops them, merging every choice column into one option.
+        lines = [ln for ln in pg.lines
+                 if ln.text.strip().isdigit() or not _noise(ln.text, pg)]
         for group in _group_rows(lines):
             if len(group) < len(labels) + 1:
                 continue
