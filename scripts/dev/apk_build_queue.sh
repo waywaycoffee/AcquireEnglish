@@ -159,23 +159,14 @@ else
   shasum -a 256 "$SNAP" > "$SYMBOLS/apk.sha256"
   log "崩溃还原资料：$SYMBOLS"
 
-  # 可选：把本次 Dart 符号与 R8 mapping 上传到 Sentry，混淆后的堆栈才能还原。
-  # 需要 SENTRY_AUTH_TOKEN、SENTRY_ORG、SENTRY_PROJECT 三个环境变量；
-  # 未配置时直接跳过，不影响装机；上传失败也只记录，不阻塞装机。
-  if [[ -n "${SENTRY_AUTH_TOKEN:-}" && -n "${SENTRY_ORG:-}" && -n "${SENTRY_PROJECT:-}" ]]; then
-    log "上传 Sentry 符号（release com.acquire.english@${VERSION}）"
-    if ( cd "$MOBILE" && "$FLUTTER" pub run sentry_dart_plugin \
-        --sentry-define=release="com.acquire.english@${VERSION}" \
-        --sentry-define=dist="${CODE}" \
-        --sentry-define=symbols_path="$SYMBOLS" \
-        --sentry-define=upload_sources=false ) > "$SYMBOLS/sentry-upload.log" 2>&1; then
-      log "Sentry 符号上传完成"
-    else
-      log "Sentry 符号上传失败，详见 $SYMBOLS/sentry-upload.log（不阻塞装机）"
-    fi
-  else
-    log "未配置 SENTRY_AUTH_TOKEN/SENTRY_ORG/SENTRY_PROJECT，跳过 Sentry 符号上传"
-  fi
+fi
+SYMBOLS="$HOME/.acquireenglish-symbols/android/$VERSION"
+log "校验 Sentry Dart 和 R8 符号"
+if ! python3 "$REPO/scripts/dev/verify_sentry_symbols.py" "$SYMBOLS" > "$SYMBOLS/sentry-upload.log" 2>&1; then
+  log "符号未验证，检查 $SYMBOLS/sentry-upload.log"
+  if [[ "${SENTRY_REQUIRE_VERIFIED:-0}" == 1 ]]; then exit 1; fi
+else
+  log "Sentry 已确认 Dart 与 R8 两个符号编号"
 fi
 BUILT_CODE="$("$AAPT" dump badging "$SNAP" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" | head -1)"
 log "产物 ${SNAP} versionCode=${BUILT_CODE}"
