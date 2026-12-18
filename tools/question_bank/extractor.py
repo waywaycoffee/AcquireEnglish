@@ -110,11 +110,16 @@ def _band_rows(pages: list[cp.PageLayout], layout: cp.PartLayout,
                 t = ln.text.strip()
                 if t == str(number):
                     continue
-                if t.startswith(f"{number} "):
-                    stripped = t[len(str(number)):].strip()
+                m_num = re.match(r"^(\d{1,3})\s+(.*)$", t)
+                if t.startswith(f"{number} ") or (
+                        m_num and abs(ln.bbox[1] - loc.bbox[1]) < 6):
+                    stripped = (t[len(str(number)):].strip()
+                                if t.startswith(f"{number} ") else
+                                m_num.group(2).strip())
                     ln = cp.Line(ln.page, ln.bbox, stripped,
                                  tuple((tok[0], *tok[1:]) for tok in ln.tokens
-                                       if tok[0].strip() != str(number)))
+                                       if not (tok[0].strip().isdigit()
+                                               and len(tok[0].strip()) <= 3)))
             lines.append(ln)
     return _rows_from_lines(lines)
 
@@ -123,14 +128,10 @@ def _anchor_is_inline(line: cp.Line, loc: cp.QuestionLocation) -> bool:
     if not line.tokens:
         return True
     text = line.text.strip()
-    if text == str(loc.number) or text.startswith(f"{loc.number} "):
-        # "31 What is..." is a normal question anchor; but "(31)" alone is
-        # not inline either.
-        if re.match(r"^\d{1,3}\s+\S", text):
-            first = line.tokens[0][0].strip()
-            if first == str(loc.number):
-                return False
-        return text == str(loc.number) and False
+    # A normal question anchor starts with a printed question number (OCR may
+    # misread that number, e.g. 15 -> 45, but the row is still layout-based).
+    if text == str(loc.number) or re.match(r"^\d{1,3}\s+\S", text):
+        return False
     return True
 
 
@@ -157,7 +158,8 @@ def _context_around_marker(pages: list[cp.PageLayout],
 def _parse_options(rows: list[dict[str, Any]], width: int) -> tuple[str, dict]:
     """Split rows into stem text and adjacent option dict."""
     labels = [chr(ord("A") + i) for i in range(max(0, width))]
-    option_re = re.compile(r"^([A-Z])(?:[.)])?\s+(.*)$")
+    option_re = re.compile(r"^([A-Z])(?:[.)_\-])?\s+(.*)$")
+    inline_re = re.compile(r"(?:^|\s)([A-Z])(?:[.)_\-])?\s+")
     stem_parts: list[str] = []
     options: dict[str, str] = {}
     current: str | None = None
@@ -167,6 +169,25 @@ def _parse_options(rows: list[dict[str, Any]], width: int) -> tuple[str, dict]:
             # A row containing only option letters marks image options.
             options = {}
             current = None
+            continue
+        # Several OCR options can share one visual row: "A left B moved C got".
+        matched_inline = []
+        expect = 0
+        for m_in in inline_re.finditer(text):
+            if expect < len(labels) and m_in.group(1) == labels[expect]:
+                prefix = text[:m_in.start()].strip()
+                if not matched_inline and prefix and not prefix.isdigit():
+                    break
+                matched_inline.append(m_in)
+                expect += 1
+                if expect >= len(labels):
+                    break
+        if len(matched_inline) >= 2 and matched_inline[0].group(1) == labels[0]:
+            for i, m_in in enumerate(matched_inline):
+                end = (matched_inline[i + 1].start()
+                       if i + 1 < len(matched_inline) else len(text))
+                options[m_in.group(1)] = text[m_in.end():end].strip(" ._")
+                current = m_in.group(1)
             continue
         m = option_re.match(text)
         if m and m.group(1) in labels:
@@ -194,6 +215,17 @@ def _bare_label(text: str) -> str:
     return ""
 
 
+def _label_and_inline_title(text: str, labels: list[str]) -> tuple[str, str]:
+    """Return (label, inline_title) for bare labels or OCR "A Title" lines."""
+    lab = _bare_label(text)
+    if lab:
+        return lab, ""
+    m = re.match(r"^([A-H])[.)]?\s+(\S.*)$", text.strip())
+    if m and m.group(1) in labels:
+        return m.group(1), m.group(2).strip()
+    return "", ""
+
+
 def _option_bank(pages: list[cp.PageLayout], span: list[int],
                  width: int,
                  bounds: dict[int, list[float]] | None = None
@@ -215,21 +247,25 @@ def _option_bank(pages: list[cp.PageLayout], span: list[int],
         lines = [ln for ln in pg.lines if not _noise(ln.text, pg)]
         for group in _group_rows(lines):
             for i, ln in enumerate(group):
-                lab = _bare_label(ln.text)
+                lab, inline_title = _label_and_inline_title(ln.text, labels)
                 if lab not in labels or lab in info:
                     continue
                 title_x = None
-                for other in group[i + 1:]:
-                    if _bare_label(other.text) in labels:
-                        continue
-                    if other.bbox[0] - ln.bbox[0] <= 90:
-                        title_x = other.bbox[0]
-                        break
+                if inline_title:
+                    title_x = ln.bbox[0] + 16.0
+                else:
+                    for other in group[i + 1:]:
+                        if _label_and_inline_title(other.text, labels)[0] in labels:
+                            continue
+                        if other.bbox[0] - ln.bbox[0] <= 90:
+                            title_x = other.bbox[0]
+                            break
                 if title_x is None:
                     continue
                 info[lab] = {
                     "page": p, "x": ln.bbox[0], "y": ln.bbox[1],
-                    "title_x": title_x,
+                    "title_x": title_x, "inline_title": inline_title,
+                    "header_x1": ln.bbox[2],
                 }
     out: dict[str, str] = {}
     for lab in labels:
@@ -246,6 +282,9 @@ def _option_bank(pages: list[cp.PageLayout], span: list[int],
                     and m2["y"] > meta["y"] + 1):
                 next_y = min(next_y, m2["y"] - 2.0)
         pieces = []
+        if meta.get("inline_title"):
+            pieces.append((meta["y"], meta["title_x"], meta["header_x1"],
+                           meta["inline_title"]))
         for group in _group_rows([
                 ln for ln in pg.lines if not _noise(ln.text, pg)]):
             for ln in group:
@@ -280,16 +319,19 @@ def _bank_label_positions(pages: list[cp.PageLayout], span: list[int],
         lines = [ln for ln in pg.lines if not _noise(ln.text, pg)]
         for group in _group_rows(lines):
             for i, ln in enumerate(group):
-                lab = _bare_label(ln.text)
+                lab, inline_title = _label_and_inline_title(ln.text, labels)
                 if lab not in labels or lab in seen:
                     continue
                 title_x = None
-                for other in group[i + 1:]:
-                    if _bare_label(other.text) in labels:
-                        continue
-                    if other.bbox[0] - ln.bbox[0] <= 90:
-                        title_x = other.bbox[0]
-                        break
+                if inline_title:
+                    title_x = ln.bbox[0] + 16.0
+                else:
+                    for other in group[i + 1:]:
+                        if _label_and_inline_title(other.text, labels)[0] in labels:
+                            continue
+                        if other.bbox[0] - ln.bbox[0] <= 90:
+                            title_x = other.bbox[0]
+                            break
                 if title_x is None:
                     continue
                 seen.add(lab)

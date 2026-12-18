@@ -94,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="OpenList mount root used by the batch client")
     parser.add_argument("--limit", type=int,
                         help="process at most N new sets in this invocation")
+    parser.add_argument("--ocr-cache", type=Path,
+                        help="offline OCR cache directory for scanned PDFs")
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args(argv)
     report = None
@@ -122,7 +124,8 @@ def main(argv: list[str] | None = None) -> int:
         proc = batch_processor.PipelineProcessor(
             work_dir, samples_dir=args.samples,
             inventory_path=args.inventory or (work_dir / "inventory.json"),
-            db_path=args.db, root=args.root, client=client, storage=storage)
+            db_path=args.db, root=args.root, client=client, storage=storage,
+            ocr_cache_dir=args.ocr_cache)
         processor = lambda plan: proc.run(  # noqa: E731
             report_obj, execute=True, limit=args.limit)
 

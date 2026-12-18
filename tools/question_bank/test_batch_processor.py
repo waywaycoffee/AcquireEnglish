@@ -203,7 +203,7 @@ class BankStoreTests(unittest.TestCase):
 
 
 class ScannedRoutingTests(unittest.TestCase):
-    def test_scanned_pdf_routed_to_review_not_ingested(self):
+    def test_scanned_pdf_without_ocr_cache_routed_to_review(self):
         try:
             import pymupdf
         except Exception:
@@ -224,10 +224,44 @@ class ScannedRoutingTests(unittest.TestCase):
             self.assertEqual(out["totals"]["papers_ingested"], 0)
             self.assertEqual(out["totals"]["sets_blocked"], 1)
             self.assertTrue(any(
-                r["reason"] == "scanned_no_text_layer"
+                r["reason"] == "ocr_cache_missing"
                 for r in out["review"]))
             self.assertEqual(out["db_stats"]["papers"], 0)
             self.assertGreaterEqual(out["db_stats"]["review_open"], 1)
+
+    def test_scanned_pdf_with_wrong_ocr_cache_blocks(self):
+        try:
+            import pymupdf
+        except Exception:
+            self.skipTest("pymupdf not installed")
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            samples = td / "samples"
+            cache = td / "ocr_help"
+            samples.mkdir()
+            cache.mkdir()
+            for role in ("reading", "listening", "speaking"):
+                doc = pymupdf.open()
+                doc.new_page()
+                doc.save(samples / f"ket-{role}.pdf")
+                doc.close()
+            # A cache file with a mismatched source digest must never be used.
+            (cache / "ket-reading.pdf.json").write_text(json.dumps({
+                "source": "ket-reading.pdf", "sha256": "0" * 64,
+                "pages": [{"page": 1, "width": 595, "height": 842,
+                           "text": "", "words": []}],
+            }), encoding="utf-8")
+            proc = batch_processor.PipelineProcessor(
+                td / "work", samples_dir=samples,
+                ocr_cache_dir=cache,
+                db_path=td / "work" / "bank.sqlite")
+            out = proc.run(_fake_report(), execute=True, limit=1)
+            self.assertEqual(out["totals"]["papers_ingested"], 0)
+            self.assertEqual(out["totals"]["sets_blocked"], 1)
+            self.assertTrue(any(
+                r["reason"] == "ocr_cache_missing"
+                for r in out["review"]))
+            self.assertEqual(out["db_stats"]["papers"], 0)
 
     def test_missing_sources_route_to_review(self):
         with tempfile.TemporaryDirectory() as td:
@@ -248,7 +282,7 @@ class RealBatchTests(unittest.TestCase):
     REPORT = (Path(__file__).resolve().parents[2] / ".tmp" / "cambridge" /
               "acceptance" / "specimens_report.json")
 
-    def test_real_batch_ingests_electronic_and_blocks_scanned(self):
+    def test_real_batch_ingests_electronic_and_scanned(self):
         if not self.SAMPLES.exists():
             self.skipTest("authorized samples cache not present")
         try:
@@ -256,6 +290,9 @@ class RealBatchTests(unittest.TestCase):
             import mutagen  # noqa: F401
         except Exception:
             self.skipTest("pymupdf/mutagen not installed")
+        ocr_cache = self.SAMPLES.parent / "ocr_help"
+        if not ocr_cache.exists():
+            self.skipTest("offline OCR cache not present")
         report = None
         if self.REPORT.exists():
             report = json.loads(self.REPORT.read_text(encoding="utf-8"))
@@ -267,21 +304,27 @@ class RealBatchTests(unittest.TestCase):
             td = Path(td)
             proc = batch_processor.PipelineProcessor(
                 td / "work", samples_dir=self.SAMPLES,
+                ocr_cache_dir=ocr_cache,
                 db_path=td / "work" / "bank.sqlite")
             out = proc.run(report, execute=True)
             totals = out["totals"]
-            self.assertEqual(totals["sets_complete"], 8)
-            self.assertEqual(totals["sets_blocked"], 8)
-            self.assertEqual(totals["papers_ingested"], 30)
-            self.assertEqual(totals["parts_ingested"], 128)
-            self.assertEqual(totals["questions_ingested"], 552)
-            self.assertEqual(totals["subjective_ingested"], 44)
-            self.assertEqual(totals["audio_questions_ingested"], 220)
+            self.assertEqual(totals["sets_complete"], 16)
+            self.assertEqual(totals["sets_blocked"], 0)
+            self.assertEqual(totals["papers_ingested"], 58)
+            self.assertEqual(totals["parts_ingested"], 248)
+            self.assertEqual(totals["questions_ingested"], 1000)
+            self.assertEqual(totals["subjective_ingested"], 84)
+            self.assertEqual(totals["audio_questions_ingested"], 420)
             stats = out["db_stats"]
-            self.assertEqual(stats["papers"], 30)
-            self.assertEqual(stats["questions"], 552)
-            self.assertEqual(stats["subjective_tasks"], 44)
-            self.assertEqual(stats["review_open"], 28)
+            self.assertEqual(stats["papers"], 58)
+            self.assertEqual(stats["parts"], 248)
+            self.assertEqual(stats["questions"], 1000)
+            self.assertEqual(stats["subjective_tasks"], 84)
+            self.assertEqual(stats["audio_links"], 420)
+            self.assertEqual(stats["questions_with_audio"], 420)
+            self.assertGreaterEqual(stats["review_open"], 100)
+            self.assertFalse(any(
+                r["reason"] == "scanned_no_text_layer" for r in out["review"]))
             conn = bank_store.connect(td / "work" / "bank.sqlite")
             try:
                 paper = bank_store.fetch_paper(conn, "fce4", "reading")
@@ -294,8 +337,54 @@ class RealBatchTests(unittest.TestCase):
                 self.assertTrue(p1["questions"][0]["stem"])
                 self.assertEqual(len(bank_store.fetch_paper(
                     conn, "fce2", "reading")["parts"][3]["questions"]), 6)
+
+                # Scanned branch: original PDF physical page and text options.
+                ket3 = bank_store.fetch_paper(conn, "ket3", "reading")
+                part3 = ket3["parts"][2]
+                q15 = next(q for q in part3["questions"] if q["number"] == 15)
+                self.assertEqual(q15["page"], 6)
+                self.assertIn("Hollywood Walk of Fame", q15["stem"])
+                self.assertIn("too crowded", q15["options"]["A"])
+                self.assertIn("hotel room", q15["options"]["C"])
+                self.assertEqual(q15["options_kind"], "text")
+                # KET4 listening answer-key page offset (keys PDF page 5).
+                ket4 = bank_store.fetch_paper(conn, "ket4", "listening")
+                self.assertEqual(ket4["transcript"]["pages"][0], 5)
+                self.assertTrue(ket4["transcript"]["text"])
+                self.assertEqual(len(ket4["source_pdf_sha256"]), 64)
+                # PET combined booklet: roles map back to the same reading PDF.
+                pet3_w = bank_store.fetch_paper(conn, "pet3", "writing")
+                pet3_r = bank_store.fetch_paper(conn, "pet3", "reading")
+                src_paths = dict(conn.execute(
+                    "SELECT role, source_pdf_path FROM papers "
+                    "WHERE code='pet3'").fetchall())
+                self.assertEqual(src_paths["writing"], src_paths["reading"])
+                self.assertEqual(src_paths["listening"], src_paths["reading"])
+                self.assertTrue(src_paths["reading"].endswith(".pdf"))
+                self.assertIn("PET3", src_paths["reading"])
+                self.assertTrue(pet3_w["parts"][0]["subjective"]["requirement"])
+                self.assertTrue(pet3_w["parts"][0]["subjective"]["prompt_text"])
             finally:
                 conn.close()
+            ver = json.loads((td / "work" / "ocr_verification.json")
+                             .read_text(encoding="utf-8"))
+            self.assertEqual(len(ver), 8)
+            self.assertEqual(ver["ket4"]["key_evidence"]["reading"]["key_pages"],
+                             [2])
+            self.assertEqual(ver["ket4"]["key_evidence"]["listening"]["key_pages"],
+                             [5])
+            self.assertEqual(ver["pet3"]["key_evidence"]["reading"]["key_pages"],
+                             [1])
+            self.assertEqual(ver["pet3"]["key_evidence"]["listening"]["key_pages"],
+                             [8])
+            # Resume is idempotent: complete sets are skipped, DB does not grow.
+            proc2 = batch_processor.PipelineProcessor(
+                td / "work", samples_dir=self.SAMPLES,
+                ocr_cache_dir=ocr_cache,
+                db_path=td / "work" / "bank.sqlite")
+            out2 = proc2.run(report, execute=True)
+            self.assertEqual(out2["db_stats"]["papers"], 58)
+            self.assertEqual(out2["db_stats"]["questions"], 1000)
 
 
 if __name__ == "__main__":

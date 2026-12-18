@@ -1,0 +1,106 @@
+import unittest
+
+from tools.question_bank import cambridge_parse as cp
+from tools.question_bank import scan_extract
+
+
+def _page(number, width=500, height=600, lines=()):
+    out = []
+    for i, (x0, y0, x1, y1, text) in enumerate(lines):
+        out.append(cp.Line(number, (x0, y0, x1, y1), text,
+                           ((text, x0, y0, x1, y1),)))
+    return cp.PageLayout(number, width, height, "\n".join(t for *_, t in lines),
+                         [], out, source="ocr-cache", has_content=bool(out))
+
+
+class ScanExtractTests(unittest.TestCase):
+    def test_page_offsets_mirror_papers_build(self):
+        pages = [None] * 20
+        # KET5 reading PDF page 1 is separate; reading slice starts at page 2.
+        ket5 = scan_extract.RoleView(pages[:11], list(range(2, 12)), 2,
+                                     "ket5-reading.pdf")
+        self.assertEqual(
+            scan_extract.part_local_pages("ket5", "ket", "reading", "4", ket5),
+            [3])
+        # PET combined booklet: reading local = PDF page; writing +9, listening +11.
+        pet = scan_extract.RoleView(pages, list(range(1, 21)), 1,
+                                    "pet3-reading.pdf")
+        self.assertEqual(
+            scan_extract.part_local_pages("pet3", "pet", "reading", "23", pet),
+            [1, 2])
+        self.assertEqual(
+            scan_extract.part_local_pages("pet3", "pet", "writing", "2", pet),
+            [11])
+        self.assertEqual(
+            scan_extract.part_local_pages("pet3", "pet", "listening", "23", pet),
+            [13, 14])
+        self.assertEqual(
+            scan_extract.part_local_pages("pet3", "pet", "speaking", [19], pet),
+            [19])
+
+    def test_expected_number_table_is_cumulative_across_parts(self):
+        specs = [("1", 3, "ABC"), ("2", 0, ["x", "y"]),
+                 ("9", -1, ["Write..."])]
+        self.assertEqual(scan_extract.expected_number_table(specs),
+                         [[1, 2, 3], [4, 5], []])
+
+    def test_inline_options_physical_page_and_key_variants(self):
+        page = _page(1, lines=[
+            (20, 50, 80, 62, "Part 1"),
+            (20, 90, 220, 102, "1 What colour is the bus?"),
+            (40, 110, 240, 122, "A red"),
+            (40, 130, 240, 142, "B blue"),
+            (40, 150, 240, 162, "C green"),
+        ])
+        view = scan_extract.RoleView([page], [7], 7, "ket3-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="ABC", numbers=[1], listening=False,
+            audio_files=[], audio_meta={}, part_count=1)
+        q = payload["questions"][0]
+        self.assertEqual(q["page"], 7)
+        self.assertEqual(q["stem"], "What colour is the bus?")
+        self.assertEqual(q["options"],
+                         {"A": "red", "B": "blue", "C": "green"})
+        self.assertEqual(q["options_kind"], "text")
+        self.assertEqual(q["answer_raw"], "A")
+        self.assertEqual(q["answer_variants"], ["A"])
+        self.assertEqual(flags, [])
+
+    def test_missing_option_flagged_and_not_marked_verified(self):
+        page = _page(1, lines=[
+            (20, 90, 220, 102, "1 What colour is the bus?"),
+            (40, 110, 240, 122, "A red"),
+        ])
+        view = scan_extract.RoleView([page], [3], 3, "ket3-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="ABC", numbers=[1], listening=False,
+            audio_files=[], audio_meta={}, part_count=1)
+        q = payload["questions"][0]
+        self.assertIn("见第3页", q["options"]["B"])
+        self.assertIn("见第3页", q["options"]["C"])
+        self.assertEqual(q["options_kind"], "image_reference")
+        self.assertTrue(any(f["type"] == "ocr_options_incomplete" for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_reference" for f in flags))
+
+    def test_listening_audio_refs_mapped_and_answer_variants(self):
+        page = _page(1, lines=[
+            (20, 90, 220, 102, "1 Where is the park?"),
+            (40, 110, 240, 122, "A next to the bank"),
+            (40, 130, 240, 142, "B near the school"),
+            (40, 150, 240, 162, "C behind the library"),
+        ])
+        view = scan_extract.RoleView([page], [1], 1, "ket3-listening.pdf")
+        meta = {"ket3-a.mp3": {"sha256": "a" * 64, "duration_sec": 10.0}}
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="ABC", numbers=[1], listening=True,
+            audio_files=["ket3-a.mp3"], audio_meta=meta, part_count=1)
+        q = payload["questions"][0]
+        self.assertEqual(q["audio_refs"][0]["sha256"], "a" * 64)
+        self.assertEqual(q["answer_variants"], ["A"])
+
+
+if __name__ == "__main__":
+    unittest.main()

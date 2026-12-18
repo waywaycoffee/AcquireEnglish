@@ -1,61 +1,595 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T17:26:00+08:00",
-  "scope": "AcquireEnglish Cambridge question bank batch ingest and OSS publish (sanitized)",
+  "generated_at": "2026-12-18T17:45:00+08:00",
+  "scope": "AcquireEnglish Cambridge question bank batch ingest, scanned OCR branch and OSS read-back verification (sanitized)",
   "acceptance_gate": {
     "specimens_total": 47,
     "specimens_passed": 47,
     "failed": 0,
     "blocked": 0,
-    "by_level": {"ket": 14, "pet": 16, "fce": 17},
-    "report": "tools/question_bank/reports/specimens_report.json"
+    "by_level": {
+      "ket": 14,
+      "pet": 16,
+      "fce": 17
+    },
+    "report": "tools/question_bank/reports/specimens_report.json",
+    "note": "47/47 真实标准样本独立验收通过；结构与单元测试单列"
   },
   "structural_tests": {
     "command": "python -X utf8 -m unittest discover -s tools/question_bank -p \"test_*.py\"",
-    "tests_run": 106,
-    "passed": 106,
+    "tests_run": 114,
+    "passed": 114,
     "failed": 0,
-    "duration_sec": 6.117,
+    "duration_sec": 7.69,
     "note": "结构与单元测试单列，不计入 47 项真实样本验收"
   },
   "batch_ingest": {
     "target_sets": 16,
-    "sets_complete": 8,
-    "sets_blocked": 8,
-    "blocked_reason": "scanned_no_text_layer: KET3-6, PET3-6 无文本层；OCR 分支尚未接入时全部转 review",
+    "sets_complete": 16,
+    "sets_blocked": 0,
     "database": {
-      "papers": 30,
-      "parts": 128,
-      "objective_questions": 552,
-      "subjective_tasks": 44,
-      "questions_with_audio": 220,
-      "audio_links": 220,
-      "review_open": 28,
-      "source_files": 120,
-      "source_pdfs": 63,
-      "source_audio_files": 57,
-      "duplicate_content_files": 0
+      "papers": 58,
+      "parts": 248,
+      "questions": 1000,
+      "subjective_tasks": 84,
+      "questions_with_audio": 420,
+      "audio_links": 420,
+      "source_files": 128,
+      "review_open": 326
     },
-    "objective_questions_by_level": {"ket": 110, "pet": 114, "fce": 328},
-    "parts_by_level": {"ket": 28, "pet": 32, "fce": 68},
-    "papers_by_level": {"ket": 6, "pet": 8, "fce": 16},
-    "subjective_tasks_by_level": {"ket": 8, "pet": 12, "fce": 24},
-    "completed_sets": ["ket", "ket2", "pet", "pet2", "fce", "fce2", "fce3", "fce4"],
-    "blocked_sets": ["ket3", "ket4", "ket5", "ket6", "pet3", "pet4", "pet5", "pet6"],
+    "parts_by_level": {
+      "ket": 84,
+      "pet": 96,
+      "fce": 68
+    },
+    "papers_by_level": {
+      "ket": 18,
+      "pet": 24,
+      "fce": 16
+    },
+    "objective_questions_by_level": {
+      "ket": 330,
+      "pet": 342,
+      "fce": 328
+    },
+    "subjective_tasks_by_level": {
+      "ket": 24,
+      "pet": 36,
+      "fce": 24
+    },
+    "completed_sets": [
+      "ket",
+      "ket2",
+      "ket3",
+      "ket4",
+      "ket5",
+      "ket6",
+      "pet",
+      "pet2",
+      "pet3",
+      "pet4",
+      "pet5",
+      "pet6",
+      "fce",
+      "fce2",
+      "fce3",
+      "fce4"
+    ],
+    "blocked_sets": [],
+    "scanned_sets_ingested": [
+      "ket3",
+      "ket4",
+      "ket5",
+      "ket6",
+      "pet3",
+      "pet4",
+      "pet5",
+      "pet6"
+    ],
     "verification": {
-      "ingest_mode": "SQLite 单事务写入后逐字段回读，失败回滚；仅回读成功计入 ingestion",
-      "stem_nonempty": 552,
-      "resume_check": "同一 work-dir 二次执行跳过 8 个 complete 套卷；数据库行数未重复增长",
-      "dedup": "路径级缓存隔离 + 内容 SHA-256 去重；duplicate_content_files=0"
+      "ingest_mode": "SQLite 单事务写入后逐字段回读，失败回滚；只有题干/选项/答案（或主观题要求）/来源/共用材料/音频关联真实落库且回读成功才计入 ingestion",
+      "stem_nonempty": 1000,
+      "resume_check": "同一 work-dir 二次执行跳过 16 个已完成套卷；数据库行数未重复增长",
+      "dedup": "同名不同路径缓存隔离 + 内容 SHA-256 去重；duplicate_content_files=0",
+      "review_open": 326,
+      "review_open_by_reason": {
+        "ocr_anchor_recovered": 123,
+        "ocr_key_crosscheck_missing": 37,
+        "ocr_options_incomplete": 155,
+        "ocr_stem_suspect": 11
+      },
+      "resolved_scanned_blockers": 8,
+      "invalid_ingest_counters": "仅真实落库并回读成功的套卷计入 parsed/ingested；审计暂存媒体或识别页跨度不计入库"
     }
+  },
+  "scanned_ocr_branch": {
+    "cache_dir": ".tmp/cambridge/ocr_help (not committed)",
+    "hash_verified": true,
+    "keys_file_pattern": "{code}-keys.pdf",
+    "pet_combined_booklet_offsets": {
+      "reading": "1-10 PDF pages",
+      "writing": "11-12 PDF pages",
+      "listening": "13-18 PDF pages",
+      "speaking": "19-20 PDF pages",
+      "source_pdf": "same {code}-reading.pdf"
+    },
+    "ket_reading_ket5_page1_skipped": true,
+    "ket4_keys_listening_answer_page": 5,
+    "ket4_transcript_start_page": 5,
+    "pet_transcript_start_page": 8,
+    "rotated_scan_coordinate_handling": "180-degree pages transformed to display coordinates before layout",
+    "original_pdf_pages_kept": true,
+    "key_evidence_summary": {
+      "matched": 411,
+      "total": 448,
+      "missing": 37
+    },
+    "sets": [
+      {
+        "code": "ket3",
+        "level": "ket",
+        "papers": 3,
+        "parts": 14,
+        "objective_questions": 55,
+        "subjective_tasks": 4,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "7b3386602da028f1",
+        "transcript_pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            4
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 29,
+            "total": 30,
+            "missing": 1
+          },
+          "listening": {
+            "matched": 21,
+            "total": 25,
+            "missing": 4
+          }
+        },
+        "key_evidence_total": {
+          "matched": 50,
+          "total": 55,
+          "missing": 5
+        },
+        "ocr_flags": 33,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete",
+          "ocr_stem_suspect"
+        ],
+        "review_open": 38,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "ket4",
+        "level": "ket",
+        "papers": 3,
+        "parts": 14,
+        "objective_questions": 55,
+        "subjective_tasks": 4,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "5f421af3e0065737",
+        "transcript_pages": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "key_pages": {
+          "reading": [
+            2
+          ],
+          "listening": [
+            5
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 27,
+            "total": 30,
+            "missing": 3
+          },
+          "listening": {
+            "matched": 18,
+            "total": 25,
+            "missing": 7
+          }
+        },
+        "key_evidence_total": {
+          "matched": 45,
+          "total": 55,
+          "missing": 10
+        },
+        "ocr_flags": 36,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete",
+          "ocr_stem_suspect"
+        ],
+        "review_open": 46,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "ket5",
+        "level": "ket",
+        "papers": 3,
+        "parts": 14,
+        "objective_questions": 55,
+        "subjective_tasks": 4,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "e1a5481099ab67fd",
+        "transcript_pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            4
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 30,
+            "total": 30,
+            "missing": 0
+          },
+          "listening": {
+            "matched": 24,
+            "total": 25,
+            "missing": 1
+          }
+        },
+        "key_evidence_total": {
+          "matched": 54,
+          "total": 55,
+          "missing": 1
+        },
+        "ocr_flags": 43,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete",
+          "ocr_stem_suspect"
+        ],
+        "review_open": 44,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "ket6",
+        "level": "ket",
+        "papers": 3,
+        "parts": 14,
+        "objective_questions": 55,
+        "subjective_tasks": 4,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "42911d1006b07eb6",
+        "transcript_pages": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            4
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 29,
+            "total": 30,
+            "missing": 1
+          },
+          "listening": {
+            "matched": 21,
+            "total": 25,
+            "missing": 4
+          }
+        },
+        "key_evidence_total": {
+          "matched": 50,
+          "total": 55,
+          "missing": 5
+        },
+        "ocr_flags": 40,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete",
+          "ocr_stem_suspect"
+        ],
+        "review_open": 45,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "pet3",
+        "level": "pet",
+        "papers": 4,
+        "parts": 16,
+        "objective_questions": 57,
+        "subjective_tasks": 6,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "1f2a0e8c9355afe9",
+        "transcript_pages": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            8
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 32,
+            "total": 32,
+            "missing": 0
+          },
+          "listening": {
+            "matched": 21,
+            "total": 25,
+            "missing": 4
+          }
+        },
+        "key_evidence_total": {
+          "matched": 53,
+          "total": 57,
+          "missing": 4
+        },
+        "ocr_flags": 35,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete"
+        ],
+        "review_open": 39,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "pet4",
+        "level": "pet",
+        "papers": 4,
+        "parts": 16,
+        "objective_questions": 57,
+        "subjective_tasks": 6,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "3d5ad726ff349a07",
+        "transcript_pages": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            8
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 32,
+            "total": 32,
+            "missing": 0
+          },
+          "listening": {
+            "matched": 20,
+            "total": 25,
+            "missing": 5
+          }
+        },
+        "key_evidence_total": {
+          "matched": 52,
+          "total": 57,
+          "missing": 5
+        },
+        "ocr_flags": 35,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete"
+        ],
+        "review_open": 40,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "pet5",
+        "level": "pet",
+        "papers": 4,
+        "parts": 16,
+        "objective_questions": 57,
+        "subjective_tasks": 6,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "fb5da73a613df34e",
+        "transcript_pages": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            8
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 29,
+            "total": 32,
+            "missing": 3
+          },
+          "listening": {
+            "matched": 23,
+            "total": 25,
+            "missing": 2
+          }
+        },
+        "key_evidence_total": {
+          "matched": 52,
+          "total": 57,
+          "missing": 5
+        },
+        "ocr_flags": 35,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete"
+        ],
+        "review_open": 40,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      },
+      {
+        "code": "pet6",
+        "level": "pet",
+        "papers": 4,
+        "parts": 16,
+        "objective_questions": 57,
+        "subjective_tasks": 6,
+        "audio_questions": 25,
+        "keys_sha256_prefix": "517ad6eb50409f7d",
+        "transcript_pages": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "key_pages": {
+          "reading": [
+            1
+          ],
+          "listening": [
+            8
+          ]
+        },
+        "key_evidence": {
+          "reading": {
+            "matched": 32,
+            "total": 32,
+            "missing": 0
+          },
+          "listening": {
+            "matched": 23,
+            "total": 25,
+            "missing": 2
+          }
+        },
+        "key_evidence_total": {
+          "matched": 55,
+          "total": 57,
+          "missing": 2
+        },
+        "ocr_flags": 32,
+        "ocr_flag_types": [
+          "ocr_anchor_recovered",
+          "ocr_options_incomplete",
+          "ocr_stem_suspect"
+        ],
+        "review_open": 34,
+        "status": "complete_with_ocr_review_flags",
+        "evidence": [
+          "原卷 PDF SHA-256 与 OCR 缓存 source/sha256/pages/dimensions 校验一致",
+          "书末答案页 OCR 与 papers.definition 独立预期交叉核对",
+          "写入后事务内逐字段回读成功"
+        ]
+      }
+    ],
+    "known_limits": [
+      "OCR 选项缺失/题号漏识别/答案页误读项已写入 review_queue，未静默标记通过",
+      "本次批量复用离线 Tesseract/PyMuPDF OCR 缓存；PaddleOCR-VL 二次识别未对全部扫描页运行",
+      "Flutter/Dart analyze/test 与真机联调未验证"
+    ]
   },
   "oss_publish": {
     "prefix": "exam/cambridge/papers/v1/",
-    "preserve_existing": ["fce"],
+    "preserve_existing": [
+      "fce"
+    ],
     "levels": [
       {
         "level": "ket",
-        "sets": ["ket", "ket2", "ket3", "ket4", "ket5", "ket6"],
+        "sets": [
+          "ket",
+          "ket2",
+          "ket3",
+          "ket4",
+          "ket5",
+          "ket6"
+        ],
+        "sets_count": 6,
         "assets_total": 162,
         "assets_uploaded": 38,
         "assets_existing_verified": 124,
@@ -65,11 +599,19 @@
         "index_sha256": "56aacc501225f72e8f623ea85c8c13bfffeb3b2272f214671f2ef7ace99a8682",
         "index_readback_ok": true,
         "validation_passed": true,
-        "public_verify": "ket 6 sets, 330 objective items"
+        "public_verify": "6 sets, 330 objective items"
       },
       {
         "level": "pet",
-        "sets": ["pet", "pet2", "pet3", "pet4", "pet5", "pet6"],
+        "sets": [
+          "pet",
+          "pet2",
+          "pet3",
+          "pet4",
+          "pet5",
+          "pet6"
+        ],
+        "sets_count": 6,
         "assets_total": 176,
         "assets_uploaded": 119,
         "assets_existing_verified": 57,
@@ -79,18 +621,23 @@
         "index_sha256": "5f2f757ebd6e17bd946d47ee0390642bf0c93bb9ae4f305e1ffb7eedfec9b2dd",
         "index_readback_ok": true,
         "validation_passed": true,
-        "public_verify": "pet 6 sets, 342 objective items"
+        "public_verify": "6 sets, 342 objective items"
       }
     ],
     "fce_existing": {
       "index": "exam/cambridge/papers/v1/fce.json",
       "preserved_unmodified": true,
-      "public_verify": "fce 4 sets, 328 objective items"
-    }
+      "public_verify": "4 sets, 328 objective items"
+    },
+    "public_verify_evidence": "ECS 侧执行 verify_papers.py --levels ket pet fce --all-sets：ket 6 sets/330 objective，pet 6 sets/342 objective，fce 4 sets/328 objective"
   },
   "app_readability": {
     "public_index_and_media_checked": true,
-    "evidence": "verify_papers.py 公网读取 ket/pet/fce 索引与媒体成功",
-    "unverified": ["Flutter/Dart analyze/test 未执行（本机无 Flutter SDK）", "真机 App 页面联调未验证"]
+    "evidence": "公网索引与媒体样本读取验证通过（KET/PET/FCE 16 sets）",
+    "unverified": [
+      "Flutter/Dart analyze/test 未执行（本机无 Flutter SDK）",
+      "真机 App 页面联调未验证",
+      "PaddleOCR-VL 二次识别覆盖未验证"
+    ]
   }
 }

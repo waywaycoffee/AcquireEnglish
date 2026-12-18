@@ -36,3 +36,22 @@ class ScanCacheTests(unittest.TestCase):
                 patch.object(Path, "read_text", return_value=json.dumps({"sha256": "b" * 64})):
             with self.assertRaisesRegex(ValueError, "different source"):
                 load_review_pages("sample.pdf", "cache")
+
+    def test_merge_same_row_fragments_and_normalize_option_label(self):
+        row = dict(page=1, width=300, height=200, text="", words=[
+            [10, 50, 18, 60, "A_", 0, 0, 0],
+            [31, 50, 120, 60, "They have been there.", 0, 1, 1],
+            [10, 80, 18, 90, "B_", 0, 2, 2],
+            [31, 80, 100, 90, "Second option.", 0, 3, 3],
+        ])
+        page = layout(row, 1)
+        self.assertEqual(len(page.lines), 2)
+        self.assertEqual(page.lines[0].text, "A They have been there.")
+        self.assertEqual(page.lines[0].bbox[0], 10)
+        self.assertEqual(page.lines[1].text, "B Second option.")
+
+    def test_rotation_180_reverses_word_coordinates(self):
+        from tools.question_bank.scan_cache import _display_words
+        words = [[10, 20, 30, 40, "x", 0, 0, 0]]
+        out = _display_words({"width": 100, "height": 80, "words": words}, 180)
+        self.assertEqual(out[0][:4], [70, 40, 90, 60])
