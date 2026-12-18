@@ -60,6 +60,15 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
       lane: _lane,
       fineId: _fine,
     );
+    final List<LibraryCourseData> recent = watchCoursesFor(
+      all: catalog,
+      lane: WatchLaneId.inProgress,
+      fineId: 'all',
+    );
+    final LibraryCourseData? preview = recent.isEmpty ? null : recent.first;
+    final LibraryEpisodeItem? previewEpisode = preview == null
+        ? null
+        : resumeEpisode(preview) ?? preview.episodes.first;
     FrameJankMeter.spanAccum('watch.courses', coursesSw.elapsedMicroseconds);
 
     return ShellPage(
@@ -81,6 +90,8 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         fineId: _fine,
         fines: watchFinesFor(_lane),
         courses: courses,
+        preview: preview,
+        previewEpisode: previewEpisode,
         onLane: (WatchLaneId lane) => setState(() {
           _lane = lane;
           _fine = 'all';
@@ -90,11 +101,6 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         onSearch: () => context.go('/library?view=list'),
         onImport: () => context.push(SGRoute.importCourse.route),
         onResume: () {
-          final List<LibraryCourseData> recent = watchCoursesFor(
-            all: catalog,
-            lane: WatchLaneId.inProgress,
-            fineId: 'all',
-          );
           if (recent.isEmpty) {
             context.push('/library?view=list');
           } else {
@@ -331,6 +337,8 @@ class _Feed extends StatelessWidget {
     required this.fineId,
     required this.fines,
     required this.courses,
+    required this.preview,
+    required this.previewEpisode,
     required this.onLane,
     required this.onFine,
     required this.onOpen,
@@ -343,6 +351,8 @@ class _Feed extends StatelessWidget {
   final String fineId;
   final List<WatchFine> fines;
   final List<LibraryCourseData> courses;
+  final LibraryCourseData? preview;
+  final LibraryEpisodeItem? previewEpisode;
   final ValueChanged<WatchLaneId> onLane;
   final ValueChanged<String> onFine;
   final ValueChanged<LibraryCourseData> onOpen;
@@ -439,13 +449,17 @@ class _Feed extends StatelessWidget {
         ] else
           const SizedBox(height: 4),
         PencilHero(
-          title: '今日学习',
-          subtitle: '跟着视频练听力',
-          action: '打开视频库',
+          title: '默认视频',
+          subtitle: preview?.title ?? '跟着视频练听力',
+          action: preview == null ? '打开视频库' : '播放视频',
+          previewIcon: Icons.play_circle_outline,
+          coverPath: previewEpisode?.coverImage.isNotEmpty == true
+              ? previewEpisode!.coverImage
+              : preview?.coverImage ?? '',
           tint: HubTint.blue,
           height: 172,
           petMotion: DoorPetMotion.watch,
-          onPressed: onSearch,
+          onPressed: onResume,
         ),
         const SizedBox(height: 12),
         _ResumeLink(icon: Icons.play_arrow, title: '继续观看', onTap: onResume),

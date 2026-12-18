@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../word_guard/presentation/pet_companion.dart';
 
+import '../media/cover_image.dart';
 import 'arcade_hub_theme.dart';
 
 typedef HubAction = ({String label, IconData icon, VoidCallback open});
@@ -36,11 +37,15 @@ class PencilHero extends ConsumerWidget {
     required this.tint,
     required this.height,
     required this.petMotion,
+    this.previewIcon,
+    this.coverPath = '',
     super.key,
   });
 
   final String title, subtitle, action;
   final DoorPetMotion petMotion;
+  final IconData? previewIcon;
+  final String coverPath;
   final VoidCallback onPressed;
   final HubTint tint;
   final double height;
@@ -50,67 +55,175 @@ class PencilHero extends ConsumerWidget {
     final bool showPet = ref.watch(petCompanionEnabledProvider);
     final ArcadePalette palette = context.arcade;
     final Color accent = Color(tint.ink);
-    return Container(
-      constraints: BoxConstraints(minHeight: height),
-      decoration: BoxDecoration(
-        color: Color(palette.dark ? tint.dark : tint.light),
-        borderRadius: BorderRadius.circular(22),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Row(
+    final bool hasPreview = previewIcon != null;
+    final Color plate = Color(palette.dark ? tint.dark : tint.light);
+    final Widget copy = Padding(
+      padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          Expanded(
-            flex: 3,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 14, 2, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    style: TextStyle(
-                      color: palette.snow,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    subtitle,
-                    style: TextStyle(color: palette.mist, fontSize: 12),
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton(
-                    onPressed: onPressed,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: palette.dark ? Colors.white : accent,
-                      foregroundColor: palette.dark ? accent : Colors.white,
-                    ),
-                    child: Text(action),
-                  ),
-                ],
-              ),
+          Text(
+            title,
+            style: TextStyle(
+              color: hasPreview ? Colors.white : palette.snow,
+              fontSize: 22,
+              fontWeight: FontWeight.w900,
             ),
           ),
-          if (showPet)
-            Expanded(
-              flex: 2,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) =>
-                      Center(
-                        child: DoorPet(
-                          petMotion,
-                          size: constraints.maxWidth.clamp(0.0, 164.0),
-                        ),
-                      ),
-                ),
-              ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: hasPreview ? const Color(0xfff1f4f8) : palette.mist,
+              fontSize: 12,
             ),
+          ),
+          const SizedBox(height: 10),
+          FilledButton(
+            onPressed: onPressed,
+            style: FilledButton.styleFrom(
+              backgroundColor: palette.dark || hasPreview
+                  ? Colors.white
+                  : accent,
+              foregroundColor: palette.dark || hasPreview
+                  ? accent
+                  : Colors.white,
+            ),
+            child: Text(action),
+          ),
         ],
       ),
     );
+    return Container(
+      constraints: BoxConstraints(minHeight: height),
+      decoration: BoxDecoration(
+        color: plate,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: hasPreview
+          ? Stack(
+              children: <Widget>[
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ExcludeSemantics(
+                      child: _PreviewCover(
+                        path: coverPath,
+                        icon: previewIcon!,
+                        accent: accent,
+                      ),
+                    ),
+                  ),
+                ),
+                const Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: <Color>[
+                          Color(0xf0121925),
+                          Color(0xcf121925),
+                          Color(0x24121925),
+                        ],
+                        stops: <double>[0, .57, 1],
+                      ),
+                    ),
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: height),
+                  child: Align(
+                    widthFactor: 1,
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: EdgeInsets.only(right: showPet ? 72 : 16),
+                      child: copy,
+                    ),
+                  ),
+                ),
+                if (showPet)
+                  Positioned(
+                    right: 8,
+                    bottom: 8,
+                    child: DoorPet(petMotion, size: 64),
+                  ),
+              ],
+            )
+          : Row(
+              children: <Widget>[
+                Expanded(flex: 3, child: copy),
+                if (showPet)
+                  Expanded(
+                    flex: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: LayoutBuilder(
+                        builder:
+                            (
+                              BuildContext context,
+                              BoxConstraints constraints,
+                            ) => Center(
+                              child: DoorPet(
+                                petMotion,
+                                size: constraints.maxWidth.clamp(0.0, 164.0),
+                              ),
+                            ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
+class _PreviewCover extends StatelessWidget {
+  const _PreviewCover({
+    required this.path,
+    required this.icon,
+    required this.accent,
+  });
+  final String path;
+  final IconData icon;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget fallback = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[const Color(0xff20334d), accent],
+        ),
+      ),
+      child: Align(
+        alignment: const Alignment(.76, -.24),
+        child: Transform.rotate(
+          angle: -.14,
+          child: Container(
+            width: 108,
+            height: 108,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .15),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: Colors.white30),
+            ),
+            child: Icon(icon, size: 60, color: Colors.white70),
+          ),
+        ),
+      ),
+    );
+    return path.trim().isEmpty
+        ? fallback
+        : CoverImage(
+            path: path,
+            fit: BoxFit.cover,
+            cacheExtent: 600,
+            errorBuilder: (_, _, _) => fallback,
+          );
   }
 }
 

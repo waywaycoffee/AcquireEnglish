@@ -51,12 +51,8 @@ void main() {
       expect(find.text('私教 · 口语课'), findsOneWidget);
       router.pop();
       await tester.pumpAndSettle();
-      final Finder daily = find.text('每日精品私教课');
-      await tester.scrollUntilVisible(
-        daily,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
+      final Finder daily = find.text('查看今日课程');
+      expect(daily.hitTestable(), findsOneWidget);
       await tester.tap(daily);
       await tester.pumpAndSettle();
       expect(find.text('开始上课'), findsOneWidget);
