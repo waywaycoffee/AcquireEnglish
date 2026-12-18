@@ -196,6 +196,37 @@ class ScanExtractTests(unittest.TestCase):
             for q in (21, 22, 23, 24, 25)))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
 
+    def test_option_matrix_recovers_noisy_choice_labels(self):
+        rows = [
+            (381, "21 A styles", "B types", "C ranges", "D contents"),
+            (413, "22 =A trouble", "B difficulty", "C test", "D challenge"),
+            (444, "23) A mild", "B soft", "¢ light", "D fair"),
+        ]
+        xs = [36, 167, 270, 371]
+        lines = [(36, 50, 70, 58, "Part 5")]
+        for y, a, b, c, d in rows:
+            lines.extend([
+                (xs[0], y, 120, y + 10, a),
+                (xs[1], y, 220, y + 10, b),
+                (xs[2], y, 315, y + 10, c),
+                (xs[3], y, 426, y + 10, d),
+            ])
+        page = _page(1, width=485, height=680, lines=lines)
+        view = scan_extract.RoleView([page], [9], 9, "pet3-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=5, mode=4,
+            expected="ABCD", numbers=[21, 22, 23], listening=False,
+            audio_files=[], audio_meta={}, part_count=5)
+        by_no = {q["number"]: q for q in payload["questions"]}
+        self.assertEqual(by_no[22]["options"],
+                         {"A": "trouble", "B": "difficulty", "C": "test", "D": "challenge"})
+        self.assertEqual(by_no[23]["options"],
+                         {"A": "mild", "B": "soft", "C": "light", "D": "fair"})
+        self.assertTrue(any(
+            f["type"] == "ocr_option_matrix_recovered" and f["q_no"] == 22
+            for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
     def test_listening_audio_refs_mapped_and_answer_variants(self):
         page = _page(1, lines=[
             (20, 90, 220, 102, "1 Where is the park?"),

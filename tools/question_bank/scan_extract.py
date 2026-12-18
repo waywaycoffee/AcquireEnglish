@@ -223,8 +223,10 @@ def _fallbacks_for_options(q, mode, width, physical_page):
         labels = [chr(ord("A") + i) for i in range(width)]
         for label in labels:
             value = str(opts.get(label, "")).strip()
-            if (not value or "图片选项" in value or "OCR选项" in value
-                    or "版面试题" in value):
+            placeholder = ("图片选项" in value or "OCR选项" in value
+                           or "版面试题" in value)
+            if not value or placeholder or not _valid_option_cell(
+                    value, labels, max_words=80 if width >= 5 else 16):
                 missing.append(label)
     if not missing:
         return opts, q.get("options_kind") or ("text" if opts else "none"), missing
@@ -403,6 +405,8 @@ def _two_column_choice_fallbacks(
 
         inline_complete = expected_idx == width and all(
             len(options.get(lab, "").strip()) >= 2 for lab in labels)
+        inline_complete = inline_complete and all(
+            _valid_option_cell(options.get(lab, ""), labels) for lab in labels)
         shared_bank = False
         recovery_type = "ocr_two_column_recovered"
         if not inline_complete:
@@ -411,12 +415,13 @@ def _two_column_choice_fallbacks(
                     not options.get(lab, "").strip() for lab in labels))
             if bare_bank and len(headers) == width:
                 options = {lab: headers[lab] for lab in labels}
-                inline_complete = True
-                shared_bank = True
+                inline_complete = all(_valid_option_cell(options[lab], labels) for lab in labels)
+                shared_bank = inline_complete
                 recovery_type = "ocr_shared_option_bank_recovered"
             else:
                 continue
 
+        options = {lab: _strip_leading_label(options[lab]) for lab in labels}
         left_text = " ".join(
             text for _y, _x, text in sorted(left_lines, key=lambda t: (t[0], t[1])))
         prompt_text = " ".join(prompt).strip()
@@ -427,6 +432,111 @@ def _two_column_choice_fallbacks(
             "stem": stem[:4000], "options": options,
             "options_kind": "shared_material" if shared_bank else "text",
             "recovery_type": recovery_type,
+        }
+    return out
+
+
+def _option_matrix_fallback(
+        pages: list[cp.PageLayout], span_local: list[int],
+        numbers: list[int], width: int) -> dict[int, dict[str, object]]:
+    """Recover a fixed-column A/B/C/D option matrix from a cloze page.
+
+    PET Reading Part 5 prints one option row per question.  The first cell can
+    merge a question number, OCR noise and the A label (``22 =A trouble``),
+    while a C label may be misread as ``¢``.  This helper aligns cells by x
+    column and y row instead of requiring a clean label on every cell.  It
+    returns a candidate only when every column has a non-empty option text.
+    """
+    if width not in (3, 4):
+        return {}
+    labels = [chr(ord("A") + i) for i in range(width)]
+    clear_re = re.compile(
+        r"^(\d+\s*[)\-]?\s*)?[=~_|_-]*([A-D])[.)]?\s+(.+)$", re.I)
+
+    clear: list[dict[str, Any]] = []
+    for p in span_local:
+        pg = pages[p - 1]
+        for ln in pg.lines:
+            text = _clean_ocr_line(ln.text)
+            m = clear_re.match(text)
+            if not m:
+                continue
+            lab = m.group(2).upper()
+            if lab not in labels:
+                continue
+            number = int(m.group(1).rstrip(" )-")) if m.group(1) else None
+            clear.append({"p": p, "ln": ln, "number": number,
+                          "label": lab, "text": m.group(3).strip()})
+    if len(clear) < width:
+        return {}
+
+    centers: dict[str, float] = {}
+    for lab in labels:
+        xs = [c["ln"].bbox[0] for c in clear if c["label"] == lab]
+        if not xs:
+            return {}
+        xs.sort()
+        centers[lab] = xs[len(xs) // 2]
+    min_y = min(c["ln"].bbox[1] for c in clear)
+
+    candidates: list[dict[str, Any]] = []
+    for p in span_local:
+        pg = pages[p - 1]
+        for ln in pg.lines:
+            text = _clean_ocr_line(ln.text)
+            if not text or len(text) > 45:
+                continue
+            if ln.bbox[1] < min_y - 20:
+                continue
+            for lab in labels:
+                if abs(ln.bbox[0] - centers[lab]) <= max(
+                        55.0, (pg.width / width) * 0.18):
+                    rest = re.sub(r"^\d+\s*[)\-]?\s*", "", text)
+                    rest = re.sub(rf"^[=~_|_-]*{lab}[.)]?\s*", "", rest, flags=re.I)
+                    rest = re.sub(r"^[=~_|_-]+", "", rest)
+                    rest = re.sub(r"^[^A-Za-z0-9]+", "", rest)
+                    rest = _clean_option_footer(rest)
+                    rest = re.sub(r"^[A-Za-z0-9_]+[_\s]+", "", rest)
+                    rest = re.sub(r"^[A-Za-z]_\s+", "", rest)
+                    if not _valid_option_cell(rest, labels, max_words=4):
+                        continue
+                    num_match = re.match(r"^(\d+)\s*[)\-]?", text)
+                    candidates.append({
+                        "p": p, "ln": ln,
+                        "number": int(num_match.group(1)) if num_match else None,
+                        "label": lab, "text": rest,
+                    })
+                    break
+
+    rows: list[dict[str, Any]] = []
+    for cell in sorted(candidates, key=lambda c: (c["p"], c["ln"].bbox[1], c["ln"].bbox[0])):
+        cy = (cell["ln"].bbox[1] + cell["ln"].bbox[3]) / 2.0
+        row = next((r for r in rows
+                    if r["p"] == cell["p"] and abs(r["cy"] - cy) <= 12.0), None)
+        if row is None:
+            rows.append({"p": cell["p"], "cy": cy, "cells": [cell]})
+        else:
+            row["cells"].append(cell)
+            row["cy"] = sum((x["ln"].bbox[1] + x["ln"].bbox[3]) / 2.0
+                            for x in row["cells"]) / len(row["cells"])
+
+    out: dict[int, dict[str, object]] = {}
+    for row in rows:
+        by_label: dict[str, dict[str, Any]] = {}
+        for cell in row["cells"]:
+            by_label.setdefault(cell["label"], cell)
+        if set(by_label) != set(labels):
+            continue
+        number = next((c["number"] for c in by_label.values() if c["number"] is not None), None)
+        if number not in numbers:
+            continue
+        options = {lab: by_label[lab]["text"] for lab in labels}
+        if len(set(options.values())) < width:
+            continue
+        out[number] = {
+            "options": options,
+            "options_kind": "text",
+            "recovery_type": "ocr_option_matrix_recovered",
         }
     return out
 
@@ -446,6 +556,27 @@ def _clean_option_footer(value: str) -> str:
     value = re.split(r"\s*[>|@\]\[»]{0,3}\s*p\s*\.\s*\d+", value, maxsplit=1)[0]
     value = re.sub(r"[\s»|@\[\]\d]+$", "", value)
     return value.strip(" \t\r\n-—~·>|")
+
+
+def _strip_leading_label(value: str) -> str:
+    text = _clean_ocr_line(value)
+    text = re.sub(r"^[=~_|_-]*[A-D][.)]?\s*", "", text)
+    text = re.sub(r"^[^A-Za-z0-9]+", "", text)
+    return text.strip(" \t\r\n-—~·")
+
+
+def _valid_option_cell(value: str, labels: list[str], max_words: int = 16) -> bool:
+    """Reject cells that joined another option row or kept OCR label noise."""
+    text = _strip_leading_label(value)
+    text = _clean_option_footer(text)
+    text = re.sub(r"^[_~\s]+", "", text)
+    if len(text.split()) > max_words:
+        return False
+    if re.search(r"\b[A-H][.)]\b", text):
+        return False
+    if re.search(r"[=~|]|_{2,}", text):
+        return False
+    return len(re.sub(r"[^A-Za-z0-9]+", "", text)) >= 2
 
 
 def _matching_bank_fallback(
@@ -645,6 +776,11 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         matching_choices = _matching_bank_fallback(
             pages, span_local, numbers, locations, width)
         for number, candidate in matching_choices.items():
+            column_choices.setdefault(number, candidate)
+    if width in (3, 4):
+        matrix_choices = _option_matrix_fallback(
+            pages, span_local, numbers, width)
+        for number, candidate in matrix_choices.items():
             column_choices.setdefault(number, candidate)
     extracted = extractor.extract_part(
         pages, layout, mode=mode, expected_keys=expected)

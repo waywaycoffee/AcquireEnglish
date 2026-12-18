@@ -88,6 +88,26 @@ ECS 只读快照（2026-12-18 22:38 CST）：`job.pid=645277`、`search.pid=6452
 
 当前完整工作区 `tools.question_bank` 测试为 **131/131 通过**；其中本增量直接相关的 `test_scan_extract` 为 8/8 通过。
 
+## 增量四：PET 完形四选词矩阵与选项噪声收严
+
+v15 新增 PET Reading Part5 一类“每题一行、A/B/C/D 固定 x 列”的矩阵恢复。恢复器先以标签清晰的行估计列中心，再按 y 行对齐单元格；只有四列均有非空短词项时覆盖通用抽取结果。针对 OCR 把首格误成 `=A`、`23) A`、`¢ light` 的情况，清洗题号、标签、前导符号和页脚页码；清理后仍夹带独立标签、等号/竖线噪声或跨句长文时，整题退回 `ocr_options_incomplete`，不写入噪声选项。
+
+| 原因 | v8 | v15 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 84 | 108 |
+| `ocr_two_column_recovered` | 33 | 30 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 15 | 15 |
+| `ocr_option_matrix_recovered` | — | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 11 | 10 |
+| 开放复核合计 | 326 | 362 |
+
+v15 仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任务和 200 条音频关联；候选库位于 `.tmp/cambridge/run_ketpet8_v15/`，未上传 OSS、未更新线上索引。选项缺失计数上升不是回退：旧版把部分跨栏正文、残留标签或页脚噪声保留为“已恢复”候选；v15 将这些格项退回复核。抽查 pet3 q22–q23、pet4 q21–q26、pet5 q21–q26 和 pet6 q21–q26，矩阵词项与原页行对齐；pet6 q26 已恢复为 `forbidden / absent / curious / unknown`，未再带入上一行 `show`。
+
+当前完整工作区 `tools.question_bank` 测试为 **132/132 通过**；本增量直接相关的 `test_scan_extract` 为 **9/9 通过**。
+
 ## 未完成边界
 
 - 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
