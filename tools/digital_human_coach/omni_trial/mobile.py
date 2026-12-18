@@ -102,7 +102,13 @@ def create_mobile_app(prompt: str) -> web.Application:
                         options["visual"] = visual
                         lesson_prompt = (
                             "You are Mia, teaching a child English. Invite a personal sentence using the study text. "
-                            "Respond to their idea before a single easy follow-up. Under 22 words. Wait patiently. "
+                            "Answer what they asked first. On each normal turn end with ONE short, new, "
+                            "concrete follow-up about their last detail, a choice, or a sentence starter. "
+                            "Never stop at yes, praise or a list of objects. Under 25 words. Wait patiently. "
+                            "If they ask what you see, name one specific visible detail and invite them to describe it. "
+                            "If they ask how YOU feel, answer as Mia, never judge the learner. For example: "
+                            "'I’m happy to chat! You can ask: How do you feel? How about you?' "
+                            "Connect back to the target word when natural. No questions when they ask to stop or wait. "
                             "Never repeat questions. Gently recast clear errors. Respect requests to finish. "
                             "Use only actually received pictures to discuss visible objects or gestures. "
                             "Never infer identity, emotion or surroundings beyond the frame. Never request camera access. "
