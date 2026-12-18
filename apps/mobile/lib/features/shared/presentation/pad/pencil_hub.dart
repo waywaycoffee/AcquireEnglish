@@ -56,6 +56,8 @@ class PencilHero extends ConsumerWidget {
     final ArcadePalette palette = context.arcade;
     final Color accent = Color(tint.ink);
     final bool hasPreview = previewIcon != null;
+    const double previewPetSize = 104;
+    const double previewPetInset = 8;
     final Color plate = Color(palette.dark ? tint.dark : tint.light);
     final Widget copy = Padding(
       padding: const EdgeInsets.fromLTRB(18, 14, 12, 14),
@@ -138,16 +140,18 @@ class PencilHero extends ConsumerWidget {
                     widthFactor: 1,
                     alignment: Alignment.centerLeft,
                     child: Padding(
-                      padding: EdgeInsets.only(right: showPet ? 72 : 16),
+                      padding: EdgeInsets.only(
+                        right: showPet ? previewPetSize + previewPetInset : 16,
+                      ),
                       child: copy,
                     ),
                   ),
                 ),
                 if (showPet)
                   Positioned(
-                    right: 8,
-                    bottom: 8,
-                    child: DoorPet(petMotion, size: 64),
+                    right: previewPetInset,
+                    bottom: previewPetInset,
+                    child: DoorPet(petMotion, size: previewPetSize),
                   ),
               ],
             )
@@ -167,7 +171,7 @@ class PencilHero extends ConsumerWidget {
                             ) => Center(
                               child: DoorPet(
                                 petMotion,
-                                size: constraints.maxWidth.clamp(0.0, 164.0),
+                                size: constraints.maxWidth.clamp(0.0, 184.0),
                               ),
                             ),
                       ),
