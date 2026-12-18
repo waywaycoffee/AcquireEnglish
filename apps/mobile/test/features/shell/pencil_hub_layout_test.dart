@@ -37,10 +37,17 @@ void main() {
           await tester.pump(const Duration(milliseconds: 350));
           final Finder hero = find.byType(PencilHero).hitTestable();
           expect(hero, findsOneWidget);
-          expect(
-            find.descendant(of: hero, matching: find.byType(DoorPet)),
-            findsOneWidget,
+          final Finder pet = find.descendant(
+            of: hero,
+            matching: find.byType(DoorPet),
           );
+          final Finder action = find.descendant(
+            of: hero,
+            matching: find.byType(FilledButton),
+          );
+          expect(pet, findsOneWidget);
+          expect(tester.getSize(pet).width, greaterThanOrEqualTo(104));
+          expect(tester.getRect(pet).overlaps(tester.getRect(action)), isFalse);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pump(const Duration(seconds: 1));
