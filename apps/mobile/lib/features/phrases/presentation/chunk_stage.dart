@@ -9,6 +9,7 @@ import '../../digital_human/presentation/widgets/companion_dh_face.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../domain/chunk_course.dart';
+import '../../shared/presentation/learning_motion.dart';
 
 class ChunkStage extends ConsumerStatefulWidget {
   const ChunkStage({
@@ -210,10 +211,8 @@ class _ChunkStageState extends ConsumerState<ChunkStage> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             const SizedBox(height: 10),
-            AnimatedSwitcher(
-              duration: reduced
-                  ? Duration.zero
-                  : const Duration(milliseconds: 210),
+            LessonSwap(
+              motion: LearningMotion.phrase,
               child: Text(
                 widget.text,
                 key: ValueKey(widget.text),
