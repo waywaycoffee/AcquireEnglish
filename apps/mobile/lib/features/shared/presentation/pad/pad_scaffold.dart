@@ -172,7 +172,7 @@ class _PadBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (arcade) {
-      return CustomPaint(painter: ArcadeSky(context.arcade.dark), child: child);
+      return ColoredBox(color: context.arcade.night, child: child);
     }
     if (flatColor != null) {
       return ColoredBox(color: flatColor!, child: child);

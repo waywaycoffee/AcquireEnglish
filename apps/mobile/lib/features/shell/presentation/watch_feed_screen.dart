@@ -15,6 +15,7 @@ import '../../library/presentation/widgets/video_level_label.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../shared/presentation/pad/arcade_hub_theme.dart';
 import '../../word_guard/presentation/pet_companion.dart';
+import '../../shared/presentation/pad/pencil_hub.dart';
 import 'shell_page.dart';
 import 'watch_shelf_grid.dart';
 import 'watch_swipe.dart';
@@ -53,8 +54,9 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
 
   Widget _buildPage(BuildContext context) {
     final Stopwatch coursesSw = Stopwatch()..start();
+    final List<LibraryCourseData> catalog = ref.watch(libraryCatalogProvider);
     final List<LibraryCourseData> courses = watchCoursesFor(
-      all: ref.watch(libraryCatalogProvider),
+      all: catalog,
       lane: _lane,
       fineId: _fine,
     );
@@ -88,6 +90,18 @@ class _WatchFeedScreenState extends ConsumerState<WatchFeedScreen> {
         onOpen: (LibraryCourseData course) => _open(courses, course),
         onSearch: () => context.go('/library?view=list'),
         onImport: () => context.push(SGRoute.importCourse.route),
+        onResume: () {
+          final List<LibraryCourseData> recent = watchCoursesFor(
+            all: catalog,
+            lane: WatchLaneId.inProgress,
+            fineId: 'all',
+          );
+          if (recent.isEmpty) {
+            context.push('/library?view=list');
+          } else {
+            _open(recent, recent.first);
+          }
+        },
       ),
     );
   }
@@ -323,6 +337,7 @@ class _Feed extends StatelessWidget {
     required this.onOpen,
     required this.onSearch,
     required this.onImport,
+    required this.onResume,
   });
 
   final WatchLaneId lane;
@@ -334,6 +349,7 @@ class _Feed extends StatelessWidget {
   final ValueChanged<LibraryCourseData> onOpen;
   final VoidCallback onSearch;
   final VoidCallback onImport;
+  final VoidCallback onResume;
 
   @override
   Widget build(BuildContext context) {
@@ -341,10 +357,44 @@ class _Feed extends StatelessWidget {
         courses.isNotEmpty && (courses.first.lastStudiedAtMs ?? 0) > 0;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
       children: <Widget>[
         _FeedActions(onSearch: onSearch, onImport: onImport),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _ActionButton(
+                icon: Icons.folder_outlined,
+                label: '本地文件',
+                onTap: () => context.push('/library/local-files'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _ActionButton(
+                icon: Icons.video_library_outlined,
+                label: '视频库',
+                onTap: onSearch,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        PencilGrid(
+          actions: <HubAction>[
+            hubLink(context, '磨耳朵', Icons.headphones, '/ear-grind'),
+            hubLink(context, '配音', Icons.mic_none, '/library?tab=dub'),
+            hubLink(context, '剧场', Icons.movie_outlined, '/drama'),
+            hubLink(
+              context,
+              'YouTube',
+              Icons.play_circle_outline,
+              '/library?tab=youtube',
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
         SizedBox(
           height: 36,
           child: ListView.separated(
@@ -389,6 +439,29 @@ class _Feed extends StatelessWidget {
           const SizedBox(height: 12),
         ] else
           const SizedBox(height: 4),
+        PencilHero(
+          title: '今日学习',
+          subtitle: '跟着视频练听力',
+          action: '打开视频库',
+          tint: HubTint.blue,
+          height: 172,
+          onPressed: onSearch,
+        ),
+        const SizedBox(height: 12),
+        _ResumeLink(icon: Icons.play_arrow, title: '继续观看', onTap: onResume),
+        const SizedBox(height: 10),
+        _ResumeLink(
+          icon: Icons.menu_book_outlined,
+          title: '继续阅读',
+          onTap: () => context.push('/reading'),
+        ),
+        const SizedBox(height: 10),
+        _ResumeLink(
+          icon: Icons.checklist,
+          title: '今日待办',
+          onTap: () => context.push('/home'),
+        ),
+        const SizedBox(height: 12),
         if (PerfAb.isOff('watch.sections'))
           const SizedBox(height: 200)
         else if (lane == WatchLaneId.inProgress)
@@ -475,6 +548,28 @@ class _FeedActions extends StatelessWidget {
       ],
     );
   }
+}
+
+class _ResumeLink extends StatelessWidget {
+  const _ResumeLink({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Material(
+    color: context.arcade.panel,
+    borderRadius: BorderRadius.circular(16),
+    child: ListTile(
+      leading: Icon(icon, color: context.arcade.coral),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }
 
 class _ActionButton extends StatelessWidget {

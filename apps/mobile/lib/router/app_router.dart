@@ -1369,6 +1369,7 @@ StatefulShellRoute _primaryRailShell() {
               final String raw =
                   (state.uri.queryParameters['tab'] ?? '').trim();
               final int section = switch (raw) {
+                '' => -1,
                 'grammar' => 1,
                 'k12' || 'textbook' || 'textbooks' || 'book' => 2,
                 'intl' || 'power-up' || 'think' => 3,

@@ -330,8 +330,7 @@ enum AppNavDestination {
   String get shellRoute {
     switch (shellTab) {
       case library:
-        // 「看看」始终回到学习首页。视频浏览仍使用独立的 /library。
-        return home.route;
+        return library.route;
       case reading:
         return reading.route;
       case oralCoach:
@@ -348,15 +347,14 @@ enum AppNavDestination {
   }
 
   /// Destinations offered from overflow / more menus.
-  static List<AppNavDestination> get moreMenuDestinations =>
-      values
-          .where(
-            (AppNavDestination destination) =>
-                destination.showInNav &&
-                !sidebarRailDestinations.contains(destination) &&
-                destination != settings,
-          )
-          .toList(growable: false);
+  static List<AppNavDestination> get moreMenuDestinations => values
+      .where(
+        (AppNavDestination destination) =>
+            destination.showInNav &&
+            !sidebarRailDestinations.contains(destination) &&
+            destination != settings,
+      )
+      .toList(growable: false);
 }
 
 /// Rail / bottom-bar taps on 视频 should open list-row home, not the legacy shelf.

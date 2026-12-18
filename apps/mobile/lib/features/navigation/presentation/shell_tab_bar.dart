@@ -28,12 +28,12 @@ class ShellTabBar extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: arcade
-              ? (dark ? const Color(0xff1c1729) : Colors.white)
+              ? (dark ? const Color(0xff22252e) : Colors.white)
               : AppDesignTokens.appWhite,
           borderRadius: BorderRadius.circular(32),
           border: Border.all(
             color: arcade
-                ? (dark ? const Color(0xff403456) : const Color(0xffd8cfea))
+                ? (dark ? const Color(0xff343845) : const Color(0xffd5d8e0))
                 : AppDesignTokens.borderGray,
           ),
         ),
@@ -90,20 +90,20 @@ class _ShellTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool dark = Theme.of(context).brightness == Brightness.dark;
     final Color accent = arcade
-        ? (dark ? const Color(0xffffb5a2) : const Color(0xffb3372c))
+        ? (dark ? const Color(0xffffa390) : const Color(0xff007c73))
         : AppDesignTokens.navAccent;
     final Color muted = arcade
-        ? (dark ? const Color(0xffbcb9cf) : const Color(0xff625a77))
+        ? (dark ? const Color(0xffbcb9cf) : const Color(0xff506075))
         : AppDesignTokens.textSecondary;
     return Material(
       color: arcade
-          ? Colors.transparent
+          ? (selected
+                ? (dark ? const Color(0xff382b31) : const Color(0xffe0f2ef))
+                : Colors.transparent)
           : selected
           ? AppDesignTokens.navAccentSoft
           : AppDesignTokens.appWhite,
-      shape: StadiumBorder(
-        side: arcade && selected ? BorderSide(color: accent) : BorderSide.none,
-      ),
+      shape: const StadiumBorder(),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),

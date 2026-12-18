@@ -14,6 +14,7 @@ import '../../word_guard/domain/wg_rotating_games.dart';
 import '../../word_guard/presentation/wg_rotating_game_screen.dart';
 import '../../word_guard/presentation/wg_hall_screen.dart';
 import '../../word_guard/presentation/wg_pet_room_screen.dart';
+import '../../shared/presentation/pad/pencil_hub.dart';
 import 'shell_page.dart';
 
 /// Bottom-bar「读读」— B「我的书架」概览（统计 / 继续阅读 / 四分类）.
@@ -97,24 +98,48 @@ class PlayDoorScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
-          _OpenCard(
-            eyebrow: '游戏系统',
+          PencilHero(
             title: '森林守卫',
-            subtitle: '学习攒糖果，听音辨词，守住这一关',
-            action: '继续这一关',
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
-              );
-            },
+            subtitle: '听音辨词，和伙伴守护森林',
+            action: '进入游戏大厅',
+            tint: HubTint.green,
+            height: 226,
+            art: 'assets/img/word_guard/wg-pet-leafCat.png',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WgHallScreen()),
+            ),
           ),
-          const SizedBox(height: 12),
-          _OpenCard(
-            eyebrow: '竖版跑酷',
+          const PencilHeading('伙伴与挑战'),
+          _LinkRow(
+            icon: Icons.casino_outlined,
+            title: '弹珠台',
+            subtitle: '用糖果收集伙伴',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WgPachinkoScreen()),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _LinkRow(
+            icon: Icons.pets_outlined,
+            title: '宠物房',
+            subtitle: '查看伙伴，和它互动',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const WgPetRoomScreen()),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _LinkRow(
+            icon: Icons.emoji_events_outlined,
+            title: '赛季排行',
+            subtitle: '查看本周和本赛季的名次',
+            onTap: () => context.push(SeasonScreen.route),
+          ),
+          const SizedBox(height: 10),
+          _LinkRow(
+            icon: Icons.directions_run,
             title: '酷跑森林',
             subtitle: '左右滑动选词门，上滑跳跃摘星光',
-            action: '开跑',
-            onPressed: () => Navigator.of(context).push(
+            onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => WgRotatingGameScreen(
                   game: kWgRotatingGames.firstWhere(
@@ -124,43 +149,12 @@ class PlayDoorScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          _OpenCard(
-            eyebrow: '宠物系统',
-            title: '宠物房',
-            subtitle: '弹珠养成的那只，在这里',
-            action: '去看宠物',
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const WgPetRoomScreen(),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           _LinkRow(
-            icon: Icons.casino_outlined,
-            title: '弹珠台',
-            subtitle: '换弹珠，收集宠物进化道具',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const WgPachinkoScreen()),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _LinkRow(
-            icon: Icons.emoji_events_outlined,
-            title: '赛季排行',
-            subtitle: '查看本赛季的战绩',
-            onTap: () => context.push(SeasonScreen.route),
-          ),
-          const SizedBox(height: 12),
-          _OpenCard(
-            eyebrow: '成长系统',
+            icon: Icons.insights_outlined,
             title: '这周的收获',
             subtitle: '情景记忆、投入和六维',
-            action: '打开成长',
-            onPressed: () => context.go('/growth'),
+            onTap: () => context.push('/growth'),
           ),
         ],
       ),
@@ -205,137 +199,74 @@ class MineDoorScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: <Widget>[
+          PencilHero(
+            title: '学习成长',
+            subtitle: '查看六维能力和学习投入',
+            action: '查看成长',
+            tint: HubTint.purple,
+            height: 170,
+            onPressed: () => context.push('/growth'),
+          ),
+          const SizedBox(height: 16),
+          PencilGrid(
+            actions: <HubAction>[
+              hubLink(
+                context,
+                '情景记忆',
+                Icons.bookmarks_outlined,
+                '/growth?tab=scene',
+              ),
+              hubLink(
+                context,
+                '学习报告',
+                Icons.assessment_outlined,
+                '/exam/report',
+              ),
+              hubLink(
+                context,
+                '徽章墙',
+                Icons.emoji_events_outlined,
+                '/growth/badges',
+              ),
+              hubLink(context, '学习历程', Icons.timeline, '/growth/milestones'),
+              hubLink(context, '学习目标', Icons.flag_outlined, '/learning-goal'),
+              hubLink(
+                context,
+                '水平测试',
+                Icons.speed_outlined,
+                '/vocabularyPlacement',
+              ),
+              hubLink(context, '学习配置', Icons.tune, '/home/config'),
+              hubLink(
+                context,
+                '会员中心',
+                Icons.workspace_premium_outlined,
+                '/membership',
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
           _LinkRow(
             icon: Icons.groups_outlined,
-            title: '资源',
+            title: '资源社区',
             subtitle: '真题、素材和互评',
-            onTap: () => context.go('/discover'),
+            onTap: () => context.push('/discover'),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           _LinkRow(
             icon: Icons.settings_outlined,
             title: '设置',
-            subtitle: '目标、水平、播放与界面',
-            onTap: () => context.go('/settings/preferences'),
+            subtitle: '学习偏好、播放与同步',
+            onTap: () => context.push('/settings/preferences'),
           ),
-          for (final (icon, title, subtitle, route)
-              in const <(IconData, String, String, String)>[
-                (Icons.replay, '复习中心', '继续今日复习', '/review'),
-                (
-                  Icons.bookmarks_outlined,
-                  '情景记忆',
-                  '回看学习过的情境',
-                  '/growth?tab=scene',
-                ),
-                (Icons.assessment_outlined, '学习报告', '查看练习进度', '/exam/report'),
-                (
-                  Icons.emoji_events_outlined,
-                  '徽章墙',
-                  '查看已获得的徽章',
-                  '/growth/badges',
-                ),
-                (Icons.timeline, '学习历程', '回顾学习记录', '/growth/milestones'),
-                (Icons.flag_outlined, '学习目标', '调整学习方向', '/learning-goal'),
-                (
-                  Icons.speed_outlined,
-                  '水平测试',
-                  '测一测当前词汇水平',
-                  '/vocabularyPlacement',
-                ),
-                (
-                  Icons.workspace_premium_outlined,
-                  '会员中心',
-                  '查看会员权益',
-                  '/membership',
-                ),
-              ]) ...<Widget>[
-            const SizedBox(height: 12),
-            _LinkRow(
-              icon: icon,
-              title: title,
-              subtitle: subtitle,
-              onTap: () => context.push(route),
-            ),
-          ],
+          const SizedBox(height: 10),
+          _LinkRow(
+            icon: Icons.replay,
+            title: '复习中心',
+            subtitle: '继续今日复习',
+            onTap: () => context.push('/review'),
+          ),
         ],
-      ),
-    );
-  }
-}
-
-class _OpenCard extends StatelessWidget {
-  const _OpenCard({
-    required this.eyebrow,
-    required this.title,
-    required this.subtitle,
-    required this.action,
-    required this.onPressed,
-  });
-
-  final String eyebrow;
-  final String title;
-  final String subtitle;
-  final String action;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.arcade.panel,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: context.arcade.edge),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              eyebrow,
-              style: TextStyle(
-                color: context.arcade.coral,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              title,
-              style: TextStyle(
-                color: context.arcade.snow,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              subtitle,
-              style: TextStyle(color: context.arcade.mist, fontSize: 13),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              height: 44,
-              child: FilledButton(
-                onPressed: onPressed,
-                style: FilledButton.styleFrom(
-                  backgroundColor: context.arcade.coral,
-                  foregroundColor: (context.arcade.dark
-                      ? context.arcade.panel
-                      : Colors.white),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                child: Text(
-                  action,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
