@@ -172,9 +172,19 @@ class _TodayStudySectionState extends ConsumerState<TodayStudySection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _Header(
-          title: '今日学习',
-          onTap: () => showTodayLearningOrderEditor(context, ref),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: _Header(
+                title: '今日学习',
+                onTap: () => showTodayLearningOrderEditor(context, ref),
+              ),
+            ),
+            TextButton(
+              onPressed: () => showTodayQuotaEditor(context, ref),
+              child: const Text('改配额'),
+            ),
+          ],
         ),
         const SizedBox(height: 10),
         Row(

@@ -71,6 +71,58 @@ List<TodayLearningStep> _personalOrder(WidgetRef ref, TodayJourneyStore store) {
   return [priority, ...store.learningOrder.where((s) => s != priority)];
 }
 
+Future<void> showTodayQuotaEditor(
+  BuildContext context,
+  WidgetRef ref, {
+  TodayJourneyStore? store,
+}) async {
+  final String account = ref.read(studyAccountProvider);
+  final DateTime today = DateUtils.dateOnly(DateTime.now());
+  final TodayJourneyStore target = store ?? TodayJourneyStore(account, today);
+  final TodayStudyPlan todayPlan = target.studyPlan;
+  final TodayStudyPlan plan = todayPlan.quotasConfigured
+      ? todayPlan
+      : TodayJourneyStore(
+          account,
+          DateTime(today.year, today.month, today.day - 1),
+        ).studyPlan;
+  final ({
+    int videoMinutes,
+    int vocabCount,
+    int readingWords,
+    int readingMinutes,
+  })? picked = await showModalBottomSheet<
+    ({int videoMinutes, int vocabCount, int readingWords, int readingMinutes})
+  >(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: AppDesignTokens.appWhite,
+    builder: (_) => _TodayQuotaSheet(
+      videoMinutes: plan.minutesFor(TodayStudyTrack.video),
+      vocabCount: plan.quotasConfigured ? plan.vocabCount : 20,
+      readingWords: plan.quotasConfigured ? plan.readingWords : 500,
+      readingMinutes: plan.minutesFor(TodayStudyTrack.reading),
+    ),
+  );
+  if (picked == null ||
+      !context.mounted ||
+      account != ref.read(studyAccountProvider)) {
+    return;
+  }
+  await target.saveQuotas(
+    videoMinutes: picked.videoMinutes,
+    vocabCount: picked.vocabCount,
+    readingWords: picked.readingWords,
+    readingMinutes: picked.readingMinutes,
+  );
+  if (context.mounted && account == ref.read(studyAccountProvider)) {
+    await ref
+        .read(wordReviewSettingsProvider.notifier)
+        .setDailyNewLimit(picked.vocabCount);
+  }
+}
+
 Future<void> showTodayLearningOrderEditor(
   BuildContext context,
   WidgetRef ref,
@@ -220,31 +272,6 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     });
   }
 
-  Future<
-    ({int videoMinutes, int vocabCount, int readingWords, int readingMinutes})?
-  >
-  _askQuotas({
-    int videoMinutes = 20,
-    int vocabCount = 20,
-    int readingWords = 500,
-    int readingMinutes = 10,
-  }) {
-    return showModalBottomSheet<
-      ({int videoMinutes, int vocabCount, int readingWords, int readingMinutes})
-    >(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: AppDesignTokens.appWhite,
-      builder: (_) => _TodayQuotaSheet(
-        videoMinutes: videoMinutes,
-        vocabCount: vocabCount,
-        readingWords: readingWords,
-        readingMinutes: readingMinutes,
-      ),
-    );
-  }
-
   /// Silently carry yesterday's quotas + materials so continue opens the next
   /// episode without a force-select popup. Explicit change stays on「今日学习 ›」.
   Future<bool> _ensureTodayContinuity(TodayJourneyStore store) async {
@@ -297,27 +324,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
   }
 
   Future<void> _editQuotas(TodayJourneyStore store) async {
-    final TodayStudyPlan plan = store.studyPlan;
-    final ({
-      int videoMinutes,
-      int vocabCount,
-      int readingWords,
-      int readingMinutes,
-    })?
-    picked = await _askQuotas(
-      videoMinutes: plan.videoMinutes,
-      vocabCount: plan.vocabCount,
-      readingWords: plan.readingWords,
-      readingMinutes: plan.readingMinutes,
-    );
-    if (picked == null || !mounted) return;
-    await store.saveQuotas(
-      videoMinutes: picked.videoMinutes,
-      vocabCount: picked.vocabCount,
-      readingWords: picked.readingWords,
-      readingMinutes: picked.readingMinutes,
-    );
-    await ref.read(wordReviewSettingsProvider.notifier).setDailyNewLimit(picked.vocabCount);
+    await showTodayQuotaEditor(context, ref, store: store);
     if (mounted) setState(() {});
   }
 
