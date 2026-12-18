@@ -5,9 +5,32 @@ from pathlib import Path
 import zipfile
 
 from tools.question_bank import library_import as lib
+from tools.question_bank import library_search as search
 
 
 class LibraryTests(unittest.TestCase):
+    def test_cross_page_drafts_are_separate_from_keys(self):
+        pages = [(1, "Test 1\nPart 2\nQuestion 6. First line"), (2, "continues\n7. Next\nAnswer key\n6 B")]
+        rows = list(search.fragments(pages))
+        question = next(x for x in rows if x[4] == "numbered")
+        self.assertEqual(question[:6], (1, 2, "test 1", "part 2", "numbered", 6))
+        self.assertIn("continues", question[6])
+        self.assertEqual(rows[-1][4:6], ("answer_candidate", 6))
+
+    def test_reindex_is_idempotent_and_stays_pending(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(search.SCHEMA)
+        meta = dict(sha256="abc", kind="pdf", units=1, needs_review=True,
+                    pages=[dict(page=1,text="Write a story.")])
+        for _ in range(2):
+            search.index_meta(db, "abc", "file", meta)
+        self.assertEqual(db.execute("SELECT kind,status FROM fragments").fetchall(),
+                         [("prompt", "pending")])
+        self.assertEqual(db.execute("SELECT count(*) FROM pages").fetchone(), (1,))
+        with self.assertRaises(ValueError):
+            search.index_meta(db, "wrong", "file", meta)
+        db.close()
+
     def test_resume_and_changed_size(self):
         db = sqlite3.connect(":memory:")
         rows = [("KET/book.pdf", 20), ("PET/audio.mp3", 100), ("FCE/setup.exe", 10)]
