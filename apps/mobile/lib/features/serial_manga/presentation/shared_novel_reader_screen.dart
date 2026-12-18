@@ -952,13 +952,19 @@ class _SharedNovelReaderScreenState
                       chapter: _chapterNum,
                       child: PageView.builder(
                         controller: _pageController,
+                        // Keep one neighbor laid out in ordinary reading mode.
+                        // Editors and focused search results stay single-page.
+                        allowImplicitScrolling:
+                            _clozeLemmas.isEmpty && _focusLemma == null,
                         itemCount: pages.length,
                         onPageChanged: (int i) {
-                          if (!mounted || i == _pageIndex) return;
-                          setState(() {
-                            _pageIndex = i;
-                            _anchor = _ranges.isEmpty ? 0 : _ranges[i].start;
-                          });
+                          if (!mounted || i == _pageIndex || i >= _ranges.length) {
+                            return;
+                          }
+                          // PageView renders its own index. The companion reads
+                          // these fields on demand, without rebuilding all spans.
+                          _pageIndex = i;
+                          _anchor = _ranges[i].start;
                         },
                         itemBuilder: (BuildContext context, int i) {
                           final bool last = i == pages.length - 1;
