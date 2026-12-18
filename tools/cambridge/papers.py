@@ -171,7 +171,7 @@ def transcript_start(code, level):
     if code == "ket4":
         return 5
     if code == "pet7":
-        return 3
+        return 2
     return 4 if level == "ket" else 8
 
 
@@ -179,7 +179,7 @@ def pet7_definition():
     """PET 校园版1 Test 1 (scanned set). Keys checked against the source
     answer key and Part 3 transcript; q19 spelling variants kept loose."""
     reading = [
-        ('2', 3, 'CAABC'),
+        ('23', 3, 'CAABC'),
         ('45', 8, 'FBGAE'),
         ('67', 4, 'DBABC'),
         ('89', 8, 'EBHDG'),
@@ -187,21 +187,21 @@ def pet7_definition():
         ('11', 0, ['where', 'If', 'in', 'not', 'was', 'of']),
     ]
     writing = [
-        ('2', -1, ["Reply to Mrs Hallam's email about the school visit. Include the required details. About 100 words."]),
+        ('2', -1, ["Reply to Mrs Hallam's email about the school talent show using all the notes. About 100 words."]),
         ('3', -1, ['Choose one: write an article about sport and exercise, or the set story. About 100 words.']),
     ]
     listening = [
         ('23', 3, 'ACBBBCC'),
         ('45', 3, 'AABACC'),
-        ('6', 0, ['Thursday', 'River', '(school) hall',
-                  '11.30/half past eleven', '8.75', 'youthlit']),
+        ('6', 0, ['Thursday', 'River', 'hall/school hall',
+                  '11.30/11:30/half past eleven', '8.75', 'youthlit']),
         ('7', 3, 'CABABC'),
     ]
     speaking = [
-        ('', -2, ["Answer the examiner's questions about your studies and free time."]),
-        ([19], -2, ['Describe the photograph for about one minute. Say who, where and what is happening.']),
-        ([20], -2, ['Discuss what to take on a mountain walk and agree on the most useful item.']),
-        ('', -2, ['Talk about what makes a good day trip. Give reasons and examples.']),
+        ([19,20], -2, ["Answer the examiner's personal questions, giving reasons and examples."]),
+        ([21], -2, ['Describe your assigned photograph for about one minute.']),
+        ([22], -2, ['Discuss what to take on a mountain walk and agree on the most useful item.']),
+        ([22], -2, ['Answer follow-up questions about walking and outdoor activities.']),
     ]
     return 'pet', '校园版1 · Test 1', [reading, writing, listening, speaking]
 
@@ -297,8 +297,13 @@ def build(folder,code,save):
                 start=transcript_start(code, level) if school else 1
                 with pdf.open(transcript) as doc:
                     row['script']=[render(transcript,n) for n in range(start,len(doc)+1)]
-        for pg,mode,keys in spec:
+        for part_index,(pg,mode,keys) in enumerate(spec, 1):
             images=[]
+            if code=='pet7' and role=='speaking' and part_index in (2,3):
+                visual=source('visual')
+                if sha(visual.read_bytes())!='e186da10dc3ad13286c6b33807a54a7631b2fba9c6b1a83c15f8f013d2349181':
+                    raise ValueError('unexpected PET7 picture booklet')
+                images.append(render(visual,part_index-1))
             for n in pages(pg):
                 if n=='scene':
                     images.append(render(folder/'ket-speaking.pdf',5 if code=='pet' else 9))

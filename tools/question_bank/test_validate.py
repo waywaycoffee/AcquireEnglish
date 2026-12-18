@@ -9,6 +9,15 @@ def ket_index():
 
 
 class ValidateCandidateTest(unittest.TestCase):
+    def test_pet7_source_offsets(self):
+        from tools.cambridge import papers
+        reading, writing, listening, speaking = papers.definition("pet7")[2]
+        self.assertEqual(list(papers.pages(reading[0][0])), [2, 3])
+        self.assertIn("talent show", writing[0][2][0])
+        self.assertEqual(papers.transcript_start("pet7", "pet"), 2)
+        self.assertEqual(listening[2][2][2], "hall/school hall")
+        self.assertEqual([p[0] for p in speaking], [[19,20], [21], [22], [22]])
+
     def test_frozen_scope_excludes_new_candidates(self):
         data = copy.deepcopy(audit.candidate_index("pet"))
         data["sets"] = data["sets"][:6]

@@ -3,9 +3,40 @@ import tempfile
 import unittest
 from pathlib import Path
 import zipfile
+import hashlib
+from unittest.mock import AsyncMock, patch
 
 from tools.question_bank import library_import as lib
 from tools.question_bank import library_search as search
+
+
+class DownloadTests(unittest.IsolatedAsyncioTestCase):
+    async def test_resume_without_prefix_duplication(self):
+        import httpx
+        data = b"A" * 65536 + b"B" * 150
+        calls = []
+
+        class Interrupted(httpx.AsyncByteStream):
+            async def __aiter__(self):
+                yield data[:65536]
+                raise httpx.ReadError("interrupted")
+
+        def response(req):
+            calls.append(req.headers["range"])
+            if len(calls) == 1:
+                return httpx.Response(200, stream=Interrupted())
+            return httpx.Response(206, content=data[65536:],
+                                  headers={"Content-Range": "bytes 65536-65685/65686"})
+
+        with tempfile.TemporaryDirectory() as tmp, patch("asyncio.sleep", new=AsyncMock()):
+            client = AsyncMock()
+            client.resolve_public_url.return_value = "https://example.test/file"
+            f = Path(tmp)/"test"
+            async with httpx.AsyncClient(transport=httpx.MockTransport(response)) as http:
+                got = await lib.download(client, http, "book", len(data), f)
+            self.assertEqual(got, hashlib.sha256(data).hexdigest())
+            self.assertEqual(f.read_bytes(), data)
+            self.assertEqual(calls, ["bytes=0-65685", "bytes=65536-65685"])
 
 
 class LibraryTests(unittest.TestCase):

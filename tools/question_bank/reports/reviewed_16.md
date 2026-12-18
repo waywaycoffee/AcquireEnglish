@@ -14,6 +14,10 @@
 - 原始材料、校对证据与 SQLite 不提交 Git。私有 OSS 的校对库相对路径为 `exam/cambridge/reviews/b77c1018e0d9d329f6edc0563c3b8f15c94836f5799ec5d91e7ac76791028ed9.sqlite`。库中有 248 条 Part 和 1,084 条题目及任务。
 - 发布前备份三个索引并逐个校验 503 个媒体对象。公网入口回读的三级索引与发布包一致。后续合订本和练习材料先入独立素材库，待核条目不计入正式套卷。
 
+## PET 第 7 套追加批次
+
+追加前保留以上原始范围。另行核对了 16 个 Part，补上阅读第 1 部分的第二页、独立照片册和口试指令。听力原文从答案文档第 2 页开始。第 16 题接受 hall 和 school hall。写作题为才艺展示活动。原卷模式的合计为 17 套、264 个 Part、1,057 道客观题及 90 项主观任务。追加后私有复核库为 `exam/cambridge/reviews/1e0899cf20ddd13ec723f21052dc920bc075ce0e03ebc6a85151aa12b1405fb3.sqlite`，PET 公网索引通过 7 套回读。
+
 ## 操作
 
 在受信任的工作目录执行 `python -m tools.question_bank.review_release SAMPLES RECORDS BASELINES NEW_DIR`。BASELINES 内放各级别原始 `baseline-LEVEL.json`，RECORDS 只包含本次范围。生成的目录供差异检查和发布。发布前应验证原索引没有被并行更新。请勿用旧版全量构建脚本直接覆盖已校对索引。

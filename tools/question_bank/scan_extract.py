@@ -45,7 +45,7 @@ def role_view(full_pages: list[cp.PageLayout], code: str, level: str,
     elif level == "pet":
         start, length = {
             "reading": (1, 10), "writing": (11, 2),
-            "listening": (13, 6), "speaking": (19, 2),
+            "listening": (13, 6), "speaking": (19, 4 if code == "pet7" else 2),
         }[role]
     else:
         raise ValueError(f"scanned branch supports KET/PET only: {code}")

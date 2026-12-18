@@ -84,6 +84,9 @@ def stage(samples, records, baselines, dest):
                         raise ValueError("missing source or key")
                     if section["mode"] < 0:
                         pages = render(src["sha256"], src["pages"])
+                        visual = r["items"][0]["subjective"].get("visual")
+                        if visual:
+                            pages = render(visual["sha256"], visual["pages"]) + pages
                         examiner = r["items"][0]["subjective"].get("examiner")
                         if examiner and examiner["sha256"] != src["sha256"]:
                             pages += render(examiner["sha256"], examiner["pages"])

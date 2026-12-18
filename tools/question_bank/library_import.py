@@ -163,16 +163,43 @@ def archive(storage, file, ext, sha):
 
 
 async def download(client, http, path, size, file):
-    url = await client.resolve_public_url(path)
+    """Resume interrupted streams without appending a server's full 200 to a prefix."""
+    import httpx
     h = hashlib.sha256()
-    async with http.stream("GET", url, headers={"User-Agent": "pan.baidu.com"}) as r:
-        r.raise_for_status()
-        with file.open("wb") as body:
-            async for block in r.aiter_bytes(262144):
-                if body.tell() + len(block) > size:
-                    raise ValueError("oversize")
-                body.write(block)
-                h.update(block)
+    url = None
+    retries = 0
+    with file.open("wb") as body:
+        while body.tell() < size:
+            offset = body.tell()
+            stop = min(size, offset + 8 * 1024 * 1024) - 1
+            headers = {"User-Agent": "pan.baidu.com", "Accept-Encoding": "identity",
+                       "Range": f"bytes={offset}-{stop}"}
+            try:
+                if url is None:
+                    url = await client.resolve_public_url(path)
+                async with http.stream("GET", url, headers=headers) as r:
+                    r.raise_for_status()
+                    if r.status_code == 206:
+                        if r.headers.get("content-range") != f"bytes {offset}-{stop}/{size}":
+                            raise ValueError("unexpected range")
+                    elif r.status_code == 200 and not offset:
+                        stop = size - 1
+                    else:
+                        raise ValueError("server cannot resume")
+                    async for block in r.aiter_bytes(65536):
+                        if body.tell() + len(block) > stop + 1:
+                            raise ValueError("oversize")
+                        body.write(block)
+                        h.update(block)
+                    if body.tell() != stop + 1:
+                        raise httpx.ReadError("short range")
+                retries = 0
+            except (httpx.TransportError, httpx.HTTPStatusError):
+                if retries >= 2:
+                    raise
+                url = None
+                retries += 1
+                await asyncio.sleep(2 ** retries)
     if file.stat().st_size != size:
         raise ValueError("short read")
     return h.hexdigest()
@@ -204,7 +231,7 @@ async def run(args):
         WHEN ext IN ('.mp3','.m4a','.wav','.pdf') THEN 1 ELSE 2 END,size,path""").fetchall()
     work = iter(queue[:args.limit] if args.limit else queue)
     gate = asyncio.Semaphore(1)
-    async with httpx.AsyncClient(follow_redirects=True, timeout=httpx.Timeout(300, connect=30)) as http:
+    async with httpx.AsyncClient(follow_redirects=True, timeout=httpx.Timeout(45, connect=15)) as http:
         async def worker():
             client = OpenListClient()
             for path, size, ext in work:
