@@ -273,11 +273,11 @@
             {
               "type": "frame",
               "id": "H1pDX2",
-              "x": 469,
+              "x": 654,
               "y": 54,
               "name": "通话画面",
-              "width": 473,
-              "height": 308,
+              "width": 288,
+              "height": 238,
               "fill": {
                 "type": "image",
                 "enabled": true,
@@ -291,11 +291,11 @@
                 {
                   "type": "rectangle",
                   "id": "Ekfft",
-                  "x": 87.5,
-                  "y": -3,
+                  "x": 49,
+                  "y": 1,
                   "name": "Mia · 真人半身",
-                  "width": 284,
-                  "height": 365,
+                  "width": 190,
+                  "height": 245,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -306,19 +306,19 @@
                 {
                   "type": "rectangle",
                   "id": "Y3sNY",
-                  "x": 14,
-                  "y": 14,
+                  "x": 9,
+                  "y": 9,
                   "name": "通话状态",
-                  "width": 118,
-                  "height": 31,
+                  "width": 99,
+                  "height": 26,
                   "fill": "#142F29C9",
                   "cornerRadius": 16
                 },
                 {
                   "type": "rectangle",
                   "id": "rq8qU",
-                  "x": 26,
-                  "y": 26,
+                  "x": 18,
+                  "y": 18,
                   "name": "连接标记",
                   "width": 8,
                   "height": 8,
@@ -328,115 +328,57 @@
                 {
                   "type": "text",
                   "id": "XhPbk",
-                  "x": 41,
-                  "y": 20,
+                  "x": 31,
+                  "y": 13,
                   "name": "Mia  ·  在听",
                   "fill": "#FFFFFF",
                   "fontFamily": "PingFang SC",
-                  "fontSize": 13,
+                  "fontSize": 12,
                   "fontWeight": "600",
                   "content": "Mia  ·  在听"
                 },
                 {
                   "type": "frame",
                   "id": "QP2UK",
-                  "x": 347,
-                  "y": 14,
+                  "x": 208,
+                  "y": 10,
                   "name": "轻点互换",
-                  "width": 112,
-                  "height": 90,
+                  "width": 72,
+                  "height": 64,
                   "fill": {
                     "type": "image",
                     "enabled": true,
                     "url": "daily_private_assets/student.png",
                     "mode": "cover"
                   },
-                  "cornerRadius": 14,
+                  "cornerRadius": 12,
                   "layout": "none",
                   "clip": true,
                   "children": [
                     {
                       "type": "rectangle",
                       "id": "VtKXL",
-                      "x": 80,
-                      "y": 58,
+                      "x": 46,
+                      "y": 37,
                       "name": "切换",
-                      "width": 27,
-                      "height": 27,
+                      "width": 24,
+                      "height": 24,
                       "fill": "#142F29C9",
                       "cornerRadius": 14
                     },
                     {
                       "type": "icon",
                       "id": "LcRDV",
-                      "x": 86,
-                      "y": 64,
+                      "x": 51,
+                      "y": 42,
                       "name": "arrow-right-left",
-                      "width": 15,
-                      "height": 15,
+                      "width": 14,
+                      "height": 14,
                       "library": "lucide",
                       "icon": "arrow-right-left",
                       "fill": "#FFFFFF"
                     }
                   ]
-                },
-                {
-                  "type": "rectangle",
-                  "id": "KtatS",
-                  "x": 0,
-                  "y": 188,
-                  "name": "字幕底色",
-                  "width": 473,
-                  "height": 120,
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0D201D00",
-                        "position": 0
-                      },
-                      {
-                        "color": "#0D201DF0",
-                        "position": 1
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "text",
-                  "id": "TOJyp",
-                  "x": 0,
-                  "y": 239,
-                  "name": "Who drives your school bus?",
-                  "width": 473,
-                  "fill": "#FFFFFF",
-                  "fontFamily": "Inter",
-                  "fontSize": 21,
-                  "fontWeight": "600",
-                  "textAlign": "center",
-                  "content": "Who drives your school bus?",
-                  "textGrowth": "fixed-width"
-                },
-                {
-                  "type": "text",
-                  "id": "x9OVYT",
-                  "x": 0,
-                  "y": 272,
-                  "name": "谁开车送你们去上学？",
-                  "width": 473,
-                  "fill": "#E8F4EF",
-                  "fontFamily": "PingFang SC",
-                  "fontSize": 15,
-                  "fontWeight": "500",
-                  "textAlign": "center",
-                  "content": "谁开车送你们去上学？",
-                  "textGrowth": "fixed-width"
                 }
               ]
             },
@@ -446,33 +388,47 @@
               "x": 18,
               "y": 54,
               "name": "互动课件",
-              "width": 439,
-              "height": 308,
+              "width": 624,
+              "height": 238,
               "fill": "#FFFFFF",
               "cornerRadius": 23,
               "layout": "none",
               "clip": true,
               "children": [
                 {
-                  "type": "rectangle",
-                  "id": "qh059",
+                  "type": "frame",
+                  "id": "Z9CEWp",
                   "x": 0,
                   "y": 0,
-                  "name": "情境插画",
-                  "width": 439,
-                  "height": 143,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "daily_private_assets/school_bus.png",
-                    "mode": "cover"
-                  }
+                  "name": "插画裁切",
+                  "width": 290,
+                  "height": 238,
+                  "fill": "#FFFFFF",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "qh059",
+                      "x": 0,
+                      "y": 0,
+                      "name": "情境插画",
+                      "width": 467,
+                      "height": 238,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "daily_private_assets/school_bus.png",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "rectangle",
                   "id": "rAEHo",
                   "x": 14,
-                  "y": 13,
+                  "y": 14,
                   "name": "课程主题",
                   "width": 142,
                   "height": 28,
@@ -483,7 +439,7 @@
                   "type": "text",
                   "id": "R6uAxh",
                   "x": 26,
-                  "y": 18,
+                  "y": 19,
                   "name": "情境练习  ·  上学路上",
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
@@ -494,8 +450,8 @@
                 {
                   "type": "rectangle",
                   "id": "KhV0w",
-                  "x": 391,
-                  "y": 12,
+                  "x": 575,
+                  "y": 15,
                   "name": "收藏",
                   "width": 34,
                   "height": 34,
@@ -505,8 +461,8 @@
                 {
                   "type": "icon",
                   "id": "jFepR",
-                  "x": 399,
-                  "y": 20,
+                  "x": 583,
+                  "y": 23,
                   "name": "bookmark",
                   "width": 18,
                   "height": 18,
@@ -517,20 +473,20 @@
                 {
                   "type": "text",
                   "id": "DafKZ",
-                  "x": 21,
-                  "y": 151,
+                  "x": 310,
+                  "y": 23,
                   "name": "driver",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 34,
+                  "fontSize": 38,
                   "fontWeight": "700",
                   "content": "driver"
                 },
                 {
                   "type": "icon",
                   "id": "zkmqf",
-                  "x": 132,
-                  "y": 164,
+                  "x": 430,
+                  "y": 37,
                   "name": "volume-2",
                   "width": 22,
                   "height": 22,
@@ -541,8 +497,8 @@
                 {
                   "type": "text",
                   "id": "Fq70g",
-                  "x": 174,
-                  "y": 164,
+                  "x": 310,
+                  "y": 75,
                   "name": "名词  ·  司机",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -553,20 +509,20 @@
                 {
                   "type": "text",
                   "id": "rHpJF",
-                  "x": 21,
-                  "y": 202,
+                  "x": 310,
+                  "y": 112,
                   "name": "My uncle is a bus driver.",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 22,
+                  "fontSize": 21,
                   "fontWeight": "600",
                   "content": "My uncle is a bus driver."
                 },
                 {
                   "type": "text",
                   "id": "u7QWU",
-                  "x": 22,
-                  "y": 234,
+                  "x": 310,
+                  "y": 146,
                   "name": "我叔叔是一名公交车司机。",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -577,18 +533,18 @@
                 {
                   "type": "rectangle",
                   "id": "EuKqV",
-                  "x": 22,
-                  "y": 263,
+                  "x": 310,
+                  "y": 181,
                   "name": "分隔",
-                  "width": 395,
+                  "width": 294,
                   "height": 1,
                   "fill": "#E3ECE6"
                 },
                 {
                   "type": "icon",
                   "id": "S7T1kh",
-                  "x": 22,
-                  "y": 277,
+                  "x": 310,
+                  "y": 199,
                   "name": "sparkles",
                   "width": 18,
                   "height": 18,
@@ -599,8 +555,8 @@
                 {
                   "type": "text",
                   "id": "VKbkw",
-                  "x": 50,
-                  "y": 274,
+                  "x": 337,
+                  "y": 196,
                   "name": "换成你认识的人，试着说一句。",
                   "fill": "#006E59",
                   "fontFamily": "PingFang SC",
@@ -938,6 +894,95 @@
               "fontSize": 15,
               "fontWeight": "600",
               "content": "挂断对练"
+            },
+            {
+              "type": "frame",
+              "id": "Wknnw",
+              "x": 18,
+              "y": 301,
+              "name": "当前话轮 · 双语字幕",
+              "width": 924,
+              "height": 61,
+              "fill": "#FFFFFF",
+              "cornerRadius": 17,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "fGTrV",
+                  "x": 14,
+                  "y": 14,
+                  "name": "说话人",
+                  "width": 74,
+                  "height": 33,
+                  "fill": "#DCF5E8",
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "I00e9h",
+                  "x": 14,
+                  "y": 20,
+                  "name": "Mia",
+                  "width": 74,
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "textAlign": "center",
+                  "content": "Mia",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "FKbHH",
+                  "x": 106,
+                  "y": 5,
+                  "name": "Who drives your school bus?",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "Who drives your school bus?"
+                },
+                {
+                  "type": "text",
+                  "id": "Rm9ew",
+                  "x": 107,
+                  "y": 33,
+                  "name": "谁开车送你们去上学？",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "谁开车送你们去上学？"
+                },
+                {
+                  "type": "icon",
+                  "id": "xNbdW",
+                  "x": 834,
+                  "y": 19,
+                  "name": "volume-2",
+                  "width": 23,
+                  "height": 23,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "icon",
+                  "id": "i3lkOa",
+                  "x": 882,
+                  "y": 19,
+                  "name": "bookmark",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#006E59"
+                }
+              ]
             }
           ]
         },
@@ -953,6 +998,17 @@
           "layout": "none",
           "clip": true,
           "children": [
+            {
+              "type": "rectangle",
+              "id": "lblzw",
+              "x": 628,
+              "y": 8,
+              "name": "课件已展开",
+              "width": 82,
+              "height": 36,
+              "fill": "#D4EAE0",
+              "cornerRadius": 18
+            },
             {
               "type": "icon",
               "id": "uzo8g",
@@ -1207,123 +1263,11 @@
             },
             {
               "type": "frame",
-              "id": "v1HMaf",
-              "x": 18,
-              "y": 54,
-              "name": "通话画面",
-              "width": 578,
-              "height": 308,
-              "fill": {
-                "type": "image",
-                "enabled": true,
-                "url": "daily_private_assets/studio.png",
-                "mode": "cover"
-              },
-              "cornerRadius": 23,
-              "layout": "none",
-              "clip": true,
-              "children": [
-                {
-                  "type": "rectangle",
-                  "id": "g6UIs",
-                  "x": 140,
-                  "y": -3,
-                  "name": "Mia · 真人半身",
-                  "width": 284,
-                  "height": 365,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "../assets/img/digital_human/mia/teacher_waist.webp",
-                    "mode": "contain"
-                  }
-                },
-                {
-                  "type": "rectangle",
-                  "id": "vZLY9",
-                  "x": 14,
-                  "y": 14,
-                  "name": "通话状态",
-                  "width": 118,
-                  "height": 31,
-                  "fill": "#142F29C9",
-                  "cornerRadius": 16
-                },
-                {
-                  "type": "rectangle",
-                  "id": "V9uny5",
-                  "x": 26,
-                  "y": 26,
-                  "name": "连接标记",
-                  "width": 8,
-                  "height": 8,
-                  "fill": "#A8F1CC",
-                  "cornerRadius": 4
-                },
-                {
-                  "type": "text",
-                  "id": "ehXhX",
-                  "x": 41,
-                  "y": 20,
-                  "name": "Mia  ·  在听",
-                  "fill": "#FFFFFF",
-                  "fontFamily": "PingFang SC",
-                  "fontSize": 13,
-                  "fontWeight": "600",
-                  "content": "Mia  ·  在听"
-                },
-                {
-                  "type": "frame",
-                  "id": "VlePv",
-                  "x": 452,
-                  "y": 14,
-                  "name": "轻点互换",
-                  "width": 112,
-                  "height": 90,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "daily_private_assets/student.png",
-                    "mode": "cover"
-                  },
-                  "cornerRadius": 14,
-                  "layout": "none",
-                  "clip": true,
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "aKMcg",
-                      "x": 80,
-                      "y": 58,
-                      "name": "切换",
-                      "width": 27,
-                      "height": 27,
-                      "fill": "#142F29C9",
-                      "cornerRadius": 14
-                    },
-                    {
-                      "type": "icon",
-                      "id": "C4vI3",
-                      "x": 86,
-                      "y": 64,
-                      "name": "arrow-right-left",
-                      "width": 15,
-                      "height": 15,
-                      "library": "lucide",
-                      "icon": "arrow-right-left",
-                      "fill": "#FFFFFF"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
               "id": "iWVet",
-              "x": 608,
+              "x": 654,
               "y": 54,
               "name": "对话记录",
-              "width": 334,
+              "width": 288,
               "height": 308,
               "fill": "#FFFFFF",
               "cornerRadius": 23,
@@ -1345,7 +1289,7 @@
                 {
                   "type": "icon",
                   "id": "J2VKI",
-                  "x": 294,
+                  "x": 248,
                   "y": 16,
                   "name": "x",
                   "width": 20,
@@ -1360,7 +1304,7 @@
                   "x": 16,
                   "y": 50,
                   "name": "分隔",
-                  "width": 302,
+                  "width": 256,
                   "height": 1,
                   "fill": "#E3ECE6"
                 },
@@ -1379,7 +1323,7 @@
                 {
                   "type": "icon",
                   "id": "Ore1O",
-                  "x": 244,
+                  "x": 198,
                   "y": 61,
                   "name": "volume-2",
                   "width": 19,
@@ -1391,7 +1335,7 @@
                 {
                   "type": "icon",
                   "id": "sNbbB",
-                  "x": 288,
+                  "x": 242,
                   "y": 61,
                   "name": "bookmark",
                   "width": 19,
@@ -1408,7 +1352,7 @@
                   "name": "Who drives your school bus?",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 18,
+                  "fontSize": 16,
                   "fontWeight": "500",
                   "content": "Who drives your school bus?"
                 },
@@ -1427,7 +1371,7 @@
                 {
                   "type": "rectangle",
                   "id": "J6cNU",
-                  "x": 71,
+                  "x": 25,
                   "y": 149,
                   "name": "学生发言",
                   "width": 247,
@@ -1438,12 +1382,12 @@
                 {
                   "type": "text",
                   "id": "IzunO",
-                  "x": 92,
+                  "x": 46,
                   "y": 160,
                   "name": "My uncle is the driver.",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 18,
+                  "fontSize": 16,
                   "fontWeight": "500",
                   "content": "My uncle is the driver."
                 },
@@ -1462,7 +1406,7 @@
                 {
                   "type": "icon",
                   "id": "Hix6n",
-                  "x": 244,
+                  "x": 198,
                   "y": 209,
                   "name": "volume-2",
                   "width": 19,
@@ -1474,7 +1418,7 @@
                 {
                   "type": "icon",
                   "id": "EUW4W",
-                  "x": 288,
+                  "x": 242,
                   "y": 209,
                   "name": "bookmark-check",
                   "width": 19,
@@ -1491,7 +1435,7 @@
                   "name": "Does he drive you every day?",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 18,
+                  "fontSize": 16,
                   "fontWeight": "500",
                   "content": "Does he drive you every day?"
                 },
@@ -1837,6 +1781,279 @@
               "fontSize": 15,
               "fontWeight": "600",
               "content": "挂断对练"
+            },
+            {
+              "type": "frame",
+              "id": "mgmPj",
+              "x": 18,
+              "y": 54,
+              "name": "互动课件",
+              "width": 624,
+              "height": 238,
+              "fill": "#FFFFFF",
+              "cornerRadius": 23,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vjEZX",
+                  "x": 0,
+                  "y": 0,
+                  "name": "插画裁切",
+                  "width": 290,
+                  "height": 238,
+                  "fill": "#FFFFFF",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "F5s0uI",
+                      "x": 0,
+                      "y": 0,
+                      "name": "情境插画",
+                      "width": 467,
+                      "height": 238,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "daily_private_assets/school_bus.png",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "vhIsV",
+                  "x": 14,
+                  "y": 14,
+                  "name": "课程主题",
+                  "width": 142,
+                  "height": 28,
+                  "fill": "#FFFEF3F5",
+                  "cornerRadius": 14
+                },
+                {
+                  "type": "text",
+                  "id": "Ccei5",
+                  "x": 26,
+                  "y": 19,
+                  "name": "情境练习  ·  上学路上",
+                  "fill": "#102F29",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "content": "情境练习  ·  上学路上"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "lz7y6",
+                  "x": 575,
+                  "y": 15,
+                  "name": "收藏",
+                  "width": 34,
+                  "height": 34,
+                  "fill": "#FFFFFFED",
+                  "cornerRadius": 17
+                },
+                {
+                  "type": "icon",
+                  "id": "tT3jf",
+                  "x": 583,
+                  "y": 23,
+                  "name": "bookmark",
+                  "width": 18,
+                  "height": 18,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#102F29"
+                },
+                {
+                  "type": "text",
+                  "id": "ZBSxU",
+                  "x": 310,
+                  "y": 23,
+                  "name": "driver",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 38,
+                  "fontWeight": "700",
+                  "content": "driver"
+                },
+                {
+                  "type": "icon",
+                  "id": "esplb",
+                  "x": 430,
+                  "y": 37,
+                  "name": "volume-2",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "text",
+                  "id": "A89g6",
+                  "x": 310,
+                  "y": 75,
+                  "name": "名词  ·  司机",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "名词  ·  司机"
+                },
+                {
+                  "type": "text",
+                  "id": "HBvn2",
+                  "x": 310,
+                  "y": 112,
+                  "name": "My uncle is a bus driver.",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "My uncle is a bus driver."
+                },
+                {
+                  "type": "text",
+                  "id": "zSLPh",
+                  "x": 310,
+                  "y": 146,
+                  "name": "我叔叔是一名公交车司机。",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "我叔叔是一名公交车司机。"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "fjoUl",
+                  "x": 310,
+                  "y": 181,
+                  "name": "分隔",
+                  "width": 294,
+                  "height": 1,
+                  "fill": "#E3ECE6"
+                },
+                {
+                  "type": "icon",
+                  "id": "FqZ3Q",
+                  "x": 310,
+                  "y": 199,
+                  "name": "sparkles",
+                  "width": 18,
+                  "height": 18,
+                  "library": "lucide",
+                  "icon": "sparkles",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "text",
+                  "id": "cnyui",
+                  "x": 337,
+                  "y": 196,
+                  "name": "换成你认识的人，试着说一句。",
+                  "fill": "#006E59",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "content": "换成你认识的人，试着说一句。"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "G2fDBw",
+              "x": 18,
+              "y": 301,
+              "name": "当前话轮 · 双语字幕",
+              "width": 624,
+              "height": 61,
+              "fill": "#FFFFFF",
+              "cornerRadius": 17,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "qGb5U",
+                  "x": 14,
+                  "y": 14,
+                  "name": "说话人",
+                  "width": 74,
+                  "height": 33,
+                  "fill": "#DCF5E8",
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "V3k14",
+                  "x": 14,
+                  "y": 20,
+                  "name": "Mia",
+                  "width": 74,
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "textAlign": "center",
+                  "content": "Mia",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "et9wY",
+                  "x": 106,
+                  "y": 5,
+                  "name": "Who drives your school bus?",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "Does he drive you every day?"
+                },
+                {
+                  "type": "text",
+                  "id": "fdUPd",
+                  "x": 107,
+                  "y": 33,
+                  "name": "谁开车送你们去上学？",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "他每天都送你上学吗？"
+                },
+                {
+                  "type": "icon",
+                  "id": "l09jzF",
+                  "x": 534,
+                  "y": 19,
+                  "name": "volume-2",
+                  "width": 23,
+                  "height": 23,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "icon",
+                  "id": "nNwHt",
+                  "x": 582,
+                  "y": 19,
+                  "name": "bookmark",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#006E59"
+                }
+              ]
             }
           ]
         },
@@ -2861,11 +3078,11 @@
             {
               "type": "frame",
               "id": "a44i1",
-              "x": 469,
+              "x": 654,
               "y": 54,
               "name": "通话画面",
-              "width": 473,
-              "height": 308,
+              "width": 288,
+              "height": 238,
               "fill": {
                 "type": "image",
                 "enabled": true,
@@ -2879,19 +3096,19 @@
                 {
                   "type": "rectangle",
                   "id": "U6svD",
-                  "x": 14,
-                  "y": 14,
+                  "x": 9,
+                  "y": 9,
                   "name": "通话状态",
-                  "width": 118,
-                  "height": 31,
+                  "width": 99,
+                  "height": 26,
                   "fill": "#142F29C9",
                   "cornerRadius": 16
                 },
                 {
                   "type": "rectangle",
                   "id": "Yia9y",
-                  "x": 26,
-                  "y": 26,
+                  "x": 18,
+                  "y": 18,
                   "name": "连接标记",
                   "width": 8,
                   "height": 8,
@@ -2901,41 +3118,41 @@
                 {
                   "type": "text",
                   "id": "Y92Wfz",
-                  "x": 41,
-                  "y": 20,
+                  "x": 31,
+                  "y": 13,
                   "name": "我  ·  正在说",
                   "fill": "#FFFFFF",
                   "fontFamily": "PingFang SC",
-                  "fontSize": 13,
+                  "fontSize": 12,
                   "fontWeight": "600",
                   "content": "我  ·  正在说"
                 },
                 {
                   "type": "frame",
                   "id": "o99Yjd",
-                  "x": 347,
-                  "y": 14,
+                  "x": 208,
+                  "y": 10,
                   "name": "轻点互换",
-                  "width": 112,
-                  "height": 90,
+                  "width": 72,
+                  "height": 64,
                   "fill": {
                     "type": "image",
                     "enabled": true,
                     "url": "daily_private_assets/studio.png",
                     "mode": "cover"
                   },
-                  "cornerRadius": 14,
+                  "cornerRadius": 12,
                   "layout": "none",
                   "clip": true,
                   "children": [
                     {
                       "type": "rectangle",
                       "id": "d4joe",
-                      "x": 12,
+                      "x": 9,
                       "y": 0,
                       "name": "Mia",
-                      "width": 88,
-                      "height": 113,
+                      "width": 54,
+                      "height": 70,
                       "fill": {
                         "type": "image",
                         "enabled": true,
@@ -2946,85 +3163,27 @@
                     {
                       "type": "rectangle",
                       "id": "cReZV",
-                      "x": 80,
-                      "y": 58,
+                      "x": 46,
+                      "y": 37,
                       "name": "切换",
-                      "width": 27,
-                      "height": 27,
+                      "width": 24,
+                      "height": 24,
                       "fill": "#142F29C9",
                       "cornerRadius": 14
                     },
                     {
                       "type": "icon",
                       "id": "wZAcA",
-                      "x": 86,
-                      "y": 64,
+                      "x": 51,
+                      "y": 42,
                       "name": "arrow-right-left",
-                      "width": 15,
-                      "height": 15,
+                      "width": 14,
+                      "height": 14,
                       "library": "lucide",
                       "icon": "arrow-right-left",
                       "fill": "#FFFFFF"
                     }
                   ]
-                },
-                {
-                  "type": "rectangle",
-                  "id": "SOj3O",
-                  "x": 0,
-                  "y": 188,
-                  "name": "字幕底色",
-                  "width": 473,
-                  "height": 120,
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0D201D00",
-                        "position": 0
-                      },
-                      {
-                        "color": "#0D201DF0",
-                        "position": 1
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "text",
-                  "id": "zKQ3L",
-                  "x": 0,
-                  "y": 239,
-                  "name": "My uncle drives a school bus.",
-                  "width": 473,
-                  "fill": "#FFFFFF",
-                  "fontFamily": "Inter",
-                  "fontSize": 21,
-                  "fontWeight": "600",
-                  "textAlign": "center",
-                  "content": "My uncle drives a school bus.",
-                  "textGrowth": "fixed-width"
-                },
-                {
-                  "type": "text",
-                  "id": "Szhj0",
-                  "x": 0,
-                  "y": 272,
-                  "name": "我叔叔开校车。",
-                  "width": 473,
-                  "fill": "#E8F4EF",
-                  "fontFamily": "PingFang SC",
-                  "fontSize": 15,
-                  "fontWeight": "500",
-                  "textAlign": "center",
-                  "content": "我叔叔开校车。",
-                  "textGrowth": "fixed-width"
                 }
               ]
             },
@@ -3034,33 +3193,47 @@
               "x": 18,
               "y": 54,
               "name": "互动课件",
-              "width": 439,
-              "height": 308,
+              "width": 624,
+              "height": 238,
               "fill": "#FFFFFF",
               "cornerRadius": 23,
               "layout": "none",
               "clip": true,
               "children": [
                 {
-                  "type": "rectangle",
-                  "id": "Perom",
+                  "type": "frame",
+                  "id": "GfUFb",
                   "x": 0,
                   "y": 0,
-                  "name": "情境插画",
-                  "width": 439,
-                  "height": 143,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "daily_private_assets/school_bus.png",
-                    "mode": "cover"
-                  }
+                  "name": "插画裁切",
+                  "width": 290,
+                  "height": 238,
+                  "fill": "#FFFFFF",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "Perom",
+                      "x": 0,
+                      "y": 0,
+                      "name": "情境插画",
+                      "width": 467,
+                      "height": 238,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "daily_private_assets/school_bus.png",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "rectangle",
                   "id": "A8TquQ",
                   "x": 14,
-                  "y": 13,
+                  "y": 14,
                   "name": "课程主题",
                   "width": 142,
                   "height": 28,
@@ -3071,7 +3244,7 @@
                   "type": "text",
                   "id": "i8fCP",
                   "x": 26,
-                  "y": 18,
+                  "y": 19,
                   "name": "情境练习  ·  上学路上",
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
@@ -3082,8 +3255,8 @@
                 {
                   "type": "rectangle",
                   "id": "Rbc2B",
-                  "x": 391,
-                  "y": 12,
+                  "x": 575,
+                  "y": 15,
                   "name": "收藏",
                   "width": 34,
                   "height": 34,
@@ -3093,8 +3266,8 @@
                 {
                   "type": "icon",
                   "id": "a9JQIa",
-                  "x": 399,
-                  "y": 20,
+                  "x": 583,
+                  "y": 23,
                   "name": "bookmark",
                   "width": 18,
                   "height": 18,
@@ -3105,20 +3278,20 @@
                 {
                   "type": "text",
                   "id": "t7G6Dp",
-                  "x": 21,
-                  "y": 151,
+                  "x": 310,
+                  "y": 23,
                   "name": "driver",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 34,
+                  "fontSize": 38,
                   "fontWeight": "700",
                   "content": "driver"
                 },
                 {
                   "type": "icon",
                   "id": "UAZGt",
-                  "x": 132,
-                  "y": 164,
+                  "x": 430,
+                  "y": 37,
                   "name": "volume-2",
                   "width": 22,
                   "height": 22,
@@ -3129,8 +3302,8 @@
                 {
                   "type": "text",
                   "id": "s4FCK2",
-                  "x": 174,
-                  "y": 164,
+                  "x": 310,
+                  "y": 75,
                   "name": "名词  ·  司机",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -3141,20 +3314,20 @@
                 {
                   "type": "text",
                   "id": "OSaaQ",
-                  "x": 21,
-                  "y": 202,
+                  "x": 310,
+                  "y": 112,
                   "name": "My uncle is a bus driver.",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 22,
+                  "fontSize": 21,
                   "fontWeight": "600",
                   "content": "My uncle is a bus driver."
                 },
                 {
                   "type": "text",
                   "id": "DV1cM",
-                  "x": 22,
-                  "y": 234,
+                  "x": 310,
+                  "y": 146,
                   "name": "我叔叔是一名公交车司机。",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -3165,18 +3338,18 @@
                 {
                   "type": "rectangle",
                   "id": "RL0q5",
-                  "x": 22,
-                  "y": 263,
+                  "x": 310,
+                  "y": 181,
                   "name": "分隔",
-                  "width": 395,
+                  "width": 294,
                   "height": 1,
                   "fill": "#E3ECE6"
                 },
                 {
                   "type": "icon",
                   "id": "s2wDXM",
-                  "x": 22,
-                  "y": 277,
+                  "x": 310,
+                  "y": 199,
                   "name": "sparkles",
                   "width": 18,
                   "height": 18,
@@ -3187,8 +3360,8 @@
                 {
                   "type": "text",
                   "id": "yWgre",
-                  "x": 50,
-                  "y": 274,
+                  "x": 337,
+                  "y": 196,
                   "name": "换成你认识的人，试着说一句。",
                   "fill": "#006E59",
                   "fontFamily": "PingFang SC",
@@ -3526,6 +3699,95 @@
               "fontSize": 15,
               "fontWeight": "600",
               "content": "挂断对练"
+            },
+            {
+              "type": "frame",
+              "id": "xL8In",
+              "x": 18,
+              "y": 301,
+              "name": "当前话轮 · 双语字幕",
+              "width": 924,
+              "height": 61,
+              "fill": "#FFFFFF",
+              "cornerRadius": 17,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "Kqdmq",
+                  "x": 14,
+                  "y": 14,
+                  "name": "说话人",
+                  "width": 74,
+                  "height": 33,
+                  "fill": "#FFF1D5",
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "irNGb",
+                  "x": 14,
+                  "y": 20,
+                  "name": "我",
+                  "width": 74,
+                  "fill": "#102F29",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "textAlign": "center",
+                  "content": "我",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "kWmVh",
+                  "x": 106,
+                  "y": 5,
+                  "name": "My uncle drives a school bus.",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "My uncle drives a school bus."
+                },
+                {
+                  "type": "text",
+                  "id": "yZbkB",
+                  "x": 107,
+                  "y": 33,
+                  "name": "我叔叔开校车。",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "我叔叔开校车。"
+                },
+                {
+                  "type": "icon",
+                  "id": "HlN7O",
+                  "x": 834,
+                  "y": 19,
+                  "name": "volume-2",
+                  "width": 23,
+                  "height": 23,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "icon",
+                  "id": "HWCvB",
+                  "x": 882,
+                  "y": 19,
+                  "name": "bookmark",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#006E59"
+                }
+              ]
             }
           ]
         },
@@ -3796,11 +4058,11 @@
             {
               "type": "frame",
               "id": "I80RY",
-              "x": 469,
+              "x": 654,
               "y": 54,
               "name": "通话画面",
-              "width": 473,
-              "height": 308,
+              "width": 288,
+              "height": 238,
               "fill": {
                 "type": "image",
                 "enabled": true,
@@ -3814,11 +4076,11 @@
                 {
                   "type": "rectangle",
                   "id": "tFla1",
-                  "x": 87.5,
-                  "y": -3,
+                  "x": 49,
+                  "y": 1,
                   "name": "Mia · 真人半身",
-                  "width": 284,
-                  "height": 365,
+                  "width": 190,
+                  "height": 245,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -3829,19 +4091,19 @@
                 {
                   "type": "rectangle",
                   "id": "h7IhN",
-                  "x": 14,
-                  "y": 14,
+                  "x": 9,
+                  "y": 9,
                   "name": "通话状态",
-                  "width": 118,
-                  "height": 31,
+                  "width": 99,
+                  "height": 26,
                   "fill": "#142F29C9",
                   "cornerRadius": 16
                 },
                 {
                   "type": "rectangle",
                   "id": "wQyLg",
-                  "x": 26,
-                  "y": 26,
+                  "x": 18,
+                  "y": 18,
                   "name": "连接标记",
                   "width": 8,
                   "height": 8,
@@ -3851,115 +4113,57 @@
                 {
                   "type": "text",
                   "id": "e5Xot4",
-                  "x": 41,
-                  "y": 20,
+                  "x": 31,
+                  "y": 13,
                   "name": "Mia  ·  已暂停",
                   "fill": "#FFFFFF",
                   "fontFamily": "PingFang SC",
-                  "fontSize": 13,
+                  "fontSize": 12,
                   "fontWeight": "600",
                   "content": "Mia  ·  已暂停"
                 },
                 {
                   "type": "frame",
                   "id": "R7pjA",
-                  "x": 347,
-                  "y": 14,
+                  "x": 208,
+                  "y": 10,
                   "name": "轻点互换",
-                  "width": 112,
-                  "height": 90,
+                  "width": 72,
+                  "height": 64,
                   "fill": {
                     "type": "image",
                     "enabled": true,
                     "url": "daily_private_assets/student.png",
                     "mode": "cover"
                   },
-                  "cornerRadius": 14,
+                  "cornerRadius": 12,
                   "layout": "none",
                   "clip": true,
                   "children": [
                     {
                       "type": "rectangle",
                       "id": "loc2a",
-                      "x": 80,
-                      "y": 58,
+                      "x": 46,
+                      "y": 37,
                       "name": "切换",
-                      "width": 27,
-                      "height": 27,
+                      "width": 24,
+                      "height": 24,
                       "fill": "#142F29C9",
                       "cornerRadius": 14
                     },
                     {
                       "type": "icon",
                       "id": "bFKM0",
-                      "x": 86,
-                      "y": 64,
+                      "x": 51,
+                      "y": 42,
                       "name": "arrow-right-left",
-                      "width": 15,
-                      "height": 15,
+                      "width": 14,
+                      "height": 14,
                       "library": "lucide",
                       "icon": "arrow-right-left",
                       "fill": "#FFFFFF"
                     }
                   ]
-                },
-                {
-                  "type": "rectangle",
-                  "id": "YytE0",
-                  "x": 0,
-                  "y": 188,
-                  "name": "字幕底色",
-                  "width": 473,
-                  "height": 120,
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0D201D00",
-                        "position": 0
-                      },
-                      {
-                        "color": "#0D201DF0",
-                        "position": 1
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "text",
-                  "id": "UQOaI",
-                  "x": 0,
-                  "y": 239,
-                  "name": "Nice work! You used “driver” in a sentence.",
-                  "width": 473,
-                  "fill": "#FFFFFF",
-                  "fontFamily": "Inter",
-                  "fontSize": 18,
-                  "fontWeight": "600",
-                  "textAlign": "center",
-                  "content": "Nice work! You used “driver” in a sentence.",
-                  "textGrowth": "fixed-width"
-                },
-                {
-                  "type": "text",
-                  "id": "qQCZG",
-                  "x": 0,
-                  "y": 272,
-                  "name": "你会用 driver 造句了！",
-                  "width": 473,
-                  "fill": "#E8F4EF",
-                  "fontFamily": "PingFang SC",
-                  "fontSize": 15,
-                  "fontWeight": "500",
-                  "textAlign": "center",
-                  "content": "你会用 driver 造句了！",
-                  "textGrowth": "fixed-width"
                 }
               ]
             },
@@ -3969,33 +4173,47 @@
               "x": 18,
               "y": 54,
               "name": "互动课件",
-              "width": 439,
-              "height": 308,
+              "width": 624,
+              "height": 238,
               "fill": "#FFFFFF",
               "cornerRadius": 23,
               "layout": "none",
               "clip": true,
               "children": [
                 {
-                  "type": "rectangle",
-                  "id": "d3FoW",
+                  "type": "frame",
+                  "id": "mJc0y",
                   "x": 0,
                   "y": 0,
-                  "name": "情境插画",
-                  "width": 439,
-                  "height": 143,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "daily_private_assets/school_bus.png",
-                    "mode": "cover"
-                  }
+                  "name": "插画裁切",
+                  "width": 290,
+                  "height": 238,
+                  "fill": "#FFFFFF",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "d3FoW",
+                      "x": 0,
+                      "y": 0,
+                      "name": "情境插画",
+                      "width": 467,
+                      "height": 238,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "daily_private_assets/school_bus.png",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "rectangle",
                   "id": "Ht2E8",
                   "x": 14,
-                  "y": 13,
+                  "y": 14,
                   "name": "课程主题",
                   "width": 142,
                   "height": 28,
@@ -4006,7 +4224,7 @@
                   "type": "text",
                   "id": "H5ilsg",
                   "x": 26,
-                  "y": 18,
+                  "y": 19,
                   "name": "情境练习  ·  上学路上",
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
@@ -4017,8 +4235,8 @@
                 {
                   "type": "rectangle",
                   "id": "JgZqq",
-                  "x": 391,
-                  "y": 12,
+                  "x": 575,
+                  "y": 15,
                   "name": "收藏",
                   "width": 34,
                   "height": 34,
@@ -4028,8 +4246,8 @@
                 {
                   "type": "icon",
                   "id": "axQdQ",
-                  "x": 399,
-                  "y": 20,
+                  "x": 583,
+                  "y": 23,
                   "name": "bookmark",
                   "width": 18,
                   "height": 18,
@@ -4040,20 +4258,20 @@
                 {
                   "type": "text",
                   "id": "s01NCk",
-                  "x": 21,
-                  "y": 151,
+                  "x": 310,
+                  "y": 23,
                   "name": "driver",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 34,
+                  "fontSize": 38,
                   "fontWeight": "700",
                   "content": "driver"
                 },
                 {
                   "type": "icon",
                   "id": "eXqM9",
-                  "x": 132,
-                  "y": 164,
+                  "x": 430,
+                  "y": 37,
                   "name": "volume-2",
                   "width": 22,
                   "height": 22,
@@ -4064,8 +4282,8 @@
                 {
                   "type": "text",
                   "id": "TgdiC",
-                  "x": 174,
-                  "y": 164,
+                  "x": 310,
+                  "y": 75,
                   "name": "名词  ·  司机",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -4076,22 +4294,22 @@
                 {
                   "type": "text",
                   "id": "l2SBg1",
-                  "x": 22,
-                  "y": 201,
+                  "x": 310,
+                  "y": 112,
                   "name": "这次想起 driver 有多难？",
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
-                  "fontSize": 17,
+                  "fontSize": 21,
                   "fontWeight": "600",
                   "content": "这次想起 driver 有多难？"
                 },
                 {
                   "type": "rectangle",
                   "id": "YZczA",
-                  "x": 20,
-                  "y": 243,
+                  "x": 307,
+                  "y": 168,
                   "name": "忘记了",
-                  "width": 94,
+                  "width": 70,
                   "height": 46,
                   "fill": "#FBE6DE",
                   "cornerRadius": 14
@@ -4099,10 +4317,10 @@
                 {
                   "type": "text",
                   "id": "bfE0S",
-                  "x": 20,
-                  "y": 254,
+                  "x": 307,
+                  "y": 179,
                   "name": "忘记了",
-                  "width": 94,
+                  "width": 70,
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
                   "fontSize": 16,
@@ -4114,10 +4332,10 @@
                 {
                   "type": "rectangle",
                   "id": "O3gDQ",
-                  "x": 121,
-                  "y": 243,
+                  "x": 383,
+                  "y": 168,
                   "name": "困难",
-                  "width": 94,
+                  "width": 70,
                   "height": 46,
                   "fill": "#FAEECF",
                   "cornerRadius": 14
@@ -4125,10 +4343,10 @@
                 {
                   "type": "text",
                   "id": "axJ03",
-                  "x": 121,
-                  "y": 254,
+                  "x": 383,
+                  "y": 179,
                   "name": "困难",
-                  "width": 94,
+                  "width": 70,
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
                   "fontSize": 16,
@@ -4140,10 +4358,10 @@
                 {
                   "type": "rectangle",
                   "id": "o820M",
-                  "x": 222,
-                  "y": 243,
+                  "x": 459,
+                  "y": 168,
                   "name": "记得",
-                  "width": 94,
+                  "width": 70,
                   "height": 46,
                   "fill": "#DDF3E6",
                   "cornerRadius": 14
@@ -4151,10 +4369,10 @@
                 {
                   "type": "text",
                   "id": "TStOU",
-                  "x": 222,
-                  "y": 254,
+                  "x": 459,
+                  "y": 179,
                   "name": "记得",
-                  "width": 94,
+                  "width": 70,
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
                   "fontSize": 16,
@@ -4166,10 +4384,10 @@
                 {
                   "type": "rectangle",
                   "id": "Hr50P",
-                  "x": 323,
-                  "y": 243,
+                  "x": 535,
+                  "y": 168,
                   "name": "轻松",
-                  "width": 94,
+                  "width": 70,
                   "height": 46,
                   "fill": "#E2EFFA",
                   "cornerRadius": 14
@@ -4177,10 +4395,10 @@
                 {
                   "type": "text",
                   "id": "Lxizp",
-                  "x": 323,
-                  "y": 254,
+                  "x": 535,
+                  "y": 179,
                   "name": "轻松",
-                  "width": 94,
+                  "width": 70,
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
                   "fontSize": 16,
@@ -4307,6 +4525,95 @@
               "fontSize": 15,
               "fontWeight": "600",
               "content": "跳过，不计分"
+            },
+            {
+              "type": "frame",
+              "id": "pK3zn",
+              "x": 18,
+              "y": 301,
+              "name": "当前话轮 · 双语字幕",
+              "width": 924,
+              "height": 61,
+              "fill": "#FFFFFF",
+              "cornerRadius": 17,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "HyqLK",
+                  "x": 14,
+                  "y": 14,
+                  "name": "说话人",
+                  "width": 74,
+                  "height": 33,
+                  "fill": "#DCF5E8",
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "epUM3",
+                  "x": 14,
+                  "y": 20,
+                  "name": "Mia",
+                  "width": 74,
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "textAlign": "center",
+                  "content": "Mia",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "g5wUFP",
+                  "x": 106,
+                  "y": 5,
+                  "name": "Nice work! You used “driver” in a sentence.",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "Nice work! You used “driver” in a sentence."
+                },
+                {
+                  "type": "text",
+                  "id": "yqjnV",
+                  "x": 107,
+                  "y": 33,
+                  "name": "你会用 driver 造句了！",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "你会用 driver 造句了！"
+                },
+                {
+                  "type": "icon",
+                  "id": "yfF1j",
+                  "x": 834,
+                  "y": 19,
+                  "name": "volume-2",
+                  "width": 23,
+                  "height": 23,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "icon",
+                  "id": "fkCHc",
+                  "x": 882,
+                  "y": 19,
+                  "name": "bookmark",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#006E59"
+                }
+              ]
             }
           ]
         },
@@ -4577,11 +4884,11 @@
             {
               "type": "frame",
               "id": "Vb5aN",
-              "x": 469,
+              "x": 654,
               "y": 54,
               "name": "通话画面",
-              "width": 473,
-              "height": 308,
+              "width": 288,
+              "height": 238,
               "fill": {
                 "type": "image",
                 "enabled": true,
@@ -4595,11 +4902,11 @@
                 {
                   "type": "rectangle",
                   "id": "v441wG",
-                  "x": 87.5,
-                  "y": -3,
+                  "x": 49,
+                  "y": 1,
                   "name": "Mia · 真人半身",
-                  "width": 284,
-                  "height": 365,
+                  "width": 190,
+                  "height": 245,
                   "fill": {
                     "type": "image",
                     "enabled": true,
@@ -4610,19 +4917,19 @@
                 {
                   "type": "rectangle",
                   "id": "mWLJO",
-                  "x": 14,
-                  "y": 14,
+                  "x": 9,
+                  "y": 9,
                   "name": "通话状态",
-                  "width": 118,
-                  "height": 31,
+                  "width": 99,
+                  "height": 26,
                   "fill": "#142F29C9",
                   "cornerRadius": 16
                 },
                 {
                   "type": "rectangle",
                   "id": "DwRyl",
-                  "x": 26,
-                  "y": 26,
+                  "x": 18,
+                  "y": 18,
                   "name": "连接标记",
                   "width": 8,
                   "height": 8,
@@ -4632,72 +4939,14 @@
                 {
                   "type": "text",
                   "id": "iuuUz",
-                  "x": 41,
-                  "y": 20,
+                  "x": 31,
+                  "y": 13,
                   "name": "Mia  ·  在听",
                   "fill": "#FFFFFF",
                   "fontFamily": "PingFang SC",
                   "fontSize": 12,
                   "fontWeight": "600",
                   "content": "Mia  ·  等待中"
-                },
-                {
-                  "type": "rectangle",
-                  "id": "wPoY9",
-                  "x": 0,
-                  "y": 188,
-                  "name": "字幕底色",
-                  "width": 473,
-                  "height": 120,
-                  "fill": {
-                    "type": "gradient",
-                    "gradientType": "linear",
-                    "enabled": true,
-                    "rotation": 180,
-                    "size": {
-                      "height": 1
-                    },
-                    "colors": [
-                      {
-                        "color": "#0D201D00",
-                        "position": 0
-                      },
-                      {
-                        "color": "#0D201DF0",
-                        "position": 1
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "text",
-                  "id": "WGsC4",
-                  "x": 0,
-                  "y": 239,
-                  "name": "Who drives your school bus?",
-                  "width": 473,
-                  "fill": "#FFFFFF",
-                  "fontFamily": "Inter",
-                  "fontSize": 21,
-                  "fontWeight": "600",
-                  "textAlign": "center",
-                  "content": "My uncle is a bus driver.",
-                  "textGrowth": "fixed-width"
-                },
-                {
-                  "type": "text",
-                  "id": "T8LRDe",
-                  "x": 0,
-                  "y": 272,
-                  "name": "谁开车送你们去上学？",
-                  "width": 473,
-                  "fill": "#E8F4EF",
-                  "fontFamily": "PingFang SC",
-                  "fontSize": 15,
-                  "fontWeight": "500",
-                  "textAlign": "center",
-                  "content": "我刚才说的话",
-                  "textGrowth": "fixed-width"
                 }
               ]
             },
@@ -4707,33 +4956,47 @@
               "x": 18,
               "y": 54,
               "name": "互动课件",
-              "width": 439,
-              "height": 308,
+              "width": 624,
+              "height": 238,
               "fill": "#FFFFFF",
               "cornerRadius": 23,
               "layout": "none",
               "clip": true,
               "children": [
                 {
-                  "type": "rectangle",
-                  "id": "v8Zm9Q",
+                  "type": "frame",
+                  "id": "hDZH9",
                   "x": 0,
                   "y": 0,
-                  "name": "情境插画",
-                  "width": 439,
-                  "height": 143,
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "daily_private_assets/school_bus.png",
-                    "mode": "cover"
-                  }
+                  "name": "插画裁切",
+                  "width": 290,
+                  "height": 238,
+                  "fill": "#FFFFFF",
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "v8Zm9Q",
+                      "x": 0,
+                      "y": 0,
+                      "name": "情境插画",
+                      "width": 467,
+                      "height": 238,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "daily_private_assets/school_bus.png",
+                        "mode": "cover"
+                      }
+                    }
+                  ]
                 },
                 {
                   "type": "rectangle",
                   "id": "JnQ2Y",
                   "x": 14,
-                  "y": 13,
+                  "y": 14,
                   "name": "课程主题",
                   "width": 142,
                   "height": 28,
@@ -4744,7 +5007,7 @@
                   "type": "text",
                   "id": "X0Wkob",
                   "x": 26,
-                  "y": 18,
+                  "y": 19,
                   "name": "情境练习  ·  上学路上",
                   "fill": "#102F29",
                   "fontFamily": "PingFang SC",
@@ -4755,8 +5018,8 @@
                 {
                   "type": "rectangle",
                   "id": "XEkZD",
-                  "x": 391,
-                  "y": 12,
+                  "x": 575,
+                  "y": 15,
                   "name": "收藏",
                   "width": 34,
                   "height": 34,
@@ -4766,8 +5029,8 @@
                 {
                   "type": "icon",
                   "id": "PD4xV",
-                  "x": 399,
-                  "y": 20,
+                  "x": 583,
+                  "y": 23,
                   "name": "bookmark",
                   "width": 18,
                   "height": 18,
@@ -4778,20 +5041,20 @@
                 {
                   "type": "text",
                   "id": "ubG9y",
-                  "x": 21,
-                  "y": 151,
+                  "x": 310,
+                  "y": 23,
                   "name": "driver",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 34,
+                  "fontSize": 38,
                   "fontWeight": "700",
                   "content": "driver"
                 },
                 {
                   "type": "icon",
                   "id": "kLK8q",
-                  "x": 132,
-                  "y": 164,
+                  "x": 430,
+                  "y": 37,
                   "name": "volume-2",
                   "width": 22,
                   "height": 22,
@@ -4802,8 +5065,8 @@
                 {
                   "type": "text",
                   "id": "tmqba",
-                  "x": 174,
-                  "y": 164,
+                  "x": 310,
+                  "y": 75,
                   "name": "名词  ·  司机",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -4814,20 +5077,20 @@
                 {
                   "type": "text",
                   "id": "fKARC",
-                  "x": 21,
-                  "y": 202,
+                  "x": 310,
+                  "y": 112,
                   "name": "My uncle is a bus driver.",
                   "fill": "#102F29",
                   "fontFamily": "Inter",
-                  "fontSize": 22,
+                  "fontSize": 21,
                   "fontWeight": "600",
                   "content": "My uncle is a bus driver."
                 },
                 {
                   "type": "text",
                   "id": "jT7z4",
-                  "x": 22,
-                  "y": 234,
+                  "x": 310,
+                  "y": 146,
                   "name": "我叔叔是一名公交车司机。",
                   "fill": "#58716A",
                   "fontFamily": "PingFang SC",
@@ -4838,18 +5101,18 @@
                 {
                   "type": "rectangle",
                   "id": "td5T4",
-                  "x": 22,
-                  "y": 263,
+                  "x": 310,
+                  "y": 181,
                   "name": "分隔",
-                  "width": 395,
+                  "width": 294,
                   "height": 1,
                   "fill": "#E3ECE6"
                 },
                 {
                   "type": "icon",
                   "id": "nzeDK",
-                  "x": 22,
-                  "y": 277,
+                  "x": 310,
+                  "y": 199,
                   "name": "sparkles",
                   "width": 18,
                   "height": 18,
@@ -4860,8 +5123,8 @@
                 {
                   "type": "text",
                   "id": "p6YRT",
-                  "x": 50,
-                  "y": 274,
+                  "x": 337,
+                  "y": 196,
                   "name": "换成你认识的人，试着说一句。",
                   "fill": "#006E59",
                   "fontFamily": "PingFang SC",
@@ -5033,6 +5296,95 @@
               "library": "lucide",
               "icon": "mic",
               "fill": "#FFFFFF"
+            },
+            {
+              "type": "frame",
+              "id": "WiodR",
+              "x": 18,
+              "y": 301,
+              "name": "当前话轮 · 双语字幕",
+              "width": 924,
+              "height": 61,
+              "fill": "#FFFFFF",
+              "cornerRadius": 17,
+              "layout": "none",
+              "clip": true,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "adsea",
+                  "x": 14,
+                  "y": 14,
+                  "name": "说话人",
+                  "width": 74,
+                  "height": 33,
+                  "fill": "#FFF1D5",
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "Y3CNH",
+                  "x": 14,
+                  "y": 20,
+                  "name": "我",
+                  "width": 74,
+                  "fill": "#102F29",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "700",
+                  "textAlign": "center",
+                  "content": "我",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "sWN2t",
+                  "x": 106,
+                  "y": 5,
+                  "name": "My uncle is a bus driver.",
+                  "fill": "#102F29",
+                  "fontFamily": "Inter",
+                  "fontSize": 21,
+                  "fontWeight": "600",
+                  "content": "My uncle is a bus driver."
+                },
+                {
+                  "type": "text",
+                  "id": "oNPjY",
+                  "x": 107,
+                  "y": 33,
+                  "name": "我叔叔是一名公交车司机。",
+                  "fill": "#58716A",
+                  "fontFamily": "PingFang SC",
+                  "fontSize": 15,
+                  "fontWeight": "500",
+                  "content": "我叔叔是一名公交车司机。"
+                },
+                {
+                  "type": "icon",
+                  "id": "n4VNl",
+                  "x": 834,
+                  "y": 19,
+                  "name": "volume-2",
+                  "width": 23,
+                  "height": 23,
+                  "library": "lucide",
+                  "icon": "volume-2",
+                  "fill": "#006E59"
+                },
+                {
+                  "type": "icon",
+                  "id": "K2utc",
+                  "x": 882,
+                  "y": 19,
+                  "name": "bookmark",
+                  "width": 22,
+                  "height": 22,
+                  "library": "lucide",
+                  "icon": "bookmark",
+                  "fill": "#006E59"
+                }
+              ]
             }
           ]
         }
