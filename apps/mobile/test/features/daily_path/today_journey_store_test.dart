@@ -6,6 +6,77 @@ import 'package:hive_ce/hive.dart';
 
 void main() {
   test(
+    'time goals cross only at the configured minute and are claimed by track and day',
+    () async {
+      final Directory directory = await Directory.systemTemp.createTemp(
+        'time_goal_test',
+      );
+      addTearDown(() async {
+        await Hive.close();
+        await directory.delete(recursive: true);
+      });
+      Hive.init(directory.path);
+      await Hive.openBox<String>('prefs');
+
+      final DateTime date = DateTime(2026, 12, 31);
+      final TodayJourneyStore store = TodayJourneyStore('learner', date);
+      await store.saveQuotas(
+        videoMinutes: 10,
+        vocabCount: 20,
+        readingWords: 500,
+        readingMinutes: 10,
+      );
+      final TodayStudyPlan plan = TodayJourneyStore('learner', date).studyPlan;
+      for (final TodayStudyTrack track in [
+        TodayStudyTrack.video,
+        TodayStudyTrack.reading,
+      ]) {
+        expect(plan.crossedTimeGoal(track, 0, 0), isFalse);
+        expect(plan.crossedTimeGoal(track, 0, 599999), isFalse);
+        expect(plan.crossedTimeGoal(track, 599999, 600000), isTrue);
+        expect(plan.crossedTimeGoal(track, 600000, 600001), isFalse);
+        expect(await store.claimTimeGoalReward(track), isTrue);
+        expect(
+          await TodayJourneyStore('learner', date).claimTimeGoalReward(track),
+          isFalse,
+        );
+        expect(
+          await TodayJourneyStore('other', date).claimTimeGoalReward(track),
+          isTrue,
+        );
+        expect(
+          await TodayJourneyStore(
+            'learner',
+            DateTime(2027),
+          ).claimTimeGoalReward(track),
+          isTrue,
+        );
+      }
+
+      final TodayJourneyStore tomorrow = TodayJourneyStore(
+        'learner',
+        DateTime(2027),
+      );
+      await store.copyQuotasTo(tomorrow);
+      expect(tomorrow.studyPlan.readingMinutes, 10);
+      await tomorrow.saveQuotas(
+        videoMinutes: 0,
+        vocabCount: 20,
+        readingWords: 500,
+        readingMinutes: 0,
+      );
+      expect(
+        tomorrow.studyPlan.crossedTimeGoal(TodayStudyTrack.video, 0, 600000),
+        isFalse,
+      );
+      expect(
+        tomorrow.studyPlan.crossedTimeGoal(TodayStudyTrack.reading, 0, 600000),
+        isFalse,
+      );
+    },
+  );
+
+  test(
     'the next day keeps the chosen activity and starts with review',
     () async {
       final Directory directory = await Directory.systemTemp.createTemp(

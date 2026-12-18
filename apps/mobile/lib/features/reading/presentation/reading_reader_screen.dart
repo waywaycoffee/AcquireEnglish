@@ -520,14 +520,20 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
       unawaited(ref.read(offlineWordDictionaryProvider).ensureLoaded());
       if (mounted) _registerCompanionMediaHost();
     });
-    _readingTick = Timer.periodic(const Duration(seconds: 20), (_) {
+    const Duration interval = Duration(seconds: 1);
+    bool wasReading = false;
+    _readingTick = Timer.periodic(interval, (Timer _) {
       if (!mounted) return;
-      if (WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-        return;
-      }
+      final bool reading =
+          _pages.isNotEmpty &&
+          ModalRoute.of(context)?.isCurrent == true &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+      final bool creditInterval = reading && wasReading;
+      wasReading = reading;
+      if (!creditInterval) return;
       ref
           .read(learningActivityProvider.notifier)
-          .recordReadingDuration(duration: const Duration(seconds: 20));
+          .recordReadingDuration(duration: interval);
     });
   }
 

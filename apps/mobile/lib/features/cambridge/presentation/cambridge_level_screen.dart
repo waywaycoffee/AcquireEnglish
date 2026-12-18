@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../exam/presentation/exam_profile_provider.dart';
+import '../../sync/data/acquire_api_client.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_top_bar.dart';
 import '../domain/cambridge_catalog.dart';
 import 'cambridge_training.dart';
 import 'cambridge_widgets.dart';
+import 'cambridge_words_screen.dart';
 
 class CambridgeLevelScreen extends ConsumerWidget {
   const CambridgeLevelScreen({required this.levelId, super.key});
@@ -86,6 +88,41 @@ class CambridgeLevelScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 22),
+          CambridgeSurface(
+            onTap: () {
+              final base = ref
+                  .read(acquireApiClientProvider)
+                  .absoluteReadingMediaUrl(
+                    '/api/content/media/oss/exam/cambridge/v1',
+                  );
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      CambridgeWordsScreen(level: level.id.name, base: base),
+                ),
+              );
+            },
+            child: const Row(
+              children: [
+                Icon(Icons.style_outlined),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '每日词卡与拼写',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text('分级词包 · 先复习错词，再学新词'),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
           const CambridgeSectionTitle('六个专项'),
           const SizedBox(height: 10),
           GridView.count(
@@ -98,9 +135,8 @@ class CambridgeLevelScreen extends ConsumerWidget {
             children: <Widget>[
               for (final CambridgeSkill skill in kCambridgeSkills)
                 CambridgeSurface(
-                  onTap: () => context.push(
-                    cambridgeSkillRoute(level.id, skill.id),
-                  ),
+                  onTap: () =>
+                      context.push(cambridgeSkillRoute(level.id, skill.id)),
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

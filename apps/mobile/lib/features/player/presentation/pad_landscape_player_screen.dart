@@ -199,6 +199,7 @@ class PadLandscapePlayerScreenState
   String? _videoAsset;
   double _videoAspectRatio = 16 / 9;
   Duration _lastTrackedVideoPosition = Duration.zero;
+  final Stopwatch _playTickClock = Stopwatch();
   bool _didAutoOpenFullscreen = false;
   bool _isFullscreenOpen = false;
   final ValueNotifier<int> _fullscreenVideoRevision = ValueNotifier<int>(0);
@@ -5043,7 +5044,17 @@ Future<void> _settleChineseFillIfAlreadyPresent() async {
     final int diff =
         position.inMilliseconds - _lastTrackedVideoPosition.inMilliseconds;
     _lastTrackedVideoPosition = position;
-    _recordPlayDuration(durationMs: diff);
+    final int elapsedMs = _playTickClock.elapsedMilliseconds;
+    _playTickClock
+      ..reset()
+      ..start();
+    // Position jumps can come from a seek or a remote resume.
+    if (elapsedMs <= 1500 &&
+        diff > 0 &&
+        diff <= 3000 &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _recordPlayDuration(durationMs: elapsedMs);
+    }
   }
 
   Duration _currentVideoPosition() {

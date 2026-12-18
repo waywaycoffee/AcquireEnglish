@@ -164,6 +164,14 @@ void main() {
         controller.jumpTo(100);
         await tester.pump();
         expect(tester.element(find.text('page 0')), same(before));
+        // Motion must not create a fullscreen alpha layer for ordinary drags.
+        expect(
+          find.descendant(
+            of: find.byType(NovelPage),
+            matching: find.byType(Opacity),
+          ),
+          findsNothing,
+        );
         controller.jumpToPage(0);
         await tester.pumpWidget(reader(2));
         expect(controller.positions.length, 1);
@@ -254,8 +262,7 @@ void main() {
       final Future<bool?> shown = c
           .read(rewardPresentationsProvider)
           .present<bool>(() => dialog.future);
-      final RewardBus bus = c.read(rewardBusProvider);
-      bus
+      final RewardBus bus = c.read(rewardBusProvider)
         ..emit(
           const RewardEvent(
             kind: RewardKind.candy,

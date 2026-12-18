@@ -319,15 +319,12 @@ class NovelPage extends StatelessWidget {
                 controller.position.haveDimensions
             ? ((controller.page ?? index.toDouble()) - index).clamp(-1.0, 1.0)
             : 0;
-        final double amount = delta.abs();
+        // Keep paragraphs at native scale. A full-page alpha layer and
+        // resampled glyphs are expensive on the first swipe after idle.
+        final double pixels = MediaQuery.devicePixelRatioOf(context);
+        final double shift = (delta * 36 * pixels).round() / pixels;
         return ClipRect(
-          child: Transform.translate(
-            offset: Offset(delta * 32, 0),
-            child: Transform.scale(
-              scale: 1 - .055 * amount,
-              child: Opacity(opacity: 1 - .62 * amount, child: content),
-            ),
-          ),
+          child: Transform.translate(offset: Offset(shift, 0), child: content),
         );
       },
     );

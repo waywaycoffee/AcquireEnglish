@@ -220,14 +220,18 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
     });
   }
 
-  Future<({int videoMinutes, int vocabCount, int readingWords})?>
-      _askQuotas({
+  Future<
+    ({int videoMinutes, int vocabCount, int readingWords, int readingMinutes})?
+  >
+  _askQuotas({
     int videoMinutes = 20,
     int vocabCount = 20,
     int readingWords = 500,
+    int readingMinutes = 10,
   }) {
     return showModalBottomSheet<
-        ({int videoMinutes, int vocabCount, int readingWords})>(
+      ({int videoMinutes, int vocabCount, int readingWords, int readingMinutes})
+    >(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -236,6 +240,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         videoMinutes: videoMinutes,
         vocabCount: vocabCount,
         readingWords: readingWords,
+        readingMinutes: readingMinutes,
       ),
     );
   }
@@ -262,6 +267,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
         videoMinutes: videoMinutes,
         vocabCount: vocabCount,
         readingWords: readingWords,
+        readingMinutes: y.quotasConfigured ? y.readingMinutes : 10,
       );
       await ref
           .read(wordReviewSettingsProvider.notifier)
@@ -292,17 +298,24 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
 
   Future<void> _editQuotas(TodayJourneyStore store) async {
     final TodayStudyPlan plan = store.studyPlan;
-    final ({int videoMinutes, int vocabCount, int readingWords})? picked =
-        await _askQuotas(
+    final ({
+      int videoMinutes,
+      int vocabCount,
+      int readingWords,
+      int readingMinutes,
+    })?
+    picked = await _askQuotas(
       videoMinutes: plan.videoMinutes,
       vocabCount: plan.vocabCount,
       readingWords: plan.readingWords,
+      readingMinutes: plan.readingMinutes,
     );
     if (picked == null || !mounted) return;
     await store.saveQuotas(
       videoMinutes: picked.videoMinutes,
       vocabCount: picked.vocabCount,
       readingWords: picked.readingWords,
+      readingMinutes: picked.readingMinutes,
     );
     await ref.read(wordReviewSettingsProvider.notifier).setDailyNewLimit(picked.vocabCount);
     if (mounted) setState(() {});
@@ -469,6 +482,7 @@ class _TodayActivityCardState extends ConsumerState<TodayActivityCard> {
       videoMinutes: plan.videoMinutes,
       vocabCount: plan.vocabCount,
       readingWords: plan.readingWords,
+      readingMinutes: plan.readingMinutes,
     );
     final TodayStudyTrack? last = plan.lastTrack ?? plan.nextTrack;
     final JourneyTask? pursuit =
@@ -2045,11 +2059,13 @@ class _TodayQuotaSheet extends StatefulWidget {
     required this.videoMinutes,
     required this.vocabCount,
     required this.readingWords,
+    required this.readingMinutes,
   });
 
   final int videoMinutes;
   final int vocabCount;
   final int readingWords;
+  final int readingMinutes;
 
   @override
   State<_TodayQuotaSheet> createState() => _TodayQuotaSheetState();
@@ -2059,6 +2075,7 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
   late int _video = widget.videoMinutes;
   late int _vocab = widget.vocabCount;
   late int _reading = widget.readingWords;
+  late int _readingMinutes = widget.readingMinutes;
 
   Widget _chipRow({
     required String label,
@@ -2102,10 +2119,11 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bool canSave = _video > 0 || _vocab > 0 || _reading > 0;
+    final bool canSave =
+        _video > 0 || _vocab > 0 || _reading > 0 || _readingMinutes > 0;
     return SafeArea(
       top: false,
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
           16,
           0,
@@ -2126,7 +2144,7 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
             ),
             const SizedBox(height: 6),
             Text(
-              '三轨可同时开；填 0 表示今天不做这一轨。',
+              '视频和阅读达到各自的时长目标后，会弹出当天的达标奖励。',
               style: TextStyle(
                 color: AppDesignTokens.textSecondary,
                 fontSize: 13,
@@ -2134,8 +2152,8 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
             ),
             const SizedBox(height: 16),
             _chipRow(
-              label: '视频',
-              presets: const <int>[15, 20, 30],
+              label: '视频时长',
+              presets: const <int>[10, 15, 20, 30],
               value: _video,
               unit: ' 分钟',
               onChanged: (int v) => setState(() => _video = v),
@@ -2150,11 +2168,19 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
             ),
             const SizedBox(height: 14),
             _chipRow(
-              label: '阅读',
+              label: '阅读词数',
               presets: const <int>[300, 500, 800],
               value: _reading,
               unit: ' 词',
               onChanged: (int v) => setState(() => _reading = v),
+            ),
+            const SizedBox(height: 14),
+            _chipRow(
+              label: '阅读时长',
+              presets: const <int>[5, 10, 15, 20, 30],
+              value: _readingMinutes,
+              unit: ' 分钟',
+              onChanged: (int v) => setState(() => _readingMinutes = v),
             ),
             const SizedBox(height: 18),
             SizedBox(
@@ -2163,10 +2189,11 @@ class _TodayQuotaSheetState extends State<_TodayQuotaSheet> {
                 onPressed: !canSave
                     ? null
                     : () => Navigator.pop(context, (
-                          videoMinutes: _video,
-                          vocabCount: _vocab,
-                          readingWords: _reading,
-                        )),
+                        videoMinutes: _video,
+                        vocabCount: _vocab,
+                        readingWords: _reading,
+                        readingMinutes: _readingMinutes,
+                      )),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppDesignTokens.navAccent,
                   foregroundColor: AppDesignTokens.onAccent,

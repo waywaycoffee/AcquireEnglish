@@ -7,6 +7,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../home/presentation/learning_dashboard_provider.dart';
 import '../../reading/presentation/reading_recent_provider.dart';
 import '../../shared/data/word_pronunciation_service.dart';
 import '../../shared/presentation/book_page_flip.dart';
@@ -72,6 +73,7 @@ class _SharedNovelReaderScreenState
   bool _loading = true;
   String? _error;
   Timer? _progressPoll;
+  Timer? _readingTick;
   double _fontSize = 17;
   String _wordQuery = '';
   final TextEditingController _searchCtrl = TextEditingController();
@@ -101,10 +103,28 @@ class _SharedNovelReaderScreenState
     super.initState();
     _chapterNum = widget.initialChapter < 1 ? 1 : widget.initialChapter;
     unawaited(_load());
+    const Duration interval = Duration(seconds: 1);
+    bool wasReading = false;
+    _readingTick = Timer.periodic(interval, (Timer _) {
+      if (!mounted) return;
+      final bool reading =
+          !_loading &&
+          _error == null &&
+          _pages.isNotEmpty &&
+          ModalRoute.of(context)?.isCurrent == true &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+      final bool creditInterval = reading && wasReading;
+      wasReading = reading;
+      if (!creditInterval) return;
+      ref
+          .read(learningActivityProvider.notifier)
+          .recordReadingDuration(duration: interval);
+    });
   }
 
   @override
   void dispose() {
+    _readingTick?.cancel();
     _progressPoll?.cancel();
     _searchCtrl.dispose();
     _pageController.dispose();
@@ -952,13 +972,19 @@ class _SharedNovelReaderScreenState
                       chapter: _chapterNum,
                       child: PageView.builder(
                         controller: _pageController,
+                        // Keep one neighbor laid out in ordinary reading mode.
+                        // Editors and focused search results stay single-page.
+                        allowImplicitScrolling:
+                            _clozeLemmas.isEmpty && _focusLemma == null,
                         itemCount: pages.length,
                         onPageChanged: (int i) {
-                          if (!mounted || i == _pageIndex) return;
-                          setState(() {
-                            _pageIndex = i;
-                            _anchor = _ranges.isEmpty ? 0 : _ranges[i].start;
-                          });
+                          if (!mounted || i == _pageIndex || i >= _ranges.length) {
+                            return;
+                          }
+                          // PageView renders its own index. The companion reads
+                          // these fields on demand, without rebuilding all spans.
+                          _pageIndex = i;
+                          _anchor = _ranges[i].start;
                         },
                         itemBuilder: (BuildContext context, int i) {
                           final bool last = i == pages.length - 1;

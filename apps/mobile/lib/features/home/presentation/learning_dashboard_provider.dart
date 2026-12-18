@@ -126,6 +126,24 @@ int _buildProgressPart({required int value, required int target}) {
   return (value.clamp(0, target) * 25) ~/ target;
 }
 
+typedef StudyTimeUpdate = ({
+  DateTime at,
+  LearningDailyRecord before,
+  LearningDailyRecord after,
+});
+
+final NotifierProvider<StudyTimeUpdates, StudyTimeUpdate?>
+studyTimeUpdateProvider = NotifierProvider<StudyTimeUpdates, StudyTimeUpdate?>(
+  StudyTimeUpdates.new,
+);
+
+class StudyTimeUpdates extends Notifier<StudyTimeUpdate?> {
+  @override
+  StudyTimeUpdate? build() => null;
+
+  void record(StudyTimeUpdate update) => state = update;
+}
+
 class LearningActivityNotifier extends Notifier<LearningActivityState> {
   Timer? _persistTimer;
   Timer? _studySyncTimer;
@@ -259,6 +277,17 @@ class LearningActivityNotifier extends Notifier<LearningActivityState> {
     });
     final LearningDailyRecord next =
         state.records[dayKey] ?? LearningDailyRecord.empty(dayKey);
+    const int minute = Duration.millisecondsPerMinute;
+    if (previous.videoStudyMilliseconds ~/ minute !=
+            next.videoStudyMilliseconds ~/ minute ||
+        previous.readingStudyMilliseconds ~/ minute !=
+            next.readingStudyMilliseconds ~/ minute) {
+      ref.read(studyTimeUpdateProvider.notifier).record((
+        at: at,
+        before: previous,
+        after: next,
+      ));
+    }
     final int afterBuckets =
         next.studyMilliseconds ~/ const Duration(minutes: 10).inMilliseconds;
     if (afterBuckets > beforeBuckets) {
