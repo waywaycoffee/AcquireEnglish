@@ -142,6 +142,7 @@ class _StudyHubScreenState extends ConsumerState<StudyHubScreen> {
           action: '查看任务',
           tint: HubTint.blue,
           height: 144,
+          art: 'assets/img/growth-companion-confident.webp',
           onPressed: () => context.push('/home'),
         ),
         const SizedBox(height: 12),

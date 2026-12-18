@@ -205,6 +205,7 @@ class MineDoorScreen extends ConsumerWidget {
             action: '查看成长',
             tint: HubTint.purple,
             height: 170,
+            art: 'assets/img/growth-companion.webp',
             onPressed: () => context.push('/growth'),
           ),
           const SizedBox(height: 16),
