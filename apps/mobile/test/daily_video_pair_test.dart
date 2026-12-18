@@ -42,6 +42,7 @@ void main() {
     await tester.pumpWidget(view(false));
     final element = tester.element(find.byKey(camera));
     final small = tester.getSize(find.byKey(camera)).width;
+    expect(small, greaterThan(150));
     expect(
       tester.getCenter(find.byKey(camera)).dx,
       greaterThan(tester.getCenter(find.byKey(teacher)).dx),
