@@ -18,10 +18,10 @@ from pathlib import Path
 from . import validate
 
 PREFIX = "exam/cambridge/papers/v1/"
-LEVEL_COUNTS = {"fce": 4, "ket": 6, "pet": 6}
+LEVEL_COUNTS = {"fce": 4, "ket": 6, "pet": 7}
 LEVEL_SETS = {
     "ket": ["ket", "ket2", "ket3", "ket4", "ket5", "ket6"],
-    "pet": ["pet", "pet2", "pet3", "pet4", "pet5", "pet6"],
+    "pet": ["pet", "pet2", "pet3", "pet4", "pet5", "pet6", "pet7"],
     "fce": ["fce", "fce2", "fce3", "fce4"],
 }
 

@@ -308,20 +308,20 @@ class RealBatchTests(unittest.TestCase):
                 db_path=td / "work" / "bank.sqlite")
             out = proc.run(report, execute=True)
             totals = out["totals"]
-            self.assertEqual(totals["sets_complete"], 16)
+            self.assertEqual(totals["sets_complete"], 17)
             self.assertEqual(totals["sets_blocked"], 0)
-            self.assertEqual(totals["papers_ingested"], 58)
-            self.assertEqual(totals["parts_ingested"], 248)
-            self.assertEqual(totals["questions_ingested"], 1000)
-            self.assertEqual(totals["subjective_ingested"], 84)
-            self.assertEqual(totals["audio_questions_ingested"], 420)
+            self.assertEqual(totals["papers_ingested"], 62)
+            self.assertEqual(totals["parts_ingested"], 264)
+            self.assertEqual(totals["questions_ingested"], 1057)
+            self.assertEqual(totals["subjective_ingested"], 90)
+            self.assertEqual(totals["audio_questions_ingested"], 445)
             stats = out["db_stats"]
-            self.assertEqual(stats["papers"], 58)
-            self.assertEqual(stats["parts"], 248)
-            self.assertEqual(stats["questions"], 1000)
-            self.assertEqual(stats["subjective_tasks"], 84)
-            self.assertEqual(stats["audio_links"], 420)
-            self.assertEqual(stats["questions_with_audio"], 420)
+            self.assertEqual(stats["papers"], 62)
+            self.assertEqual(stats["parts"], 264)
+            self.assertEqual(stats["questions"], 1057)
+            self.assertEqual(stats["subjective_tasks"], 90)
+            self.assertEqual(stats["audio_links"], 445)
+            self.assertEqual(stats["questions_with_audio"], 445)
             self.assertGreaterEqual(stats["review_open"], 100)
             self.assertFalse(any(
                 r["reason"] == "scanned_no_text_layer" for r in out["review"]))
@@ -368,7 +368,7 @@ class RealBatchTests(unittest.TestCase):
                 conn.close()
             ver = json.loads((td / "work" / "ocr_verification.json")
                              .read_text(encoding="utf-8"))
-            self.assertEqual(len(ver), 8)
+            self.assertEqual(len(ver), 9)
             self.assertEqual(ver["ket4"]["key_evidence"]["reading"]["key_pages"],
                              [2])
             self.assertEqual(ver["ket4"]["key_evidence"]["listening"]["key_pages"],
@@ -383,8 +383,8 @@ class RealBatchTests(unittest.TestCase):
                 ocr_cache_dir=ocr_cache,
                 db_path=td / "work" / "bank.sqlite")
             out2 = proc2.run(report, execute=True)
-            self.assertEqual(out2["db_stats"]["papers"], 58)
-            self.assertEqual(out2["db_stats"]["questions"], 1000)
+            self.assertEqual(out2["db_stats"]["papers"], 62)
+            self.assertEqual(out2["db_stats"]["questions"], 1057)
 
 
 if __name__ == "__main__":

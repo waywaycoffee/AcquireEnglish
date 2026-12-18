@@ -23,6 +23,7 @@ SOURCE = {
     'ket': 'ea9a760874c18f9c 65ff08acd3aaa234 e793ea01e1d497a2 ef809eded91d7c39',
     'pet': 'cc6b517e373844bd ab2bf78e7fc58736 8f66b47313ee67a8 e99f03d9685e33ec',
     'fce': '8401cf39259bf14b e015428a41912b59 d3087f3534d344b9',
+    'pet7': '05d704ad5c84e2a9 a2dc3d30c327b6cf',
 }
 
 
@@ -161,7 +162,53 @@ TOPICS={
  'fce':['home schooling','essay, sample 1','essay, sample 2','can teenagers teach others?']}
 
 
+def transcript_start(code, level):
+    """First keys.pdf page treated as the listening transcript.
+
+    Existing KET/PET sets keep their tuned page offsets; scanned pilot sets
+    whose transcript starts earlier in the split keys file are listed here.
+    """
+    if code == "ket4":
+        return 5
+    if code == "pet7":
+        return 3
+    return 4 if level == "ket" else 8
+
+
+def pet7_definition():
+    """PET 校园版1 Test 1 (scanned set). Keys checked against the source
+    answer key and Part 3 transcript; q19 spelling variants kept loose."""
+    reading = [
+        ('2', 3, 'CAABC'),
+        ('45', 8, 'FBGAE'),
+        ('67', 4, 'DBABC'),
+        ('89', 8, 'EBHDG'),
+        ('10', 4, 'BDABCC'),
+        ('11', 0, ['where', 'If', 'in', 'not', 'was', 'of']),
+    ]
+    writing = [
+        ('2', -1, ["Reply to Mrs Hallam's email about the school visit. Include the required details. About 100 words."]),
+        ('3', -1, ['Choose one: write an article about sport and exercise, or the set story. About 100 words.']),
+    ]
+    listening = [
+        ('23', 3, 'ACBBBCC'),
+        ('45', 3, 'AABACC'),
+        ('6', 0, ['Thursday', 'River', '(school) hall',
+                  '11.30/half past eleven', '8.75', 'youthlit']),
+        ('7', 3, 'CABABC'),
+    ]
+    speaking = [
+        ('', -2, ["Answer the examiner's questions about your studies and free time."]),
+        ([19], -2, ['Describe the photograph for about one minute. Say who, where and what is happening.']),
+        ([20], -2, ['Discuss what to take on a mountain walk and agree on the most useful item.']),
+        ('', -2, ['Talk about what makes a good day trip. Give reasons and examples.']),
+    ]
+    return 'pet', '校园版1 · Test 1', [reading, writing, listening, speaking]
+
+
 def definition(code):
+    if code == 'pet7':
+        return pet7_definition()
     level=code[:3]
     number=int(code[3:] or 1)
     school=level!='fce' and number>=3
@@ -196,6 +243,18 @@ def definition(code):
     return level,name,papers
 
 
+def _audio_seconds(path: Path) -> float:
+    """Audio duration in seconds; ffprobe first, mutagen as offline fallback."""
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(path)])
+        return float(out.decode().strip())
+    except (OSError, subprocess.SubprocessError, ValueError):
+        from mutagen.mp3 import MP3
+        return float(MP3(path).info.length)
+
+
 def build(folder,code,save):
     import pymupdf as pdf
     level,name,papers=definition(code)
@@ -228,14 +287,14 @@ def build(folder,code,save):
         if role=='listening':
             duration=0
             for path in audio:
-                duration+=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(path)]))
+                duration+=_audio_seconds(path)
                 row['audio'].append(save(path.read_bytes(),'mp3'))
             if not 1100<duration<3400:
                 raise ValueError((code,duration))
             row['minutes']=max(minutes,int(duration//60)+2)
             if school or source('script').exists():
                 transcript=source('keys' if school else 'script')
-                start=(8 if level=='pet' else 5 if code=='ket4' else 4) if school else 1
+                start=transcript_start(code, level) if school else 1
                 with pdf.open(transcript) as doc:
                     row['script']=[render(transcript,n) for n in range(start,len(doc)+1)]
         for pg,mode,keys in spec:

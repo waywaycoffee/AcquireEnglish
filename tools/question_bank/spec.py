@@ -171,7 +171,7 @@ PET = LevelSpec(
     id="pet",
     code="PET",
     cefr="B1",
-    set_count=6,
+    set_count=7,
     papers=(
         PaperSpec(
             index=1,

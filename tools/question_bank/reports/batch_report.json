@@ -631,6 +631,63 @@
     },
     "public_verify_evidence": "ECS 侧执行 verify_papers.py --levels ket pet fce --all-sets：ket 6 sets/330 objective，pet 6 sets/342 objective，fce 4 sets/328 objective"
   },
+  "incremental_pilot_pet7": {
+    "code": "pet7",
+    "level": "pet",
+    "name": "PET 校园版1 · Test 1",
+    "status": "local_pilot_complete_oss_publish_pending",
+    "local_batch": {
+      "papers": 4,
+      "parts": 16,
+      "objective_questions": 57,
+      "subjective_tasks": 6,
+      "audio_questions": 25,
+      "audio_links": 25,
+      "review_open": 36,
+      "review_open_by_reason": {
+        "ocr_options_incomplete": 16,
+        "ocr_anchor_recovered": 17,
+        "ocr_key_crosscheck_missing": 3,
+        "ocr_stem_suspect": 0
+      }
+    },
+    "full_local_batch": {
+      "sets": 17,
+      "papers": 62,
+      "parts": 264,
+      "objective_questions": 1057,
+      "subjective_tasks": 90,
+      "audio_links": 445,
+      "review_open": 362
+    },
+    "offline_published_validation": {
+      "passed": true,
+      "ket": {"sets": 6, "objective": 330, "parts_ok": "14/14", "assets": 162},
+      "pet": {"sets": 7, "objective": 399, "parts_ok": "16/16", "assets": 203},
+      "fce": {"sets": 4, "objective": 328, "parts_ok": "17/17", "assets": 105}
+    },
+    "tests": {
+      "unit_tests": 114,
+      "unit_passed": 114,
+      "specimens": "47/47"
+    },
+    "oss_publish": {
+      "executed": false,
+      "reason": "本机开发环境无 OSS 凭据；OSS 配置位于授权 ECS，ECS 已可回读现有 pet.json",
+      "next_step": "在授权 ECS 将 question_bank/cambridge 编排代码与素材就位后，按 LEVEL_SETS 增量上传、逐对象回读、最后写 pet.json 索引并做 App 可读验证",
+      "pending": [
+        "增量上传 pet7 新增资产",
+        "逐对象回读并比对字节",
+        "重写 pet.json 索引并回读",
+        "App 索引解析与页面/音频联调"
+      ]
+    },
+    "known_limits": [
+      "22/57 题干为图片引用占位（label 锚点在位），16 条选项文本不全，17 条题号锚点插值恢复，均留在复核台账",
+      "口语 4 任务 requirement 为 OCR 整页混叠（与基线口语同行为），定义内任务摘要未覆盖 requirement 字段",
+      "PaddleOCR-VL 二次识别未对全部疑点页运行"
+    ]
+  },
   "app_readability": {
     "public_index_and_media_checked": true,
     "evidence": "公网索引与媒体样本读取验证通过（KET/PET/FCE 16 sets）",

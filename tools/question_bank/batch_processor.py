@@ -41,7 +41,7 @@ except Exception:  # pragma: no cover - fallback for package-relative imports
     from ..cambridge import papers as papers_mode
 
 TARGET_CODES = ("ket", "ket2", "ket3", "ket4", "ket5", "ket6",
-                "pet", "pet2", "pet3", "pet4", "pet5", "pet6",
+                "pet", "pet2", "pet3", "pet4", "pet5", "pet6", "pet7",
                 "fce", "fce2", "fce3", "fce4")
 LEVEL_TOKENS = ("ket", "pet", "fce")
 
@@ -748,9 +748,7 @@ class PipelineProcessor:
             return {"status": "blocked", "reason": "ocr_cache_missing",
                     "detail": detail, "ingested": ingested}
 
-        transcript_start = (
-            5 if level == "ket" and code == "ket4" else
-            (4 if level == "ket" else 8))
+        transcript_start = papers_mode.transcript_start(code, level)
         transcript_pages = [p for p in kpages if p.page >= transcript_start]
         transcript_text = "\n".join(
             cp._normalize_text(p.text) for p in transcript_pages).strip()

@@ -50,6 +50,13 @@
 
 - 索引路径：`exam/cambridge/papers/v1/{ket,pet,fce}.json`；KET/PET 索引逐对象回读通过，FCE 既有索引保留。
 - 本次 ECS 侧复跑 `verify_papers.py --levels ket pet fce --all-sets`：`ket 6 sets, 330 objective items`、`pet 6 sets, 342 objective items`、`fce 4 sets, 328 objective items`。
+## 4.1 增量试点：PET 校园版1 Test 1（pet7）本地结果
+- 单套本地入库：4 papers、16 parts、57 道客观题、6 个主观任务、25 条音频题关联；复核 open 36（选项不全 16、题号锚点恢复 17、答案页证据缺失 3、题干可疑 0）。
+- 并入后全量本地批次：17 套、62 papers、264 parts、1057 客观题、90 主观任务、445 音频关联，复核 open 362；无 `validation_failure / ingest_failure / missing_source` 阻断。
+- 离线 published 校验通过：KET 6 套/330/14 parts/162 资产；PET 7 套/399/16 parts/203 资产；FCE 4 套/328/17 parts/105 资产。单测 114/114，真实样本 47/47。
+- OSS 公网发布**尚未在本机执行**：本机开发环境无 OSS 凭据；授权 ECS 已配置 OSS 且可回读现有 `pet.json`。待编排代码与素材在 ECS 就位后，按 LEVEL_SETS 增量上传、逐对象回读、最后重写 `pet.json` 索引并做 App 可读验证。
+- 遗留：22/57 题干为图片引用占位（锚点在位），16 条选项文本不全，17 条题号锚点插值恢复；口语 4 任务 requirement 为 OCR 整页混叠；PaddleOCR-VL 二次识别未覆盖全部疑点页。
+
 ## 5. 未验证与阻塞
 - 扫描卷 OCR 疑点（326 条 open）已进入复核队列；本次未对全部疑点运行 PaddleOCR-VL 二次识别，需后续逐项按原页/二次 OCR 复核。
 - Flutter/Dart analyze/test 未执行（Windows 工作机无 Flutter SDK）；真机 App 页面联调未验证，当前以公网索引/媒体回读作为 App 可读证据。
