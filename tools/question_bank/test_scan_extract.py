@@ -225,6 +225,65 @@ class ScanExtractTests(unittest.TestCase):
         self.assertEqual(q["stem"], "Amy")
         self.assertFalse(any(f["type"] == "ocr_stem_suspect" for f in flags))
 
+    def test_two_column_matching_bank_keeps_columns_separate(self):
+        lines = [
+            (24, 80, 42, 92, "A"), (42, 80, 68, 92, "Land"),
+            (68, 80, 96, 92, "facts"),
+            (240, 80, 258, 92, "B"), (262, 80, 318, 92, "Whizzkids"),
+            (42, 96, 126, 108, "This site has great articles"),
+            (258, 96, 330, 108, "This site explains hidden"),
+            (24, 220, 42, 232, "C"), (42, 220, 96, 232, "Look here!"),
+            (240, 220, 258, 232, "D"), (258, 220, 300, 232, "Spaces"),
+            (24, 340, 42, 352, "E"), (42, 340, 96, 352, "Global"),
+            (240, 340, 258, 352, "F"), (258, 340, 318, 352, "Landscapes"),
+            (24, 510, 42, 522, "G"), (42, 510, 96, 522, "Geokids"),
+            (240, 510, 258, 522, "H"), (258, 510, 300, 522, "Facts"),
+        ]
+        page = _page(1, width=500, height=680, lines=lines)
+        numbers = [6, 7, 8, 9, 10]
+        loc = {n: cp.QuestionLocation(n, 1, (24, 80, 120, 100)) for n in numbers}
+        bank = scan_extract._matching_bank_fallback([page], [1], numbers, loc, 8)
+        options = bank[6]["options"]
+        self.assertIn("Land facts", options["A"])
+        self.assertIn("This site has great articles", options["A"])
+        self.assertNotIn("Whizzkids", options["A"])
+        self.assertIn("Whizzkids", options["B"])
+        self.assertIn("This site explains hidden", options["B"])
+        self.assertNotIn("Land facts", options["B"])
+
+    def test_cross_page_two_column_matching_bank_and_label_on_same_line(self):
+        question_lines = [
+            (45, 100, 120, 120, "6 Hikari wants a railway through landscapes"),
+            (45, 180, 120, 200, "7 Millie wants a railway near the coast"),
+            (45, 260, 120, 280, "8 Olaf wants children’s activities"),
+            (45, 340, 120, 360, "9 Mario wants a history exhibition"),
+            (45, 420, 120, 440, "10 Serge wants wildlife and a competition"),
+        ]
+        bank_lines = [
+            (24, 80, 126, 92, "A Land facts"), (240, 80, 330, 92, "B Whizzkids"),
+            (42, 96, 126, 108, "deserts around the world"),
+            (258, 96, 330, 108, "a great article about animal bones"),
+            (24, 220, 126, 232, "C Look here!"), (240, 220, 300, 232, "D Spaces"),
+            (24, 360, 126, 372, "E Global"), (240, 360, 318, 372, "F Landscapes"),
+            (24, 510, 126, 522, "G Viaduct Railway"),
+            (240, 510, 300, 522, "H Delland Railway"),
+            (42, 528, 126, 540, "scenery and station stalls"),
+            (258, 528, 330, 540, "dolphins and light meals"),
+        ]
+        page1 = _page(1, width=500, height=680, lines=question_lines)
+        page2 = _page(2, width=500, height=680, lines=bank_lines)
+        numbers = [6, 7, 8, 9, 10]
+        loc = {n: cp.QuestionLocation(n, 1, (45, 100 + (n - 6) * 80, 120, 120 + (n - 6) * 80))
+               for n in numbers}
+        bank = scan_extract._matching_bank_fallback([page1, page2], [1, 2], numbers, loc, 8)
+        options = bank[6]["options"]
+        self.assertIn("deserts around the world", options["A"])
+        self.assertIn("a great article about animal bones", options["B"])
+        self.assertIn("scenery and station stalls", options["G"])
+        self.assertIn("dolphins and light meals", options["H"])
+        self.assertEqual(options["G"], "Viaduct Railway scenery and station stalls")
+        self.assertEqual(options["H"], "Delland Railway dolphins and light meals")
+
     def test_option_matrix_recovers_noisy_choice_labels(self):
         rows = [
             (381, "21 A styles", "B types", "C ranges", "D contents"),

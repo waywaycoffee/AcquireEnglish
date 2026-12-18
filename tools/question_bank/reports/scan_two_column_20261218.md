@@ -132,8 +132,30 @@ v17 全新隔离目录复跑仍为 28 papers、120 parts、448 条客观题候�
 
 ECS 只读快照（2026-12-18 23:17 CST）：PID `645277`、`645278` 仍存活。来源状态 stored 1658、queued 3716、active 3、retry 3、excluded 13；素材 SHA 去重后资产 1459 个，资产对象与元数据对象均完成上传后回读校验；搜索 docs 1452、errors 0。
 
+## 增量六：PET 长描述匹配题跨页双栏词库
+
+v22 扩展 mode 8 共享词库恢复器：支持题干页与选项页跨页分布、左右双栏坐标聚类，以及标签与首行标题同栏的 OCR 行；裸标签兼容重复字母和尾部 `_`/`~`/`)`/`|` 噪声。匹配词库结果优先补齐双栏恢复器留下的占位项；正文内部 OCR 波浪号规范为连接号，避免把长描述误判成拼接标记。恢复成功仍只写入 `ocr_shared_matching_bank_recovered`，不代表人工验收。
+
+| 原因 | v18 | v22 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 108 | 93 |
+| `ocr_two_column_recovered` | 30 | 30 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 15 | 30 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 7 | 7 |
+| 开放复核合计 | 359 | 359 |
+
+v22 全新隔离目录复跑仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任务和 200 条音频关联；候选库位于 `.tmp/cambridge/run_ketpet8_v22/`，未上传 OSS、未更新线上索引。PET Reading Part2/4 长描述匹配题已不再出现在 `ocr_options_incomplete` 复核簇；剩余选项缺失主要集中在听力图片三选一、Reading Part1 文本选项和零散四选一页面。
+
+当前完整工作区 `tools.question_bank` 测试为 **135/135 通过**；本增量直接相关的 `test_scan_extract` 为 **12/12 通过**。
+
+ECS 只读快照（2026-12-18 23:31 CST）：PID `645277`、`645278` 仍存活。来源状态 stored 1841、queued 3533、active 3、retry 3、excluded 13；资产 1621 个，对象 key 与元数据 key 均齐备并完成上传后回读校验；搜索 docs 1614、errors 0。3 条 retry 为单次超时/连接超时，保留给既有退避轮次处理。
+
 ## 未完成边界
 
-- 剩余选项缺失集中在匹配题、图片/图形选项、跨页选项及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
+- 剩余选项缺失集中在图片/图形选项、跨页或复杂栏目标题页，以及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
 - 37 条答案页证据缺失、123 条锚点恢复和 7 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
 - 本机无 OSS 凭据；本阶段未执行 OSS 上传、公网索引更新或 App 线上发布。

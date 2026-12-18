@@ -595,7 +595,8 @@ def _matching_bank_fallback(
     if width < 5 or not span_local:
         return {}
     labels = [chr(ord("A") + i) for i in range(width)]
-    bare_re = re.compile(r"^([A-H])(?:\1)?[.)]?$", re.I)
+    bare_re = re.compile(r"^([A-H])(?:\1)?[._)~|]*$", re.I)
+    labeled_re = re.compile(r"^([A-H])[._)~|]*\s+(.+)$")
     skip_re = re.compile(
         r"^(?:PART|QUESTIONS?|For each|You will hear|You now have|"
         r"Listening test audio|Example:?)\b", re.I)
@@ -605,15 +606,12 @@ def _matching_bank_fallback(
         label_rows = []
         for ln in pg.lines:
             text = _clean_ocr_line(ln.text)
-            m = bare_re.match(text)
+            m = bare_re.match(text) or labeled_re.match(text)
             if not m:
                 continue
             x0, y0, x1, y1 = ln.bbox
-            # Matching banks occupy a right-hand column.  This avoids treating
-            # left answer brackets or question letters as the option bank.
-            if x0 < pg.width * 0.42 or y0 < 100:
-                continue
-            label_rows.append((y0, x0, x1, y1, m.group(1).upper(), ln))
+            initial = m.group(2).strip() if m.lastindex >= 2 else ""
+            label_rows.append((y0, x0, x1, y1, m.group(1).upper(), ln, initial))
         label_rows.sort(key=lambda r: (r[0], r[1]))
 
         chosen = None
@@ -621,24 +619,49 @@ def _matching_bank_fallback(
             window = label_rows[start:start + width]
             if [r[4] for r in window] == labels:
                 ys = [r[0] for r in window]
-                if all(b - a >= 8 for a, b in zip(ys, ys[1:])):
+                paired = all(
+                    b - a >= 0 and (b - a >= 8 or abs(
+                        window[k + 1][1] - window[k][1]) > 20)
+                    for k, (a, b) in enumerate(zip(ys, ys[1:]))
+                )
+                if paired:
                     chosen = window
                     break
         if chosen is None:
             continue
 
+        label_xs = sorted(r[1] for r in chosen)
+        two_columns = (
+            label_xs[0] < pg.width * 0.42 and label_xs[-1] >= pg.width * 0.42)
+        split_x = pg.width * 0.42 if two_columns else pg.width
+
+        def in_same_column(x0: float, label_x0: float) -> bool:
+            if not two_columns:
+                return True
+            return x0 < split_x if label_x0 < split_x else x0 >= split_x
+
         options: dict[str, str] = {}
         valid = True
-        for i, (_y0, lx0, lx1, _ly1, lab, label_line) in enumerate(chosen):
+        for i, (_y0, lx0, lx1, _ly1, lab, label_line, initial) in enumerate(chosen):
             cy = (label_line.bbox[1] + label_line.bbox[3]) / 2.0
-            next_y = chosen[i + 1][0] if i + 1 < width else pg.height - 48.0
+            same_column = sorted(
+                (r for r in chosen if in_same_column(r[1], lx0)),
+                key=lambda r: r[0])
+            col_pos = next(k for k, r in enumerate(same_column)
+                           if r[5] is label_line)
+            next_y = (same_column[col_pos + 1][0]
+                      if col_pos + 1 < len(same_column) else pg.height - 48.0)
             pieces: list[tuple[float, float, str]] = []
+            if initial:
+                pieces.append((label_line.bbox[1], lx0 + 14, initial))
             for ln in pg.lines:
                 if ln is label_line:
                     continue
                 x0, y0, x1, y1 = ln.bbox
                 text = _clean_ocr_line(ln.text)
                 if not text or skip_re.match(text):
+                    continue
+                if not in_same_column(x0, lx0):
                     continue
                 if y0 > pg.height - 85:
                     continue
@@ -657,6 +680,7 @@ def _matching_bank_fallback(
                         pieces.append((y0, x0, text))
             value = " ".join(t for _y, _x, t in sorted(pieces)).strip()
             value = _clean_option_footer(value)
+            value = re.sub(r"\s*~\s*", " - ", value)
             value = re.sub(r"^[_~\s]+", "", value)
             if len(re.sub(r"[^A-Za-z0-9]+", "", value)) < 2:
                 valid = False
@@ -667,12 +691,7 @@ def _matching_bank_fallback(
         if not valid or len(options) != width or len(set(values)) < width - 1:
             continue
 
-        question_numbers = [
-            n for n in numbers
-            if n in locations and locations[n].page == p
-        ]
-        if len(question_numbers) != len(numbers):
-            continue
+        question_numbers = list(numbers)
         return {
             n: {
                 "stem_cleaner": "matching",
@@ -778,7 +797,17 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         matching_choices = _matching_bank_fallback(
             pages, span_local, numbers, locations, width)
         for number, candidate in matching_choices.items():
-            column_choices.setdefault(number, candidate)
+            existing = column_choices.get(number)
+            if existing:
+                merged = dict(existing)
+                merged["options"] = dict(candidate["options"])
+                merged["options_kind"] = candidate.get(
+                    "options_kind", existing.get("options_kind", "text"))
+                merged["recovery_type"] = candidate.get(
+                    "recovery_type", existing.get("recovery_type"))
+                column_choices[number] = merged
+            else:
+                column_choices[number] = candidate
     if width in (3, 4):
         matrix_choices = _option_matrix_fallback(
             pages, span_local, numbers, width)
