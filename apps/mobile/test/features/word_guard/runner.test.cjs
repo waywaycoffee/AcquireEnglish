@@ -115,3 +115,22 @@ test('one authorization per run and only today’s words as targets',()=>{
   assert.equal(posts.length,3);
   assert.equal(window.G.state,'over');
 });
+
+test('impact tracks the correct lane, pauses, and respects reduced motion without changing scoring',()=>{
+  const {run,window}=game(390,844);
+  run('startRun();G.combo=2;G.heroLane=G.gates[0].set.correct;resolve(0)');
+  const g=window.G;
+  assert.equal(g.impact.combo,3);
+  assert.equal(g.impact.x,run('LANES[G.heroLane]'));
+  const score=g.score,at=g.t;
+  run("G.state='paused';update(.2)");
+  assert.equal(g.t,at);
+  window.AcquireKupao.preferences(true,false);
+  assert.equal(g.impact,null);
+  assert.equal(g.fx.length,0);
+  assert.equal(run('soundEnabled'),false);
+  run("G.state='run';G.heroLane=G.gates[1].set.correct;resolve(1)");
+  assert.equal(g.impact,null);
+  assert.equal(g.layer,2);
+  assert.ok(g.score>score);
+});

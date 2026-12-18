@@ -1,3 +1,5 @@
+import '../../shared/presentation/learning_motion.dart';
+import '../../shared/audio/reward_preferences.dart';
 import 'medal_art.dart';
 import '../../shared/presentation/learning_palette.dart';
 import 'package:flutter/material.dart';
@@ -26,8 +28,9 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
   @override
   Widget build(BuildContext context) {
     final UserGrowth growth = ref.watch(userGrowthProvider);
-    final GrowthBadgeUiState badgeState =
-        ref.watch(growthBadgeControllerProvider);
+    final GrowthBadgeUiState badgeState = ref.watch(
+      growthBadgeControllerProvider,
+    );
     final List<GrowthBadgeView> badges = badgeState.byCategory(_category);
 
     return PadScaffold(
@@ -115,85 +118,116 @@ class _GrowthBadgeWallScreenState extends ConsumerState<GrowthBadgeWallScreen> {
   }
 
   Future<void> _showBadge(BuildContext context, GrowthBadgeView badge) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: LearningPalette.panel,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    final quiet =
+        RewardPreferences.reduced || MediaQuery.disableAnimationsOf(context);
+    await Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: false,
+        barrierDismissible: true,
+        barrierLabel: MaterialLocalizations.of(
+          context,
+        ).modalBarrierDismissLabel,
+        barrierColor: Colors.black54,
+        transitionDuration: quiet
+            ? Duration.zero
+            : LearningMotion.expand.duration,
+        reverseTransitionDuration: quiet
+            ? Duration.zero
+            : LearningMotion.routeOut.duration,
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+        pageBuilder: (ctx, _, __) {
+          return SafeArea(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Material(
+                color: LearningPalette.panel,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(20),
+                ),
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Row(
+                          children: <Widget>[
+                            _wallArt(badge, 104),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                badge.title,
+                                style: TextStyle(
+                                  color: LearningPalette.ink,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                            if (badge.unlocked)
+                              Icon(
+                                Icons.check_circle_rounded,
+                                color: LearningPalette.accent,
+                              ),
+                          ],
+                        ),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: CloseButton(
+                            onPressed: () => Navigator.pop(ctx),
+                          ),
+                        ),
+                        Text(
+                          '获得条件：${badge.description}',
+                          style: TextStyle(
+                            color: LearningPalette.muted,
+                            height: 1.45,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          badge.unlocked
+                              ? '已点亮'
+                              : '当前进度：${badge.progress}/${badge.target}',
+                          style: TextStyle(
+                            color: LearningPalette.ink,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        if (!badge.unlocked) ...<Widget>[
+                          const SizedBox(height: 8),
+                          Text(
+                            '建议下一步：${badge.nextHint}',
+                            style: TextStyle(
+                              color: LearningPalette.muted,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: LearningPalette.accent,
+                              foregroundColor: LearningPalette.onAction,
+                              minimumSize: const Size.fromHeight(46),
+                            ),
+                            onPressed: () {
+                              Navigator.pop(ctx);
+                              context.go(AppNavDestination.library.route);
+                            },
+                            child: const Text('去开始学习'),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
       ),
-      builder: (BuildContext ctx) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
-                children: <Widget>[
-                  MedalArt(badge, size: 54),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      badge.title,
-                      style: TextStyle(
-                        color: LearningPalette.ink,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ),
-                  if (badge.unlocked)
-                    Icon(
-                      Icons.check_circle_rounded,
-                      color: LearningPalette.accent,
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '获得条件：${badge.description}',
-                style: TextStyle(
-                  color: LearningPalette.muted,
-                  height: 1.45,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                badge.unlocked
-                    ? '已点亮'
-                    : '当前进度：${badge.progress}/${badge.target}',
-                style: TextStyle(
-                  color: LearningPalette.ink,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (!badge.unlocked) ...<Widget>[
-                const SizedBox(height: 8),
-                Text(
-                  '建议下一步：${badge.nextHint}',
-                  style: TextStyle(
-                    color: LearningPalette.muted,
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: LearningPalette.accent,
-                    foregroundColor: LearningPalette.onAction,
-                    minimumSize: const Size.fromHeight(46),
-                  ),
-                  onPressed: () {
-                    Navigator.pop(ctx);
-                    context.go(AppNavDestination.library.route);
-                  },
-                  child: const Text('去开始学习'),
-                ),
-              ],
-            ],
-          ),
-        );
-      },
     );
   }
 }
@@ -318,18 +352,16 @@ class _CategoryPill extends StatelessWidget {
   final VoidCallback onTap;
 
   IconData get _icon => switch (category) {
-        GrowthBadgeCategory.stick => Icons.check_circle_outline_rounded,
-        GrowthBadgeCategory.effort => Icons.schedule_rounded,
-        GrowthBadgeCategory.harvest => Icons.menu_book_outlined,
-        GrowthBadgeCategory.oral => Icons.mic_none_rounded,
-      };
+    GrowthBadgeCategory.stick => Icons.check_circle_outline_rounded,
+    GrowthBadgeCategory.effort => Icons.schedule_rounded,
+    GrowthBadgeCategory.harvest => Icons.menu_book_outlined,
+    GrowthBadgeCategory.oral => Icons.mic_none_rounded,
+  };
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected
-          ? LearningPalette.accent
-          : Colors.transparent,
+      color: selected ? LearningPalette.accent : Colors.transparent,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
@@ -365,6 +397,13 @@ class _CategoryPill extends StatelessWidget {
   }
 }
 
+Widget _wallArt(GrowthBadgeView badge, double size) {
+  final art = MedalArt(badge, size: size);
+  return RewardPreferences.reduced
+      ? art
+      : LearningHero(tag: ('medal', badge.id), child: art);
+}
+
 class _WallBadgeTile extends StatelessWidget {
   const _WallBadgeTile({required this.badge, required this.onTap});
 
@@ -384,10 +423,7 @@ class _WallBadgeTile extends StatelessWidget {
         child: Column(
           children: <Widget>[
             Expanded(
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: MedalArt(badge,size:96),
-              ),
+              child: AspectRatio(aspectRatio: 1, child: _wallArt(badge, 96)),
             ),
             const SizedBox(height: 8),
             Row(
@@ -423,9 +459,7 @@ class _WallBadgeTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: on
-                    ? LearningPalette.muted
-                    : LearningPalette.muted,
+                color: on ? LearningPalette.muted : LearningPalette.muted,
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),

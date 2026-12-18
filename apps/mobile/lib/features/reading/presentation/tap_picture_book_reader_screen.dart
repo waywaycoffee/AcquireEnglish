@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_motion.dart';
 import '../../phrases/domain/chunk_course.dart';
 import '../../phrases/data/chunk_library.dart';
 import '../../digital_human/presentation/coach_explain_style_provider.dart';
@@ -46,8 +47,10 @@ enum _TapAudioKind { idle, englishPage, chinesePage, word }
 /// Karaoke-first TapBook reader with 单页 / 整本 / 手工点读 modes,
 /// SOE shadowing, vocab collect → FSRS, and 数字人精讲伴读课.
 class TapPictureBookReaderScreen extends ConsumerStatefulWidget {
-  const TapPictureBookReaderScreen({required this.bookId, this.startPage, super.key});
+  const TapPictureBookReaderScreen({required this.bookId, this.startPage, this.coverTag, this.cover, super.key});
 
+  final Object? coverTag;
+  final Widget? cover;
   final String bookId;
   final int? startPage;
 
@@ -1461,9 +1464,28 @@ class _TapPictureBookReaderScreenState
         leading: secondaryBackLeading(context),
         backgroundColor: AppDesignTokens.appWhite,
         foregroundColor: AppDesignTokens.textPrimary,
-        title: Text(
-          (_book?.title.isNotEmpty ?? false) ? _book!.title : '互动点读',
-          style: TextStyle(color: AppDesignTokens.textPrimary),
+        titleSpacing: 0,
+        title: Row(
+          children: <Widget>[
+            if (widget.coverTag != null && widget.cover != null)
+              Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: SizedBox(
+                  width: 28, height: 38,
+                  child: LearningHero(
+                    tag: widget.coverTag!,
+                    child: FittedBox(
+                      child: SizedBox(width: 100, height: 136, child: widget.cover),
+                    ),
+                  ),
+                ),
+              ),
+            Expanded(child: Text(
+              (_book?.title.isNotEmpty ?? false) ? _book!.title : '互动点读',
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: AppDesignTokens.textPrimary),
+            )),
+          ],
         ),
         actions: <Widget>[
           IconButton(tooltip: '本页语块', icon: const Icon(Icons.extension_outlined),

@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -640,14 +641,17 @@ class _BookPickerChip extends StatelessWidget {
               const SizedBox(width: 6),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 120),
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: VocabTheme.textPrimary,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
+                child: LearningHero(
+                  tag: 'study-wordbook-title',
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: VocabTheme.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ),

@@ -9,6 +9,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../authentication/presentation/account_storage.dart';
 import '../../daily_review/presentation/daily_review_provider.dart';
 import '../domain/study_run.dart';
+import '../../shared/audio/reward_preferences.dart';
 import '../domain/wg_rotating_games.dart';
 import '../domain/word_guard_assets.dart';
 import '../domain/word_guard_collectibles.dart';
@@ -90,7 +91,17 @@ class _WgRotatingGameScreenState extends ConsumerState<WgRotatingGameScreen> {
 
   Future<void> _injectEquippedPet() async {
     final int page = ++_page;
-    final bool quiet = MediaQuery.disableAnimationsOf(context);
+    final bool quiet = MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced;
+    if (widget.game.id == 'kupao_forest') {
+      try {
+        await _controller.runJavaScript(
+          'window.AcquireKupao?.preferences?.($quiet,${RewardPreferences.enabled});',
+        );
+      } catch (_) {
+        // An interrupted page can be replaced before its bridge is ready.
+      }
+      if (!mounted || page != _page) return;
+    }
     final WordGuardPetId petId = ref
         .read(wordGuardCollectiblesProvider)
         .equippedPet;

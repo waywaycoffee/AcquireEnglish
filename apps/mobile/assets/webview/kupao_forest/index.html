@@ -43,7 +43,10 @@ for (const [key,url] of Object.entries(SRC)){
   im.decoding = 'async'; im.src = url;
 }
 let AC = null;
+let reducedMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let soundEnabled = true;
 function tone(f, d, t, v){
+  if(!soundEnabled)return;
   try{
     if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
     const now = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
@@ -271,14 +274,22 @@ function resolve(idx){
     const slowed = adjustPace(true);
     G.best = Math.max(G.best, G.layer);
     saveBest(G.layer);
-    G.flash = .55; G.flashCol = '#9ef2c2';
-    G.msg = (slowed ? '答对降速 · +' : '最慢速度 · +') + gain + (mul > 1 ? ' ×' + mul : ''); G.msgT = 0;
+    // Visual feedback is sampled from game time. Never pause scoring or input.
+    const milestone = G.combo===3 || G.combo===5 || G.combo%10===0;
+    G.impact = reducedMotion ? null : {at:G.t,x:LANES[lane],combo:milestone?G.combo:0};
+    if(milestone) G.msg='连击 × '+G.combo;
+    if(!milestone) G.msg = (slowed ? '答对降速 · +' : '最慢速度 · +') + gain + (mul > 1 ? ' ×' + mul : '');
+    G.msgT = 0;
     G.pop.push({ x: LANES[g.set.correct], y: 640, t: 0, txt: '+' + gain });
-    for (let i = 0; i < 12; i++){
+    if(!reducedMotion) for (let i = 0; i < 12; i++){
       G.fx.push({ x: LANES[g.set.correct] + (Math.random() - .5) * 70, y: 700 - Math.random() * 150,
         vx: (Math.random() - .5) * 90, vy: -Math.random() * 130 - 30, t: 0, life: .7, c: '#9ef2c2', r: 2 + Math.random() * 3 });
     }
-    [660, 880, 1180].forEach((f, i) => setTimeout(() => tone(f, .09, 'triangle', .045), i * 65));
+    const run=G;
+    tone(620,.08,'triangle',.045);
+    if(milestone) [830,1110].forEach((f,i)=>setTimeout(()=>{
+      if(G===run && G.state==='run')tone(f,.1,'triangle',.042);
+    },75+i*85));
   } else {
     G.combo = 0; G.hearts--;
     if (G.hearts > 0) {
@@ -1054,7 +1065,38 @@ function drawClaw(){
   ctx.restore();
 }
 
+function drawImpact(){
+  const hit=G.impact;
+  if(!hit||reducedMotion)return;
+  const age=G.t-hit.at;
+  if(age>.56){G.impact=null;return;}
+  ctx.save();
+  if(age<.25){
+    const t=age/.25, r=24+58*(1-(1-t)*(1-t));
+    ctx.globalAlpha=(1-t)*.94;
+    ctx.strokeStyle=hit.combo?'#ffdf66':'#a9ffef';
+    ctx.lineWidth=2+5*(1-t);
+    ctx.beginPath();ctx.ellipse(hit.x,718,r,r*.48,0,0,Math.PI*2);ctx.stroke();
+    for(let n=0;n<10;n++){
+      const a=n*Math.PI/5;
+      ctx.save();ctx.translate(hit.x,697);ctx.rotate(a);ctx.beginPath();
+      ctx.moveTo(r*.78,0);ctx.lineTo(r+18*(1-t),0);ctx.stroke();ctx.restore();
+    }
+  }
+  if(hit.combo){
+    const t=age/.56;
+    ctx.globalAlpha=Math.sin(Math.PI*t)*.9;
+    ctx.strokeStyle='#ffdf66';ctx.lineWidth=3;
+    for(const x of [14,26,404,416]){
+      const y=320+t*370+(x%3)*35;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+70);ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 function drawFx(){
+  if(reducedMotion)return;
   ctx.save();
   for (const f of G.fx){
     const a = 1 - f.t / f.life;
@@ -1281,7 +1323,7 @@ function render(){
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = '#0e1d18'; ctx.fillRect(0, 0, cv.width / DPR, cv.height / DPR);
   ctx.save(); ctx.scale(S, S); ctx.translate(OX, OY);
-  if (G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
+  if (!reducedMotion && G.shake > 0) ctx.translate((Math.random() - .5) * 9 * G.shake, (Math.random() - .5) * 9 * G.shake);
 
   sky(); road(); scenery();
   if (G.state !== 'ready'){ drawGates(); drawChase();
@@ -1290,8 +1332,8 @@ function render(){
       ctx.save();ctx.fillStyle='#ffde58';ctx.shadowBlur=15;ctx.shadowColor='#ff941f';
       star(p.x,p.y-46,19*p.s);ctx.fillStyle='#fff7cf';star(p.x,p.y-46,10*p.s);ctx.restore();
     }
-    drawHero(); drawFx(); }
-  if (G.flash > 0){
+    drawImpact(); drawHero(); drawFx(); }
+  if (!reducedMotion && G.flash > 0){
     ctx.save(); ctx.globalAlpha = G.flash * .22; ctx.fillStyle = G.flashCol;
     ctx.fillRect(-40, -40, CW + 80, CH + 80); ctx.restore();
   }
@@ -1320,6 +1362,10 @@ window.__dbg = () => ({ state: G.state, layer: G.layer, hearts: G.hearts, candy:
 
 /* Flutter 桥：出战宠立绘 + 结算回糖 */
 window.AcquireKupao = {
+  preferences(reduce, sound){
+    reducedMotion=!!reduce; soundEnabled=!!sound;
+    if(reducedMotion && G){G.impact=null;G.fx.length=0;}
+  },
   authorize(rows){
     if(!requesting)return false;
     if(!rows.length){ requesting=false; return false; }
