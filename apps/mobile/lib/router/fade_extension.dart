@@ -2,12 +2,13 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../features/shared/presentation/learning_motion.dart';
 
 class FadeTransitionPage extends CustomTransitionPage {
   FadeTransitionPage({required LocalKey super.key, required super.child})
     : super(
-        transitionDuration: const Duration(milliseconds: 220),
-        reverseTransitionDuration: const Duration(milliseconds: 180),
+        transitionDuration: LearningMotion.routeIn.duration,
+        reverseTransitionDuration: LearningMotion.routeOut.duration,
         transitionsBuilder:
             (
               BuildContext context,

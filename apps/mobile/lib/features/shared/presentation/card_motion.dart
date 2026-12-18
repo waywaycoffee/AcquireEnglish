@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'learning_motion.dart';
 
 /// Animate the current card in place so a fast second tap cannot hit a stale answer.
 class CardMotion extends StatefulWidget {
@@ -19,7 +20,7 @@ class _CardMotionState extends State<CardMotion>
     with SingleTickerProviderStateMixin {
   late final AnimationController _clock = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 235),
+    duration: LearningMotion.card.duration,
   );
   bool _reveal = false;
   bool? _reduce;

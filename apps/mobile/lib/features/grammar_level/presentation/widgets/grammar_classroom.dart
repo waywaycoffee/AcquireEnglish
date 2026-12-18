@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/grammar_level_models.dart';
 import 'grammar_lesson_text.dart';
 import 'grammar_teacher.dart';
+import '../../../shared/presentation/learning_motion.dart';
 
 class GrammarClassroom extends StatefulWidget {
   const GrammarClassroom({
@@ -93,8 +94,7 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
               },
             ),
           Expanded(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
+            child: LessonSwap(
               child: ListView(
                 key: ValueKey((index, challenge)),
                 padding: const EdgeInsets.all(20),
@@ -163,7 +163,7 @@ class _GrammarClassroomState extends State<GrammarClassroom> {
                     if (choice != null) ...[
                       const SizedBox(height: 12),
                       AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 180),
+                        duration: LearningMotion.feedback.of(context),
                         child: Text(
                           won ? '答对了！这一站完成啦！' : '再想一想，可以换个答案。',
                           key: ValueKey(won),
