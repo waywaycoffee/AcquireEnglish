@@ -3,6 +3,7 @@ part of 'reading_companion_screen.dart';
 /// Retained only while this lesson is mounted. Never put previous cards in the
 /// next tutor request; the learner can still revisit and save any bubble.
 class DailyClassLog {
+  bool hideChat = false;
   final _cards = <String, List<_ChatMsg>>{};
   List<_ChatMsg> get _all => _cards.values.expand((list) => list).toList();
   String? _origin(_ChatMsg msg) =>

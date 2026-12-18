@@ -1,3 +1,7 @@
+import 'widgets/daily_self_view.dart';
+import '../../digital_human/data/mia_phone_call.dart';
+import '../../digital_human/presentation/widgets/coach_avatar_stage.dart';
+import '../../digital_human/domain/coach_animation_timeline.dart' show CoachViseme;
 import '../../phrases/presentation/chunk_studio.dart';
 import 'dart:async';
 import 'mia_correction_dialog.dart';
@@ -1081,6 +1085,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _suspended = state != AppLifecycleState.resumed;
+    if(state==AppLifecycleState.paused||state==AppLifecycleState.hidden){
+      _live?.finish();
+      if(_selfView)setState(()=>_selfView=false);
+    }
     if (state != AppLifecycleState.resumed) {
       _hintTimer?.cancel();
       if (_handsFree) {
@@ -1121,6 +1129,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     WidgetsBinding.instance.removeObserver(this);
     _endHandsFree();
     _hintTimer?.cancel();
+    _live?.dispose();
     _answerFocus.dispose();
     _turnGeneration++;
     _tutorRequest?.cancel();
@@ -2465,6 +2474,9 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final settings = ref.watch(learningSettingsProvider);
     if (_hasBook || widget.photoLesson != null || widget.daily!=null) {
       ref.watch(authSessionProvider);
+      if(widget.daily!=null)ref.listen(authSessionProvider,(before,after){
+        if(!after.isLoggedIn||before?.loginGeneration!=after.loginGeneration)_live?.finish();
+      });
       if (!_sameLearner) {
         return Scaffold(appBar: AppBar(), body: const Center(child: Text('账号已切换，请重新打开课程')));
       }
@@ -2734,9 +2746,52 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     await _deliver('You picked “$word”. Can you use it in a sentence with “${daily.item.text}”?');
   }
 
+  MiaPhoneCall? _live;
+  bool _selfView=false,_sharing=false;
+  Future<void> _dialDaily(String topic)async{
+    _hintTimer?.cancel();
+    _endHandsFree();
+    await _stopVoice?.call();
+    if(!_foreground||_micActive||_busy)return;
+    final video=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
+      title:const Text('和 Mia 实时对练'),
+      content:const SingleChildScrollView(child:Text('试用账号每次最多 5 分钟。语音和当前练习内容会发送至通义千问。家长同意共享后，前置画面最多每 5 秒发送一张，画面变化小时跳过。挂断即停止共享。')),
+      actions:[
+        TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('取消')),
+        TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('仅语音')),
+        FilledButton(onPressed:()=>Navigator.pop(ctx,true),child:const Text('同意共享画面')),
+      ]));
+    if(video==null||!_foreground||!_sameLearner||_micActive||_busy)return;
+    _live?.dispose();
+    final call=_live=MiaPhoneCall();
+    _sharing=video; if(video)_selfView=false;
+    call.onLine=(role,line){
+      if(!_sameLearner||_live!=call)return;
+      _messages.add(_ChatMsg(role:role,text:line));
+    };
+    call.addListener((){
+      if(!mounted||_live!=call)return;
+      if(!call.busy){
+        _sharing=false;
+        _selfView=false;
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content:Text(call.note??'已挂断')));
+      }
+      setState((){});
+    });
+    await call.start(ref.read(authSessionProvider).accessToken,patient:true,lesson:topic,visual:video);
+  }
+
   Widget _dailyView(DailyClassCard card,Widget portrait,String teacher){
     final daily=card.teaching;
-    final blocked=_busy||_micActive||card.saving;
+    final call=_live;
+    final live=call!=null&&call.busy;
+    final shared=live&&_sharing&&call.visualReady;
+    final preview=shared||_selfView;
+    final blocked=_busy||_micActive||card.saving||live;
+    if(live){
+      portrait=CoachAvatarStage(pulse:const AlwaysStoppedAnimation<double>(0),speaking:call.speaking,listening:call.listening,thinking:call.thinking,faceGridChar:'mia',speech:call.speech,mouth:CoachViseme.closed,label:call.status,displayName:'Mia',immersive:true);
+      teacher='Mia';
+    }
     final keyboard=MediaQuery.viewInsetsOf(context).bottom>0;
     final shown=daily.open&&!keyboard;
     return Scaffold(backgroundColor:_wash,
@@ -2745,9 +2800,12 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         title:Text('每日精品私教课  ·  ${card.index+1}/${card.total}',style:const TextStyle(fontSize:16,fontWeight:FontWeight.w700)),
         actions:[
           ValueListenableBuilder<int>(valueListenable:card.clock,builder:(_,value,child)=>Text(card.clock.label)),
+          IconButton(tooltip:card.log.hideChat?'展开聊天记录':'收起聊天记录',onPressed:()=>setState(()=>card.log.hideChat=!card.log.hideChat),icon:Icon(card.log.hideChat?Icons.chat_bubble_outline:Icons.forum)),
+          if(!live)IconButton(tooltip:_selfView?'关闭我的画面':'我的画面（仅本机）',onPressed:()=>setState(()=>_selfView=!_selfView),icon:Icon(_selfView?Icons.videocam:Icons.videocam_off_outlined)),
+          if(daily.shown&&!live&&Platform.isAndroid)IconButton(tooltip:'Qwen 实时对练',onPressed:blocked?null:()=>_dialDaily(daily.item.text),icon:const Icon(Icons.video_call_outlined)),
           IconButton(tooltip:daily.open?'收起课件':'展开课件',onPressed:()=>setState(()=>daily.open=!daily.open),icon:Icon(daily.open?Icons.chrome_reader_mode_outlined:Icons.menu_book)),
-          if(daily.shown&&!daily.finished)IconButton(tooltip:'实物练习',onPressed:blocked?null:_dailyCamera,icon:const Icon(Icons.camera_alt_outlined)),
-          IconButton(tooltip:_handsFree?'结束对话':'连续对话',onPressed:_handsFree?_stopHandsFree:blocked?null:_startHandsFree,icon:Icon(_handsFree?Icons.stop_circle:Icons.graphic_eq)),
+          if(daily.shown&&!daily.finished&&!preview&&!live)IconButton(tooltip:'实物练习',onPressed:blocked?null:_dailyCamera,icon:const Icon(Icons.camera_alt_outlined)),
+          if(!live)IconButton(tooltip:_handsFree?'结束对话':'连续对话',onPressed:_handsFree?_stopHandsFree:blocked?null:_startHandsFree,icon:Icon(_handsFree?Icons.stop_circle:Icons.graphic_eq)),
           TextButton(onPressed:card.saving?null:card.finish,child:const Text('提前结束'))
         ]),
       body:SafeArea(child:LayoutBuilder(builder:(context,box){
@@ -2765,16 +2823,24 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
           if(!keyboard&&!short)Expanded(flex:shown?20:46,child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
             Flexible(child:AspectRatio(aspectRatio:.78,child:portrait)),
             Text(teacher,style:TextStyle(fontWeight:FontWeight.bold,color:_ink)),
-            Text(_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',style:TextStyle(color:_accent)),
+            Text(live?call.status:_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',style:TextStyle(color:_accent)),
           ])),
           Expanded(flex:shown?43:54,child:Column(children:[
-            if(!short) Expanded(child:_dialogue(teacher)),
+            if(preview&&!short&&!keyboard)Expanded(flex:2,child:Column(children:[
+              Expanded(child:DailySelfView(key:ValueKey(shared),share:shared,send:(bytes)=>call?.sendFrame(bytes))),
+              Text(shared?'共享中 · 已转发 ${call.framesAccepted} 帧':'我的画面 · 仅本机',style:TextStyle(color:_accent,fontSize:12)),
+            ])),
+            if(!short&&(!card.log.hideChat||keyboard)) Expanded(child:_dialogue(teacher)),
+            if(card.log.hideChat&&!preview&&!short&&!keyboard)Expanded(child:Center(child:Text(_messages.lastOrNull?.text??'',maxLines:3,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center))),
+            if(live)FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:Colors.red.shade700),onPressed:()=>call.finish(),icon:const Icon(Icons.call_end),label:const Text('挂断实时对练')),
+            if(!live)...[
             if(!short&&!keyboard)ValueListenableBuilder<String>(valueListenable:_subtitle,builder:(_,line,child)=>
               ValueListenableBuilder<_TeacherAudio>(valueListenable:_audioState,builder:(_,audio,child)=>
                 audio==_TeacherAudio.playing && line.isNotEmpty ? Padding(padding:const EdgeInsets.symmetric(horizontal:8),child:
                   Text(line,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(fontWeight:FontWeight.w700,color:_accent))) :const SizedBox.shrink())),
             ConstrainedBox(constraints:BoxConstraints(maxHeight:short?box.maxHeight:box.maxHeight*.67),
               child:SingleChildScrollView(reverse:true,child:IgnorePointer(ignoring:card.saving,child:_controls())))
+            ]
           ]))
         ]);
       })));

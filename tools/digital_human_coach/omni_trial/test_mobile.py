@@ -102,6 +102,18 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls[-1][2], {"patient": False, "greeting": True})
         await second.close()
 
+    async def test_daily_lesson_requires_explicit_visual_opt_in(self):
+        browser = await self.client()
+        for visual in (False, True):
+            ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+            await ws.send_json({"type": "start", "scenario": "lesson", "topic": "driver",
+                                **({"visual": True} if visual else {})})
+            self.assertEqual(await ws.receive_json(timeout=1), {"type": "ready"})
+            prompt, _, options = self.calls[-1]
+            self.assertIn("driver", prompt)
+            self.assertIs(options["visual"], visual)
+            await ws.close()
+
     async def test_cafe_uses_same_prompt_for_both_turn_settings(self):
         browser = await self.client()
         for patient in (False, True):
