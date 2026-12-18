@@ -136,7 +136,7 @@ class _BadgeUnlockCelebrationBodyState extends State<_BadgeUnlockCelebrationBody
                       ),
                     ),
                     const SizedBox(height: 18),
-                    PrizeBurst(child:MedalArt(badge,size:144)),
+                    PrizeBurst(style: PrizeStyle.medal, child: MedalArt(badge, size: 144)),
                     const SizedBox(height: 10),
                     SizedBox(
                       height: 28,

@@ -1,3 +1,4 @@
+import '../../shared/presentation/prize_burst.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../authentication/presentation/account_storage.dart';
@@ -36,7 +37,10 @@ Future<void> offerStudyRun(
     final play = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.directions_run_rounded, size: 48),
+        scrollable: true,
+        icon: const Center(
+          child: PrizeBurst(style: PrizeStyle.ticket, child: _ForestTicket()),
+        ),
         title: const Text('获得 1 次酷跑森林挑战！'),
         content: Text(
           words.isEmpty
@@ -73,4 +77,46 @@ Future<void> offerStudyRun(
         context,
       )?.showSnackBar(const SnackBar(content: Text('跑酷奖励暂时不可用，学习记录已保留')));
   }
+}
+
+class _ForestTicket extends StatelessWidget {
+  const _ForestTicket();
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xff075344), Color(0xff006658)],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xffffd978), width: 2),
+      ),
+      child: const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 10,
+          children: [
+            Icon(Icons.directions_run_rounded, color: Colors.white, size: 36),
+            Text(
+              '酷跑森林',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              '+1',
+              style: TextStyle(
+                color: Color(0xffffda76),
+                fontSize: 26,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

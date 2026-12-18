@@ -3,15 +3,28 @@ import 'package:flutter/material.dart';
 import '../audio/reward_preferences.dart';
 
 /// Short, local celebration. The medal bitmap stays cached during the burst.
+enum PrizeStyle { classic, medal, ticket }
+
 class PrizeBurst extends StatelessWidget {
-  const PrizeBurst({required this.child, super.key});
+  const PrizeBurst({
+    required this.child,
+    this.style = PrizeStyle.classic,
+    super.key,
+  });
   final Widget child;
+  final PrizeStyle style;
   @override
   Widget build(BuildContext context) {
     if (MediaQuery.disableAnimationsOf(context) || RewardPreferences.reduced)
       return child;
     return TweenAnimationBuilder<double>(
-      duration: const Duration(milliseconds: 880),
+      duration: Duration(
+        milliseconds: switch (style) {
+          PrizeStyle.medal => 820,
+          PrizeStyle.ticket => 640,
+          PrizeStyle.classic => 880,
+        },
+      ),
       tween: Tween(begin: 0.0, end: 1.0),
       child: RepaintBoundary(child: child),
       builder: (context, t, art) {
@@ -19,7 +32,20 @@ class PrizeBurst extends StatelessWidget {
         return RepaintBoundary(
           child: CustomPaint(
             painter: _Rays(t),
-            child: Transform.scale(scale: .55 + .45 * k, child: art),
+            foregroundPainter: style == PrizeStyle.classic ? null : _Glint(t),
+            child: Transform.translate(
+              offset: Offset(0, style == PrizeStyle.ticket ? 36 * (1 - k) : 0),
+              child: Transform.rotate(
+                angle:
+                    (1 - k) *
+                    switch (style) {
+                      PrizeStyle.classic => 0.0,
+                      PrizeStyle.medal => -.45,
+                      PrizeStyle.ticket => -.12,
+                    },
+                child: Transform.scale(scale: .55 + .45 * k, child: art),
+              ),
+            ),
           ),
         );
       },
@@ -57,4 +83,41 @@ class _Rays extends CustomPainter {
 
   @override
   bool shouldRepaint(_Rays old) => old.t != t;
+}
+
+class _Glint extends CustomPainter {
+  const _Glint(this.t);
+  final double t;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final u = (t - .38) / .54;
+    if (u <= 0 || u >= 1) return;
+    final x = size.width * (u * 1.5 - .25);
+    final rect = Rect.fromLTWH(
+      x - size.width * .20,
+      0,
+      size.width * .40,
+      size.height,
+    );
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(
+        Offset.zero & size,
+        Radius.circular(size.height * .45),
+      ),
+    );
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment(-1, -.28),
+          end: Alignment(1, .28),
+          colors: [Colors.transparent, Color(0x55ffffff), Colors.transparent],
+        ).createShader(rect),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Glint old) => old.t != t;
 }

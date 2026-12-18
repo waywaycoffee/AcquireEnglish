@@ -399,9 +399,12 @@ class MiaSpeech {
     _anchor = 0;
   }
 
-  void prepare(String text, {MiaDictionary? dictionary}) {
+  void prepare(String text, {MiaDictionary? dictionary, StageAction? openingGesture}) {
     stop();
-    _actions = motionCues(text);
+    final cues = motionCues(text);
+    _actions = openingGesture == null
+        ? cues
+        : [(offset: 0, action: openingGesture), ...cues.where((cue) => cue.offset >= 6)];
     question = RegExp(r'[?？]$').hasMatch(text.trim());
     praise = RegExp(
       r'\b(nice|great|excellent|well done|good job|perfect)\b|真棒|答对',

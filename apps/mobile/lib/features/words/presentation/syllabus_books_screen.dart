@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_motion.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
@@ -777,13 +778,16 @@ class _SyllabusBooksScreenState extends ConsumerState<SyllabusBooksScreen> {
             ),
           ),
           Expanded(
-            child: Text(
-              widget.selectForStudy ? '选择今日词书' : '我的词书',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0,
-                color: theme.title,
+            child: LearningHero(
+              tag: 'study-wordbook-title',
+              child: Text(
+                widget.selectForStudy ? '选择今日词书' : '我的词书',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0,
+                  color: theme.title,
+                ),
               ),
             ),
           ),

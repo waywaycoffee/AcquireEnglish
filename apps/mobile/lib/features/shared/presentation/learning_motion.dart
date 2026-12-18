@@ -70,3 +70,20 @@ class LessonSwap extends StatelessWidget {
     );
   }
 }
+
+/// A cover or medal keeps its identity across both directions of a route.
+class LearningHero extends StatelessWidget {
+  const LearningHero({super.key, required this.tag, required this.child});
+  final Object tag;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return Hero(
+      tag: tag,
+      transitionOnUserGestures: true,
+      child: Material(type: MaterialType.transparency, child: child),
+    );
+  }
+}

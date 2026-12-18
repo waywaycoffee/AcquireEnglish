@@ -1,3 +1,4 @@
+import '../../shared/presentation/learning_motion.dart';
 import 'dart:async';
 
 import 'reading_memory_sheet.dart';
@@ -206,10 +207,10 @@ class _TapPictureBookShelfScreenState
     }
   }
 
-  Future<void> _open(String bookId) async {
+  Future<void> _open(String bookId, Object tag, Widget cover) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TapPictureBookReaderScreen(bookId: bookId),
+        builder: (_) => TapPictureBookReaderScreen(bookId: bookId, coverTag: tag, cover: cover),
       ),
     );
     if (!mounted) return;
@@ -821,31 +822,33 @@ class _TapPictureBookShelfScreenState
     final String seriesLabel = seriesId == _scienceSeriesId
         ? _categoryFor(book)
         : _labelForSeriesId(seriesId);
+    final tag = ('resume',bookId);
+    final thumbnail = ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: cover.isNotEmpty
+          ? Image.network(
+              cover,
+              width: 52,
+              height: 74,
+              // 缩略图按显示尺寸解码：整页图 ~1111x1717，直接解一张
+              // 就是 7MB+ 位图，几十张卡片足以把书架拖到卡顿。
+              cacheWidth: 160,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => _coverFallback(52, 74),
+            )
+          : _coverFallback(52, 74),
+    );
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: bookId.isEmpty ? null : () => _open(bookId),
+        onTap: bookId.isEmpty ? null : () => _open(bookId, tag, thumbnail),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             children: <Widget>[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: cover.isNotEmpty
-                    ? Image.network(
-                        cover,
-                        width: 52,
-                        height: 74,
-                        // 缩略图按显示尺寸解码：整页图 ~1111x1717，直接解一张
-                        // 就是 7MB+ 位图，几十张卡片足以把书架拖到卡顿。
-                        cacheWidth: 160,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _coverFallback(52, 74),
-                      )
-                    : _coverFallback(52, 74),
-              ),
+              LearningHero(tag: tag, child: thumbnail),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -1283,13 +1286,20 @@ class _TapPictureBookShelfScreenState
     final String metaLabel = seriesId == _scienceSeriesId
         ? _categoryFor(row)
         : _labelForSeriesId(seriesId);
+    final tag = ('tile',row);
+    final thumbnail = ReadingBookCover(
+      title: title,
+      level: level,
+      coverUrl: cover,
+      cacheExtent: 240,
+    );
     return Material(
       color: AppDesignTokens.appWhite,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: bookId.isEmpty ? null : () => _open(bookId),
+        onTap: bookId.isEmpty ? null : () => _open(bookId, tag, thumbnail),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -1300,12 +1310,7 @@ class _TapPictureBookShelfScreenState
                 children: <Widget>[
                   Padding(
                     padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-                    child: ReadingBookCover(
-                      title: title,
-                      level: level,
-                      coverUrl: cover,
-                      cacheExtent: 240,
-                    ),
+                    child: LearningHero(tag: tag, child: thumbnail),
                   ),
                   if (level.isNotEmpty)
                     Positioned(
