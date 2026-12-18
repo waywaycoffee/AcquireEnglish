@@ -1,3 +1,4 @@
+import 'package:common_learn_english/features/ai_tutor/domain/daily_teaching.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -76,6 +77,46 @@ final List<ReviewSource> cards = <ReviewSource>[
 ];
 
 void main() {
+  test(
+    'daily teacher waits, scaffolds, hears a question and finishes without another question',
+    () {
+      final item = fsrsTutorItems(
+        sources: cards,
+        state: const DailyReviewState().synchronize(cards, now),
+        now: now,
+      ).first;
+      final t = DailyTeaching(item)..open = false;
+      String? reply({
+        bool help = false,
+        bool question = false,
+        bool pause = false,
+        bool corrected = false,
+      }) => t.respond(
+        'I have one.',
+        help: help,
+        question: question,
+        corrected: corrected,
+        pause: pause,
+        repeat: false,
+        windingDown: false,
+      );
+      expect(reply(pause: true), contains('time'));
+      expect(t.shown, isFalse);
+      expect(reply(help: true), contains('clue'));
+      expect(t.open, isTrue);
+      expect(t.shown, isFalse);
+      expect(reply(help: true), contains(item.text));
+      expect(t.shown, isTrue);
+      expect(reply(question: true), isNull);
+      expect(t.attempts, 0);
+      expect(reply(corrected: true), isNull);
+      expect(t.move, TeachingMove.recast);
+      expect(t.polish('Yes! Where? Why?'), 'Yes! Where?');
+      reply();
+      expect(t.finished, isTrue);
+      expect(t.polish('Nice. What next?'), 'Nice.');
+    },
+  );
   test(
     'same saved sentence keeps a later correction only for its owner',
     () async {
@@ -348,8 +389,91 @@ void main() {
   });
 
   testWidgets(
+    'daily class keeps chat, reopens board on help and writes only explicit ratings',
+    (WidgetTester tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(844, 360);
+      addTearDown(tester.view.reset);
+      DateTime clock = now;
+      final _Voice voice = _Voice();
+      final List<String> heard = <String>[];
+      final ProviderContainer container = ProviderContainer(
+        overrides: [
+          reviewClockProvider.overrideWithValue(() => clock),
+          reviewSourcesProvider.overrideWithValue(cards),
+          wordBookProvider.overrideWith(_Book.new),
+          learningSettingsProvider.overrideWith(_Settings.new),
+          companionVoiceProvider.overrideWithValue(voice),
+          wordPronunciationServiceProvider.overrideWithValue(
+            WordPronunciationService(
+              speakOverride: (String text) async {
+                heard.add(text);
+              },
+              stopOverride: () async {},
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            builder: _withShortcut,
+            home: Scaffold(
+              body: Builder(
+                builder: (BuildContext context) => TextButton(
+                  onPressed: () => openFsrsTutorLesson(context),
+                  child: const Text('开课'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(container.read(fsrsTutorCountProvider), 5);
+      Future<void> press(String label) async {
+        await tester.ensureVisible(find.text(label));
+        await tester.tap(find.text(label));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+
+      await press('开课');
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.textContaining('每日精品私教课'), findsOneWidget);
+      expect(find.text('记得'), findsNothing);
+      await tester.tap(find.byTooltip('收起课件'));
+      await tester.pump();
+      expect(find.text('给我提示'), findsNothing);
+      await tester.enterText(find.byType(TextField), "I don't know.");
+      await tester.pump();
+      await tester.tap(find.byTooltip('发送作答'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('带我说'), findsOneWidget);
+      await press('看答案并练习');
+      expect(find.text('记得'), findsOneWidget);
+      expect(container.read(dailyReviewProvider).days, isEmpty);
+      await press('记得');
+      expect(
+        container.read(dailyReviewProvider).days[reviewDayKey(clock)]?.reviews,
+        1,
+      );
+      await press('跳过，不计分');
+      clock = now.add(const Duration(minutes: 15));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(find.textContaining('已记录 1 项自评'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets(
     'only explicit grades count, skip, demo and timeout do not write FSRS',
     (WidgetTester tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(400, 800);
+      addTearDown(tester.view.reset);
       DateTime clock = now;
       final _Voice voice = _Voice();
       final List<String> heard = <String>[];

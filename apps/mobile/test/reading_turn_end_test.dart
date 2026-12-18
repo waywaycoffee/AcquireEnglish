@@ -17,6 +17,18 @@ void main() {
     return sends;
   }
 
+  test(
+    'manual mic still sends once after a long thinking pause beyond 20 seconds',
+    () {
+      gate = ReadingTurnEnd(maximum: const Duration(seconds: 55));
+      expect(feed(-70, 270), 0);
+      expect(feed(-24, 13), 0);
+      expect(feed(-68, 10), 0);
+      expect(feed(-24, 8), 0);
+      expect(feed(-68, 50), 1);
+    },
+  );
+
   void haltingAnswer() {
     expect(feed(-64, 8), 0);
     expect(feed(-24, 5), 0);

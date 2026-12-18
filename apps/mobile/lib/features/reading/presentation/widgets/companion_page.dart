@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import 'tap_page_image.dart';
+import '../../domain/tap_picture_book.dart' show TapPictureWord;
 
 /// Reader metadata stays on device, separate from the conversation sent to ASR.
 class CompanionPage {
@@ -11,12 +12,14 @@ class CompanionPage {
     required this.total,
     this.imageUrl = '',
     this.unit = '页',
+    this.words = const [],
   });
   final String title;
   final int number;
   final int total;
   final String imageUrl;
   final String unit;
+  final List<TapPictureWord> words;
 
   bool get hasPicture {
     final url = Uri.tryParse(imageUrl);
@@ -62,10 +65,12 @@ class CompanionPagePreview extends StatelessWidget {
     this.page,
     required this.text,
     required this.onOpen,
+    this.highlight,
   });
   final CompanionPage? page;
   final String text;
   final VoidCallback onOpen;
+  final String? highlight;
 
   @override
   Widget build(BuildContext context) {
@@ -99,10 +104,10 @@ class CompanionPagePreview extends StatelessWidget {
                   child: picture
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: TapPageImage(
-                            url: page!.imageUrl,
-                            fit: BoxFit.contain,
-                            backgroundColor: Colors.white,
+                          child: _MarkedPage(
+                            key: ValueKey(page!.imageUrl),
+                            page: page!,
+                            highlight: highlight,
                           ),
                         )
                       : Column(
@@ -456,4 +461,110 @@ class _PagePictureState extends State<_PagePicture> {
       backgroundColor: AppDesignTokens.appWhite,
     ),
   );
+}
+
+/// Highlight a verified token using the very same image dimensions as the reader.
+/// No approximate object positions are inferred from language-model output.
+class _MarkedPage extends StatefulWidget {
+  const _MarkedPage({super.key, required this.page, this.highlight});
+  final CompanionPage page;
+  final String? highlight;
+  @override
+  State<_MarkedPage> createState() => _MarkedPageState();
+}
+
+class _MarkedPageState extends State<_MarkedPage> {
+  double? aspect;
+  @override
+  Widget build(BuildContext context) {
+    final target = widget.highlight?.trim().toLowerCase();
+    final match = target == null || target.isEmpty
+        ? null
+        : widget.page.words
+              .where(
+                (w) =>
+                    w.text.toLowerCase().replaceAll(
+                      RegExp(r"^[^a-z]+|[^a-z]+$"),
+                      '',
+                    ) ==
+                    target,
+              )
+              .firstOrNull;
+    final b = match?.box;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        TapPageImage(
+          url: widget.page.imageUrl,
+          fit: BoxFit.contain,
+          backgroundColor: Colors.white,
+          onAspect: (v) {
+            if (v == aspect || !v.isFinite || v <= 0) return;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) setState(() => aspect = v);
+            });
+          },
+        ),
+        if (aspect != null &&
+            b != null &&
+            b.x >= 0 &&
+            b.y >= 0 &&
+            b.w > 0 &&
+            b.h > 0 &&
+            b.x + b.w <= 1.001 &&
+            b.y + b.h <= 1.001)
+          IgnorePointer(
+            child: Center(
+              child: AspectRatio(
+                aspectRatio: aspect!,
+                child: LayoutBuilder(
+                  builder: (_, c) {
+                    final x = b.x * c.maxWidth,
+                        y = b.y * c.maxHeight,
+                        w = b.w * c.maxWidth,
+                        h = b.h * c.maxHeight;
+                    return Stack(
+                      children: [
+                        Positioned(
+                          left: x - 3,
+                          top: y - 2,
+                          width: w + 6,
+                          height: h + 5,
+                          child: TweenAnimationBuilder<double>(
+                            key: ValueKey(target),
+                            tween: Tween(begin: 0, end: 1),
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 320),
+                            builder: (_, v, child) =>
+                                Opacity(opacity: v, child: child),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: const Color(0x33ffc400),
+                                border: Border.all(
+                                  color: const Color(0xffa037cc),
+                                  width: 1.4,
+                                ),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: x,
+                          top: y + h + 1,
+                          width: w,
+                          height: 2,
+                          child: const ColoredBox(color: Color(0xffa037cc)),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }

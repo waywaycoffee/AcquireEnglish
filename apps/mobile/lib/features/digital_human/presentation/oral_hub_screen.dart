@@ -1,3 +1,4 @@
+import '../../ai_tutor/presentation/fsrs_tutor_lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -50,7 +51,11 @@ class OralHubScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              hubLink(context, '私教课', Icons.school_outlined, '/private-tutor'),
+              (
+                label: '每日精品私教课',
+                icon: Icons.school_outlined,
+                open: () => chooseDailyTutor(context),
+              ),
               hubLink(context, '双人对练', Icons.people_outline, '/peer-oral'),
               hubLink(
                 context,

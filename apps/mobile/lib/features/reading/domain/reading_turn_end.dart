@@ -3,6 +3,8 @@ import 'dart:math' as math;
 /// A single, explicitly started listening turn. Times are elapsed since the
 /// microphone opened. A stalled meter must never turn a dropout into a send.
 class ReadingTurnEnd {
+  ReadingTurnEnd({this.maximum = limit});
+  final Duration maximum;
   static const Duration limit = Duration(seconds: 20);
   static const int _maxSampleGapMs = 320;
 
@@ -22,7 +24,7 @@ class ReadingTurnEnd {
 
   bool add(double db, int elapsedMs) {
     if (_finished || db.isNaN || elapsedMs <= _lastSample) return false;
-    if (elapsedMs >= limit.inMilliseconds) {
+    if (elapsedMs >= maximum.inMilliseconds) {
       _finished = true;
       return false;
     }
@@ -71,7 +73,7 @@ class ReadingTurnEnd {
     final int normal = _lastVoice - _firstVoice < 650 ? 1120 : 1440;
     final int pause = _hesitations < 2
         ? normal
-        : (limit.inMilliseconds - _maxSampleGapMs - _lastVoice).clamp(
+        : (maximum.inMilliseconds - _maxSampleGapMs - _lastVoice).clamp(
             normal,
             _hesitations == 2 ? 2240 : 2720,
           );

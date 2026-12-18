@@ -20,7 +20,7 @@ import '../data/book_lesson_review.dart';
 import '../domain/book_lesson.dart';
 import '../domain/book_lesson_plan.dart';
 import '../domain/prepared_book_lesson.dart';
-import '../../ai_tutor/presentation/tutor_duration.dart' show defaultTutorMinutes, tutorMinuteChoices;
+import '../../ai_tutor/presentation/tutor_duration.dart' show defaultTutorMinutes, tutorMinuteChoices, TutorLessonClock;
 import '../domain/picture_lesson.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -56,6 +56,10 @@ import '../../digital_human/domain/mia_speech.dart';
 import 'widgets/companion_page.dart';
 export 'widgets/companion_page.dart' show CompanionBook, CompanionPage;
 
+import 'package:fsrs/fsrs.dart' as fsrs;
+import '../../ai_tutor/domain/daily_teaching.dart';
+import 'widgets/daily_object_camera.dart';
+part 'daily_classroom.dart';
 part 'book_lesson_room.dart';
 
 final readingTutorProvider = Provider<LearnLoopClient>(
@@ -282,6 +286,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.loadingPage = false,
     this.initialConfirmAll = false,
     this.onConfirmAllChanged,
+    this.daily,
     this.photoLesson,
     this.conversation = false,
     this.chineseTeacher = false,
@@ -293,6 +298,7 @@ class ReadingCompanionScreen extends ConsumerStatefulWidget {
     this.questionLevel = 'L1',
   });
 
+  final DailyClassCard? daily;
   final PhotoLesson? photoLesson;
   final CompanionPage? page;
   final CompanionBook? book;
@@ -348,7 +354,8 @@ class _ChatMsg {
 
 class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     with WidgetsBindingObserver {
-  final List<_ChatMsg> _messages = <_ChatMsg>[];
+  late final List<_ChatMsg> _messages = widget.daily?.log._cards.putIfAbsent(widget.materialId, ()=><_ChatMsg>[]) ?? <_ChatMsg>[];
+  DailyTeaching? get _daily => widget.daily?.teaching;
   final TextEditingController _answerController = TextEditingController();
   final AudioRecorder _answerRecorder = AudioRecorder();
 
@@ -640,6 +647,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   String _contextForTurn(BookLesson? lesson) {
+    if (_daily case final daily?) return daily.context;
     if (widget.photoLesson != null) return widget.photoLesson!.context(_photoTurns);
     if (!_hasBook) return lesson?.excerpt ?? widget.chunkText;
     final guidance = _profile.tutorContext([widget.chunkText]);
@@ -772,6 +780,15 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   }
 
   Future<void> _beginChat() async {
+    if (widget.daily case final daily?) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || !_sameLearner || _messages.isNotEmpty) return;
+      final name = ref.read(authSessionProvider).displayName.trim();
+      final hello = daily.index == 0 ? (RegExp(r"^[a-zA-Z]{2,16}$").hasMatch(name) ? 'Hi, $name! ' : 'Hi! ') : '';
+      final item = daily.teaching.item;
+      await _deliver('$hello${item.spokenCue}');
+      return;
+    }
     if (widget.photoLesson != null) {
       await WidgetsBinding.instance.endOfFrame;
       if (mounted) await _deliver(widget.photoLesson!.opening);
@@ -888,13 +905,17 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final last = _messages.lastOrNull;
     final issue = last?.role == 'child' ? last?.mistake : null;
     final saving = issue == null ? null : _saveCorrection(issue);
+    if (_daily case final daily?) {
+      if (issue!=null || daily.finished) daily.open=true;
+      if (daily.finished) _endHandsFree();
+    }
     final finishPhoto = widget.photoLesson != null && _photoTurns >= 3;
     if (finishPhoto) {
       _endHandsFree();
       _photoDone = true;
       line = widget.photoLesson!.guide(line, _photoTurns);
     }
-    if (!endStory && last?.role == 'child') {
+    if (!endStory && last?.role == 'child' && (_daily==null || !wantsRepeat(last!.text))) {
       final lesson = _guided;
       final wasPicture = _pictureTurn != null;
       final freeChat = _chat && !wasPicture && lesson == null;
@@ -907,6 +928,10 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             (lesson?.echoing == true ? lesson!.echo : null),
       );
       if (exit != null) {
+        if(_daily case final daily?) {
+          daily.move=TeachingMove.finish;
+          daily.open=true;
+        }
         _endHandsFree();
         _pictureTurn = null;
         _focus = null;
@@ -972,6 +997,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         if (!mounted || generation != _turnGeneration) return;
       }
     }
+    if (_daily?.finished == true) return;
     if (finishPhoto) {
       if (ModalRoute.of(context)?.isCurrent == true) await _photoRecap();
       return;
@@ -993,6 +1019,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         });
       } else if (!_micActive && _stopVoice == null) {
         setState(_endHandsFree);
+      }
+      return;
+    }
+    if (_daily case final daily?) {
+      if (played && !daily.shown && !daily.hinted && daily.move==TeachingMove.recall) {
+        _hintTimer=Timer(const Duration(seconds:9),(){
+          if(!_foreground||_busy||_micActive||_answerFocus.hasFocus||
+              generation!=_turnGeneration||_answerController.text.isNotEmpty||
+              daily.shown||daily.hinted||widget.daily!.saving)return;
+          setState((){daily.open=true;daily.hinted=true;daily.move=TeachingMove.hint;});
+          unawaited(_deliver("Take your time. There’s a clue on the card."));
+        });
       }
       return;
     }
@@ -1095,6 +1133,13 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     unawaited(_stopVoice?.call());
     _mouth.dispose();
     _audioState.dispose();
+    _subtitle.dispose();
+    final camera = _cameraRoute;
+    if (camera!=null) {
+      WidgetsBinding.instance.addPostFrameCallback((_){
+        if(camera.isActive) camera.navigator?.removeRoute(camera);
+      });
+    }
     _answerLimit?.cancel();
     unawaited(_answerRecorder.dispose());
     unawaited(_readbackSub?.cancel());
@@ -1358,7 +1403,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
     }, onError: (Object _) {});
     _levels = ReadingVoiceLevels();
-    final end = ReadingTurnEnd();
+    final duration = _handsFree ? ReadingTurnEnd.limit : const Duration(seconds:55);
+    final end = ReadingTurnEnd(maximum: duration);
     final clock = Stopwatch()..start();
     if (_handsFree) {
       _noSpeechLimit = Timer(const Duration(seconds: 8), () {
@@ -1375,7 +1421,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             return;
           _levels.add(a.current);
           _level.value = ((a.current + 60) / 50).clamp(0.0, 1.0);
-          if (_handsFree && _answeringRecording && !_switchingMic) {
+          if (_answeringRecording && !_switchingMic) {
             if (!_foreground || (_hasBook && !_sameLearner)) {
               unawaited(_discardAnswer());
             } else if (end.add(a.current, clock.elapsedMilliseconds)) {
@@ -1386,7 +1432,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     setState(() {
       _error = null;
       _voiceNotice = null;
-      final duration = _handsFree ? ReadingTurnEnd.limit : const Duration(seconds: 55);
+
       _answerLimit = Timer(duration, () {
         if (mounted && _answeringRecording) unawaited(_discardLongAnswer());
       });
@@ -1624,6 +1670,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 return;
               }
               _lastSpokenTeacher = line;
+              if(_daily!=null)_subtitle.value=line;
               _audioState.value = _TeacherAudio.playing;
               _mia.position(pos);
               _mouth.value = timeline?.mouthAt(pos, playing: true);
@@ -1716,6 +1763,11 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   Future<void> _talk(String spoken, {bool retry = false, bool preserveDraft = false}) async {
     if (_photoDone) return _photoRecap();
+    if(widget.daily case final daily?) {
+      if(!_sameLearner || daily.saving) return;
+      if(wantsToFinishTutorLesson(spoken)){daily.finish();return;}
+      if(readingIntent(spoken)==ReadingIntent.change){_dailyAdvance(daily,null);return;}
+    }
     _hintTimer?.cancel();
     _tutorRequest?.cancel();
     _tutorRequest = null;
@@ -1778,6 +1830,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
     });
     try {
+      if(widget.daily case final daily?) {
+        final turn=daily.teaching;
+        final local=turn.respond(spoken,help:asksForReadingHelp(spoken)||intent==ReadingIntent.help,
+          question:intent==ReadingIntent.question||intent==ReadingIntent.word,
+          corrected:_messages.lastOrNull?.correction!=null,pause:intent==ReadingIntent.pause,
+          repeat:wantsRepeat(spoken),windingDown:daily.clock.windingDown);
+        if(local!=null){await _deliver(local);return;}
+      }
       final previous = history.where((m) => m.role == 'ai').lastOrNull?.text ?? '';
       // Free chat pauses the lesson. A request for a non-existent next
       // page must neither advance its score nor ask the model to invent one.
@@ -1848,7 +1908,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       final correction = _messages.lastOrNull?.role == 'child'
           ? _messages.last.correction
           : null;
-      final local = lesson != null ? null : _chat
+      final local = lesson != null || _daily!=null ? null : _chat
           ? _freeResponse(correction?.corrected ?? spoken, previous, visual)
           : wantsRepeat(spoken) ? _currentQuestion : null;
       if (local != null) {
@@ -1870,7 +1930,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
             materialId: widget.materialId,
             materialType: widget.materialType,
             contextExcerpt: _contextForTurn(lesson),
-            message: prompt ?? companionTurnPrompt(
+            message: _daily != null ? spoken : prompt ?? companionTurnPrompt(
               spoken,
               previous: previous,
               chineseTeacher: _chineseTeacher,
@@ -1926,10 +1986,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         await _deliver('', endStory: true);
         return;
       }
-      await _deliver(widget.photoLesson?.guide(reply, _photoTurns) ?? reply);
+      await _deliver(_daily?.polish(reply) ?? widget.photoLesson?.guide(reply, _photoTurns) ?? reply);
     } catch (_) {
       if (!mounted || generation != _turnGeneration || (_hasBook && !_sameLearner)) return;
       _waitingForTutor = false;
+      if (_daily case final daily?) {
+        _voiceNotice='网络暂不可用，先听示范';
+        if(daily.shown) {
+          daily.move=TeachingMove.finish;
+          await _deliver('Here’s our example. ${daily.item.passage}');
+        } else {await _deliver(daily.reveal());}
+        return;
+      }
       if (widget.photoLesson != null) {
         _voiceNotice = '在线对话暂不可用，先练一句';
         await _deliver(widget.photoLesson!.fallback(_photoTurns));
@@ -2321,6 +2389,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       page: widget.page,
       text: widget.chunkText,
       onOpen: _showPage,
+      highlight: _guided?.stage==LessonStage.words && _guided?.pageIndex==book?.index
+          ? _guided?.target.word : _focus?.word,
     );
     if (book == null) {
       return SizedBox(width: width, height: height * .82, child: preview);
@@ -2393,7 +2463,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   Widget _buildCoachScreen(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
-    if (_hasBook || widget.photoLesson != null) {
+    if (_hasBook || widget.photoLesson != null || widget.daily!=null) {
       ref.watch(authSessionProvider);
       if (!_sameLearner) {
         return Scaffold(appBar: AppBar(), body: const Center(child: Text('账号已切换，请重新打开课程')));
@@ -2454,7 +2524,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                     ? CoachMotion.speaking
                     : _busy
                     ? CoachMotion.thinking
-                    : CoachMotion.idle,
+                    : _daily?.move==TeachingMove.recast || _daily?.move==TeachingMove.hint
+                    ? CoachMotion.encouraging : CoachMotion.idle,
                 viseme: animate
                     ? mouth ?? CoachViseme.closed
                     : CoachViseme.closed,
@@ -2469,6 +2540,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         ),
       ),
     );
+    if(widget.daily case final daily?) return _dailyView(daily,portrait,teacher.displayName);
     return Scaffold(
       backgroundColor: _wash,
       appBar: AppBar(
@@ -2635,6 +2707,79 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     );
   }
 
+  bool _dailyZoom=false;
+  DialogRoute<String>? _cameraRoute;
+
+  final _subtitle=ValueNotifier<String>('');
+  void _dailyAdvance(DailyClassCard card,fsrs.Rating? rating){
+    if(_busy||_micActive||card.saving||!_sameLearner)return;
+    _turnGeneration++;
+    _endHandsFree();
+    _hintTimer?.cancel();
+    unawaited(_stopVoice?.call());
+    if(rating==null){card.skip();}else{card.rate(rating);}
+  }
+  Future<void> _dailyCamera()async{
+    _endHandsFree();
+    await _stopVoice?.call();
+    if(!_foreground || _micActive || _busy)return;
+    final route=DialogRoute<String>(context:context,builder:(_)=>const DailyObjectCamera());
+    _cameraRoute=route;
+    final word=await Navigator.of(context).push(route);
+    _cameraRoute=null;
+    if(!_sameLearner||word==null||!_foreground)return;
+    final daily=_daily!;
+    daily.object=word;
+    daily.open=true;
+    await _deliver('You picked “$word”. Can you use it in a sentence with “${daily.item.text}”?');
+  }
+
+  Widget _dailyView(DailyClassCard card,Widget portrait,String teacher){
+    final daily=card.teaching;
+    final blocked=_busy||_micActive||card.saving;
+    final keyboard=MediaQuery.viewInsetsOf(context).bottom>0;
+    final shown=daily.open&&!keyboard;
+    return Scaffold(backgroundColor:_wash,
+      appBar:keyboard?null:AppBar(toolbarHeight:44,backgroundColor:_paper,foregroundColor:_ink,
+        titleSpacing:0,
+        title:Text('每日精品私教课  ·  ${card.index+1}/${card.total}',style:const TextStyle(fontSize:16,fontWeight:FontWeight.w700)),
+        actions:[
+          ValueListenableBuilder<int>(valueListenable:card.clock,builder:(_,value,child)=>Text(card.clock.label)),
+          IconButton(tooltip:daily.open?'收起课件':'展开课件',onPressed:()=>setState(()=>daily.open=!daily.open),icon:Icon(daily.open?Icons.chrome_reader_mode_outlined:Icons.menu_book)),
+          if(daily.shown&&!daily.finished)IconButton(tooltip:'实物练习',onPressed:blocked?null:_dailyCamera,icon:const Icon(Icons.camera_alt_outlined)),
+          IconButton(tooltip:_handsFree?'结束对话':'连续对话',onPressed:_handsFree?_stopHandsFree:blocked?null:_startHandsFree,icon:Icon(_handsFree?Icons.stop_circle:Icons.graphic_eq)),
+          TextButton(onPressed:card.saving?null:card.finish,child:const Text('提前结束'))
+        ]),
+      body:SafeArea(child:LayoutBuilder(builder:(context,box){
+        final short=box.maxHeight<148;
+        return Row(children:[
+          if(shown) Expanded(flex:_dailyZoom?60:47,child:Padding(padding:const EdgeInsets.all(8),
+            child:_DailyBoard(card:card,blocked:blocked,zoom:_dailyZoom,toggleZoom:()=>setState(()=>_dailyZoom=!_dailyZoom),
+              advance:(rating)=>_dailyAdvance(card,rating),
+              listen:()=>_playLine(daily.item.text),
+              hint:(){
+                if(daily.hinted){_endHandsFree();unawaited(_deliver(daily.reveal()));return;}
+                setState((){daily.hinted=true;daily.move=TeachingMove.hint;});
+              },
+              reveal:(){_endHandsFree();unawaited(_deliver(daily.reveal()));}))),
+          if(!keyboard&&!short)Expanded(flex:shown?20:46,child:Column(mainAxisAlignment:MainAxisAlignment.center,children:[
+            Flexible(child:AspectRatio(aspectRatio:.78,child:portrait)),
+            Text(teacher,style:TextStyle(fontWeight:FontWeight.bold,color:_ink)),
+            Text(_answeringRecording?'在听你说':_busy?'思考中':daily.finished?'请自评':'一起练习',style:TextStyle(color:_accent)),
+          ])),
+          Expanded(flex:shown?43:54,child:Column(children:[
+            if(!short) Expanded(child:_dialogue(teacher)),
+            if(!short&&!keyboard)ValueListenableBuilder<String>(valueListenable:_subtitle,builder:(_,line,child)=>
+              ValueListenableBuilder<_TeacherAudio>(valueListenable:_audioState,builder:(_,audio,child)=>
+                audio==_TeacherAudio.playing && line.isNotEmpty ? Padding(padding:const EdgeInsets.symmetric(horizontal:8),child:
+                  Text(line,maxLines:2,overflow:TextOverflow.ellipsis,textAlign:TextAlign.center,style:TextStyle(fontWeight:FontWeight.w700,color:_accent))) :const SizedBox.shrink())),
+            ConstrainedBox(constraints:BoxConstraints(maxHeight:short?box.maxHeight:box.maxHeight*.67),
+              child:SingleChildScrollView(reverse:true,child:IgnorePointer(ignoring:card.saving,child:_controls())))
+          ]))
+        ]);
+      })));
+  }
+
   Widget _stage(Widget portrait, String name, bool fullBody) => LayoutBuilder(
     builder: (context, box) {
       final width = box.maxWidth.clamp(0.0, 620.0);
@@ -2751,7 +2896,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
   Widget _dialogue(String teacher) {
     final initial =
         _messages.length == 1 && _messages.first.role == 'ai' && _chat;
-    final words = initial
+    final words = initial && _daily==null
         ? companionWords(widget.chunkText)
               .where(
                 (word) =>
@@ -2783,17 +2928,18 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
               .take(4)
               .toList()
         : const <String>[];
+    final messages = widget.daily?.log._all ?? _messages;
     return Align(
       alignment: Alignment.topCenter,
       child: ListView.builder(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         reverse: true,
-        shrinkWrap: _messages.length < 4,
+        shrinkWrap: messages.length < 4,
         padding: const EdgeInsets.fromLTRB(16, 18, 16, 10),
-        itemCount: _messages.length,
+        itemCount: messages.length,
         itemBuilder: (context, index) {
-          final msg = _messages[_messages.length - 1 - index];
-          final bubble = _buildBubble(msg, teacher, initial);
+          final msg = messages[messages.length - 1 - index];
+          final bubble = _buildBubble(msg, teacher, initial, material:widget.daily?.log._origin(msg));
           if (!initial ||
               words.isEmpty ||
               MediaQuery.viewInsetsOf(context).bottom > 0)
@@ -2849,7 +2995,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     );
   }
 
-  Widget _buildBubble(_ChatMsg msg, String teacher, bool initial) {
+  Widget _buildBubble(_ChatMsg msg, String teacher, bool initial,{String? material}) {
     final ai = msg.role == 'ai';
     final correction = msg.correction;
     final issue = msg.mistake;
@@ -2866,7 +3012,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
         builder: (_) => CompanionReviewSheet(
           text: msg.text,
           source: widget.source,
-          materialId: widget.materialId,
+          materialId: material ?? widget.materialId,
           mistake: issue,
           natural: correction?.natural,
         ),
@@ -3173,7 +3319,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                     child: Text(widget.lesson!.option(i)),
                   ),
               ]),
-            if (!_handsFree) _quickActions(),
+            if (!_handsFree && widget.daily==null) _quickActions(),
           ],
           const SizedBox(height: 6),
           _buildInputBar(),
@@ -3333,7 +3479,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
     final canSend =
         !_busy && (_chat || _currentQuestion != null) && !_awaitingReadback;
     final hint = _answeringRecording
-        ? _handsFree ? '正在听，说完稍停就好' : '正在听，点停止结束（限55秒）'
+        ? _handsFree ? '正在听，说完稍停就好' : '说完稍停自动发送，也可点停止'
         : _confirmAll
         ? '逐句确认已开，转写后由你发送'
         : _chat

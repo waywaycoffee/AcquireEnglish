@@ -199,7 +199,7 @@ class _PrivateTutorHomeScreenState extends ConsumerState<PrivateTutorHomeScreen>
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 leading: Icon(Icons.history_edu_rounded, color: AppDesignTokens.navAccent),
-                title: const Text('近期知识点复习', style: TextStyle(fontWeight: FontWeight.w700)),
+                title: const Text('每日精品私教课', style: TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(ready
                     ? '和 $personaName 一起练习 · ${ref.watch(tutorMinutesProvider)} 分钟'
                     : '近期可复习的知识点还不够，积累到 $minFsrsTutorItems 项就能开课。'),

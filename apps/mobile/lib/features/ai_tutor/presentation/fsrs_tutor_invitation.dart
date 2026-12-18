@@ -152,7 +152,7 @@ class _InvitationState extends ConsumerState<FsrsTutorInvitation>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text('要我帮你复习一下最近学过的知识点吗？'),
+              Text('每日精品私教课 · 想跟我一起复习最近的知识点吗？'),
               SizedBox(height: 14),
               TutorDurationPicker(),
             ],
