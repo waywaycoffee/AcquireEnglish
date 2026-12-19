@@ -114,6 +114,18 @@ def clean_token(text: str) -> str:
     return token
 
 
+def looks_like_real_word(token: str) -> bool:
+    raw = (token or "").strip()
+    if not TOKEN_RE.match(raw):
+        return False
+    low = raw.casefold()
+    if low in {"a", "i", "ok", "tv", "dvd"}:
+        return True
+    if len(raw) <= 2:
+        return False
+    return bool(re.search(r"[aeiouy]", raw, re.I))
+
+
 def looks_like_tsv(text: str) -> bool:
     return looks_like_ocr_dump(text)
 
@@ -209,8 +221,10 @@ async def translate_batch(
 ) -> list[str]:
     if kind == "word":
         instruction = (
-            "Translate each English word into a short Simplified Chinese gloss "
-            "for English learners. Return JSON {\"translations\": [...]} with "
+            "Translate each word into a short Simplified Chinese gloss "
+            "for English learners. The source may be English or another Latin-"
+            "script language such as Afrikaans. Always answer in Simplified "
+            "Chinese characters. Return JSON {\"translations\": [...]} with "
             "exactly the same order and length. No explanations."
         )
     else:
@@ -256,7 +270,10 @@ async def translate_batch(
             for index, row in enumerate(rows):
                 if not isinstance(row, str) or not row.strip():
                     raise ValueError(f"empty translation at {index}")
-                out.append(row.strip())
+                cleaned = row.strip()
+                if not has_chinese(cleaned):
+                    raise ValueError(f"non-Chinese translation at {index}")
+                out.append(cleaned)
             return out
         except Exception as exc:  # noqa: BLE001
             last_error = exc
@@ -343,8 +360,8 @@ async def translate_book(
             if not TOKEN_RE.match(token):
                 extracted = extract_english_tokens(str(word.get("text") or ""))
                 token = extracted[0] if len(extracted) == 1 else ""
-            if not TOKEN_RE.match(token):
-                if needs_translation(str(word.get("meaningZh") or "")):
+            if not TOKEN_RE.match(token) or not looks_like_real_word(token):
+                if not has_chinese(str(word.get("meaningZh") or "")):
                     word["meaningZh"] = ""
                 continue
             cached = lemma_cache.get(token.casefold())
