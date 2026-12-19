@@ -1,0 +1,64 @@
+{
+  "release_id": "pet10",
+  "released_at": "2026-12-19T09:40:00+08:00",
+  "level": "pet",
+  "mode": "pre-rendered-original-page-media-with-answer-keys",
+  "counts": {
+    "sets": 1,
+    "objective_keys": 57,
+    "reading_keys": 32,
+    "listening_keys": 25,
+    "subjective_tasks": 6,
+    "unique_page_images": 29,
+    "listening_audio": 4,
+    "listening_script_pages": 5
+  },
+  "index": {
+    "object": "exam/cambridge/papers/v1/pet.json",
+    "before_sha256": "c82538a0a8b6bbfe338ec82099e18511ea51edc8d63a1c072d3dd5350c5e7005",
+    "after_sha256": "40cff4f29ab9314dd7eae96dd7f2948fe37f04566e13cb37f54688d72b2cfd7a",
+    "public_readback": true,
+    "set_ids_after": ["pet", "pet2", "pet3", "pet4", "pet5", "pet6", "pet7", "pet8", "pet9", "pet10"]
+  },
+  "media_readback": {
+    "oss_objects_verified": 33,
+    "images_uploaded": 29,
+    "audio_uploaded": 4,
+    "public_images_full_sha256_verified": 29,
+    "public_audio_range_verified": 4,
+    "public_audio_status": 206
+  },
+  "timing": {
+    "publisher_elapsed_sec": 284.588,
+    "audio_source_bytes": 54481268,
+    "image_bytes": 6020047
+  },
+  "answer_verification": {
+    "method": "original answer-page image review plus explanation text/image cross-check",
+    "answer_pages": [23, 30],
+    "explanation_pages": [35, 42],
+    "unresolved": 0,
+    "note": "OCR gaps were checked against rendered original pages; answer keys are not structured-question acceptance."
+  },
+  "quality_boundary": {
+    "structured_questions_accepted": 0,
+    "answer_candidates_counted_as_published_questions": false,
+    "human_listening_and_speaking_interaction_acceptance_pending": true
+  },
+  "source_hashes": {
+    "main_pdf_sha256": "1d998041325abae6e72b0933cdec5617e8fb9c945442e8b434ec7e9a9419f04f",
+    "visual_pdf_sha256": "d595615d0c1631abef3a45b3df88120132df795dc4dfba775f7b36f5815481a9",
+    "audio_sha256": [
+      "1d268f862ac07776902f62347b66c661889a1a105b9d8a19383d5a975424d084",
+      "e7cc1a29bdaebddb9758187efd8eb9f8a46bf0a25518b4d1540a1351633b05df",
+      "8558bfc652aea9dc1002568c13b79d153c86ea053586aed281d5dac911f51b71",
+      "55a3aeb2e1ede4988d83ca728d5d69770b2958089fbd5c7c3fb85fbd19ed3f47"
+    ]
+  },
+  "operations": {
+    "ecs_import_and_search_processes_not_restarted": true,
+    "index_update": "compare-and-swap with pre-commit read",
+    "credentials_copied": false,
+    "original_binaries_committed": false
+  }
+}
