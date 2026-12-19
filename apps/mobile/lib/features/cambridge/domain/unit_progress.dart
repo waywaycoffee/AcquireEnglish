@@ -10,8 +10,15 @@ class UnitProgress {
   String? due;
   int? lastReview;
   String output = '';
-  bool get needsCoach =>
-      first != null && (first! < 3 || (lastReview ?? 2) < 2) && !corrected;
+  bool get _hasMistakes =>
+      first != null && (first! < 3 || (lastReview ?? 2) < 2);
+  bool get needsCoach => _hasMistakes && !corrected;
+  String get practiceResult {
+    if (needsCoach) return '建议开小灶';
+    if (!corrected) return '换题检验';
+    return _hasMistakes ? '已补弱' : '加练通过';
+  }
+
   bool get complete => first != null && !needsCoach && output.isNotEmpty;
   bool isDue(DateTime now) => due != null && due!.compareTo(planDay(now)) <= 0;
   static String tomorrow(DateTime now) =>

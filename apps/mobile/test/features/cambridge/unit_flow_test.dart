@@ -56,6 +56,20 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
+  test('首答全对后可自行加练，只有复习出错后才需要补弱', () {
+    final UnitProgress r = UnitProgress()
+      ..submit(const PartScore(3, 3, 3), <int>[], DateTime(2026, 12, 19));
+    expect(r.practiceResult, '换题检验');
+    r.corrected = true;
+    final UnitProgress next = UnitProgress.read(r.encode());
+    expect(next.practiceResult, '加练通过');
+    next.review(const PartScore(1, 2, 2), DateTime(2026, 12, 20));
+    expect(next.practiceResult, '建议开小灶');
+    next.corrected = true;
+    expect(next.practiceResult, '已补弱');
+    expect(next.first, 3);
+  });
+
   test('错题、补弱与次日复习独立计分', () {
     final DateTime today = DateTime(2026, 12, 31, 23);
     final UnitProgress r = UnitProgress()
@@ -144,6 +158,17 @@ void main() {
         await tap(find.text('练一道变式题'));
         await tap(find.text(s.repair.options[s.repair.key]));
         await tap(find.text('完成并返回'));
+        expect(find.textContaining('首次练习 2/3　已补弱'), findsOneWidget);
+        if (i == 0) {
+          await tap(find.text('练一道变式题'));
+          await tap(
+            find.text(
+              s.repair.options[(s.repair.key + 1) % s.repair.options.length],
+            ),
+          );
+          await tap(find.text('完成并返回'));
+          expect(find.textContaining('首次练习 2/3　已补弱'), findsOneWidget);
+        }
         await tap(find.text('开始表达'));
         await t.enterText(
           find.byType(TextFormField),

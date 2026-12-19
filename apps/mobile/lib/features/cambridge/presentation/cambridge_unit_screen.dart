@@ -130,9 +130,15 @@ class _UnitState extends State<CambridgeUnitScreen> {
   Future<void> coach(CourseStep s, UnitProgress r) async {
     final PartScore? score = await quiz('开小灶', <MockItem>[s.repair]);
     if (score == null || !mounted) return;
-    r.corrected = score.right == 1;
+    if (score.right != 1) {
+      notice('再看一次上方的方法，然后重试。');
+      return;
+    }
+    r.corrected = true;
     await save(s, r);
-    notice(r.corrected ? '已完成补弱，下一步试着自己表达。' : '再看一次上方的方法，然后重试。');
+    notice(
+      r.output.isEmpty ? '${r.practiceResult}，下一步试着自己表达。' : r.practiceResult,
+    );
   }
 
   Future<void> review(CourseStep s, UnitProgress r) async {
@@ -307,11 +313,7 @@ class _UnitState extends State<CambridgeUnitScreen> {
             if (r.first != null) ...<Widget>[
               const Divider(height: 28),
               Text(
-                '首次练习 ${r.first}/3　${r.corrected
-                    ? "已补弱"
-                    : r.needsCoach
-                    ? "建议开小灶"
-                    : "换题检验"}',
+                '首次练习 ${r.first}/3　${r.practiceResult}',
                 style: text.titleMedium,
               ),
               for (final int i in r.missed)

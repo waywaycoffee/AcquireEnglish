@@ -16,6 +16,8 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
   bool busy = true;
   bool ready = false;
   bool played = false;
+  bool missingLesson = false;
+  String stage = '读取当前账号的课表';
   String message = '';
   late final StreamSubscription<Duration> progress;
   late final StreamSubscription<String> errors;
@@ -30,7 +32,6 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       if (mounted) {
         setState(() {
           message = '播放中断，请检查网络后重试。';
-          busy = false;
           ready = false;
         });
       }
@@ -55,11 +56,15 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
     setState(() {
       busy = true;
       ready = false;
+      missingLesson = false;
+      stage = '读取当前账号的课表';
       message = '';
     });
     try {
       final AcquireApiClient api = ref.read(acquireApiClientProvider);
-      final List<AcquireCourseDto> courses = await api.courses();
+      final List<AcquireCourseDto> courses = await api.courses().timeout(
+        const Duration(seconds: 25),
+      );
       final AcquireLessonDto? lesson = courses
           .expand((AcquireCourseDto c) => c.lessons)
           .where(
@@ -70,28 +75,51 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           .firstOrNull;
       if (!mounted) return;
       if (lesson == null) {
-        setState(
-          () => message =
-              '请从本人百度网盘导入这节 Complete 原课，文件名以 “${widget.lesson.prefix}” 开头。',
-        );
+        setState(() {
+          missingLesson = true;
+          message =
+              '当前账号的课表里没有这节原课。请确认登录的是导入课程的账号，或从本人百度网盘导入以 “${widget.lesson.prefix}” 开头的视频。';
+        });
         return;
       }
+      setState(() => stage = '获取原课播放地址');
       final ({Map<String, String>? headers, String uri}) media =
-          await resolveNetdiskPlayableMedia(lesson.videoUrl);
+          await resolveNetdiskPlayableMedia(
+            lesson.videoUrl,
+          ).timeout(const Duration(seconds: 40));
+      if (!mounted) return;
+      setState(() => stage = '打开原课视频');
       prefs = await SharedPreferences.getInstance();
       if (!mounted) return;
       last = prefs!.getInt(widget.progressKey) ?? 0;
       played = last > 0;
       offset = last;
-      await player.open(
-        Media(media.uri, httpHeaders: media.headers),
-        play: false,
-      );
-      if (!mounted) return;
-      if (offset > 0) await player.seek(Duration(seconds: offset));
+      await player
+          .open(Media(media.uri, httpHeaders: media.headers), play: false)
+          .timeout(const Duration(seconds: 30));
+      if (!mounted || message.isNotEmpty) return;
+      if (offset > 0) {
+        setState(() => stage = '恢复播放进度');
+        await player
+            .seek(Duration(seconds: offset))
+            .timeout(const Duration(seconds: 20));
+      }
       if (mounted && message.isEmpty) setState(() => ready = true);
-    } catch (_) {
-      if (mounted) setState(() => message = '无法加载原课，请确认登录、网盘绑定及网络状态。');
+    } catch (error) {
+      if (!mounted) return;
+      final bool timeout =
+          error is TimeoutException ||
+          (error is DioException &&
+              const <DioExceptionType>{
+                DioExceptionType.connectionTimeout,
+                DioExceptionType.receiveTimeout,
+                DioExceptionType.sendTimeout,
+              }.contains(error.type));
+      if (error is DioException && error.response?.statusCode == 401) {
+        message = '登录已过期，请重新登录后再打开原课。';
+      } else {
+        message = '$stage${timeout ? "超时" : "失败"}，请检查网络后重新加载。';
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -111,7 +139,11 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: <Widget>[
-        if (busy) const LinearProgressIndicator(),
+        if (busy) ...<Widget>[
+          const LinearProgressIndicator(),
+          const SizedBox(height: 12),
+          Text('正在$stage…'),
+        ],
         if (ready && offset > 0)
           Text('上次学到 ${offset ~/ 60} 分 ${offset % 60} 秒'),
         if (ready)
@@ -130,22 +162,21 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
               '跳到 ${widget.step.exampleAt.$1 ~/ 60}:${(widget.step.exampleAt.$1 % 60).toString().padLeft(2, "0")} · ${widget.step.exampleAt.$2}',
             ),
           ),
-        if (message.isNotEmpty) ...<Widget>[
+        if (!busy && message.isNotEmpty) ...<Widget>[
           Text(message),
-          TextButton(onPressed: busy ? null : open, child: const Text('重新加载')),
-          TextButton(
-            onPressed: busy
-                ? null
-                : () async {
-                    await showNetdiskImportSheet(
-                      context,
-                      ref,
-                      initialProvider: 'baidu',
-                    );
-                    if (mounted) await open();
-                  },
-            child: const Text('从个人网盘导入'),
-          ),
+          TextButton(onPressed: open, child: const Text('重新加载')),
+          if (missingLesson)
+            TextButton(
+              onPressed: () async {
+                await showNetdiskImportSheet(
+                  context,
+                  ref,
+                  initialProvider: 'baidu',
+                );
+                if (mounted) await open();
+              },
+              child: const Text('从个人网盘导入'),
+            ),
         ],
         const SizedBox(height: 16),
         const Text('可分段观看，自动记住播放位置。课后为爱快自编的 3 道文字题，交卷后计入练习。'),
