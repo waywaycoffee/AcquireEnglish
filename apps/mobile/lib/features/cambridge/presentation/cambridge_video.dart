@@ -21,6 +21,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
   String message = '';
   late final StreamSubscription<Duration> progress;
   late final StreamSubscription<String> errors;
+  Completer<void>? waitingForIndex;
   SharedPreferences? prefs;
   int last = 0;
   int offset = 0;
@@ -29,6 +30,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
   void initState() {
     super.initState();
     errors = player.stream.error.listen((String e) {
+      finishWaiting();
       if (mounted) {
         setState(() {
           message = '播放中断，请检查网络后重试。';
@@ -44,7 +46,8 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       if (player.state.completed) {
         last = 0;
         unawaited(prefs?.remove(widget.progressKey));
-      } else if ((position.inSeconds - last).abs() >= 5) {
+      } else if (position > Duration.zero &&
+          (position.inSeconds - last).abs() >= 5) {
         last = position.inSeconds;
         unawaited(prefs?.setInt(widget.progressKey, last));
       }
@@ -88,22 +91,27 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
             lesson.videoUrl,
           ).timeout(const Duration(seconds: 40));
       if (!mounted) return;
-      setState(() => stage = '打开原课视频');
       prefs = await SharedPreferences.getInstance();
       if (!mounted) return;
       last = prefs!.getInt(widget.progressKey) ?? 0;
       played = last > 0;
       offset = last;
+      setState(() => stage = offset > 0 ? '恢复播放进度' : '打开原课视频');
+      // On Android open() queues the file before mpv has parsed the MP4
+      // index. Supply the start time with the media instead of seeking early.
       await player
-          .open(Media(media.uri, httpHeaders: media.headers), play: false)
+          .open(
+            Media(
+              media.uri,
+              httpHeaders: media.headers,
+              start: offset > 0 ? Duration(seconds: offset) : null,
+            ),
+            play: false,
+          )
           .timeout(const Duration(seconds: 30));
       if (!mounted || message.isNotEmpty) return;
-      if (offset > 0) {
-        setState(() => stage = '恢复播放进度');
-        await player
-            .seek(Duration(seconds: offset))
-            .timeout(const Duration(seconds: 20));
-      }
+      // Enable the chapter button only when a seek can be handled.
+      if (player.state.duration <= Duration.zero) await waitForIndex();
       if (mounted && message.isEmpty) setState(() => ready = true);
     } catch (error) {
       if (!mounted) return;
@@ -125,8 +133,43 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
     }
   }
 
+  void finishWaiting() {
+    final Completer<void>? pending = waitingForIndex;
+    if (pending != null && !pending.isCompleted) pending.complete();
+  }
+
+  Future<void> waitForIndex() async {
+    final Completer<void> pending = Completer<void>();
+    waitingForIndex = pending;
+    final StreamSubscription<Duration> duration = player.stream.duration.listen(
+      (Duration value) {
+        if (value > Duration.zero) finishWaiting();
+      },
+    );
+    try {
+      await pending.future.timeout(const Duration(seconds: 45));
+    } finally {
+      waitingForIndex = null;
+      await duration.cancel();
+    }
+  }
+
+  Future<void> playFrom(int seconds) async {
+    try {
+      await player.seek(Duration(seconds: seconds));
+      if (mounted && ready) await player.play();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        message = '无法跳转到指定时间，请重新加载原课。';
+        ready = false;
+      });
+    }
+  }
+
   @override
   void dispose() {
+    finishWaiting();
     unawaited(progress.cancel());
     unawaited(errors.cancel());
     unawaited(player.dispose());
@@ -145,7 +188,11 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           Text('正在$stage…'),
         ],
         if (ready && offset > 0)
-          Text('上次学到 ${offset ~/ 60} 分 ${offset % 60} 秒'),
+          TextButton.icon(
+            onPressed: () => playFrom(offset),
+            icon: const Icon(Icons.play_arrow),
+            label: Text('从上次的 ${offset ~/ 60} 分 ${offset % 60} 秒继续'),
+          ),
         if (ready)
           AspectRatio(
             aspectRatio: 16 / 9,
@@ -153,10 +200,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
           ),
         if (ready)
           TextButton.icon(
-            onPressed: () async {
-              await player.seek(Duration(seconds: widget.step.exampleAt.$1));
-              if (mounted) await player.play();
-            },
+            onPressed: () => playFrom(widget.step.exampleAt.$1),
             icon: const Icon(Icons.play_circle_outline),
             label: Text(
               '跳到 ${widget.step.exampleAt.$1 ~/ 60}:${(widget.step.exampleAt.$1 % 60).toString().padLeft(2, "0")} · ${widget.step.exampleAt.$2}',
