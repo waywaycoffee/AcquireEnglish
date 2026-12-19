@@ -18,7 +18,7 @@ _CAFE_SECONDS = 90
 _TOTAL_SECONDS = 1800
 
 
-async def _authorize(request: web.Request, allowed: int) -> None:
+async def _authorize(request: web.Request, allowed: frozenset[int]) -> None:
     # Only trust the loopback reverse proxy. It must overwrite the scheme.
     if (request.remote != "127.0.0.1" or request.raw_path != _ROUTE
             or request.headers.getall("X-Forwarded-Proto", []) != ["https"]):
@@ -45,7 +45,7 @@ async def _authorize(request: web.Request, allowed: int) -> None:
     except Exception:
         raise web.HTTPServiceUnavailable() from None
     uid = profile.get("id") if isinstance(profile, dict) else None
-    if type(uid) is not int or uid != allowed:
+    if type(uid) is not int or uid not in allowed:
         raise web.HTTPForbidden()
 
 
@@ -53,7 +53,10 @@ def create_mobile_app(prompt: str) -> web.Application:
     permitted = os.environ.get("MIA_TRIAL_USER_ID", "")
     if not re.fullmatch(r"[1-9][0-9]*", permitted):
         raise ValueError("Set a single positive MIA_TRIAL_USER_ID")
-    allowed = int(permitted)
+    extra = os.environ.get("MIA_TRIAL_SECOND_USER_ID")
+    if extra is not None and not re.fullmatch(r"[1-9][0-9]*", extra):
+        raise ValueError("Invalid MIA_TRIAL_SECOND_USER_ID")
+    allowed = frozenset(int(value) for value in (permitted, extra) if value is not None)
     _, model, config = session_options(prompt, os.environ)
     if model != OMNI_FLASH or config["audio"]["output"]["voice"] != "Jennifer":
         raise ValueError("Mia trial requires Qwen 3.8 Omni Flash and Jennifer")

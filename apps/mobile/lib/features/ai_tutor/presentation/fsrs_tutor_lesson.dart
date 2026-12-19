@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io' show Platform;
+import '../../digital_human/presentation/mia_phone_screen.dart';
 import '../../shared/presentation/app_orientation.dart';
 import '../domain/daily_teaching.dart';
 
@@ -109,6 +111,11 @@ Future<void> chooseDailyTutor(BuildContext context) async {
             ],
           ),
           actions: [
+            if (Platform.isAndroid)
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Mia 视频试练'),
+              ),
             TextButton(
               onPressed: () => Navigator.pop(ctx),
               child: const Text('返回'),
@@ -122,6 +129,11 @@ Future<void> chooseDailyTutor(BuildContext context) async {
       },
     ),
   );
+  if (start == false && context.mounted) {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const MiaPhoneScreen(vision: true)),
+    );
+  }
   if (start == true && context.mounted) await openFsrsTutorLesson(context);
 }
 

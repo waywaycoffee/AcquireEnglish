@@ -88,7 +88,12 @@ class _View extends State<DailySelfView> {
       final c = camera!;
       final rotation =
           (c.description.sensorOrientation +
-              (c.value.deviceOrientation.name == 'landscapeLeft' ? 90 : 270)) %
+              (switch (c.value.deviceOrientation.name) {
+                'landscapeLeft' => 90,
+                'landscapeRight' => 270,
+                'portraitDown' => 180,
+                _ => 0,
+              })) %
           360;
       final data = await compute(_encode, (frame, rotation));
       if (mounted && widget.share && data.length <= 64000) {
@@ -124,7 +129,12 @@ class _View extends State<DailySelfView> {
                   child: FittedBox(
                     fit: BoxFit.cover,
                     child: SizedBox(
-                      width: c.value.aspectRatio * 240,
+                      width:
+                          (MediaQuery.orientationOf(context) ==
+                                  Orientation.portrait
+                              ? 1 / c.value.aspectRatio
+                              : c.value.aspectRatio) *
+                          240,
                       height: 240,
                       child: CameraPreview(c),
                     ),

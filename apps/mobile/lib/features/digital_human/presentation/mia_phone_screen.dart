@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../reading/presentation/widgets/daily_self_view.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,9 +12,9 @@ import 'widgets/coach_avatar_stage.dart';
 
 /// No microphone until an explicit call. The active route owns the whole call.
 class MiaPhoneScreen extends ConsumerStatefulWidget {
-  const MiaPhoneScreen({super.key, this.cafe = false});
+  const MiaPhoneScreen({super.key, this.cafe = false, this.vision = false});
 
-  final bool cafe;
+  final bool cafe, vision;
 
   @override
   ConsumerState<MiaPhoneScreen> createState() => _MiaPhoneScreenState();
@@ -48,15 +49,44 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
     super.dispose();
   }
 
-  void dial() {
+  Future<void> dial() async {
     if (call.busy) {
       call.finish();
     } else {
+      if (widget.vision) {
+        final consent = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('和 Mia 视频试练'),
+            content: const SingleChildScrollView(
+              child: Text(
+                '语音和前置画面将发送给通义千问。每 5 秒最多发送一张，变化小时跳过。未成年人请由家长确认。挂断即停止，最多 5 分钟，不计复习评分。',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('取消'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('同意共享并接通'),
+              ),
+            ],
+          ),
+        );
+        if (consent != true ||
+            !mounted ||
+            WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed)
+          return;
+      }
       unawaited(
         call.start(
           ref.read(authSessionProvider).accessToken,
           patient: patient,
           cafe: widget.cafe,
+          visual: widget.vision,
+          lesson: widget.vision ? 'Describe what you can see' : null,
         ),
       );
     }
@@ -95,6 +125,25 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                   immersive: true,
                 ),
               );
+              final stage = !widget.vision || !live || !call.visualReady
+                  ? portrait
+                  : Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        portrait,
+                        Positioned(
+                          right: 10,
+                          top: 10,
+                          width: MediaQuery.sizeOf(context).width * .39,
+                          height: MediaQuery.sizeOf(context).height * .19,
+                          child: DailySelfView(
+                            share: !call.muted,
+                            accepted: call.framesAccepted,
+                            send: call.sendFrame,
+                          ),
+                        ),
+                      ],
+                    );
               return Column(
                 children: [
                   SizedBox(
@@ -123,7 +172,13 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            call.status,
+                            widget.vision && live && !call.muted
+                                ? (!call.visualReady
+                                      ? '仅语音'
+                                      : call.framesAccepted == 0
+                                      ? '等待首帧'
+                                      : '已转发 ${call.framesAccepted} 帧')
+                                : call.status,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(color: _mint, fontSize: 14),
@@ -298,15 +353,21 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                               ),
                               if (!call.busy) ...[
                                 const SizedBox(height: 10),
-                                const Text(
-                                  'Jennifer 体验音色 · 每次最多 5 分钟\n语音由云端实时处理，摄像头保持关闭。',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: Colors.white60,
-                                    fontSize: 12,
-                                    height: 1.45,
+                                if (widget.vision)
+                                  const Text(
+                                    '前摄画面和语音需确认后才共享给通义千问。',
+                                    style: TextStyle(color: Colors.white70),
+                                  )
+                                else
+                                  const Text(
+                                    'Jennifer 体验音色 · 每次最多 5 分钟\n语音由云端实时处理，摄像头保持关闭。',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: Colors.white60,
+                                      fontSize: 12,
+                                      height: 1.45,
+                                    ),
                                   ),
-                                ),
                               ],
                             ],
                           ),
@@ -314,14 +375,14 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                         if (box.maxWidth > box.maxHeight) {
                           return Row(
                             children: [
-                              Expanded(child: portrait),
+                              Expanded(child: stage),
                               Expanded(child: controls),
                             ],
                           );
                         }
                         return Column(
                           children: [
-                            Expanded(child: portrait),
+                            Expanded(child: stage),
                             SizedBox(height: dock, child: controls),
                           ],
                         );

@@ -526,6 +526,7 @@ def cmd_add(args: argparse.Namespace) -> int:
         "author": str(args.author or "AcquireEnglish").strip(),
         "skill_tag": str(args.skill or "oral_scene").strip(),
         "topic_tags": [topic],
+        "level_status": "unmeasured",  # 手工/配平写入的 level 不是实测；实测后由 reclassify_catalog.py 改为 measured
         "series_id": None,
         "episode": None,
         "package_id": None,

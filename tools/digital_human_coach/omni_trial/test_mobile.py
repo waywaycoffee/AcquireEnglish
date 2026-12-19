@@ -86,6 +86,20 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
             await self.refused(browser, 403)
         self.assertFalse(self.calls)
 
+    async def test_second_trial_user_explicit_only(self):
+        for invalid in ("", "0", "*", "43,44", "-1"):
+            with patch.dict(os.environ, {"MIA_TRIAL_SECOND_USER_ID": invalid}), self.assertRaises(ValueError):
+                mobile.create_mobile_app("prompt")
+        for uid in (42, 43):
+            with patch.dict(os.environ, {"MIA_TRIAL_SECOND_USER_ID": "43"}):
+                browser = await self.client()
+            self.result.json.return_value = {"id": 44}
+            await self.refused(browser, 403)
+            self.result.json.return_value = {"id": uid}
+            ws = await self.start(browser, True)
+            self.assertEqual(await ws.receive_json(timeout=1), {"type": "ready"})
+            await ws.close()
+
     async def test_valid_start_exclusive_greeting_and_fast_redial(self):
         browser = await self.client()
         self.drain = .08
