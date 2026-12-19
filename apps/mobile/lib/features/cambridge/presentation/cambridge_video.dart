@@ -1,178 +1,306 @@
 part of 'cambridge_papers_screen.dart';
 
 class _VideoLesson extends ConsumerStatefulWidget {
-  const _VideoLesson(this.step, this.progressKey, this.onMissed);
+  const _VideoLesson(this.step, this.progressKey, this.onMissed, this.series);
   final CourseStep step;
   CambridgeVideoLesson get lesson => step.video;
   final String progressKey;
   final ValueChanged<List<int>> onMissed;
+  final VideoSeriesCache series;
   @override
   ConsumerState<_VideoLesson> createState() => _VideoLessonState();
 }
 
-class _VideoLessonState extends ConsumerState<_VideoLesson> {
-  final Player player = Player();
-  late final VideoController controller = VideoController(player);
-  bool busy = true;
+class _VideoLessonState extends ConsumerState<_VideoLesson>
+    with WidgetsBindingObserver {
+  final VideoRetryBudget budget = VideoRetryBudget();
+  final List<StreamSubscription<dynamic>> subs = [];
+  Player? active;
+  VideoController? controller;
   bool ready = false;
   bool played = false;
   bool missingLesson = false;
+  bool resumeOnRetry = false;
+  bool inBackground = false;
   String stage = '读取当前账号的课表';
   String message = '';
-  late final StreamSubscription<Duration> progress;
-  late final StreamSubscription<String> errors;
-  Completer<void>? waitingForIndex;
   SharedPreferences? prefs;
   int last = 0;
   int offset = 0;
+  int generation = 0;
+  Timer? retry;
+  Timer? stable;
+  Timer? stalled;
+  Completer<void>? warming;
+  late final String account;
 
   @override
   void initState() {
     super.initState();
-    errors = player.stream.error.listen((String e) {
-      finishWaiting();
-      if (mounted) {
-        setState(() {
-          message = '播放中断，请检查网络后重试。';
-          ready = false;
-        });
-      }
-    });
-    progress = player.stream.position.listen((Duration position) {
-      if (!mounted || !ready) return;
-      if (!played && player.state.playing && position.inSeconds > 0) {
-        setState(() => played = true);
-      }
-      if (player.state.completed) {
-        last = 0;
-        unawaited(prefs?.remove(widget.progressKey));
-      } else if (position > Duration.zero &&
-          (position.inSeconds - last).abs() >= 5) {
-        last = position.inSeconds;
-        unawaited(prefs?.setInt(widget.progressKey, last));
-      }
-    });
+    account = ref.read(studyAccountProvider);
+    WidgetsBinding.instance.addObserver(this);
     unawaited(open());
   }
 
-  Future<void> open() async {
+  bool current(int id) =>
+      mounted && generation == id && account == ref.read(studyAccountProvider);
+
+  void checkpoint({bool force = false}) {
+    final Player? p = active;
+    if (p == null || !ready || prefs == null) return;
+    if (p.state.completed) {
+      last = 0;
+      unawaited(prefs!.remove(widget.progressKey));
+      return;
+    }
+    final int seconds = p.state.position.inSeconds;
+    if (seconds <= 0 ||
+        seconds == last ||
+        (!force && (seconds - last).abs() < 5))
+      return;
+    last = seconds;
+    unawaited(prefs!.setInt(widget.progressKey, last));
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    inBackground = state != AppLifecycleState.resumed;
+    if (inBackground) {
+      resumeOnRetry = false;
+      checkpoint(force: true);
+      stalled?.cancel();
+    }
+  }
+
+  void detach() {
+    stable?.cancel();
+    stable = null;
+    stalled?.cancel();
+    final Completer<void>? pending = warming;
+    if (pending != null && !pending.isCompleted) pending.complete();
+    warming = null;
+    for (final sub in subs) {
+      unawaited(sub.cancel());
+    }
+    subs.clear();
+    final Player? old = active;
+    active = null;
+    controller = null;
+    if (old != null) unawaited(old.dispose());
+  }
+
+  void fail(int id, {bool transient = true, String? reason}) {
+    if (!current(id)) return;
+    checkpoint(force: true);
+    final int ticket = ++generation;
+    ready = false;
+    detach();
+    widget.series.invalidate();
+    final Duration? after = transient && !inBackground ? budget.next() : null;
     setState(() {
-      busy = true;
+      if (after == null) {
+        message = reason ?? '播放中断，请检查网络后重试。已保留上次进度。';
+      } else {
+        stage = '重新连接原课，保留当前进度';
+      }
+    });
+    if (after != null) {
+      retry = Timer(after, () {
+        if (current(ticket)) unawaited(open());
+      });
+    }
+  }
+
+  Future<String?> source() async {
+    final AcquireApiClient api = ref.read(acquireApiClientProvider);
+    final VideoSeriesCache cache = widget.series;
+    final String? saved = prefs!.getString(cache.storageKey);
+    // A local row is only a hint. The authenticated server checks ownership.
+    final String? hint =
+        saved ??
+        ref
+            .read(libraryCatalogProvider)
+            .where(
+              (LibraryCourseData c) =>
+                  c.id.startsWith('netdisk-series-') &&
+                  c.episodes.any((e) => widget.lesson.matches(e.title)),
+            )
+            .firstOrNull
+            ?.id;
+    VideoSeries map(AcquireCourseDto c) => (
+      id: c.id,
+      lessons: {
+        for (final l in c.lessons)
+          if (l.videoUrl.contains('/netdisk/play/')) l.title: l.videoUrl,
+      },
+    );
+    return cache.lookup(
+      now: DateTime.now(),
+      matches: widget.lesson.matches,
+      hint: hint,
+      detail: (String id) async {
+        final c = await api.netdiskSeries(id);
+        return c == null ? null : map(c);
+      },
+      catalog: () async => (await api.courses()).map(map).toList(),
+      remember: (String id) async {
+        if (id != saved) await prefs!.setString(cache.storageKey, id);
+      },
+    );
+  }
+
+  Future<void> open() async {
+    retry?.cancel();
+    final int id = ++generation;
+    setState(() {
       ready = false;
+      message = '';
       missingLesson = false;
       stage = '读取当前账号的课表';
-      message = '';
     });
     try {
-      final AcquireApiClient api = ref.read(acquireApiClientProvider);
-      final List<AcquireCourseDto> courses = await api.courses().timeout(
-        const Duration(seconds: 25),
-      );
-      final AcquireLessonDto? lesson = courses
-          .expand((AcquireCourseDto c) => c.lessons)
-          .where(
-            (AcquireLessonDto l) =>
-                widget.lesson.matches(l.title) &&
-                l.videoUrl.contains('/netdisk/play/'),
-          )
-          .firstOrNull;
-      if (!mounted) return;
-      if (lesson == null) {
-        setState(() {
-          missingLesson = true;
-          message =
-              '当前账号的课表里没有这节原课。请确认登录的是导入课程的账号，或从本人百度网盘导入以 “${widget.lesson.prefix}” 开头的视频。';
-        });
+      prefs ??= await SharedPreferences.getInstance();
+      if (!current(id)) return;
+      final String? url = await source().timeout(const Duration(seconds: 10));
+      if (!current(id)) return;
+      if (url == null) {
+        missingLesson = true;
+        fail(
+          id,
+          transient: false,
+          reason:
+              '当前账号没有这节原课。请确认登录的是导入课程的账号，或从本人网盘导入以 “${widget.lesson.prefix}” 开头的视频。',
+        );
         return;
       }
       setState(() => stage = '获取原课播放地址');
-      final ({Map<String, String>? headers, String uri}) media =
-          await resolveNetdiskPlayableMedia(
-            lesson.videoUrl,
-          ).timeout(const Duration(seconds: 40));
-      if (!mounted) return;
-      prefs = await SharedPreferences.getInstance();
-      if (!mounted) return;
+      final media = await resolveNetdiskPlayableMedia(
+        url,
+      ).timeout(const Duration(seconds: 12));
+      if (!current(id)) return;
+      final Player p = Player();
+      active = p;
+      final VideoController vc = VideoController(p);
+      controller = vc;
       last = prefs!.getInt(widget.progressKey) ?? 0;
-      played = last > 0;
+      if (last >= widget.step.seconds - 1) last = 0;
+      played = played || last > 0;
       offset = last;
-      setState(() => stage = offset > 0 ? '恢复播放进度' : '打开原课视频');
-      // On Android open() queues the file before mpv has parsed the MP4
-      // index. Supply the start time with the media instead of seeking early.
-      await player
+      final int fromMs = last * 1000;
+      setState(() => stage = last > 0 ? '恢复播放进度' : '打开原课视频');
+      final Completer<void> primed = Completer<void>();
+      warming = primed;
+      void watchBuffer(bool buffering) {
+        if (!current(id) || !ready) return;
+        stalled?.cancel();
+        if (buffering && p.state.playing && !inBackground) {
+          stalled = Timer(const Duration(seconds: 12), () {
+            if (current(id) && p.state.buffering && p.state.playing) fail(id);
+          });
+        }
+      }
+
+      subs.add(p.stream.error.listen((String _) => fail(id)));
+      subs.add(p.stream.buffering.listen(watchBuffer));
+      subs.add(
+        p.stream.playing.listen((bool running) {
+          if (!current(id) || !ready) return;
+          resumeOnRetry = running && !inBackground;
+          if (!running) checkpoint(force: true);
+          watchBuffer(p.state.buffering);
+        }),
+      );
+      subs.add(
+        p.stream.completed.listen((bool done) {
+          if (current(id) && done) checkpoint(force: true);
+        }),
+      );
+      subs.add(
+        p.stream.position.listen((Duration pos) {
+          if (!current(id)) return;
+          if (!ready) {
+            if (!primed.isCompleted &&
+                p.state.duration > Duration.zero &&
+                pos.inMilliseconds >= fromMs + 80)
+              primed.complete();
+            return;
+          }
+          if (p.state.playing && pos > Duration.zero) {
+            if (!played) setState(() => played = true);
+            stable ??= Timer(const Duration(seconds: 20), () {
+              if (current(id) && p.state.playing && !p.state.buffering)
+                budget.reset();
+              stable = null;
+            });
+          }
+          checkpoint();
+        }),
+      );
+      // Attach the Android surface first. A parsed duration alone can still
+      // leave a black, paused texture. Decode the actual start position muted.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!current(id)) return;
+      await p.setVolume(0);
+      if (!current(id)) return;
+      await p
           .open(
             Media(
               media.uri,
               httpHeaders: media.headers,
-              start: offset > 0 ? Duration(seconds: offset) : null,
+              start: last > 0 ? Duration(seconds: last) : null,
             ),
-            play: false,
+            play: true,
           )
-          .timeout(const Duration(seconds: 30));
-      if (!mounted || message.isNotEmpty) return;
-      // Enable the chapter button only when a seek can be handled.
-      if (player.state.duration <= Duration.zero) await waitForIndex();
-      if (mounted && message.isEmpty) setState(() => ready = true);
+          .timeout(const Duration(seconds: 12));
+      if (!current(id)) return;
+      await Future.wait([
+        vc.waitUntilFirstFrameRendered,
+        primed.future,
+      ]).timeout(const Duration(seconds: 12));
+      if (!current(id)) return;
+      if (!resumeOnRetry || inBackground) await p.pause();
+      if (!current(id)) return;
+      await p.setVolume(100);
+      if (!current(id)) return;
+      warming = null;
+      setState(() => ready = true);
+      watchBuffer(p.state.buffering);
     } catch (error) {
-      if (!mounted) return;
-      final bool timeout =
-          error is TimeoutException ||
-          (error is DioException &&
-              const <DioExceptionType>{
-                DioExceptionType.connectionTimeout,
-                DioExceptionType.receiveTimeout,
-                DioExceptionType.sendTimeout,
-              }.contains(error.type));
-      if (error is DioException && error.response?.statusCode == 401) {
-        message = '登录已过期，请重新登录后再打开原课。';
+      if (!current(id)) return;
+      final int? status = error is DioException
+          ? error.response?.statusCode
+          : null;
+      if (status == 401 || status == 403) {
+        fail(id, transient: false, reason: '请确认登录状态和课程权限后重试。');
       } else {
-        message = '$stage${timeout ? "超时" : "失败"}，请检查网络后重新加载。';
+        fail(id, reason: '${stage}失败，请检查网络后重新加载。');
       }
-    } finally {
-      if (mounted) setState(() => busy = false);
     }
   }
 
-  void finishWaiting() {
-    final Completer<void>? pending = waitingForIndex;
-    if (pending != null && !pending.isCompleted) pending.complete();
-  }
-
-  Future<void> waitForIndex() async {
-    final Completer<void> pending = Completer<void>();
-    waitingForIndex = pending;
-    final StreamSubscription<Duration> duration = player.stream.duration.listen(
-      (Duration value) {
-        if (value > Duration.zero) finishWaiting();
-      },
-    );
-    try {
-      await pending.future.timeout(const Duration(seconds: 45));
-    } finally {
-      waitingForIndex = null;
-      await duration.cancel();
-    }
+  void reload() {
+    budget.reset();
+    widget.series.invalidate();
+    unawaited(open());
   }
 
   Future<void> playFrom(int seconds) async {
+    final int id = generation;
     try {
-      await player.seek(Duration(seconds: seconds));
-      if (mounted && ready) await player.play();
+      await active?.seek(Duration(seconds: seconds));
+      if (current(id) && ready) await active?.play();
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        message = '无法跳转到指定时间，请重新加载原课。';
-        ready = false;
-      });
+      fail(id);
     }
   }
 
   @override
   void dispose() {
-    finishWaiting();
-    unawaited(progress.cancel());
-    unawaited(errors.cancel());
-    unawaited(player.dispose());
+    WidgetsBinding.instance.removeObserver(this);
+    checkpoint(force: true);
+    generation++;
+    retry?.cancel();
+    detach();
     super.dispose();
   }
 
@@ -182,21 +310,39 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
     body: ListView(
       padding: const EdgeInsets.all(16),
       children: <Widget>[
-        if (busy) ...<Widget>[
-          const LinearProgressIndicator(),
-          const SizedBox(height: 12),
-          Text('正在$stage…'),
-        ],
-        if (ready && offset > 0)
+        if (controller != null && offset > 0)
           TextButton.icon(
-            onPressed: () => playFrom(offset),
+            onPressed: ready ? () => playFrom(offset) : null,
             icon: const Icon(Icons.play_arrow),
             label: Text('从上次的 ${offset ~/ 60} 分 ${offset % 60} 秒继续'),
           ),
-        if (ready)
+        if (message.isEmpty)
           AspectRatio(
             aspectRatio: 16 / 9,
-            child: Video(controller: controller),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (controller != null)
+                  Video(key: ObjectKey(controller), controller: controller!),
+                if (!ready)
+                  ColoredBox(
+                    color: const Color(0xff123e44),
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CircularProgressIndicator(color: Colors.white),
+                          const SizedBox(height: 12),
+                          Text(
+                            '正在$stage…',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         if (ready)
           TextButton.icon(
@@ -206,9 +352,9 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
               '跳到 ${widget.step.exampleAt.$1 ~/ 60}:${(widget.step.exampleAt.$1 % 60).toString().padLeft(2, "0")} · ${widget.step.exampleAt.$2}',
             ),
           ),
-        if (!busy && message.isNotEmpty) ...<Widget>[
+        if (message.isNotEmpty) ...<Widget>[
           Text(message),
-          TextButton(onPressed: open, child: const Text('重新加载')),
+          TextButton(onPressed: reload, child: const Text('重新加载')),
           if (missingLesson)
             TextButton(
               onPressed: () async {
@@ -217,7 +363,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
                   ref,
                   initialProvider: 'baidu',
                 );
-                if (mounted) await open();
+                if (mounted) reload();
               },
               child: const Text('从个人网盘导入'),
             ),
@@ -225,10 +371,11 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
         const SizedBox(height: 16),
         const Text('可分段观看，自动记住播放位置。课后为爱快自编的 3 道文字题，交卷后计入练习。'),
         FilledButton(
-          onPressed: !played || busy
+          onPressed: !played || !ready
               ? null
               : () async {
-                  await player.pause();
+                  await active?.pause();
+                  checkpoint(force: true);
                   if (!context.mounted) return;
                   final PartScore? score = await Navigator.push<PartScore>(
                     context,

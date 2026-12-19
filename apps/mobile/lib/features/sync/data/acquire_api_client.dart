@@ -1497,6 +1497,20 @@ class AcquireApiClient {
     return AcquireTokenResult.fromJson(response.data as Map<String, dynamic>);
   }
 
+  Future<AcquireCourseDto?> netdiskSeries(String id) async {
+    if (!id.startsWith('netdisk-series-')) return null;
+    try {
+      final Response<dynamic> response = await _dio.get(
+        '${Endpoints.courses}/${Uri.encodeComponent(id)}',
+        options: _noCache,
+      );
+      return AcquireCourseDto.fromJson(response.data as Map<String, dynamic>);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) return null;
+      rethrow;
+    }
+  }
+
   Future<List<AcquireCourseDto>> courses() async {
     final Response<dynamic> response = await _dio.get(Endpoints.courses);
     return (response.data as List<dynamic>)

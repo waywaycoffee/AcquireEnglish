@@ -125,6 +125,7 @@ class CambridgePlannerEntry extends ConsumerWidget {
           BuildContext context,
           GuidedPlanStore store,
         ) async {
+          final VideoSeriesCache series = VideoSeriesCache(store.key);
           await Navigator.push<void>(
             context,
             MaterialPageRoute<void>(
@@ -143,6 +144,7 @@ class CambridgePlannerEntry extends ConsumerWidget {
                           s,
                           '${store.key}.video.${s.id}',
                           missed,
+                          series,
                         ),
                       ),
                     ),
