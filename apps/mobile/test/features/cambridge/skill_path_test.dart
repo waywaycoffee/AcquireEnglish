@@ -423,4 +423,44 @@ void main() {
       expect(calls, 1);
     },
   );
+
+  testWidgets('device verification isolates and clears only QA progress', (
+    WidgetTester t,
+  ) async {
+    final ReadingStore real = create(CambridgeLevelId.pet);
+    await real.saveNote('preserve', 'owned');
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ReadingEntry(
+              real,
+              (String _) async => '',
+              audio: () => audio,
+              allowDeviceCheck: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    await tap(t, '真机验收 · 独立记录');
+    await tap(t, '听力月 · 个人挑战');
+    await tap(t, '播放试音');
+    await tap(t, '听清了，检查整卷音频');
+    await tap(t, '确认开始计时');
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(ListeningStore(real).history, isEmpty);
+    expect(find.textContaining('继续听力'), findsOneWidget);
+    await tap(t, '结束并清除验收');
+    expect(real.note('preserve'), 'owned');
+    expect(find.text('真机验收 · 独立记录'), findsNothing);
+    expect(
+      prefs.getKeys().where(
+        (String k) => k.contains('deviceCheck.') && k.contains('.reading.'),
+      ),
+      isEmpty,
+    );
+  });
 }

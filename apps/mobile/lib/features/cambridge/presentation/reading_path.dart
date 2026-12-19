@@ -76,7 +76,11 @@ class ReadingEntry extends StatefulWidget {
     super.key,
     this.audio,
     this.mediaBase = '',
+    this.allowDeviceCheck = const bool.fromEnvironment(
+      'CAMBRIDGE_DEVICE_CHECK',
+    ),
   });
+  final bool allowDeviceCheck;
   final ListeningAudioFactory? audio;
   ListeningAudioFactory get createAudio =>
       audio ?? () => CambridgeAudio(mediaBase);
@@ -181,6 +185,14 @@ class _EntryState extends State<ReadingEntry> with WidgetsBindingObserver {
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: <Widget>[
+          if (widget.allowDeviceCheck &&
+              widget.hasSkills &&
+              !(s.prefs.getBool(_closedCheck) ?? false))
+            TextButton.icon(
+              icon: const Icon(Icons.science_outlined),
+              label: const Text('真机验收 · 独立记录'),
+              onPressed: () => go(_DeviceCheck(widget)),
+            ),
           if (r != null && !r.done) month,
           if (widget.hasSkills) ...<Widget>[
             if (hearing || retest) sound,
@@ -224,6 +236,95 @@ class _EntryState extends State<ReadingEntry> with WidgetsBindingObserver {
         ],
       ),
     );
+  }
+}
+
+// Explicitly enabled only for a device-check build. The actual course and
+// listening routes share production media, with a separate local ledger.
+const String _closedCheck = 'cambridge.deviceCheck.closed.v1';
+
+class _DeviceCheck extends StatefulWidget {
+  const _DeviceCheck(this.source);
+  final ReadingEntry source;
+  @override
+  State<_DeviceCheck> createState() => _DeviceCheckState();
+}
+
+class _DeviceCheckState extends State<_DeviceCheck> {
+  final String scope =
+      'cambridge.deviceCheck.${DateTime.now().microsecondsSinceEpoch}';
+  late CambridgeLevelId level = widget.source.store.level;
+  int days = 0;
+  final Set<String> keys = <String>{};
+  bool closed = false;
+  ReadingStore get ledger => ReadingStore(
+    widget.source.store.prefs,
+    scope,
+    level,
+    clock: () => DateTime.now().add(Duration(days: days)),
+  );
+  Future<void> clearChecks() async {
+    final ReadingStore source = widget.source.store;
+    for (final String key in keys) {
+      if (key.startsWith('$scope.')) await source.prefs.remove(key);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (!closed) unawaited(clearChecks());
+    super.dispose();
+  }
+
+  Future<void> exit() async {
+    final ReadingStore source = widget.source.store;
+    await clearChecks();
+    if (keys.any(source.prefs.containsKey)) return;
+    await source.prefs.setBool(_closedCheck, true);
+    closed = true;
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ReadingStore check = ledger;
+    keys.add(check.key);
+    keys.add(ListeningStore(check).key);
+    return _page('真机验收 · 独立记录', <Widget>[
+      const Text('只写入临时记录，返回时清除。日期偏移只用于本次复测。'),
+      Wrap(
+        spacing: 6,
+        children: <Widget>[
+          for (final CambridgeLevelId id in CambridgeLevelId.values)
+            ChoiceChip(
+              label: Text('验收 ${id.name.toUpperCase()}'),
+              selected: level == id,
+              onSelected: (_) => setState(() {
+                level = id;
+                days = 0;
+              }),
+            ),
+        ],
+      ),
+      Row(
+        children: <Widget>[
+          Text('第 ${days + 1} 天'),
+          TextButton(
+            onPressed: () => setState(() => days++),
+            child: const Text('模拟次日'),
+          ),
+          TextButton(onPressed: exit, child: const Text('结束并清除验收')),
+        ],
+      ),
+      ReadingEntry(
+        check,
+        widget.source.ask,
+        audio: widget.source.audio,
+        mediaBase: widget.source.mediaBase,
+        allowDeviceCheck: false,
+        key: ValueKey<String>('${level.name}.$days'),
+      ),
+    ]);
   }
 }
 
