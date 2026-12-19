@@ -64,9 +64,15 @@ def pdf_pages(file):
                 ratio = min(2.0, 1350 / max(page.rect.width, page.rect.height))
                 image = page.get_pixmap(matrix=pymupdf.Matrix(ratio, ratio),
                                         colorspace=pymupdf.csGRAY)
+                png = image.tobytes("png")
+                del image
+                # Scans rarely reuse images. Drop decoded pages before Tesseract
+                # runs so the import worker stays below its RSS watchdog limit.
+                pymupdf.TOOLS.store_shrink(0)
                 proc = subprocess.run(["tesseract", "stdin", "stdout", "-l", "eng"],
-                                      input=image.tobytes("png"), capture_output=True,
+                                      input=png, capture_output=True,
                                       timeout=70, check=True)
+                del png
                 text = proc.stdout.decode("utf8", "replace").strip()
             n = page.number + 1
             pages.append({"page": n, "ocr": ocr, "text": text})

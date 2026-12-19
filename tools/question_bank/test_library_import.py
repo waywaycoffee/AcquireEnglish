@@ -40,6 +40,27 @@ class DownloadTests(unittest.IsolatedAsyncioTestCase):
 
 
 class LibraryTests(unittest.TestCase):
+    def test_scans_release_cache_before_each_ocr_call(self):
+        import pymupdf
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "scan.pdf"
+            with pymupdf.open() as doc:
+                for _ in range(2):
+                    doc.new_page()
+                doc.save(path)
+            events = []
+            with patch.object(pymupdf.TOOLS, "store_shrink",
+                              side_effect=lambda n: events.append(n)), \
+                    patch.object(lib.subprocess, "run") as run:
+                def recognize(*args, **kwargs):
+                    self.assertTrue(kwargs["input"].startswith(b"\x89PNG"))
+                    events.append("ocr")
+                    return lib.subprocess.CompletedProcess(args, 0, b"Part 1")
+                run.side_effect = recognize
+                result = lib.pdf_pages(path)
+            self.assertEqual(events, [0, "ocr", 0, "ocr"])
+            self.assertEqual(result["sections"], [[1, "part 1"], [2, "part 1"]])
+
     def test_progress_reader_does_not_block_ingest_commit(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "library.sqlite"
