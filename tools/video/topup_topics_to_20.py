@@ -132,6 +132,8 @@ def load_keep_and_used() -> tuple[set[str], set[str], Counter, Counter]:
 
 
 def pick_level(topic: str, by_tl: Counter) -> str:
+    # 占位等级：按缺口配平选的，不是实测；入库(level_status=unmeasured)后必须用
+    # measure_catalog_subs.py + reclassify_catalog.py 按真实字幕重测。
     # Prefer levels with fewest items for this topic
     ranked = sorted(LEVELS, key=lambda lv: (by_tl[(topic, lv)], LEVELS.index(lv)))
     return ranked[0]

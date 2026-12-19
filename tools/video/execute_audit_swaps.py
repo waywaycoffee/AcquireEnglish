@@ -378,6 +378,7 @@ def main() -> int:
         for p in picked:
             topic = p["topic"]
             level = sorted(LEVELS, key=lambda lv: (by_tl[(topic, lv)], LEVELS.index(lv)))[0]
+            # 占位等级：按缺口配平选的，不是实测；入库后由 reclassify_catalog.py 按字幕重测
             by_tl[(topic, level)] += 1
             cmd = [
                 sys.executable,
