@@ -1,0 +1,559 @@
+{
+  "schema": "ket-staged-release-summary/v1",
+  "generated_at": "2026-12-19T03:35:11.251343Z",
+  "level": "ket",
+  "book": "A2 Key for Schools 2 (2022), Schools Set 2",
+  "source_pdf_sha256": "fc1db693b2e316ec98761b807eeeffd880d4f464d49d062b4c3b595bc63a5bae",
+  "source_pdf_pages": 131,
+  "ocr_cache_pages": 131,
+  "published_sets": [
+    {
+      "id": "ket7",
+      "name": "校园版 2 · Test 1",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "minutes": [
+        60,
+        32,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            9,
+            10
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ],
+          [
+            18
+          ]
+        ],
+        "listening": [
+          [
+            19,
+            20
+          ],
+          [
+            21
+          ],
+          [
+            22
+          ],
+          [
+            23
+          ],
+          [
+            24
+          ]
+        ],
+        "listening_script": [
+          88,
+          89,
+          90,
+          91,
+          92,
+          93
+        ],
+        "speaking": [
+          [
+            73,
+            74
+          ],
+          [
+            75,
+            126
+          ]
+        ]
+      },
+      "answer_pages": {
+        "reading": 85,
+        "listening": 88
+      },
+      "audio_sha256": [
+        "7f888fffd4e12bc1ce363cda989e204235403730bfed83f2120348afc2b2e466",
+        "eec0e7901f515d6a4a2ec2930621730249ab829846778fc599097c8103d82b65",
+        "2bc5a2bf64aa1581ab4925bcae68c650dc863b312ce811365bc4224b11d268d9",
+        "e831b577a04d84e6373d8eb2ea8633f52b928fc7fd552758d68d009cb371ef4b",
+        "ba6c176f2fadc5f19b0e064f5cb895244d5dbb2e7d6b6c1c859ea7b1438847cc"
+      ],
+      "ecs_object_readback": 31,
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "dbd16b364f56244fc1f55bfe35c1ec983b9857a79cda2aedb40e92f59f966031",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      },
+      "publish_timing_sec": 153.734,
+      "image_source_bytes": 3118620,
+      "audio_source_bytes": 29900151,
+      "audio_duration_sec": [
+        394.143,
+        231.226,
+        232.816,
+        400.19,
+        610.384
+      ]
+    },
+    {
+      "id": "ket8",
+      "name": "校园版 2 · Test 2",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "minutes": [
+        60,
+        33,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            25,
+            26
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            31
+          ],
+          [
+            32
+          ],
+          [
+            33
+          ],
+          [
+            34
+          ]
+        ],
+        "listening": [
+          [
+            35,
+            36
+          ],
+          [
+            37
+          ],
+          [
+            38
+          ],
+          [
+            39
+          ],
+          [
+            40
+          ]
+        ],
+        "listening_script": [
+          97,
+          98,
+          99,
+          100,
+          101,
+          102
+        ],
+        "speaking": [
+          [
+            76,
+            77
+          ],
+          [
+            78,
+            127
+          ]
+        ]
+      },
+      "answer_pages": {
+        "reading": 94,
+        "listening": 97
+      },
+      "audio_sha256": [
+        "3f262fa08a880c973ed5d4c279ba6451b748fa34b1464a7c5ea2bba2432a5903",
+        "950baf1bc6cc575e35cbf138059aa6e8fdf4f297e665b42edb75b5a37c4bac4b",
+        "b17291a13021422a5a7e8b4e16dbbe9a3fb2201da9f1e5b6f57ab710ae8fb7cd",
+        "3ab92625790ac6c77d378e78385500969685fa304a933a93076f2b052b26158d",
+        "d167121d807809c164d0ab976a967cff15cb710420eb115eb3582045e028a6b0"
+      ],
+      "ecs_object_readback": 31,
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "dbd16b364f56244fc1f55bfe35c1ec983b9857a79cda2aedb40e92f59f966031",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      },
+      "publish_timing_sec": 78.356,
+      "image_source_bytes": 3205729,
+      "audio_source_bytes": 30808794,
+      "audio_duration_sec": [
+        426.956,
+        253.849,
+        243.476,
+        394.612,
+        606.657
+      ]
+    },
+    {
+      "id": "ket9",
+      "name": "校园版 2 · Test 3",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "minutes": [
+        60,
+        32,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            41,
+            42
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            45,
+            46
+          ],
+          [
+            47
+          ],
+          [
+            48
+          ],
+          [
+            49
+          ],
+          [
+            50
+          ]
+        ],
+        "listening": [
+          [
+            51,
+            52
+          ],
+          [
+            53
+          ],
+          [
+            54
+          ],
+          [
+            55
+          ],
+          [
+            56
+          ]
+        ],
+        "listening_script": [
+          106,
+          107,
+          108,
+          109,
+          110,
+          111
+        ],
+        "speaking": [
+          [
+            79,
+            80
+          ],
+          [
+            81,
+            128
+          ]
+        ]
+      },
+      "answer_pages": {
+        "reading": 103,
+        "listening": 106
+      },
+      "audio_sha256": [
+        "c02d307e532ba2dd91b6c8f169b86b9713040cc611557805c0cf47f613fdfec3",
+        "32ea0c0866acce555a05f5a2febe8b9b6573454bffa19878dfa1786731519974",
+        "e809c5243bfa3678ef6a52e62555bcd18acdc06c58994e0a313d037f973d8592",
+        "a8a5c5a8d80464fff5289a54dbf386cbde14adc1f3ece26d79e6ba57d20b69ca",
+        "4cfa78fb4cb9233ed5786474234d416f51a2c405fa5fd6c95c1baf95c0a95a37"
+      ],
+      "ecs_object_readback": 31,
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "dbd16b364f56244fc1f55bfe35c1ec983b9857a79cda2aedb40e92f59f966031",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      },
+      "publish_timing_sec": 78.279,
+      "image_source_bytes": 3174821,
+      "audio_source_bytes": 30167448,
+      "audio_duration_sec": [
+        387.758,
+        219.577,
+        236.517,
+        419.241,
+        622.372
+      ]
+    },
+    {
+      "id": "ket10",
+      "name": "校园版 2 · Test 4",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "minutes": [
+        60,
+        31,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            57,
+            58
+          ],
+          [
+            59,
+            60
+          ],
+          [
+            61,
+            62
+          ],
+          [
+            63
+          ],
+          [
+            64
+          ],
+          [
+            65
+          ],
+          [
+            66
+          ]
+        ],
+        "listening": [
+          [
+            67,
+            68
+          ],
+          [
+            69
+          ],
+          [
+            70
+          ],
+          [
+            71
+          ],
+          [
+            72
+          ]
+        ],
+        "listening_script": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "speaking": [
+          [
+            82,
+            83
+          ],
+          [
+            84,
+            129
+          ]
+        ]
+      },
+      "answer_pages": {
+        "reading": 112,
+        "listening": 115
+      },
+      "audio_sha256": [
+        "c4006c7aead27a02ac6efde16d68a170d5f7b1493575e13eddc8c92f829bf3e4",
+        "7a502b4859538e872eb634b198ff467eba68862c9393ae4b0fa025f9efd8c40e",
+        "48ce3a826373afb504484bd9e4364b923ba75bea2f161b053bba38a084c7528f",
+        "07bf63da877b1d1eab1196f7292d410d4e2984b005b9dc1b6178794c3c5c2ec1",
+        "491385d001214e7e2f6187e3ffaed84f5302db5667beaf8220fa08420f5ae8e9"
+      ],
+      "ecs_object_readback": 31,
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "dbd16b364f56244fc1f55bfe35c1ec983b9857a79cda2aedb40e92f59f966031",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      },
+      "publish_timing_sec": 88.693,
+      "image_source_bytes": 3159079,
+      "audio_source_bytes": 29673720,
+      "audio_duration_sec": [
+        397.922,
+        228.229,
+        232.582,
+        403.838,
+        592.036
+      ]
+    }
+  ],
+  "totals": {
+    "sets": 4,
+    "unique_page_images": 104,
+    "unique_audio": 20,
+    "ecs_objects_per_set": 31,
+    "ecs_objects_total": 124,
+    "public_image_checks": 104,
+    "public_audio_range_checks": 20,
+    "answer_key_entries_per_set": 55,
+    "prompt_sections_per_set": 4,
+    "accepted_structured_questions": 0,
+    "image_source_bytes": 12658249,
+    "audio_source_bytes": 120550113,
+    "publish_elapsed_sec": 399.062
+  },
+  "index_chain": [
+    {
+      "id": "ket7",
+      "before_sha256": "1e1f770b9f7dfa2ac92451f628501c28dc800ccd41cb16a47256e4aea54c3507",
+      "after_sha256": "ea24d43025e1175dedd0b70ec8424ad98e4686fa6f67eeac764d285d35119eb3",
+      "elapsed_sec": 153.734,
+      "images_bytes": 3118620,
+      "audio_bytes": 29900151,
+      "audio_duration_sec": [
+        394.143,
+        231.226,
+        232.816,
+        400.19,
+        610.384
+      ]
+    },
+    {
+      "id": "ket8",
+      "before_sha256": "ea24d43025e1175dedd0b70ec8424ad98e4686fa6f67eeac764d285d35119eb3",
+      "after_sha256": "28b555b6c77801ca09ca2c6d682aa93787a724f1e925d8e3b67f16981b6bf149",
+      "elapsed_sec": 78.356,
+      "images_bytes": 3205729,
+      "audio_bytes": 30808794,
+      "audio_duration_sec": [
+        426.956,
+        253.849,
+        243.476,
+        394.612,
+        606.657
+      ]
+    },
+    {
+      "id": "ket9",
+      "before_sha256": "28b555b6c77801ca09ca2c6d682aa93787a724f1e925d8e3b67f16981b6bf149",
+      "after_sha256": "b488595209e07772940d2bd547a3a370191eaf1f711daeae0675edf416771de4",
+      "elapsed_sec": 78.279,
+      "images_bytes": 3174821,
+      "audio_bytes": 30167448,
+      "audio_duration_sec": [
+        387.758,
+        219.577,
+        236.517,
+        419.241,
+        622.372
+      ]
+    },
+    {
+      "id": "ket10",
+      "before_sha256": "b488595209e07772940d2bd547a3a370191eaf1f711daeae0675edf416771de4",
+      "after_sha256": "dbd16b364f56244fc1f55bfe35c1ec983b9857a79cda2aedb40e92f59f966031",
+      "elapsed_sec": 88.693,
+      "images_bytes": 3159079,
+      "audio_bytes": 29673720,
+      "audio_duration_sec": [
+        397.922,
+        228.229,
+        232.582,
+        403.838,
+        592.036
+      ]
+    }
+  ],
+  "verification": {
+    "answer_pages_visual_checked": true,
+    "question_page_map_checked": true,
+    "speaking_prompt_and_visual_pages_checked": true,
+    "same_set_audio_mapping_checked": true,
+    "ecs_cas_backup_and_readback": true,
+    "windows_public_independent_readback": true,
+    "structure_unittest_count": 10,
+    "full_width_normalization_policy": "KET answer transcription was checked from high-resolution page images; official alternatives are retained. This release does not claim automatic semantic grading of slash/parenthetical/time variants."
+  },
+  "quality_boundary": [
+    "Original page images plus answer keys and paper-level audio; not structured question extraction acceptance.",
+    "Writing sample pages remain local evidence and are not inserted as practice question sections.",
+    "Speaking sections are prompt/visual page sets; no interactive scoring acceptance.",
+    "Open answers and official variants such as horse(s), 8:35 / eight thirty-five, tablet / tablets and lot / load require grading normalization review before automatic scoring.",
+    "answer_key_entries are not accepted structured questions."
+  ],
+  "operations": {
+    "ecs_existing_batch_wal_library_import_search_not_restarted": true,
+    "ecs_low_memory_backoff_observed": true,
+    "publish_lock": "flock ket_publish.lock",
+    "private_oss_signed_urls_used": false
+  }
+}

@@ -18,24 +18,28 @@ def _keys(count: int, mode: int) -> list[str]:
 
 
 def _set(level: str = "fce") -> dict:
-    from cambridge_page_profiles import FCE_PROFILE, PET_PROFILE
+    from cambridge_page_profiles import FCE_PROFILE, KET_PROFILE, PET_PROFILE
 
-    profile = FCE_PROFILE if level == "fce" else PET_PROFILE
+    profile = {"fce": FCE_PROFILE, "ket": KET_PROFILE, "pet": PET_PROFILE}[level]
+    set_id = {"fce": "fce5", "ket": "ket7", "pet": "pet10"}[level]
     papers = []
-    for paper_index, paper_profile in enumerate(profile):
+    for paper_profile in profile:
         sections = []
         for count, mode_spec in zip(paper_profile.key_counts, paper_profile.modes):
             mode = mode_spec[-1] if isinstance(mode_spec, tuple) else mode_spec
             sections.append({"pages": [JPG], "mode": mode, "keys": _keys(count, mode)})
-        audio = [f"{i:064x}.mp3" for i in range(4)] if paper_index == 2 else []
-        script = [JPG] if level == "pet" and paper_index == 2 else []
+        audio = (
+            [f"{i:064x}.mp3" for i in range(paper_profile.audio_count or 0)]
+            if paper_profile.audio_required else []
+        )
+        script = [JPG] if paper_profile.script_required else []
         papers.append({
             "minutes": paper_profile.minutes,
             "audio": audio,
             "script": script,
             "sections": sections,
         })
-    return {"id": "fce5" if level == "fce" else "pet10", "name": "test", "papers": papers}
+    return {"id": set_id, "name": "test", "papers": papers}
 
 
 class CambridgePageProfileTests(unittest.TestCase):
@@ -69,7 +73,7 @@ class CambridgePageProfileTests(unittest.TestCase):
     def test_fce_requires_four_unique_audio_tracks(self):
         data = _set("fce")
         data["papers"][2]["audio"][-1] = data["papers"][2]["audio"][0]
-        with self.assertRaisesRegex(ValueError, "four unique audio"):
+        with self.assertRaisesRegex(ValueError, "4 unique audio"):
             validate_page_set(data, "fce")
 
     def test_fce_rejects_audio_on_reading_paper(self):
@@ -90,8 +94,31 @@ class CambridgePageProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "transcript pages"):
             validate_page_set(data, "pet")
 
+    def test_ket_profile_has_three_papers_five_audio_and_script_pages(self):
+        data = _set("ket")
+        validate_page_set(data, "ket")
+        self.assertEqual([len(p["sections"]) for p in data["papers"]], [7, 5, 2])
+        self.assertEqual(
+            [len(s["keys"]) for s in data["papers"][0]["sections"]],
+            [6, 7, 5, 6, 6, 1, 1],
+        )
+        self.assertEqual(len(data["papers"][1]["audio"]), 5)
+        self.assertEqual(len(data["papers"][1]["script"]), 1)
+        data["papers"][1]["audio"].pop()
+        with self.assertRaisesRegex(ValueError, "5 unique audio"):
+            validate_page_set(data, "ket")
+
+    def test_ket_rejects_four_paper_fce_shape(self):
+        data = _set("fce")
+        with self.assertRaisesRegex(ValueError, "expected 3 papers"):
+            validate_page_set(data, "ket")
+
     def test_expected_prefixes_keep_existing_index_history(self):
         self.assertEqual(expected_prefix_for("fce"), ("fce", "fce2", "fce3", "fce4"))
+        self.assertEqual(
+            expected_prefix_for("ket"),
+            ("ket", "ket2", "ket3", "ket4", "ket5", "ket6"),
+        )
         self.assertEqual(
             expected_prefix_for("pet"),
             tuple(f"pet{i}" if i > 1 else "pet" for i in range(1, 10)),

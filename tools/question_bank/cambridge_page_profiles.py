@@ -50,7 +50,21 @@ FCE_PROFILE = (
     PaperProfile(4, (1, 1, 1, 1), (-2, -2, -2, -2), 14, False, 0, False),
 )
 
-PROFILES = {"pet": PET_PROFILE, "fce": FCE_PROFILE}
+KET_PROFILE = (
+    PaperProfile(
+        7,
+        (6, 7, 5, 6, 6, 1, 1),
+        (3, 3, 3, 3, 0, -1, -1),
+        60,
+        False,
+        0,
+        False,
+    ),
+    PaperProfile(5, (5, 5, 5, 5, 5), (3, 0, 3, 3, 8), 32, True, 5, True),
+    PaperProfile(2, (1, 1), (-2, -2), 10, False, 0, False),
+)
+
+PROFILES = {"pet": PET_PROFILE, "fce": FCE_PROFILE, "ket": KET_PROFILE}
 CHOICE_WIDTHS = {
     3: "ABC",
     4: "ABCD",
@@ -94,8 +108,13 @@ def validate_page_set(
     if not isinstance(papers, list) or len(papers) != len(profiles):
         raise ValueError(f"{set_id}: expected {len(profiles)} papers")
 
+    role_names = {
+        "fce": ("reading", "writing", "listening", "speaking"),
+        "pet": ("reading", "writing", "listening", "speaking"),
+        "ket": ("reading_writing", "listening", "speaking"),
+    }[level]
     for paper_index, (paper, profile) in enumerate(zip(papers, profiles)):
-        role = ("reading", "writing", "listening", "speaking")[paper_index]
+        role = role_names[paper_index]
         if not isinstance(paper, Mapping):
             raise ValueError(f"{set_id} {role}: paper must be an object")
         if set(paper) != {"minutes", "audio", "script", "sections"}:
@@ -162,24 +181,27 @@ def validate_page_set(
         audio = paper["audio"]
         if not isinstance(audio, list):
             raise ValueError(f"{set_id} {role}: audio must be a list")
-        if role == "listening":
-            if len(audio) != 4 or len(set(audio)) != 4:
-                raise ValueError(f"{set_id} listening: expected four unique audio files")
+        if profile.audio_required:
+            expected_audio = profile.audio_count or 0
+            if len(audio) != expected_audio or len(set(audio)) != expected_audio:
+                raise ValueError(
+                    f"{set_id} {role}: expected {expected_audio} unique audio files"
+                )
             for name in audio:
                 if not _valid_hash_media(name, AUDIO_NAME_RE):
-                    raise ValueError(f"{set_id} listening: bad audio name {name!r}")
+                    raise ValueError(f"{set_id} {role}: bad audio name {name!r}")
         elif audio:
             raise ValueError(f"{set_id} {role}: only listening may declare audio")
 
         script = paper["script"]
         if not isinstance(script, list):
             raise ValueError(f"{set_id} {role}: script must be a list")
-        if role == "listening":
+        if profile.script_required:
             if require_script_pages and not script:
-                raise ValueError(f"{set_id} listening: transcript pages are required")
+                raise ValueError(f"{set_id} {role}: transcript pages are required")
             for name in script:
                 if not _valid_hash_media(name, IMAGE_NAME_RE):
-                    raise ValueError(f"{set_id} listening: bad script image {name!r}")
+                    raise ValueError(f"{set_id} {role}: bad script image {name!r}")
         elif script:
             raise ValueError(f"{set_id} {role}: only listening may declare script")
 
@@ -189,4 +211,6 @@ def expected_prefix_for(level: str) -> tuple[str, ...]:
         return ("fce", "fce2", "fce3", "fce4")
     if level == "pet":
         return tuple(f"pet{i}" if i > 1 else "pet" for i in range(1, 10))
+    if level == "ket":
+        return tuple(f"ket{i}" if i > 1 else "ket" for i in range(1, 7))
     raise ValueError(f"unsupported level: {level}")
