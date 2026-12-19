@@ -112,6 +112,8 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
             prompt, _, options = self.calls[-1]
             self.assertIn("driver", prompt)
             self.assertIs(options["visual"], visual)
+            self.assertEqual("most recent image" in prompt, visual)
+            self.assertEqual("voice only" in prompt, not visual)
             await ws.close()
 
     async def test_cafe_uses_same_prompt_for_both_turn_settings(self):

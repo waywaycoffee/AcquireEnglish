@@ -100,7 +100,15 @@ def create_mobile_app(prompt: str) -> web.Application:
                         if not isinstance(visual, bool) or not isinstance(topic, str) or not 0 < len(topic.strip()) <= 120:
                             raise _TrialError("课堂参数错误。")
                         options["visual"] = visual
-                        lesson_prompt = (
+                        vision_hint = (
+                            "You may receive periodic camera snapshots, not continuous video. "
+                            "When asked if you can see me, use the most recent image. If a person is visible, "
+                            "confirm with one concrete detail like shirt color or hand position. "
+                            "If no image arrived yet, say you are waiting for a picture. "
+                            "If the learner is out of frame, describe what is actually visible. "
+                            if visual else "This call is voice only. Do not claim to see the learner. "
+                        )
+                        lesson_prompt = vision_hint + (
                             "You are Mia, teaching a child English. Invite a personal sentence using the study text. "
                             "Answer what they asked first. On each normal turn end with ONE short, new, "
                             "concrete follow-up about their last detail, a choice, or a sentence starter. "

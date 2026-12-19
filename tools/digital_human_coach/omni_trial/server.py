@@ -150,10 +150,11 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
     closing = False
     # Only operational counters. Do not log any audio, text, identity or headers.
     frames = voiced = turns = played = 0
+    images = visual_replies = 0
     help_turn = _QuietHelp(patient) if greeting else None
 
     async def upload():
-        nonlocal frames, voiced
+        nonlocal frames, voiced, images
         # 40 ms frames. Allow a small initial scheduling burst, and repay up
         # to 3 s of actual network stalls without backing up the microphone.
         credit = 12.0
@@ -169,6 +170,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
                 last_image = now
                 await cloud.send_json({"type": "input_image_buffer.append",
                                        "image": base64.b64encode(packet.data[3:]).decode("ascii")})
+                images += 1
                 await client.send_json({"type": "frame"})
                 continue
             if help_turn and packet.type == WSMsgType.TEXT:
@@ -196,6 +198,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
             })
 
     async def download():
+        nonlocal visual_replies
         nonlocal cloud, active, ready_at, turns, played
         connection = connect_qwen(prompt, patient=True) if patient else connect_qwen(prompt)
         async with connection as upstream:
@@ -212,6 +215,14 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
                 kind = event.get("type")
                 response = event.get("response") or {}
                 rid = event.get("response_id") or response.get("id")
+                if visual and kind == "response.done":
+                    usage = response.get("usage") or {}
+                    details = usage.get("input_tokens_details") or usage.get("input_token_details") or {}
+                    if isinstance(details, dict) and any(
+                        isinstance(details.get(k), int) and details[k] > 0
+                        for k in ("image_tokens", "video_tokens")
+                    ):
+                        visual_replies += 1
                 if closing:
                     if kind == "response.done" and (not rid or rid == active):
                         return
@@ -304,7 +315,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
             await asyncio.gather(up, down, return_exceptions=True)
             await meter.close()
             if help_turn:
-                print(f"Mia call frames={frames} voiced={voiced} turns={turns} sent_ms={played // 48} "
+                print(f"Mia call visual={visual} images={images} replies_with_visual_tokens={visual_replies} frames={frames} voiced={voiced} turns={turns} sent_ms={played // 48} "
                       f"offers={help_turn.offers} nudges={help_turn.sent} failed={help_turn.failed}", flush=True)
 
 
