@@ -30,6 +30,7 @@ import '../domain/cambridge_lessons.dart';
 import '../domain/cambridge_mock.dart';
 import '../domain/cambridge_paper.dart';
 import '../domain/cambridge_plan.dart';
+import '../domain/cambridge_session.dart';
 import '../domain/cambridge_unit.dart';
 import '../domain/cambridge_video_lesson.dart';
 import '../domain/reading_store.dart';
@@ -44,6 +45,7 @@ import 'reading_path.dart';
 part 'cambridge_planner.dart';
 part 'cambridge_video.dart';
 part 'cambridge_attempt.dart';
+part 'cambridge_full_exam.dart';
 part 'cambridge_feedback.dart';
 
 class CambridgePapersScreen extends ConsumerStatefulWidget {
@@ -131,6 +133,10 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
     if (mounted) setState(() {});
   }
 
+  void refreshMocks() {
+    if (mounted) setState(() {});
+  }
+
   Widget report() {
     int correct = 0, total = 0, submitted = 0, blank = 0, completed = 0;
     final weak = <(PracticePaper, int, int)>[];
@@ -170,7 +176,7 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '完整作答 $completed / ${sets.length} 套',
+              '分卷练习 · 完整作答 $completed / ${sets.length} 套',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -228,6 +234,7 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
               : "分项巩固"} · ${set.papers.fold<int>(0, (v, p) => v + p.objectiveCount)} 道客观题',
         ),
         children: [
+          mockButton(set),
           for (final p in set.papers)
             Builder(
               builder: (context) {
@@ -326,6 +333,7 @@ class _PapersState extends ConsumerState<CambridgePapersScreen> {
                   padding: const EdgeInsets.all(12),
                   children: [
                     if (offline) const Text('使用本机目录，试卷图片和录音仍需联网。'),
+                    trainingCard(ref.watch(studyAccountProvider)),
                     report(),
                     CambridgePlannerEntry(level: widget.level),
                     for (final (i, set) in sets.indexed) setCard(set, i),

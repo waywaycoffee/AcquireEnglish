@@ -2,6 +2,13 @@ part of 'cambridge_papers_screen.dart';
 
 class _Attempt extends StatefulWidget {
   const _Attempt({
+    super.key,
+    this.initialPart = 0,
+    this.live,
+    this.reviewRun,
+    this.onAdvance,
+    this.onSave,
+    this.saveFailed = false,
     required this.paper,
     required this.base,
     required this.prefs,
@@ -10,6 +17,10 @@ class _Attempt extends StatefulWidget {
     this.previous,
     this.drill,
   });
+  final int initialPart;
+  final MockRun? live, reviewRun;
+  final VoidCallback? onAdvance, onSave;
+  final bool saveFailed;
   final PracticePaper paper;
   final String base;
   final SharedPreferences prefs;
@@ -28,7 +39,7 @@ class _AttemptState extends State<_Attempt> {
   late final deadline =
       widget.previous?.deadline ?? now + paper.minutes * 60000;
   late bool done = widget.previous?.done ?? false;
-  late int section = widget.drill ?? 0;
+  late int section = widget.drill ?? widget.initialPart;
   late int seconds = ((deadline - now) / 1000).ceil();
   int get now => DateTime.now().millisecondsSinceEpoch;
   Timer? ticker, debounce;
@@ -39,6 +50,12 @@ class _AttemptState extends State<_Attempt> {
   void initState() {
     super.initState();
     if (!done && !drill) {
+      if (seconds <= 0 && widget.live != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) finish();
+        });
+        return;
+      }
       if (seconds <= 0) done = true;
       persist();
       if (!done)
@@ -56,6 +73,10 @@ class _AttemptState extends State<_Attempt> {
   Future<void> persist() async {
     debounce?.cancel();
     if (drill) return;
+    if (widget.live != null) {
+      widget.onSave!();
+      return;
+    }
     try {
       final ok = await widget.prefs.setString(
         paper.storageKey,
@@ -107,6 +128,11 @@ class _AttemptState extends State<_Attempt> {
   void finish() {
     if (done) return;
     ticker?.cancel();
+    if (widget.live != null) {
+      debounce?.cancel();
+      widget.onAdvance!();
+      return;
+    }
     setState(() => done = true);
     if (drill) {
       if (widget.onChecked != null) {
@@ -141,7 +167,9 @@ class _AttemptState extends State<_Attempt> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('确认交卷？'),
-        content: Text('还有 $left 题未答。未答客观题计错。'),
+        content: Text(
+          '还有 $left 题未答。未答客观题计错。${widget.live == null ? "" : "交卷后不能返回修改。"}',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -164,6 +192,8 @@ class _AttemptState extends State<_Attempt> {
   Widget question(PaperSection s, int i) {
     final q = s.start + i;
     final value = answers[q];
+    final item = s.questions.isEmpty ? null : s.questions[i];
+    final clip = item?.clip;
     final words = RegExp(
       r"[a-zA-Z]+(?:['-][a-zA-Z]+)*",
     ).allMatches(value).length;
@@ -178,6 +208,11 @@ class _AttemptState extends State<_Attempt> {
               '第 ${q + 1} 题',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            if (item != null) ...[
+              if (item.stem.isNotEmpty) Text(item.stem),
+              for (final (n, option) in item.options.indexed)
+                Text('${"ABCDEFGH"[n]} · $option'),
+            ],
             if (s.mode > 0)
               Wrap(
                 spacing: 8,
@@ -245,6 +280,31 @@ class _AttemptState extends State<_Attempt> {
                   SelectableText(s.keys[i].split('/').skip(1).join(' · ')),
                 ],
               ),
+            if (done && item != null) ...[
+              if (item.explanation.isNotEmpty) Text('解析 · ${item.explanation}'),
+              if (item.evidence.isNotEmpty) Text('原文依据 · ${item.evidence}'),
+              if (item.distractors.isNotEmpty)
+                Text('干扰项 · ${item.distractors}'),
+              if (clip != null && clip.$1 < paper.audio.length)
+                TextButton.icon(
+                  onPressed: () => audioKey.currentState?.playClip(clip),
+                  icon: const Icon(Icons.hearing),
+                  label: const Text('重听对应片段'),
+                ),
+            ],
+            if (done &&
+                !s.objective &&
+                value.trim().isNotEmpty &&
+                widget.reviewRun != null)
+              _Rubric(
+                text: value,
+                prompt: [s.keys[i], if (item != null) item.stem].join(' '),
+                oral: s.mode == -2,
+                level: paper.id.substring(0, 3),
+                run: widget.reviewRun!,
+                id: '${paper.id}:$q',
+                onSave: widget.onSave!,
+              ),
             if (done && !s.objective && value.trim().isNotEmpty)
               _Feedback(
                 text: value,
@@ -258,6 +318,7 @@ class _AttemptState extends State<_Attempt> {
     );
   }
 
+  final audioKey = GlobalKey<_AudioState>();
   int _voiceRevision = 0;
   @override
   Widget build(BuildContext context) {
@@ -293,7 +354,11 @@ class _AttemptState extends State<_Attempt> {
       body: SafeArea(
         child: Column(
           children: [
-            if (failed) const Text('本机保存失败，请在当前页完成。'),
+            if (widget.live != null)
+              Text(
+                '整套模考 · 第 ${widget.live!.current + 1} / ${widget.live!.rows.length} 卷 · 退出仍计时',
+              ),
+            if (failed || widget.saveFailed) const Text('本机保存失败，请在当前页完成。'),
             if (done && total > 0)
               Text('客观题 ${total - errors} / $total · 填空按已收录写法整题判分'),
             if (!drill)
@@ -317,7 +382,9 @@ class _AttemptState extends State<_Attempt> {
               ),
             if (paper.audio.isNotEmpty)
               _AudioBar(
-                key: ValueKey(done),
+                key: audioKey,
+                live: widget.live,
+                onSave: widget.onSave,
                 urls: [for (final track in paper.audio) widget.base + track],
                 initial: drill && paper.audio.length == sections.length
                     ? section
@@ -329,7 +396,8 @@ class _AttemptState extends State<_Attempt> {
                 padding: const EdgeInsets.all(12),
                 children: [
                   Text(s.title, style: Theme.of(context).textTheme.titleLarge),
-                  Text(s.tip),
+                  if (widget.live == null) Text(s.tip),
+                  if (s.passage.isNotEmpty) SelectableText(s.passage),
                   if (s.pages.isNotEmpty) const Text('点图放大 · 可双指缩放'),
                   for (final page in s.pages) imagePage(page),
                   for (int i = 0; i < s.keys.length; i++) question(s, i),
@@ -346,7 +414,9 @@ class _AttemptState extends State<_Attempt> {
                   else if (done)
                     FilledButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('返回备考中心'),
+                      child: Text(
+                        widget.reviewRun == null ? '返回备考中心' : '返回成绩单',
+                      ),
                     )
                   else
                     FilledButton(
@@ -408,7 +478,15 @@ class _ImageState extends State<_SheetImage> {
 }
 
 class _AudioBar extends StatefulWidget {
-  const _AudioBar({super.key, required this.urls, required this.initial});
+  final MockRun? live;
+  final VoidCallback? onSave;
+  const _AudioBar({
+    super.key,
+    this.live,
+    this.onSave,
+    required this.urls,
+    required this.initial,
+  });
   final List<String> urls;
   final int initial;
   @override
@@ -416,11 +494,28 @@ class _AudioBar extends StatefulWidget {
 }
 
 class _AudioState extends State<_AudioBar> {
-  late int track = widget.initial;
+  late int track = widget.live?.track ?? widget.initial;
+  bool clipMode = false;
+  bool get locked => widget.live != null;
+  @override
+  void initState() {
+    super.initState();
+    if (locked && track < widget.urls.length)
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) play();
+      });
+  }
+
+  Future<void> playClip((int, int, int) clip) async {
+    if (locked || busy) return;
+    track = clip.$1;
+    await play(change: true, clip: clip);
+  }
+
   Player? player;
   bool playing = false, busy = false;
   String? error;
-  Future<void> play({bool change = false}) async {
+  Future<void> play({bool change = false, (int, int, int)? clip}) async {
     if (busy) return;
     setState(() {
       busy = true;
@@ -430,6 +525,21 @@ class _AudioState extends State<_AudioBar> {
       final fresh = player == null;
       final p = player ??= Player();
       if (fresh) {
+        final live = widget.live;
+        final paperIndex = live?.current;
+        if (live != null) {
+          final index = live.current;
+          p.stream.position.listen((v) {
+            if (!mounted ||
+                index != live.current ||
+                busy ||
+                v.inMilliseconds <= live.position)
+              return;
+            final last = live.position;
+            live.position = v.inMilliseconds;
+            if (last ~/ 2000 != live.position ~/ 2000) widget.onSave!();
+          });
+        }
         p.stream.playing.listen((v) {
           if (mounted) setState(() => playing = v);
         });
@@ -437,14 +547,37 @@ class _AudioState extends State<_AudioBar> {
           if (mounted) setState(() => error = '音频加载失败，请重试');
         });
         p.stream.completed.listen((v) {
-          if (v && mounted && track + 1 < widget.urls.length) {
+          if (!v || !mounted || clipMode || error != null) return;
+          if (live != null) {
+            if (live.current != paperIndex || track >= widget.urls.length)
+              return;
+            live.position = 0;
+            live.track = track + 1;
+            widget.onSave!();
+            if (live.track == widget.urls.length) {
+              setState(() => track = live.track);
+              return;
+            }
+          }
+          if (track + 1 < widget.urls.length) {
             track++;
             play(change: true);
           }
         });
       }
       if (fresh || change || p.state.completed) {
-        await p.open(Media(widget.urls[track]));
+        clipMode = clip != null;
+        await p.open(
+          Media(
+            widget.urls[track],
+            start: clip != null
+                ? Duration(milliseconds: clip.$2)
+                : locked
+                ? Duration(milliseconds: widget.live!.position)
+                : null,
+            end: clip == null ? null : Duration(milliseconds: clip.$3),
+          ),
+        );
       } else {
         await p.playOrPause();
       }
@@ -462,47 +595,68 @@ class _AudioState extends State<_AudioBar> {
   }
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      IconButton(
-        onPressed: busy ? null : () => play(change: error != null),
-        icon: Icon(playing ? Icons.pause : Icons.play_arrow),
-      ),
-      if (widget.urls.length > 1)
-        DropdownButton<int>(
-          value: track,
-          items: [
-            for (int i = 0; i < widget.urls.length; i++)
-              DropdownMenuItem(value: i, child: Text('音轨 ${i + 1}')),
-          ],
-          onChanged: busy
-              ? null
-              : (n) {
-                  if (n != null) {
-                    track = n;
-                    play(change: true);
-                  }
-                },
-        ),
-      Expanded(
-        child: error != null
-            ? Text(error!)
-            : player == null
-            ? const Text('播放配套录音')
-            : StreamBuilder<Duration>(
-                stream: player!.stream.position,
-                builder: (context, snapshot) {
-                  final length = player!.state.duration.inSeconds;
-                  final pos = snapshot.data?.inSeconds ?? 0;
-                  return Slider(
-                    value: pos.clamp(0, length).toDouble(),
-                    max: length.toDouble(),
-                    onChanged: (v) =>
-                        player!.seek(Duration(seconds: v.round())),
-                  );
-                },
+  Widget build(BuildContext context) => locked
+      ? Row(
+          children: [
+            const Icon(Icons.headphones),
+            Expanded(
+              child: Text(
+                error ??
+                    (track >= widget.urls.length
+                        ? '听力播放完毕'
+                        : '顺序播放 · ${track + 1}/${widget.urls.length}'),
               ),
-      ),
-    ],
-  );
+            ),
+            if (!busy &&
+                track < widget.urls.length &&
+                (!playing || error != null))
+              TextButton(
+                onPressed: () => play(change: true),
+                child: const Text('继续播放'),
+              ),
+          ],
+        )
+      : Row(
+          children: [
+            IconButton(
+              onPressed: busy ? null : () => play(change: error != null),
+              icon: Icon(playing ? Icons.pause : Icons.play_arrow),
+            ),
+            if (widget.urls.length > 1)
+              DropdownButton<int>(
+                value: track,
+                items: [
+                  for (int i = 0; i < widget.urls.length; i++)
+                    DropdownMenuItem(value: i, child: Text('音轨 ${i + 1}')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (n) {
+                        if (n != null) {
+                          track = n;
+                          play(change: true);
+                        }
+                      },
+              ),
+            Expanded(
+              child: error != null
+                  ? Text(error!)
+                  : player == null
+                  ? const Text('播放配套录音')
+                  : StreamBuilder<Duration>(
+                      stream: player!.stream.position,
+                      builder: (context, snapshot) {
+                        final length = player!.state.duration.inSeconds;
+                        final pos = snapshot.data?.inSeconds ?? 0;
+                        return Slider(
+                          value: pos.clamp(0, length).toDouble(),
+                          max: length.toDouble(),
+                          onChanged: (v) =>
+                              player!.seek(Duration(seconds: v.round())),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        );
 }

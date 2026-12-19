@@ -5,6 +5,39 @@ import 'cambridge_catalog.dart';
 String normalizeExamAnswer(String s) =>
     s.trim().toLowerCase().replaceAll('’', "'").replaceAll(RegExp(r'\s+'), ' ');
 
+class ExamQuestion {
+  ExamQuestion(Map<dynamic, dynamic> data, int mode) {
+    String field(String key) =>
+        data[key] is String ? (data[key] as String).trim() : '';
+    stem = field('stem');
+    explanation = field('explanation');
+    evidence = field('evidence');
+    distractors = field('distractors');
+    final choices = data['options'];
+    if (mode > 0 &&
+        choices is List &&
+        choices.length == mode &&
+        choices.every((x) => x is String && x.trim().isNotEmpty)) {
+      options = choices.cast<String>();
+    }
+    final track = data['audioTrack'],
+        start = data['startMs'],
+        end = data['endMs'];
+    if (track is int &&
+        track >= 0 &&
+        start is int &&
+        start >= 0 &&
+        end is int &&
+        end > start &&
+        end <= 7200000) {
+      clip = (track, start, end);
+    }
+  }
+  late final String stem, explanation, evidence, distractors;
+  List<String> options = const [];
+  (int, int, int)? clip;
+}
+
 class PaperSection {
   PaperSection(
     this.title,
@@ -12,9 +45,12 @@ class PaperSection {
     this.mode,
     this.pages,
     this.keys,
-    this.start,
-  );
-  final String title, tip;
+    this.start, {
+    this.passage = '',
+    this.questions = const [],
+  });
+  final String title, tip, passage;
+  final List<ExamQuestion> questions;
   // 0: gap, positive: number of choices, -1: writing, -2: speaking.
   final int mode, start;
   final List<String> pages, keys;
@@ -108,8 +144,23 @@ List<ExamSet> parseExams(String raw, CambridgeLevel level) {
             (mode == -2) != (spec.focus == CambridgeFocus.speaking) ||
             (mode != -2 && pages.isEmpty))
           throw const FormatException();
+        final questions = part['questions'];
         parts.add(
-          PaperSection(spec.title, spec.detail, mode, pages, keys, start),
+          PaperSection(
+            spec.title,
+            spec.detail,
+            mode,
+            pages,
+            keys,
+            start,
+            passage: part['passage'] is String ? part['passage'] as String : '',
+            questions:
+                questions is List &&
+                    questions.length == keys.length &&
+                    questions.every((q) => q is Map)
+                ? [for (final q in questions) ExamQuestion(q as Map, mode)]
+                : const [],
+          ),
         );
         start += keys.length;
       }
