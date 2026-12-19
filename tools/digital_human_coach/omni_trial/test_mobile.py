@@ -160,14 +160,36 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.calls)
         await ws.close()
 
-    async def test_deadline_and_shared_budget(self):
-        self.assertEqual((mobile._CALL_SECONDS, mobile._TOTAL_SECONDS), (300, 1800))
-        with patch.object(mobile, "_TOTAL_SECONDS", .15):
-            browser = await self.client()
-        ws = await self.start(browser)
-        self.assertEqual(await ws.receive_json(timeout=1), {"type": "ready"})
-        self.assertTrue(0 < self.calls[0][1] <= .15)
-        self.assertEqual((await ws.receive_json(timeout=1))["type"], "error")
+    async def test_course_duration_and_remaining_time(self):
+        browser = await self.client()
+        for minutes in (5, 10, 15, 20):
+            for seconds in (minutes * 60, 37):
+                ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+                await ws.send_json({"type": "start", "scenario": "lesson", "topic": "pose",
+                                    "minutes": minutes, "remaining_seconds": seconds})
+                self.assertEqual((await ws.receive_json(timeout=1))["type"], "ready")
+                self.assertTrue(seconds - 1 < self.calls[-1][1] <= seconds)
+                await ws.close()
+
+    async def test_reject_invalid_minutes_and_remainders(self):
+        browser = await self.client()
+        for minutes, seconds in ((30, 1), (True, 1), (5, 301), (20, 0), (15, True), ("5", 20)):
+            ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+            await ws.send_json({"type": "start", "scenario": "lesson", "topic": "test",
+                                "minutes": minutes, "remaining_seconds": seconds})
+            self.assertEqual((await ws.receive_json(timeout=1))["type"], "error")
+            await ws.close()
+        self.assertFalse(self.calls)
+
+    async def test_deadline_allows_next_call(self):
+        browser = await self.client()
+        ws = await browser.ws_connect(_PATH, headers=_HEADERS)
+        await ws.send_json({"type": "start", "scenario": "lesson", "topic": "test",
+                            "minutes": 20, "remaining_seconds": 1})
+        self.assertEqual((await ws.receive_json(timeout=1))["type"], "ready")
+        self.assertEqual((await ws.receive_json(timeout=2))["type"], "error")
         self.assertEqual((await ws.receive_json(timeout=1))["type"], "closed")
         await ws.close()
-        await self.refused(browser, 429)
+        next_call = await self.start(browser)
+        self.assertEqual((await next_call.receive_json(timeout=1))["type"], "ready")
+        await next_call.close()

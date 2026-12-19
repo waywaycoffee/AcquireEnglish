@@ -1,0 +1,21 @@
+[Unit]
+Description=Mia realtime English classroom
+After=network-online.target
+Wants=network-online.target
+Conflicts=mia-daily-lesson.service
+After=mia-daily-lesson.service
+
+[Service]
+WorkingDirectory=/opt/acquireenglish/mia-classroom
+Environment=PYTHONPATH=/opt/acquireenglish/mia-classroom:/opt/acquireenglish/shared
+ExecStartPre=/opt/acquireenglish/services/api/.venv/bin/python -c "from agent.realtime_usage import record_usage_async; assert callable(record_usage_async)"
+ExecStart=/opt/acquireenglish/services/api/.venv/bin/python phone_launcher.py
+Restart=always
+RestartSec=5
+RuntimeMaxSec=infinity
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
