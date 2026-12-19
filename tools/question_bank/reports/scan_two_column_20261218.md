@@ -154,8 +154,96 @@ v22 全新隔离目录复跑仍为 28 papers、120 parts、448 条客观题候�
 
 ECS 只读快照（2026-12-18 23:31 CST）：PID `645277`、`645278` 仍存活。来源状态 stored 1841、queued 3533、active 3、retry 3、excluded 13；资产 1621 个，对象 key 与元数据 key 均齐备并完成上传后回读校验；搜索 docs 1614、errors 0。3 条 retry 为单次超时/连接超时，保留给既有退避轮次处理。
 
+## 增量七：选项噪声清洗与离群标签分栏保护
+
+v23 在抽取选项格时统一清理 OCR 竖线、括号位置标记、答案框/页码页脚和尾部孤立小写残词；v26 进一步规范内部空白，并在标签横坐标收集时丢弃最左侧离群单字母残词，避免其把双栏分栏阈值拉到左侧材料区。v24 是一次坏对比：分栏正则/阈值未调好，选项缺失由 90 升至 103、共享选项词库恢复由 23 降至 6，不采用该目录作为基线。
+
+| 原因 | v22 | v23/v25/v26 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 93 | 90 |
+| `ocr_two_column_recovered` | 30 | 33 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 30 | 25 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 7 | 7 |
+| 开放复核合计 | 359 | 354 |
+
+v26 全新隔离目录 `.tmp/cambridge/run_ketpet8_v26/` 仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任务、200 条音频关联和 60 条来源文件；未上传 OSS、未更新线上索引。剩余 90 条选项缺失中，48 条为听力 Part1 图片三选一，文本 OCR 无法恢复图内选项；其余 42 条集中在 Reading Part1/2/3 与少量听力四选一，仍需对照原页裁图或二次 OCR。
+
+当前完整工作区 `tools.question_bank` 测试为 **137/137 通过**；本增量直接相关的 `test_scan_extract` 为 13/13 通过。
+
+## 增量八：PET Reading Part3 2×2 描述框恢复
+
+v31 增加 PET Reading Part3 末题一类“两列两行”描述框的坐标恢复：OCR 丢失 A/B/C/D 标签时可用窄竖线标记定位；标签保留为 `Cc` 这类重复字母时按裸标签识别；单元格按左上 A、右上 B、左下 C、右下 D 聚合。恢复器只接受四格非空、去重且词数在阈值内的候选；候选仍标为 `ocr_two_column_recovered`，不是人工验收通过标记。
+
+| 原因 | v26 | v31 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 90 | 87 |
+| `ocr_two_column_recovered` | 33 | 36 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 25 | 25 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 7 | 7 |
+| 开放复核合计 | 354 | 354 |
+
+v31 全新隔离目录 `.tmp/cambridge/run_ketpet8_v31/` 仍为 28 papers、120 parts、448 条客观题候选行、40 条主观任务、200 条音频关联和 60 条来源文件；未上传 OSS、未更新线上索引。已从 pet3、pet4、pet5 Reading Part3 末题恢复四格 OCR 候选；pet6 同页首行标签被 OCR 合并为 `AB`，当前仍保留 `ocr_options_incomplete`。
+
+剩余 87 条选项缺失分组：听力 Part1 图片三选一 48、Reading Part1 19、Reading Part2 5、Reading Part3 10、听力 Part3 1、听力 Part4 4。48 条听力图片选项无法由纯文字 OCR 恢复，需要原页区域裁图或图像资产方案；其余文本/矩阵/零散题目仍需对照原页、答案页和音轨逐项核对。
+
+当前完整工作区 `tools.question_bank` 测试为 **138/138 通过**；本增量直接相关的 `test_scan_extract` 为 14/14 通过。
+
+## 增量九：双栏标签误识别过滤与 PET6 合并标签恢复
+
+v33 收紧双栏选项标签识别：宽行选项标签必须为大写字母；窄裸标签宽度小于 14px 且匹配 A–D 字母，避免 OCR 左侧材料中的小写 `a` 被误当成选项标签、把分栏阈值拉到左侧材料区。选项格增加 OCR 货币/括号/花括号/斜杠/@ 等噪声符号拒绝；页脚页码和 `3/@p.93` 类残留进一步切尾。PET6 Reading Part3 顶部 `AB` 合并标签可按底部 C/D 标签的列中心补成左上 A、右上 B。
+
+| 原因 | v31 | v33 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 87 | 81 |
+| `ocr_two_column_recovered` | 36 | 42 |
+| `ocr_shared_option_bank_recovered` | 23 | 23 |
+| `ocr_shared_matching_bank_recovered` | 25 | 35 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 123 | 123 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 7 | 7 |
+| 开放复核合计 | 354 | 364 |
+
+v33 全新隔离目录 `.tmp/cambridge/run_ketpet8_v33/` 为 28 papers、120 parts、448 条客观题候选行、40 条主观任务、200 条音频关联、200 条音频链接和 60 条来源文件；未上传 OSS、未更新线上索引。开放复核计数上升来自恢复痕迹本身仍保留审计标记，不表示候选已人工验收。
+
+剩余 81 条选项缺失分组：听力 Part1 图片三选一 48、Reading Part1 13、Reading Part2 5、Reading Part3 10、听力 Part3 1、听力 Part4 4。48 条听力图片选项无法由纯文字 OCR 恢复，需要原页区域裁图或图像资产方案；其余文本/矩阵/零散题目仍需对照原页、答案页和音轨逐项核对。
+
+当前完整工作区 `tools.question_bank` 测试为 **139/139 通过**。
+
+ECS 只读快照（2026-12-19 09:14 CST）：library/search 完整性均为 `ok`；stored 4243、queued 1131、active 1、retry 5、excluded 13；资产 audio 2918、pdf 670；搜索 docs 3587、errors 0。导入、搜索与监督守护进程存活，未重复启动、未终止或打断。
+
+## 增量十：小写裸标签对齐修复与 v39 基线复核
+
+v37 曾出现候选恢复分类回归：共享选项词库恢复由 23 降到 6，选项缺失由 71 升到 86。排查确认回归点在于共享人物/材料词库页中，裸标签 `c`（小写 C）被宽度/大小写校验误拒；A/B 标签先被识别，C 列无法进入连续选项序列，导致页首 `Frank/Marc/Ivan` 标题不能回填。v39 将小写裸标签按标签列横坐标距离（容差 18px）纳入识别，材料中的离群小写残词仍不进入标签列。
+
+| 原因 | v34 对照 | v37 回归 | v39 当前 |
+|---|---:|---:|---:|
+| `ocr_options_incomplete` | 71 | 86 | 68 |
+| `ocr_two_column_recovered` | 43 | 45 | 46 |
+| `ocr_shared_option_bank_recovered` | 23 | 6 | 23 |
+| `ocr_shared_matching_bank_recovered` | 35 | 35 | 35 |
+| `ocr_option_matrix_recovered` | 16 | 16 | 16 |
+| `ocr_anchor_recovered` | 96 | 96 | 96 |
+| `ocr_key_crosscheck_missing` | 37 | 37 | 37 |
+| `ocr_stem_suspect` | 6 | 6 | 6 |
+| 开放复核合计 | 327 | 327 | 327 |
+
+v39 全新隔离目录 `.tmp/cambridge/run_ketpet8_v39/` 为 28 papers、120 parts、448 条客观题候选行、40 条主观任务、200 条音频关联、200 条音频链接和 60 条来源文件；未上传 OSS、未更新线上索引。pet5 Reading Part3 q11 已由双栏恢复器补齐 A/B/C/D 四个选项；该题答案页 OCR 证据仍缺失，保留 `ocr_key_crosscheck_missing` 复核。
+
+剩余 68 条选项缺失分组：听力 Part1 图片三选一 48、Reading Part1 11、Reading Part2 5、听力 Part4 4。48 条听力图片选项无法由纯文字 OCR 恢复，需要原页区域裁图或图像资产方案；其余文本/矩阵/零散题目仍需对照原页、答案页和音轨逐项核对。
+
+当前完整工作区 `tools.question_bank` 测试为 **140/140 通过**。
+
 ## 未完成边界
 
-- 剩余选项缺失集中在图片/图形选项、跨页或复杂栏目标题页，以及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
-- 37 条答案页证据缺失、123 条锚点恢复和 7 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
+- 剩余 68 条选项缺失集中在图片/图形选项、少量跨页或复杂栏目标题页，以及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
+- 37 条答案页证据缺失、96 条锚点恢复和 6 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
 - 本机无 OSS 凭据；本阶段未执行 OSS 上传、公网索引更新或 App 线上发布。

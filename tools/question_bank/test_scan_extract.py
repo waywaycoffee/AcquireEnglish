@@ -44,6 +44,18 @@ class ScanExtractTests(unittest.TestCase):
         self.assertEqual(scan_extract.expected_number_table(specs),
                          [[1, 2, 3], [4, 5], []])
 
+    def test_anchor_matches_ocr_leading_one_as_four_and_skips_footer(self):
+        self.assertTrue(scan_extract._anchor_token_matches(14, "44"))
+        self.assertFalse(scan_extract._anchor_token_matches(15, "44"))
+        page = _page(1, height=600, lines=[
+            (20, 90, 260, 102, "44 What do we learn about bath bombs?"),
+            (300, 570, 330, 582, "44"),
+        ])
+        items, found, recovered = scan_extract._anchor_lines(
+            [page], [1], [14])
+        self.assertEqual(found[14], 0)
+        self.assertEqual(recovered, {})
+
     def test_inline_options_physical_page_and_key_variants(self):
         page = _page(1, lines=[
             (20, 50, 80, 62, "Part 1"),
@@ -83,6 +95,60 @@ class ScanExtractTests(unittest.TestCase):
         self.assertEqual(q["options_kind"], "image_reference")
         self.assertTrue(any(f["type"] == "ocr_options_incomplete" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_reference" for f in flags))
+
+    def test_option_cell_cleans_gutter_bars_page_footer_and_position_marker(self):
+        cleaned = scan_extract._clean_option_cell(
+            "A (4) afraid | haven't decided >/9 p.84) 9 e")
+        self.assertEqual(cleaned, "afraid haven't decided")
+        self.assertTrue(scan_extract._valid_option_cell(cleaned, ["A", "B", "C"]))
+
+    def test_two_by_two_grid_recovers_missing_labels(self):
+        lines = [
+            (20, 450, 236, 460, "15 What would Rosie’s teacher say about her?"),
+            (42, 467, 46, 476, "|"), (253, 467, 259, 476, "|"),
+            (42, 533, 46, 542, "|"), (253, 533, 259, 542, "|"),
+            (74, 489, 213, 499, "She already knew some things about growing fruit"),
+            (74, 502, 225, 512, "was happy to share her knowledge."),
+            (283, 489, 432, 499, "She was keen to find out how to do"),
+            (284, 502, 395, 512, "things in the garden and joined in well."),
+            (74, 554, 231, 564, "She suggested things that the class could do"),
+            (74, 568, 196, 578, "vegetables they had grown."),
+            (283, 554, 441, 564, "She enjoyed working in the garden a lot,"),
+            (284, 568, 361, 578, "but she decided not to carry on with it."),
+        ]
+        page = _page(1, width=500, height=680, lines=lines)
+        bank = scan_extract._grid_two_by_two_fallback(
+            [page], [1], [11, 12, 13, 14, 15])
+        self.assertIn(15, bank)
+        options = bank[15]["options"]
+        self.assertIn("already knew", options["A"])
+        self.assertIn("keen to find out", options["B"])
+        self.assertIn("suggested things", options["C"])
+        self.assertIn("enjoyed working", options["D"])
+
+    def test_two_by_two_grid_splits_merged_combined_label(self):
+        lines = [
+            (20, 450, 236, 460, "15 What would the writer say about her band?"),
+            (38, 467, 466, 475, "AB"),
+            (38, 533, 45, 541, "C"), (248, 532, 255, 540, "D"),
+            (74, 489, 213, 499, "She enjoyed making music with"),
+            (74, 502, 225, 512, "other people in the band."),
+            (283, 489, 432, 499, "She wanted to practise music more"),
+            (284, 502, 395, 512, "after the concert had finished."),
+            (74, 554, 231, 564, "She doubted whether she would"),
+            (74, 568, 196, 578, "continue singing in public."),
+            (283, 554, 441, 564, "She was proud of how the band"),
+            (284, 568, 361, 578, "had performed together."),
+        ]
+        page = _page(1, width=500, height=680, lines=lines)
+        bank = scan_extract._grid_two_by_two_fallback(
+            [page], [1], [11, 12, 13, 14, 15])
+        self.assertIn(15, bank)
+        options = bank[15]["options"]
+        self.assertIn("making music", options["A"])
+        self.assertIn("practise music", options["B"])
+        self.assertIn("continue singing", options["C"])
+        self.assertIn("proud of", options["D"])
 
     def test_two_column_notice_and_choices_are_split_by_coordinates(self):
         page = _page(1, width=595, height=842, lines=[
@@ -124,16 +190,20 @@ class ScanExtractTests(unittest.TestCase):
             (383, 210, 390, 223, "A"),
             (449, 210, 457, 223, "B"),
             (524, 210, 533, 223, "Cc"),
+            (92, 267, 333, 280, "9 Who needs to know a foreign language?"),
+            (383, 267, 390, 280, "A"),
+            (449, 267, 457, 280, "B"),
+            (524, 267, 533, 280, "c"),
         ])
         view = scan_extract.RoleView([page], [3], 3, "ket3-reading.pdf")
         payload, flags = scan_extract.build_scanned_part(
             view=view, span_local=[1], part_no=2, mode=3,
-            expected="A", numbers=[7], listening=False,
+            expected=["A", "A"], numbers=[7, 9], listening=False,
             audio_files=[], audio_meta={}, part_count=5)
-        q = payload["questions"][0]
-        self.assertEqual(q["options"], {"A": "Frank", "B": "Marc", "C": "Ivan"})
-        self.assertEqual(q["options_kind"], "shared_material")
-        self.assertNotIn("A B C", q["stem"])
+        for q in payload["questions"]:
+            self.assertEqual(q["options"], {"A": "Frank", "B": "Marc", "C": "Ivan"})
+            self.assertEqual(q["options_kind"], "shared_material")
+            self.assertNotIn("A B C", q["stem"])
         self.assertTrue(any(
             f["type"] == "ocr_shared_option_bank_recovered" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))

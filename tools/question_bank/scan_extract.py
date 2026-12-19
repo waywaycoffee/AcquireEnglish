@@ -108,6 +108,20 @@ def _clean_token(text: str) -> str:
     return text.strip().strip("()[]{}.,;:”’\"'")
 
 
+def _anchor_token_matches(number: int, token: str) -> bool:
+    """Match OCR digits where a leading 1 can be misread as 4.
+
+    Observed in KET Reading Part 3: expected 14/15/16 were OCR-read as
+    44/45/46 because the tens digit was lost/confused. Keep this narrow to
+    the observed two-digit teens shape.
+    """
+    if token == str(number):
+        return True
+    if 10 <= number <= 19 and token == "4" + str(number)[1:]:
+        return True
+    return False
+
+
 def _line_sort_key(page: cp.PageLayout, line: cp.Line):
     return (line.bbox[1], line.bbox[0])
 
@@ -122,6 +136,8 @@ def _part_lines(pages: list[cp.PageLayout], span: list[int]):
                 continue
             if ln.bbox[1] < 42 or ln.bbox[1] > pg.height - 58:
                 continue
+            if ln.bbox[1] > pg.height - 58 and re.fullmatch(r"\d{1,3}", txt):
+                continue
             if ANCHOR_NOISE.match(txt) and not re.match(r"^\d", txt):
                 continue
             items.append((p, ln, txt))
@@ -131,11 +147,16 @@ def _part_lines(pages: list[cp.PageLayout], span: list[int]):
 
 def _is_anchor_line(ln: cp.Line, txt: str, number: int) -> tuple[bool, bool]:
     """Return (match, at_start) for a printed question number in this line."""
-    toks = [t[0] for t in ln.tokens] if getattr(ln, "tokens", ()) else txt.split()
+    raw_tokens = [t[0] for t in ln.tokens] if getattr(ln, "tokens", ()) else []
+    toks = []
+    for raw in raw_tokens:
+        toks.extend(str(raw).split())
+    if not toks:
+        toks = txt.split()
     if re.match(rf"^\(?{number}\)?(?:[.)]|\s|$)", txt):
         return True, True
     for i, tok in enumerate(toks):
-        if _clean_token(tok) == str(number):
+        if _anchor_token_matches(number, _clean_token(tok)):
             # a bare integer or a line-leading number is a reliable anchor
             at_start = (i == 0) or (len(toks) <= 2)
             if at_start:
@@ -226,7 +247,8 @@ def _fallbacks_for_options(q, mode, width, physical_page):
             placeholder = ("图片选项" in value or "OCR选项" in value
                            or "版面试题" in value)
             if not value or placeholder or not _valid_option_cell(
-                    value, labels, max_words=80 if width >= 5 else 16):
+                    value, labels,
+                    max_words=80 if width >= 5 else (30 if width == 4 else 16)):
                 missing.append(label)
     if not missing:
         return opts, q.get("options_kind") or ("text" if opts else "none"), missing
@@ -264,8 +286,14 @@ def _two_column_choice_fallbacks(
     if width < 3 or not span_local:
         return {}
     labels = [chr(ord("A") + i) for i in range(width)]
-    label_re = re.compile(r"^([A-H])(?:[.)]\s*|\s+)(.*)$", re.I)
-    bare_re = re.compile(r"^([A-H])(?:\1)?[.)]?$", re.I)
+    label_re = re.compile(r"^([A-H])(?:[.)]\s+|\s+)(.*)$", re.I)
+    bare_re = re.compile(r"^([A-H])[a-c]?[.)]?$", re.I)
+
+    def _label_column_xs(values: list[float]) -> list[float]:
+        vals = sorted(values)
+        if len(vals) > 1 and vals[1] - vals[0] > 120.0:
+            vals = vals[1:]
+        return vals
 
     # Option labels share a column x.  Estimate it per page, falling back to a
     # part-wide median so continuation pages still have a split threshold.
@@ -276,20 +304,26 @@ def _two_column_choice_fallbacks(
         xs: list[float] = []
         for ln in pages[p - 1].lines:
             text = _clean_ocr_line(ln.text)
-            label_match = label_re.match(text) or bare_re.match(text)
-            if label_match and label_match.group(1).upper() in labels:
+            broad = label_re.match(text)
+            bare = bare_re.match(text)
+            valid_broad = bool(broad and broad.group(1).isupper()
+                               and broad.group(1).upper() in labels)
+            valid_bare = bool(
+                bare and ln.bbox[2] - ln.bbox[0] < 14
+                and bare.group(1).upper() in labels)
+            label_match = broad if valid_broad else bare if valid_bare else None
+            if label_match:
                 lab = label_match.group(1).upper()
                 x0 = float(ln.bbox[0])
                 xs.append(x0)
                 all_label_x.append(x0)
                 label_x_values[lab].append(x0)
         if xs:
-            # The right-hand choice area starts at the leftmost label column.
-            # This supports both stacked A/B/C rows and horizontal A/B/C grids.
+            xs = _label_column_xs(xs)
             page_splits[p] = min(xs) - 20.0
     if not all_label_x:
         return {}
-    global_split = min(all_label_x) - 20.0
+    global_split = min(_label_column_xs(all_label_x)) - 20.0
     label_x: dict[str, float] = {}
     for lab, values in label_x_values.items():
         if values:
@@ -369,7 +403,7 @@ def _two_column_choice_fallbacks(
                     continue
                 center_x = (x0 + x1) / 2.0
                 if center_x >= split_x:
-                    right_lines.append((y0, text))
+                    right_lines.append((y0, x0, text))
                 else:
                     # Keep the left source material, but drop a leading printed
                     # question number when OCR merged it into the first line.
@@ -385,9 +419,19 @@ def _two_column_choice_fallbacks(
         options: dict[str, str] = {}
         current: str | None = None
         expected_idx = 0
-        for _y, text in sorted(right_lines, key=lambda item: item[0]):
+        for _y, x0, text in sorted(right_lines, key=lambda item: item[0]):
             m = label_re.match(text)
             bare = bare_re.match(text)
+            valid_m = bool(m and m.group(1).upper() in labels)
+            valid_bare = False
+            if bare and ln.bbox[2] - ln.bbox[0] < 14:
+                bare_upper = bare.group(1).upper()
+                if bare_upper in labels and bare.group(1).isupper():
+                    valid_bare = True
+                elif bare_upper in labels and bare_upper in label_x:
+                    valid_bare = abs(x0 - label_x[bare_upper]) <= 18.0
+            m = m if valid_m else None
+            bare = bare if valid_bare else None
             m_lab = m.group(1).upper() if m else None
             bare_lab = bare.group(1).upper() if bare else None
             if expected_idx < width and (
@@ -421,7 +465,7 @@ def _two_column_choice_fallbacks(
             else:
                 continue
 
-        options = {lab: _strip_leading_label(options[lab]) for lab in labels}
+        options = {lab: _clean_option_cell(options[lab]) for lab in labels}
         left_text = " ".join(
             text for _y, _x, text in sorted(left_lines, key=lambda t: (t[0], t[1])))
         prompt_text = " ".join(prompt).strip()
@@ -541,6 +585,126 @@ def _option_matrix_fallback(
     return out
 
 
+def _grid_two_by_two_fallback(pages: list[cp.PageLayout], span_local: list[int],
+                              numbers: list[int]) -> dict[int, dict[str, object]]:
+    """Recover four A-D descriptions laid out as a 2x2 option grid.
+
+    PET Reading Part 3 sometimes prints the last question's four descriptions
+    in a two-column, two-row box. OCR may keep the A-D labels, lose them but
+    keep narrow vertical bar marks, or read a label as a repeated letter such
+    as ``Cc``. Cell order is A top-left, B top-right, C bottom-left,
+    D bottom-right.
+    """
+    bar_tokens = {"|", "¦", "│", "∥", "丨"}
+    marker_re = re.compile(r"^([A-D])[a-c]?[.)]?$", re.I)
+    combined_re = re.compile(r"^([A-D])([A-D])$", re.I)
+    label_markers: list[dict[str, Any]] = []
+    bar_markers: list[dict[str, Any]] = []
+    combined: list[dict[str, Any]] = []
+
+    def _cluster(values: list[float], tolerance: float = 15.0) -> list[float]:
+        groups: list[list[float]] = []
+        for value in sorted(values):
+            if not groups or value - groups[-1][-1] > tolerance:
+                groups.append([value])
+            else:
+                groups[-1].append(value)
+        return [sum(group) / len(group) for group in groups]
+
+    for p in span_local:
+        pg = pages[p - 1]
+        for ln in pg.lines:
+            text = _clean_ocr_line(ln.text).strip()
+            if text in bar_tokens:
+                bar_markers.append({"p": p, "x": float(ln.bbox[0]),
+                                    "y": float(ln.bbox[1]), "known": None})
+                continue
+            match = marker_re.match(text)
+            if match and ln.bbox[2] - ln.bbox[0] < 14:
+                label_markers.append({"p": p, "x": float(ln.bbox[0]),
+                                      "y": float(ln.bbox[1]),
+                                      "known": match.group(1).upper()})
+                continue
+            pair = combined_re.match(text)
+            if pair and ln.bbox[3] - ln.bbox[1] < 12:
+                combined.append({"p": p, "y": float(ln.bbox[1]),
+                                 "chars": [pair.group(1).upper(),
+                                           pair.group(2).upper()]})
+
+    markers: list[dict[str, Any]] = []
+    if len(label_markers) == 2 and len(combined) == 1:
+        xs = _cluster([b["x"] for b in label_markers])
+        ys = _cluster([b["y"] for b in label_markers])
+        if len(xs) == 2 and len(ys) >= 1:
+            line = combined[0]
+            existing_y = ys[0] if len(ys) == 1 else (ys[0] if ys[0] < ys[1] else ys[1])
+            top_y = line["y"] if line["y"] < existing_y else existing_y
+            bottom_y = existing_y if top_y == line["y"] else line["y"]
+            markers.extend(label_markers)
+            for col, known in enumerate(line["chars"]):
+                markers.append({"p": line["p"], "x": xs[col],
+                                "y": top_y, "known": known})
+    elif not combined:
+        markers = label_markers + bar_markers
+
+    if len(markers) != 4:
+        return {}
+
+    xs = _cluster([b["x"] for b in markers])
+    ys = _cluster([b["y"] for b in markers])
+    if len(xs) != 2 or len(ys) != 2:
+        return {}
+
+    positions: dict[str, dict[str, Any]] = {}
+    for b in markers:
+        col = min(range(2), key=lambda i: abs(b["x"] - xs[i]))
+        row = min(range(2), key=lambda i: abs(b["y"] - ys[i]))
+        inferred = chr(ord("A") + {(0, 0): 0, (0, 1): 1, (1, 0): 2,
+                                   (1, 1): 3}[(row, col)])
+        positions[b["known"] or inferred] = b
+    if len(positions) != 4:
+        return {}
+
+    options: dict[str, str] = {}
+    for lab in "ABCD":
+        b = positions[lab]
+        pg = pages[b["p"] - 1]
+        col = 0 if lab in ("A", "C") else 1
+        row = 0 if lab in ("A", "B") else 1
+        x0 = xs[0] + 12 if col == 0 else xs[1] + 12
+        x1 = xs[1] - 12 if col == 0 else pg.width - 20
+        y0 = ys[0] - 2 if row == 0 else ys[1] - 2
+        y1 = ys[1] - 8 if row == 0 else pg.height - 70
+        pieces: list[tuple[float, float, str]] = []
+        for ln in pg.lines:
+            text = _clean_ocr_line(ln.text)
+            if not text or text in bar_tokens or marker_re.match(text):
+                continue
+            lx0, ly0, lx1, ly1 = ln.bbox
+            if lx1 < x0 - 3 or lx0 > x1 + 3 or ly1 < y0 - 3 or ly0 > y1 + 3:
+                continue
+            pieces.append((ly0, lx0, text))
+        value = " ".join(t for _y, _x, t in sorted(pieces))
+        options[lab] = _clean_option_cell(value)
+
+    labels = ["A", "B", "C", "D"]
+    if not all(_valid_option_cell(options[lab], labels, max_words=30)
+               for lab in labels):
+        return {}
+    if len(set(options.values())) < 4:
+        return {}
+    return {numbers[-1]: {
+        "options": options,
+        "options_kind": "text",
+        "recovery_type": "ocr_two_column_recovered",
+    }}
+
+
+def _clean_stem_number(text: str) -> str:
+    value = re.sub(r"^\d{1,3}\s+", "", str(text or "")).strip()
+    return re.sub(r"\s+", " ", value)
+
+
 def _clean_matching_stem(text: str) -> str:
     """Remove empty answer-box OCR noise from matching-part person stems."""
     value = _clean_ocr_line(text)
@@ -552,10 +716,20 @@ def _clean_matching_stem(text: str) -> str:
 
 
 def _clean_option_footer(value: str) -> str:
-    """Cut printed answer-sheet page references accidentally joined to a bank."""
+    """Cut printed answer-sheet page references and OCR gutter noise from a bank."""
     value = _clean_ocr_line(value)
-    value = re.split(r"\s*[>|@\]\[»]{0,3}\s*p\s*\.\s*\d+", value, maxsplit=1)[0]
-    value = re.sub(r"[\s»|@\[\]\d]+$", "", value)
+    value = re.sub(r"\((?:\d+|[A-H])\)", " ", value)
+    value = re.sub(r"^\s*\d+\)\s*", "", value)
+    value = re.sub(r"^\s*[()]\s*", "", value)
+    value = value.replace("|", " ")
+    footer_re = (
+        r"\s*[>|@\]\[»]+\s*(?:/\s*\d+|p\s*\.\s*\d+[)\s]*|\d+p\.\s*\d+)"
+        r"|\s*p\s*\.\s*\d+[)\s]*\s*\d*"
+        r"|\s+/\s*\d+[)\s]*\s*\d*"
+        r"|\s+\d+\s*/\s*(?:@\s*)?p?\s*\.\s*\d+"
+    )
+    value = re.split(footer_re, value, maxsplit=1)[0]
+    value = re.sub(r"[\s»|@\[\]{}¢£$€#/\\\d]+$", "", value)
     return value.strip(" \t\r\n-—~·>|")
 
 
@@ -566,16 +740,26 @@ def _strip_leading_label(value: str) -> str:
     return text.strip(" \t\r\n-—~·")
 
 
-def _valid_option_cell(value: str, labels: list[str], max_words: int = 16) -> bool:
-    """Reject cells that joined another option row or kept OCR label noise."""
+def _clean_option_cell(value: str) -> str:
+    """Normalize OCR gutter bars, page footers and leading labels for one option."""
     text = _strip_leading_label(value)
     text = _clean_option_footer(text)
     text = re.sub(r"^[_~\s]+", "", text)
+    text = re.sub(r"\s+[;!?]+\s*", " ", text)
+    text = re.sub(r"[;!?]+$", "", text)
+    text = re.sub(r"\s+[a-z]\s*$", "", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip(" \t\r\n-—~·>|")
+
+
+def _valid_option_cell(value: str, labels: list[str], max_words: int = 16) -> bool:
+    """Reject cells that joined another option row or kept OCR label noise."""
+    text = _clean_option_cell(value)
     if len(text.split()) > max_words:
         return False
     if re.search(r"\b[A-H][.)]\b", text):
         return False
-    if re.search(r"[=~|]|_{2,}", text):
+    if re.search(r"[=~|¢£$€\[\]{}@#\\/]{1,}", text):
         return False
     return len(re.sub(r"[^A-Za-z0-9]+", "", text)) >= 2
 
@@ -793,6 +977,13 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
     column_choices = (_two_column_choice_fallbacks(
         pages, span_local, numbers, locations, width)
         if width >= 3 else {})
+    if width == 4:
+        grid_choices = _grid_two_by_two_fallback(pages, span_local, numbers)
+        for number, candidate in grid_choices.items():
+            existing = column_choices.get(number)
+            existing_options = existing.get("options", {}) if existing else {}
+            if not existing or len(existing_options) < 4:
+                column_choices[number] = candidate
     if width >= 5:
         matching_choices = _matching_bank_fallback(
             pages, span_local, numbers, locations, width)
@@ -835,6 +1026,7 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
         elif "见第" in stem:
             stem = _map_placeholder(stem, local_to_phys)
         stem = _map_placeholder(stem, local_to_phys)
+        stem = _clean_stem_number(stem)
         if mode == 8:
             matching_cleaned = _clean_matching_stem(stem)
             if matching_cleaned:
@@ -851,7 +1043,7 @@ def build_scanned_part(*, view: RoleView, span_local: list[int], part_no: int,
             if not still_missing:
                 column_recovered = candidate
                 if candidate.get("stem"):
-                    stem = candidate["stem"]
+                    stem = _clean_stem_number(candidate["stem"])
                     stem_kind = "text"
                 elif candidate.get("stem_cleaner") == "matching":
                     cleaned_stem = _clean_matching_stem(stem)
