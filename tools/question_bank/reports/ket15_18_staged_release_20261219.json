@@ -1,0 +1,597 @@
+{
+  "schema": "ket-standard1-2020-staged-release-summary/v1",
+  "generated_at": "2026-12-19T07:08:16.650546Z",
+  "level": "ket",
+  "book": "KET 标准版 1（2020）",
+  "source_pdf_sha256": "4d33c74ab0a5d578e91023344742d36b573b5d337f37e54d00168172cb0560ee",
+  "source_pdf_pages": 168,
+  "ocr_cache_pages": 168,
+  "release_bundle_sha256": "4729c2b0a9fcc22889f49fd00182246a704ab17d4204766333eeab7182f17bb8",
+  "index": {
+    "before_batch_sha256": "3a38fccadf6f2bffe264879e10c559b1dd2af60d4b50773023120665c9bbbebe",
+    "after_batch_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+    "published_ids": [
+      "ket15",
+      "ket16",
+      "ket17",
+      "ket18"
+    ],
+    "total_ket_sets_after_batch": 18
+  },
+  "published_sets": [
+    {
+      "id": "ket15",
+      "name": "标准版 1（2020） · Test 1",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "accepted_structured_questions": 0,
+      "minutes": [
+        60,
+        33,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ]
+        ],
+        "listening": [
+          [
+            18,
+            19
+          ],
+          [
+            20
+          ],
+          [
+            21
+          ],
+          [
+            22
+          ],
+          [
+            23
+          ]
+        ],
+        "listening_script": [
+          87,
+          88,
+          89,
+          90,
+          91,
+          92
+        ],
+        "speaking": [
+          [
+            72,
+            73
+          ],
+          [
+            74,
+            163
+          ]
+        ],
+        "writing_samples_evidence_only": [
+          85,
+          86
+        ]
+      },
+      "answer_pages": {
+        "reading": 84,
+        "listening": 87
+      },
+      "audio_sha256": [
+        "b25e560905893919f35900385381a5d83d5951144cc74dcb4855b94aa192e15b",
+        "c4a4910491d8a4d84553d7e7173af1e8e590f4d29840246c63118f11a6c0c6d2",
+        "d02ebfb3cc895e869b947a2bf814d1c9acb1aab2eb0fa489f7150efb7b36fc91",
+        "380263fd93f027c8c49f21e0a33ba424821154dfcd095597bab6609c55de2e05",
+        "5881689dbb0bcab41e148af0efffcac75fa3891c855ce1944a84b38acf923860"
+      ],
+      "audio_duration_sec": [
+        438.565,
+        234.072,
+        231.881,
+        425.524,
+        600.647
+      ],
+      "ecs_run_id": "run-20261219T054617Z",
+      "ecs_cas": {
+        "before_index_sha256": "3a38fccadf6f2bffe264879e10c559b1dd2af60d4b50773023120665c9bbbebe",
+        "candidate_index_sha256": "b384f64bdf252a47c0109c5b9e5855f26890b2959794dbc10e81254394201e56",
+        "after_index_sha256": "b384f64bdf252a47c0109c5b9e5855f26890b2959794dbc10e81254394201e56",
+        "backup_index": "ket-3a38fccadf6f-20261219T054947Z.json",
+        "readback_objects": 31,
+        "images_uploaded": 26,
+        "images_existing": 0,
+        "audio_uploaded": 5,
+        "audio_existing": 0,
+        "images_bytes": 2755380,
+        "audio_bytes": 46341825,
+        "elapsed_sec": 182.191
+      },
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      }
+    },
+    {
+      "id": "ket16",
+      "name": "标准版 1（2020） · Test 2",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "accepted_structured_questions": 0,
+      "minutes": [
+        60,
+        33,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            24,
+            25
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            28,
+            29
+          ],
+          [
+            30
+          ],
+          [
+            31
+          ],
+          [
+            32
+          ],
+          [
+            33
+          ]
+        ],
+        "listening": [
+          [
+            34,
+            35
+          ],
+          [
+            36
+          ],
+          [
+            37
+          ],
+          [
+            38
+          ],
+          [
+            39
+          ]
+        ],
+        "listening_script": [
+          105,
+          106,
+          107,
+          108,
+          109,
+          110
+        ],
+        "speaking": [
+          [
+            75,
+            76
+          ],
+          [
+            77,
+            164
+          ]
+        ],
+        "writing_samples_evidence_only": [
+          103,
+          104
+        ]
+      },
+      "answer_pages": {
+        "reading": 102,
+        "listening": 105
+      },
+      "audio_sha256": [
+        "2bb0454d2d2277537ea10d4443878c9d4bccdf7669cde5d8d0145ff9494404bd",
+        "dc1cc88f1aa54398f42be5f1732cd11412dde8e82e89625662572c0996165e07",
+        "c0e7bb76582514afc7c52d6b2efa2213e2e4eae6db606a827cf4c8e9ba13a920",
+        "2cfdcc9d34ef896720d06abab8a317dbbf0493f377bc9ffe70c77c08fdaedd57",
+        "4d7c0e9444a1e7eedd51f06d1b0057765138ade0f0603fadaf7471552f085df3"
+      ],
+      "audio_duration_sec": [
+        373.409,
+        251.209,
+        251.339,
+        411.595,
+        593.944
+      ],
+      "ecs_run_id": "run-20261219T055054Z",
+      "ecs_cas": {
+        "before_index_sha256": "b384f64bdf252a47c0109c5b9e5855f26890b2959794dbc10e81254394201e56",
+        "candidate_index_sha256": "718b24efdb22c769203d210cb6b923e4dd44f77fccb0177214ea6d2f65f35a3e",
+        "after_index_sha256": "718b24efdb22c769203d210cb6b923e4dd44f77fccb0177214ea6d2f65f35a3e",
+        "backup_index": "ket-b384f64bdf25-20261219T055542Z.json",
+        "readback_objects": 31,
+        "images_uploaded": 25,
+        "images_existing": 1,
+        "audio_uploaded": 5,
+        "audio_existing": 0,
+        "images_bytes": 2877950,
+        "audio_bytes": 45161189,
+        "elapsed_sec": 259.479
+      },
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      }
+    },
+    {
+      "id": "ket17",
+      "name": "标准版 1（2020） · Test 3",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "accepted_structured_questions": 0,
+      "minutes": [
+        60,
+        33,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            40,
+            41
+          ],
+          [
+            42,
+            43
+          ],
+          [
+            44,
+            45
+          ],
+          [
+            46
+          ],
+          [
+            47
+          ],
+          [
+            48
+          ],
+          [
+            49
+          ]
+        ],
+        "listening": [
+          [
+            50,
+            51
+          ],
+          [
+            52
+          ],
+          [
+            53
+          ],
+          [
+            54
+          ],
+          [
+            55
+          ]
+        ],
+        "listening_script": [
+          123,
+          124,
+          125,
+          126,
+          127,
+          128
+        ],
+        "speaking": [
+          [
+            78,
+            79
+          ],
+          [
+            80,
+            165
+          ]
+        ],
+        "writing_samples_evidence_only": [
+          121,
+          122
+        ]
+      },
+      "answer_pages": {
+        "reading": 120,
+        "listening": 123
+      },
+      "audio_sha256": [
+        "8b17e56b6e59b59d874a1245a8e44d06a8605896b9bec9ba9104dcfdd8e39b5b",
+        "15b2d85c0dad48502c425741e4963f72ee49cf5499b9a5fb527e9bdd180d4e5a",
+        "bd336ba41f399a105b1f4274bb4053384c2e2fb4f179af3c6490d6d8d29a1949",
+        "28dbfda90ed4404170664f9a90b005692bd7539ed9a2e69f16d0219fec9104e8",
+        "c1fdd4b0fbcfa55518a05df6e92260bd34a740f1e5f4b59fb59aa5ad02630327"
+      ],
+      "audio_duration_sec": [
+        423.985,
+        217.118,
+        218.474,
+        429.227,
+        617.81
+      ],
+      "ecs_run_id": "run-20261219T065740Z",
+      "ecs_cas": {
+        "before_index_sha256": "718b24efdb22c769203d210cb6b923e4dd44f77fccb0177214ea6d2f65f35a3e",
+        "candidate_index_sha256": "bf040de6c4fa0e722c5b23dc54b8e826f6434d8842aea2bf8c924041a17d9f90",
+        "after_index_sha256": "bf040de6c4fa0e722c5b23dc54b8e826f6434d8842aea2bf8c924041a17d9f90",
+        "backup_index": "ket-718b24efdb22-20261219T070005Z.json",
+        "readback_objects": 31,
+        "images_uploaded": 26,
+        "images_existing": 0,
+        "audio_uploaded": 5,
+        "audio_existing": 0,
+        "images_bytes": 2775321,
+        "audio_bytes": 45764027,
+        "elapsed_sec": 129.365
+      },
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      }
+    },
+    {
+      "id": "ket18",
+      "name": "标准版 1（2020） · Test 4",
+      "papers": 3,
+      "section_counts": [
+        7,
+        5,
+        2
+      ],
+      "page_images": 26,
+      "listening_audio": 5,
+      "listening_script_pages": 6,
+      "answer_key_entries": 55,
+      "prompt_key_entries": 4,
+      "accepted_structured_questions": 0,
+      "minutes": [
+        60,
+        33,
+        10
+      ],
+      "source_page_indices": {
+        "reading_writing": [
+          [
+            56,
+            57
+          ],
+          [
+            58,
+            59
+          ],
+          [
+            60,
+            61
+          ],
+          [
+            62
+          ],
+          [
+            63
+          ],
+          [
+            64
+          ],
+          [
+            65
+          ]
+        ],
+        "listening": [
+          [
+            66,
+            67
+          ],
+          [
+            68
+          ],
+          [
+            69
+          ],
+          [
+            70
+          ],
+          [
+            71
+          ]
+        ],
+        "listening_script": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "speaking": [
+          [
+            81,
+            82
+          ],
+          [
+            83,
+            166
+          ]
+        ],
+        "writing_samples_evidence_only": [
+          138,
+          139
+        ]
+      },
+      "answer_pages": {
+        "reading": 137,
+        "listening": 140
+      },
+      "audio_sha256": [
+        "f68a1fe2e917d0f948869113dcd167cfd8a43da7945cd0a27963107b351eb272",
+        "796987d536722c6a678ba7ca5d0e4a4f1005806b79dfab22ed0d6a3b2557b777",
+        "df43bc033364b29a89355ab7a57f1cfbcb6f62a317a8a9d48ba81e7ac32a2f96",
+        "c6a42a7325b5d7de7275c1eddf1cab30fe2bc3f6480253ffc3c7a257f8236cd2",
+        "10cd26c37de646003fba7114f0526b237b809f5ac82135c3984810584ed4446c"
+      ],
+      "audio_duration_sec": [
+        390.65,
+        252.591,
+        226.56,
+        384.077,
+        607.689
+      ],
+      "ecs_run_id": "run-20261219T070026Z",
+      "ecs_cas": {
+        "before_index_sha256": "bf040de6c4fa0e722c5b23dc54b8e826f6434d8842aea2bf8c924041a17d9f90",
+        "candidate_index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "after_index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "backup_index": "ket-bf040de6c4fa-20261219T070236Z.json",
+        "readback_objects": 31,
+        "images_uploaded": 26,
+        "images_existing": 0,
+        "audio_uploaded": 5,
+        "audio_existing": 0,
+        "images_bytes": 2656727,
+        "audio_bytes": 44682925,
+        "elapsed_sec": 126.127
+      },
+      "public_readback": {
+        "ok": true,
+        "index_sha256": "ec6a281894636fc5038b7b13d3a6a7d8551663f5b33b7534abc094989a8be7b7",
+        "images_checked": 26,
+        "audio_range_checked": 5
+      }
+    }
+  ],
+  "counts": {
+    "candidate_sets": 4,
+    "released_sets": 4,
+    "ecs_readback_objects": 124,
+    "public_readback_images": 104,
+    "public_readback_audio_tracks": 20,
+    "answer_key_entries": 220,
+    "prompt_key_entries": 16,
+    "accepted_structured_questions": 0,
+    "blocked_sets": 0
+  },
+  "ocr_secondary_check": {
+    "schema": "ket-answer-ocr-crosscheck/v1",
+    "mode": "advisory_secondary_source_only",
+    "normalization": "NFKC plus uppercase and punctuation removal",
+    "summary": {
+      "match": 219,
+      "review": 1
+    },
+    "review_rows": [
+      {
+        "test": 4,
+        "paper": "reading_writing",
+        "part": 1,
+        "q": 5,
+        "expected": "A",
+        "status": "review",
+        "resolution": "Independent OCR omitted the question-number line; the 3x answer-page image remains authoritative and shows expected=A."
+      }
+    ],
+    "interpretation": "The OCR check is advisory token location only. Visual answer-page verification remains authoritative; review rows are not automatic answer changes or accepted structured questions."
+  },
+  "verification": {
+    "answer_pages_visual_checked": true,
+    "test_start_and_page_map_checked": true,
+    "speaking_prompt_and_visual_pages_checked": true,
+    "same_set_audio_mapping_checked": true,
+    "ecs_cas_backup_and_readback": true,
+    "windows_public_independent_readback": true,
+    "structure_and_crosscheck_unittest_count": 17,
+    "answer_variant_policy": "Official slash alternatives, optional parentheticals, dates, times, spelling variants and multi-word answers are retained as printed; no automatic semantic scoring pass is claimed."
+  },
+  "quality_boundary": [
+    "Original page images plus answer keys and paper-level audio; not structured question extraction acceptance.",
+    "Writing sample pages remain scoring evidence and are not inserted as practice question sections.",
+    "Speaking sections are prompt/visual page sets; no interactive speaking acceptance is claimed.",
+    "Listening is paper-level audio plus answer/transcript pages, not segmented-audio or structured-question acceptance.",
+    "Answer keys, OCR hits and prompt placeholders are not accepted structured questions.",
+    "No optional passage/questions metadata was generated because individual stems, options, explanations, evidence and audio anchors were not all separately verified."
+  ],
+  "operations": {
+    "publish_serial_lock": "flock ket_publish.lock",
+    "ket17_first_attempt": {
+      "index_committed": false,
+      "stage": "OSS object existence before CAS commit",
+      "failure": "transient OSS/DNS/network availability error; no successful after-index SHA",
+      "recovery": "After DNS/SSH/public connectivity recovered, the same content-addressed publish command was retried and CAS succeeded."
+    },
+    "ecs_existing_import_processes_not_restarted": true,
+    "private_oss_signed_urls_used": false,
+    "source_pdf_audio_ocr_sqlite_or_env_committed": false
+  }
+}
