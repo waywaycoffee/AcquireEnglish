@@ -244,20 +244,28 @@ class _ReadingCardState extends ConsumerState<CambridgeReadingEntry> {
             final SharedPreferences? local = snapshot.data;
             if (local == null) return const SizedBox.shrink();
             final String scope = _planStore(local, level, account).key;
-            return ReadingEntry(ReadingStore(local, scope, level.id), (
-              String prompt,
-            ) async {
-              if (!mounted || ref.read(studyAccountProvider) != account) {
-                throw StateError('请重新进入本级阅读');
-              }
-              final Map<String, dynamic> response = await LearnLoopClient(
-                apiBaseUrl: ref
-                    .read(learningSettingsProvider)
-                    .resolvedCloudApiBaseUrl,
-                authToken: ref.read(authSessionProvider).accessToken,
-              ).askTutor(message: prompt, withTts: false);
-              return '${response["reply"] ?? ""}';
-            }, key: ValueKey<String>(scope));
+            final String media = ref
+                .read(acquireApiClientProvider)
+                .absoluteReadingMediaUrl(
+                  '/api/content/media/oss/exam/cambridge/skills/v1/',
+                );
+            return ReadingEntry(
+              ReadingStore(local, scope, level.id),
+              (String prompt) async {
+                if (!mounted || ref.read(studyAccountProvider) != account) {
+                  throw StateError('请重新进入本级阅读');
+                }
+                final Map<String, dynamic> response = await LearnLoopClient(
+                  apiBaseUrl: ref
+                      .read(learningSettingsProvider)
+                      .resolvedCloudApiBaseUrl,
+                  authToken: ref.read(authSessionProvider).accessToken,
+                ).askTutor(message: prompt, withTts: false);
+                return '${response["reply"] ?? ""}';
+              },
+              mediaBase: media,
+              key: ValueKey<String>(scope),
+            );
           },
     );
   }

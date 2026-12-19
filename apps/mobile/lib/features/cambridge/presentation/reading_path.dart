@@ -1,8 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../domain/cambridge_catalog.dart';
+import '../domain/listening_content.dart';
 import '../domain/reading_content.dart';
 import '../domain/reading_store.dart';
+import '../domain/skill_path.dart';
+import 'cambridge_audio.dart';
+part 'listening_month.dart';
+part 'skill_path_screen.dart';
 
 typedef AskReadingTutor = Future<String> Function(String prompt);
 const Color _ink = Color(0xff115e58);
@@ -65,7 +70,18 @@ Future<void> _open(BuildContext c, Widget w) =>
     Navigator.push<void>(c, MaterialPageRoute<void>(builder: (_) => w));
 
 class ReadingEntry extends StatefulWidget {
-  const ReadingEntry(this.store, this.ask, {super.key});
+  const ReadingEntry(
+    this.store,
+    this.ask, {
+    super.key,
+    this.audio,
+    this.mediaBase = '',
+  });
+  final ListeningAudioFactory? audio;
+  ListeningAudioFactory get createAudio =>
+      audio ?? () => CambridgeAudio(mediaBase);
+  bool get hasSkills => audio != null || mediaBase.isNotEmpty;
+  final String mediaBase;
   final ReadingStore store;
   final AskReadingTutor ask;
   @override
@@ -106,6 +122,31 @@ class _EntryState extends State<ReadingEntry> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final ReadingStore s = widget.store;
+    final SkillProgress p = SkillProgress(s);
+    final ListeningStore listening = ListeningStore(s);
+    final ReadingSitting? sitting = listening.current;
+    final bool hearing = sitting != null && !sitting.done;
+    final bool retest = listening.history.any(listening.followDue);
+    final bool listenMonth = s.clock().month.isEven;
+    final Widget sound = ListTile(
+      leading: const Icon(Icons.headphones, color: _ink),
+      trailing: const Icon(Icons.chevron_right),
+      title: const Text('听力月 · 个人挑战'),
+      subtitle: Text(
+        hearing
+            ? sitting.remaining(s.clock()) == 0
+                  ? '已到时 · 查看报告'
+                  : '继续听力 · 计时中'
+            : retest
+            ? '换场景再听 · 已到期'
+            : sitting != null
+            ? '查看报告 · 关键句精听'
+            : listening.freshForm == null
+            ? '暂无新卷 · 回顾往期'
+            : '${listenMonth ? "本月推荐 · " : ""}试音后开考 · ${listening.pack.minutes} 分钟',
+      ),
+      onTap: () => go(_ListeningMonth(listening, widget.createAudio)),
+    );
     final ReadingSitting? r = s.current;
     final int due = s.dueNow.length;
     final int n = petMinis.indexed
@@ -141,6 +182,29 @@ class _EntryState extends State<ReadingEntry> with WidgetsBindingObserver {
       child: Column(
         children: <Widget>[
           if (r != null && !r.done) month,
+          if (widget.hasSkills) ...<Widget>[
+            if (hearing || retest) sound,
+            ListTile(
+              leading: const Icon(Icons.route_outlined, color: _ink),
+              trailing: const Icon(Icons.chevron_right),
+              title: Text('${s.level.name.toUpperCase()} 专项 · ${p.title}'),
+              subtitle: Text(
+                p.dueNow
+                    ? '今日复测 · ${p.weekly ? "七日" : "次日"}新题'
+                    : p.finished
+                    ? p.due == null
+                          ? '查看学习记录'
+                          : '${p.store.dateLabel(p.due!)} 复测'
+                    : p.stage > 0
+                    ? '继续第 ${p.stage + 1} 步 · ${topicHints[p.level.index]}'
+                    : topicHints[p.level.index],
+              ),
+              onTap: () => go(
+                _TopicPage(p, widget.createAudio, widget.mediaBase, widget.ask),
+              ),
+            ),
+            if (!hearing && !retest && listenMonth) sound,
+          ],
           if (s.level == CambridgeLevelId.pet)
             ListTile(
               leading: const Icon(Icons.auto_stories_outlined, color: _ink),
@@ -156,6 +220,7 @@ class _EntryState extends State<ReadingEntry> with WidgetsBindingObserver {
               onTap: () => go(_PetPath(s, widget.ask)),
             ),
           if (r == null || r.done) month,
+          if (widget.hasSkills && !hearing && !retest && !listenMonth) sound,
         ],
       ),
     );
