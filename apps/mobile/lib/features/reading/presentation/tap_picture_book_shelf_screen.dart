@@ -1791,6 +1791,7 @@ class _TapPictureBookShelfScreenState
       '${row['book_id'] ?? ''}'.trim();
 
   static String _bookTitle(Map<String, dynamic> row) {
+    if (_isMagazine(row)) return tapbookMagazineTitle(row);
     final String id = _bookId(row);
     return '${row['title'] ?? id}'.trim();
   }
@@ -1801,17 +1802,7 @@ class _TapPictureBookShelfScreenState
   static int _pageCount(Map<String, dynamic> row) =>
       (row['page_count'] as num?)?.toInt() ?? 0;
 
-  static bool _isMagazine(Map<String, dynamic> row) {
-    final String id = _bookId(row);
-    final String category = '${row['category'] ?? ''}'.trim().toLowerCase();
-    if (id.startsWith('mag-')) return true;
-    if (category == 'magazine' ||
-        category.contains('杂志') ||
-        category.contains('magazine')) {
-      return true;
-    }
-    return false;
-  }
+  static bool _isMagazine(Map<String, dynamic> row) => tapbookRowIsMagazine(row);
 
   static String _seriesIdFor(Map<String, dynamic> row) {
     final String id = _bookId(row);

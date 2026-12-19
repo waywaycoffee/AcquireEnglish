@@ -723,3 +723,36 @@ class TapBookPlayAll {
     return null;
   }
 }
+
+/// Catalog row is a scanned magazine (`tap-mg-*`, series/category magazine).
+bool tapbookRowIsMagazine(Map<String, dynamic> row) {
+  final String id = '${row['book_id'] ?? ''}'.trim().toLowerCase();
+  final String category = '${row['category'] ?? ''}'.trim().toLowerCase();
+  final String series = '${row['series'] ?? ''}'.trim().toLowerCase();
+  if (id.startsWith('tap-mg-') || id.startsWith('mag-')) return true;
+  if (series == 'magazine' || series.contains('杂志')) return true;
+  if (category == 'magazine' ||
+      category.contains('杂志') ||
+      category.contains('magazine')) {
+    return true;
+  }
+  return false;
+}
+
+/// Shelf / home label: `mg_001` → `杂志 001`.
+String tapbookMagazineTitle(Map<String, dynamic> row) {
+  final String id = '${row['book_id'] ?? ''}'.trim();
+  final String title = '${row['title'] ?? id}'.trim();
+  final RegExp issue = RegExp(
+    r'(?:tap-)?mg[_-]?(\d+)',
+    caseSensitive: false,
+  );
+  final Match? fromTitle = issue.firstMatch(title);
+  final Match? fromId = issue.firstMatch(id);
+  final String? number = fromTitle?.group(1) ?? fromId?.group(1);
+  if (number != null &&
+      (title.toLowerCase().startsWith('mg') || title == id || title.isEmpty)) {
+    return '杂志 $number';
+  }
+  return title.isEmpty ? id : title;
+}

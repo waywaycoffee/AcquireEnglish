@@ -2,9 +2,12 @@ import 'package:common_learn_english/features/reading/data/reading_catalog.dart'
 import 'package:common_learn_english/features/reading/domain/reading_doc.dart';
 import 'package:common_learn_english/features/reading/presentation/reading_catalog_provider.dart';
 import 'package:common_learn_english/features/reading/presentation/reading_home_categories_view.dart';
+import 'package:common_learn_english/features/sync/data/acquire_api_client.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _EmptyCatalogClient extends ReadingCatalogClient {
   _EmptyCatalogClient() : super(apiBaseUrl: 'http://127.0.0.1');
@@ -24,7 +27,26 @@ class _EmptyCatalogClient extends ReadingCatalogClient {
       const <ReadingCatalogEntry>[];
 }
 
+class _MagazineTapbookApi extends AcquireApiClient {
+  _MagazineTapbookApi() : super(Dio());
+
+  @override
+  Future<List<Map<String, dynamic>>> listReadingTapbooks() async =>
+      <Map<String, dynamic>>[
+        <String, dynamic>{
+          'book_id': 'tap-mg-001',
+          'title': 'mg_001',
+          'category': '扫描杂志',
+          'series': 'magazine',
+          'cover_url': '',
+        },
+      ];
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences.setMockInitialValues(<String, Object>{});
+
   testWidgets('reading home is 分类横滑封面墙 with 立体书 covers', (
     WidgetTester tester,
   ) async {
@@ -44,6 +66,7 @@ void main() {
         // ignore: always_specify_types — riverpod 3 keeps Override unexported
         overrides: [
           readingCatalogClientProvider.overrideWithValue(_EmptyCatalogClient()),
+          acquireApiClientProvider.overrideWithValue(_MagazineTapbookApi()),
         ],
         child: MaterialApp(
           home: Scaffold(
@@ -74,6 +97,7 @@ void main() {
       '今日片',
       '名著精选',
       '儿童绘本',
+      '杂志阅读',
       '分级新闻',
       'News in Levels',
       'Lit2Go 听读',

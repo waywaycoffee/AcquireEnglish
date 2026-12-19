@@ -8,17 +8,21 @@ import '../../membership/domain/content_access.dart';
 import '../../membership/presentation/access_tier_badge.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/shell_top_chrome.dart';
+import '../../sync/data/acquire_api_client.dart';
 import '../data/reading_catalog.dart';
 import '../data/reading_cover_cache.dart';
 import '../data/reading_home_taxonomy.dart';
 import '../data/reading_iplus1.dart';
 import '../data/reading_slice_store.dart';
+import '../data/tapbook_catalog_cache.dart';
 import '../domain/nce_textbook_catalog.dart';
 import '../domain/reading_doc.dart';
+import '../domain/tap_picture_book.dart';
 import 'reading_book_cover.dart';
 import 'reading_catalog_provider.dart';
 import 'reading_daily_slice_card.dart';
 import 'reading_iplus1_provider.dart';
+import 'tap_picture_book_reader_screen.dart';
 
 /// Primary reading landing: video-style **分类横滑封面墙** (category rows).
 /// 立体书 look lives on [ReadingBookCover] cards only; wood oak shelf is cancelled.
@@ -66,13 +70,58 @@ class _ReadingHomeCategoriesViewState
   List<ReadingCatalogEntry> _freeKids = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _bbc = const <ReadingCatalogEntry>[];
   List<ReadingCatalogEntry> _openStax = const <ReadingCatalogEntry>[];
+  List<Map<String, dynamic>> _magazines = const <Map<String, dynamic>>[];
   bool _loadingCatalog = true;
   bool _pictureBooksReady = false;
+  bool _magazinesReady = false;
 
   @override
   void initState() {
     super.initState();
     unawaited(_loadColumns());
+    unawaited(_loadMagazines());
+  }
+
+  Future<void> _loadMagazines() async {
+    try {
+      final List<Map<String, dynamic>> cached = await TapbookCatalogCache.read();
+      if (cached.isNotEmpty && mounted) {
+        setState(() {
+          _magazines = _magazinePreview(cached);
+        });
+      }
+    } catch (_) {}
+    try {
+      final List<Map<String, dynamic>> rows = await ref
+          .read(acquireApiClientProvider)
+          .listReadingTapbooks();
+      await TapbookCatalogCache.write(rows);
+      if (!mounted) return;
+      setState(() {
+        _magazines = _magazinePreview(rows);
+        _magazinesReady = true;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _magazinesReady = true);
+    }
+  }
+
+  List<Map<String, dynamic>> _magazinePreview(List<Map<String, dynamic>> rows) {
+    final List<Map<String, dynamic>> magazines = rows
+        .where(tapbookRowIsMagazine)
+        .toList(growable: false);
+    return magazines.length > 12 ? magazines.sublist(0, 12) : magazines;
+  }
+
+  Future<void> _openMagazine(String bookId) async {
+    final String id = bookId.trim();
+    if (id.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TapPictureBookReaderScreen(bookId: id),
+      ),
+    );
   }
 
   Future<void> _loadColumns() async {
@@ -239,6 +288,54 @@ class _ReadingHomeCategoriesViewState
             badge: badge,
             downloadingId: widget.downloadingId,
             onOpen: widget.onOpenCatalog,
+          ),
+      ],
+    );
+  }
+
+  Widget _magazineSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        const SizedBox(height: 22),
+        _SectionHeader(
+          title: '杂志阅读',
+          onMore: () => context.push('/reading/tapbooks?kind=magazine'),
+        ),
+        const SizedBox(height: 10),
+        if (!_magazinesReady && _magazines.isEmpty)
+          const _ColumnLoading()
+        else if (_magazines.isEmpty)
+          Text(
+            '这一栏暂时没有内容，点「更多」打开杂志书架。',
+            style: TextStyle(color: AppDesignTokens.textSecondary),
+          )
+        else
+          SizedBox(
+            height: 176,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: _magazines.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              itemBuilder: (BuildContext context, int index) {
+                final Map<String, dynamic> row = _magazines[index];
+                final String bookId = '${row['book_id'] ?? ''}'.trim();
+                final String title = tapbookMagazineTitle(row);
+                final String cover = '${row['cover_url'] ?? ''}'.trim();
+                return _PosterCard(
+                  title: title,
+                  badge: '杂志',
+                  cover: ReadingBookCover(
+                    title: title,
+                    subtitle: '英文杂志',
+                    coverUrl: cover,
+                  ),
+                  onTap: bookId.isEmpty
+                      ? null
+                      : () => unawaited(_openMagazine(bookId)),
+                );
+              },
+            ),
           ),
       ],
     );
@@ -505,6 +602,7 @@ class _ReadingHomeCategoriesViewState
         onMore: () =>
             _openFolder(ReadingCatalogKind.bookdash, 'bd:root', 'Book Dash'),
       ),
+      _magazineSection(),
       _catalogSection(
         title: 'Free Kids Books',
         entries: _freeKids,
@@ -732,7 +830,7 @@ class _ReadingHomeCategoriesViewState
         Text(
           studyPick
               ? '点封面加入今日计划'
-              : '分类横滑封面墙 · 有声 · 名著 · 绘本 · 分级新闻 · 教材',
+              : '分类横滑封面墙 · 有声 · 名著 · 绘本 · 杂志 · 分级新闻 · 教材',
           style: TextStyle(
             color: AppDesignTokens.textSecondary,
             fontSize: 13,

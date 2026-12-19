@@ -140,7 +140,7 @@ enum ReadingDiscoverRail {
   serialToday('今日片', '在追的长篇 · 每天读一片'),
   dailyArticle('每日一文', '每日精选分级短文'),
   classics('名著精读', '长篇按日更切片连载'),
-  stories('故事 / 童话', '绘本、儿童故事与当代小说'),
+  stories('故事 / 童话', '绘本、杂志阅读、儿童故事与当代小说'),
   news('新闻 / 时文', '分级新闻 · VOA · BBC'),
   exam('考试阅读', '中高考 · 四六级阅读篇'),
   audio('有声读物', '带朗读的书'),

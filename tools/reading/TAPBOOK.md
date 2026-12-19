@@ -96,7 +96,13 @@ tools\tapbook\.venv-tapbook\Scripts\python tools\reading\magazine_tapbook_batch.
   --pdf D:\magazines\one.pdf --voice-en xunanchuan_v3.1 --voice-zh xunanchuan_v3.1 --max-books 1
 ```
 
-词义 / 句译初期为「（待译）」占位，便于先出点读音频与 `wordTimings`；人工校对后再改 `book.json`。
+配音完成后用英文原文译出中文页译、句译和词义（不要留「（待译）」）：
+
+```powershell
+# 在 ECS 上跑（密钥只在服务器 .env）
+scp tools/reading/translate_magazine_tapbooks.py acquireenglish:/tmp/
+ssh acquireenglish "/opt/acquireenglish/services/api/.venv/bin/python /tmp/translate_magazine_tapbooks.py --root /opt/acquireenglish/services/api/media/reading/tapbooks"
+```
 
 ## ECS 布局
 
