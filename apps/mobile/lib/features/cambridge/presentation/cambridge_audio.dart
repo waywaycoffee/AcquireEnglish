@@ -6,6 +6,37 @@ import 'package:media_kit/media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import '../domain/listening_content.dart';
 
+/// Retry transient failures only. A failed preflight must never create a sitting.
+Future<List<int>> fetchListeningBytes(
+  String expectedDigest,
+  Future<List<int>?> Function() download,
+  bool Function() cancelled, {
+  Duration backoff = const Duration(milliseconds: 450),
+}) async {
+  for (int attempt = 0; ; attempt++) {
+    if (cancelled()) throw StateError('已停止');
+    try {
+      final List<int>? bytes = await download();
+      if (bytes == null || sha256.convert(bytes).toString() != expectedDigest) {
+        throw const FormatException('音频校验失败');
+      }
+      return bytes;
+    } on DioException catch (e) {
+      final int status = e.response?.statusCode ?? 0;
+      final bool transient = switch (e.type) {
+        DioExceptionType.connectionTimeout ||
+        DioExceptionType.connectionError ||
+        DioExceptionType.receiveTimeout ||
+        DioExceptionType.sendTimeout => true,
+        DioExceptionType.badResponse => status == 408 || status >= 500,
+        _ => false,
+      };
+      if (!transient || attempt >= 2 || cancelled()) rethrow;
+      await Future<void>.delayed(backoff * (attempt + 1));
+    }
+  }
+}
+
 /// Only small, explicitly requested practice recordings are cached. The
 /// verified digest binds each downloaded clip to its transcript and cue.
 class CambridgeAudio implements ListeningAudio {
@@ -13,6 +44,7 @@ class CambridgeAudio implements ListeningAudio {
   final String base;
   int generation = 0;
   Player? active;
+  final Set<CancelToken> downloads = <CancelToken>{};
   Completer<void>? completion;
   bool disposed = false;
   final Map<String, File> files = <String, File>{};
@@ -30,21 +62,26 @@ class CambridgeAudio implements ListeningAudio {
     }
     final Dio dio = Dio(
       BaseOptions(
-        connectTimeout: const Duration(seconds: 8),
-        receiveTimeout: const Duration(seconds: 15),
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 12),
       ),
     );
+    final CancelToken token = CancelToken();
+    downloads.add(token);
     try {
-      final List<int>? data = (await dio.get<List<int>>(
-        '$base$name',
-        options: Options(responseType: ResponseType.bytes),
-      )).data;
-      if (data == null || sha256.convert(data).toString() != source.sha) {
-        throw const FormatException('音频校验失败');
-      }
-      if (disposed) throw StateError('已离开听力');
+      final List<int> data = await fetchListeningBytes(
+        source.sha,
+        () async => (await dio.get<List<int>>(
+          '$base$name',
+          cancelToken: token,
+          options: Options(responseType: ResponseType.bytes),
+        )).data,
+        () => disposed || token.isCancelled,
+      );
+      if (disposed || token.isCancelled) throw StateError('已停止');
       return await f.writeAsBytes(data, flush: true);
     } finally {
+      downloads.remove(token);
       dio.close(force: true);
     }
   }
@@ -134,6 +171,9 @@ class CambridgeAudio implements ListeningAudio {
   @override
   Future<void> stop() {
     generation++;
+    for (final CancelToken t in downloads) {
+      t.cancel();
+    }
     return _clear();
   }
 

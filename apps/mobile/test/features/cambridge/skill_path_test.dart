@@ -3,7 +3,10 @@ import 'package:common_learn_english/features/cambridge/domain/listening_content
 import 'package:common_learn_english/features/cambridge/domain/reading_content.dart';
 import 'package:common_learn_english/features/cambridge/domain/reading_store.dart';
 import 'package:common_learn_english/features/cambridge/domain/skill_path.dart';
+import 'package:common_learn_english/features/cambridge/presentation/cambridge_audio.dart';
 import 'package:common_learn_english/features/cambridge/presentation/reading_path.dart';
+import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -348,6 +351,76 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, '继续学习');
       expect(find.textContaining('待复核 · 1 条'), findsOneWidget);
+    },
+  );
+
+  test(
+    'listening retries network failures, stops on cancellation, checks integrity and limits retries',
+    () async {
+      const List<int> bytes = <int>[1, 2, 3];
+      final String digest = sha256.convert(bytes).toString();
+      final RequestOptions opts = RequestOptions(path: 'clip');
+      final DioException timeout = DioException(
+        requestOptions: opts,
+        type: DioExceptionType.receiveTimeout,
+      );
+      int calls = 0;
+      Future<List<int>> load() async {
+        if (++calls < 3) throw timeout;
+        return bytes;
+      }
+
+      expect(
+        await fetchListeningBytes(
+          digest,
+          load,
+          () => false,
+          backoff: Duration.zero,
+        ),
+        bytes,
+      );
+      expect(calls, 3);
+      calls = 0;
+      await expectLater(
+        fetchListeningBytes(
+          digest,
+          () async {
+            calls++;
+            throw timeout;
+          },
+          () => false,
+          backoff: Duration.zero,
+        ),
+        throwsA(isA<DioException>()),
+      );
+      expect(calls, 3);
+      calls = 0;
+      await expectLater(
+        fetchListeningBytes(digest, load, () => true),
+        throwsStateError,
+      );
+      expect(calls, 0);
+      await expectLater(
+        fetchListeningBytes(digest, () async => <int>[2], () => false),
+        throwsFormatException,
+      );
+      await expectLater(
+        fetchListeningBytes(
+          digest,
+          () async {
+            calls++;
+            throw DioException.badResponse(
+              statusCode: 403,
+              requestOptions: opts,
+              response: Response<void>(requestOptions: opts, statusCode: 403),
+            );
+          },
+          () => false,
+          backoff: Duration.zero,
+        ),
+        throwsA(isA<DioException>()),
+      );
+      expect(calls, 1);
     },
   );
 }
