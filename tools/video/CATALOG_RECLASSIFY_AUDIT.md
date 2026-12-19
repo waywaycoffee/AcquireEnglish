@@ -69,3 +69,11 @@ python3 tools/video/video_pipeline_status.py
 # 规则回归
 python3 services/api/tests/test_video_reclassify.py
 ```
+## 豆包复核（2026-12-19 追加）
+
+- 火山方舟账号（ARK_API_KEY）的对话模型当前均为 `ModelNotOpen`（seed-2-1-pro/turbo/lite、deepseek-v4 等探测返回 404），仅图像模型可用；`tools/video/doubao_review.py` 已写好（走 Ark chat/completions，输出 JSON 复核结果），待方舟控制台开通任一对话模型后可直接跑全量散片（200 条）。
+- 本轮改由豆包 Agent 直接复核规则弱证据的 69 条（`topic_source=fallback` 19、`template` 30、`level_status=unmeasured` 20），证据为标题/UP主/时长/字幕高频词/实测指标，结果存 `tools/video/data/doubao_review_20261219.json`：
+  - 11 条题材纠正（`topic_source=doubao_review`）：如 Figures of Speech Grade-5、English File 教材、English Pronunciation in Use、ou 读法讲解 → campus；Minecraft/原神前瞻/玩原神 → gaming；字母表 → campus。
+  - 13 条噪声标记（不改目录字段，仅记录）：合集 5 条、字幕与内容不符 2 条、非英语口播 3 条、过短/资料推介等 3 条。
+  - 5 条存疑未动：lpl/through/year 高频词的 4 条疑似电竞赛事串源、博德之门3 游戏+词源讲解保留 gaming。
+- 复核后散片供给：travel 15、film 7、gaming 43、campus 30、workplace 17、tech 13、daily_life 75（travel/film/workplace/tech 缺口扩大，按需补片）。

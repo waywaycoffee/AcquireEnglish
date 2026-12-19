@@ -9460,7 +9460,7 @@
    "author": "B站英语候选",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "travel"
+    "gaming"
    ],
    "series_id": null,
    "episode": null,
@@ -9534,9 +9534,9 @@
     "均句长 5.1 词",
     "词型 433 / 词数 1964"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 travel（删多余标签）"
+    "Minecraft gameplay，高频词 build/okay，明显游戏内容"
    ]
   },
   {
@@ -9946,7 +9946,7 @@
    "author": "B站英语候选",
    "skill_tag": "shadowing",
    "topic_tags": [
-    "travel"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -10018,9 +10018,9 @@
    "level_reasons": [
     "英文字幕可疑（虚词占比 0.01）"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 travel（删多余标签）"
+    "模板行字幕无题材词证据；高频词为单词卡式（虚词占比0.01），主题材按模板 campus"
    ]
   },
   {
@@ -10619,7 +10619,7 @@
    "author": "B站英语候选",
    "skill_tag": "oral_scene",
    "topic_tags": [
-    "daily_life"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -10691,9 +10691,9 @@
     "词型 85 / 词数 175",
     "短片 175 词，按结构定档 A2"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 daily_life（删多余标签）"
+    "字幕高频词是字母表 b c d e f g h…（字母/拼读启蒙）"
    ]
   },
   {
@@ -10870,7 +10870,7 @@
    "author": "B站英语候选",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "film"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -10944,9 +10944,9 @@
     "均句长 5.9 词",
     "词型 1456 / 词数 5062"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 film（删多余标签）"
+    "模板为 Campus life/university student life，字幕无影视证据"
    ]
   },
   {
@@ -10955,7 +10955,7 @@
    "author": "B站英语候选",
    "skill_tag": "chunks",
    "topic_tags": [
-    "travel"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -11027,9 +11027,9 @@
    "level_reasons": [
     "英文字幕可疑（虚词占比 0.006）"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 travel（删多余标签）"
+    "同上：单词卡式字幕（虚词占比0.006），无出行题材证据，回到模板 campus"
    ]
   },
   {
@@ -17741,7 +17741,7 @@
    "author": "B站候选",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "film"
+    "gaming"
    ],
    "series_id": null,
    "episode": null,
@@ -17811,9 +17811,9 @@
    "level_reasons": [
     "字幕不可用：missing:ConnectionError"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 film（删多余标签）"
+    "【玩原神学英语】甘雨普通攻击，原神游戏内容"
    ]
   },
   {
@@ -17905,7 +17905,7 @@
    "author": "B站候选",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "travel"
+    "gaming"
    ],
    "series_id": null,
    "episode": null,
@@ -17979,9 +17979,9 @@
     "均句长 6.3 词",
     "词型 1695 / 词数 7079"
    ],
-   "topic_source": "template",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "字幕无题材证据，保留模板主题材 travel（删多余标签）"
+    "原神 7.3 英文版前瞻，游戏内容（travelers 是字幕泛词误命中 travel）"
    ]
   },
   {
@@ -20322,7 +20322,7 @@
    "author": "金灵儿0517",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "daily_life"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -20397,9 +20397,9 @@
     "均句长 3.9 词",
     "词型 627 / 词数 2766"
    ],
-   "topic_source": "fallback",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "无强词命中，落日常口语"
+    "标题是 Grade-5 Figures of Speech 英语课讲解，属课堂/学科教学"
    ]
   },
   {
@@ -22175,7 +22175,7 @@
    "author": "kvzs",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "daily_life"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -22249,9 +22249,9 @@
     "均句长 4.4 词",
     "词型 654 / 词数 2381"
    ],
-   "topic_source": "fallback",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "无强词命中，落日常口语"
+    "English File 第四版教材配套视频，属教材课程"
    ]
   },
   {
@@ -22593,7 +22593,7 @@
    "author": "Bilibili",
    "skill_tag": "listening_explain",
    "topic_tags": [
-    "daily_life"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -22665,9 +22665,9 @@
     "均句长 6.6 词",
     "词型 521 / 词数 1367"
    ],
-   "topic_source": "fallback",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "无强词命中，落日常口语"
+    "English Pronunciation In Use 剑桥发音教材讲解"
    ]
   },
   {
@@ -23341,7 +23341,7 @@
    "author": "口语骑士Hayden",
    "skill_tag": "oral_scene",
    "topic_tags": [
-    "daily_life"
+    "campus"
    ],
    "series_id": null,
    "episode": null,
@@ -23413,9 +23413,9 @@
     "均句长 6.5 词",
     "词型 350 / 词数 719"
    ],
-   "topic_source": "fallback",
+   "topic_source": "doubao_review",
    "topic_reasons": [
-    "无强词命中，落日常口语"
+    "ou 字母组合读音/拼读讲解，属发音教学"
    ]
   },
   {
@@ -25926,6 +25926,7 @@
   "normalized_at": "2026-12-08T12:05:31"
  },
  "audit": {
-  "reclassified_at": "2026-12-19T04:01:22.702665+00:00"
+  "reclassified_at": "2026-12-19T04:01:22.702665+00:00",
+  "doubao_reviewed_at": "2026-12-19T05:41:12.472034+00:00"
  }
 }

@@ -1,0 +1,196 @@
+{
+ "reviewer": "豆包（Doubao Agent 内部复核；火山方舟账号 Ark 对话模型当前 ModelNotOpen，未走 API）",
+ "method": "对规则弱证据条目（topic_source=fallback / template，及 level_status=unmeasured）逐条看标题、UP主、时长、字幕高频词与实测指标后给出结论",
+ "generated_at": "2026-12-19T05:41:12.472034+00:00",
+ "scope": {
+  "fallback": 19,
+  "template": 30,
+  "unmeasured": 20
+ },
+ "changes": [
+  {
+   "id": "loose-bilibili-tech-BV1i44y1h76C",
+   "old_topic": "daily_life",
+   "new_topic": "campus",
+   "reason": "标题是 Grade-5 Figures of Speech 英语课讲解，属课堂/学科教学"
+  },
+  {
+   "id": "loose-bilibili-workplace-BV1e9v8BhELV",
+   "old_topic": "daily_life",
+   "new_topic": "campus",
+   "reason": "English File 第四版教材配套视频，属教材课程"
+  },
+  {
+   "id": "loose-bilibili-campus-BV1934y1C7ft",
+   "old_topic": "daily_life",
+   "new_topic": "campus",
+   "reason": "English Pronunciation In Use 剑桥发音教材讲解"
+  },
+  {
+   "id": "loose-bilibili-tech-BV1RzkhzKEyy",
+   "old_topic": "daily_life",
+   "new_topic": "campus",
+   "reason": "ou 字母组合读音/拼读讲解，属发音教学"
+  },
+  {
+   "id": "loose-bili-campus-BV15N411d7UT",
+   "old_topic": "travel",
+   "new_topic": "campus",
+   "reason": "模板行字幕无题材词证据；高频词为单词卡式（虚词占比0.01），主题材按模板 campus"
+  },
+  {
+   "id": "loose-bili-campus-BV1ui4y1x7CT",
+   "old_topic": "travel",
+   "new_topic": "campus",
+   "reason": "同上：单词卡式字幕（虚词占比0.006），无出行题材证据，回到模板 campus"
+  },
+  {
+   "id": "loose-bili-gaming-BV1BwGKzbEF1",
+   "old_topic": "travel",
+   "new_topic": "gaming",
+   "reason": "Minecraft gameplay，高频词 build/okay，明显游戏内容"
+  },
+  {
+   "id": "loose-bili-daily_life-BV1S34y147kS",
+   "old_topic": "daily_life",
+   "new_topic": "campus",
+   "reason": "字幕高频词是字母表 b c d e f g h…（字母/拼读启蒙）"
+  },
+  {
+   "id": "loose-bili-campus-BV1qq4y177X7",
+   "old_topic": "film",
+   "new_topic": "campus",
+   "reason": "模板为 Campus life/university student life，字幕无影视证据"
+  },
+  {
+   "id": "loose-bilibili-gaming-BV1Eg411B7k5",
+   "old_topic": "film",
+   "new_topic": "gaming",
+   "reason": "【玩原神学英语】甘雨普通攻击，原神游戏内容"
+  },
+  {
+   "id": "loose-bilibili-gaming-BV195k8zYERK",
+   "old_topic": "travel",
+   "new_topic": "gaming",
+   "reason": "原神 7.3 英文版前瞻，游戏内容（travelers 是字幕泛词误命中 travel）"
+  }
+ ],
+ "noise_flags": [
+  {
+   "id": "loose-bilibili-daily_life-BV15R4y1a7VV",
+   "flags": [
+    "合集"
+   ],
+   "reason": "Basic English Conversation for Kids 80 Lessons，5.3 小时合集"
+  },
+  {
+   "id": "loose-bilibili-film-BV11LkkznEEg",
+   "flags": [
+    "合集"
+   ],
+   "reason": "BBC 六分钟英语 2025+2026 合集，9.4 小时"
+  },
+  {
+   "id": "loose-bilibili-film-BV11x411x7bB",
+   "flags": [
+    "合集"
+   ],
+   "reason": "Master Spoken English Tape 01-07，5.5 小时"
+  },
+  {
+   "id": "loose-bilibili-film-BV1CmnnzYEpt",
+   "flags": [
+    "合集"
+   ],
+   "reason": "老友记全 24 集资料合集"
+  },
+  {
+   "id": "loose-bilibili-campus-BV1gFoFYAEej",
+   "flags": [
+    "合集"
+   ],
+   "reason": "全 500+ 节 One Minute English"
+  },
+  {
+   "id": "loose-bilibili-daily_life-BV19MVJ61EKG",
+   "flags": [
+    "低质感官",
+    "非英语口播"
+   ],
+   "reason": "标题 BBC Learning English，但字幕高频词是 kiss/petals/love 歌词，字幕与内容不符"
+  },
+  {
+   "id": "loose-bilibili-gaming-BV18z4y1L7bC",
+   "flags": [
+    "低质感官"
+   ],
+   "reason": "标题生化危机4，但字幕高频词 heart/kiss/petals 疑似情歌，字幕与内容不符"
+  },
+  {
+   "id": "loose-bilibili-gaming-BV1NM411g7kc",
+   "flags": [
+    "非英语口播",
+    "低质感官"
+   ],
+   "reason": "字幕仅 music/la，虚词占比 0.0，无英语口播"
+  },
+  {
+   "id": "loose-bilibili-workplace-BV1d44y1b7ZX",
+   "flags": [
+    "非英语口播"
+   ],
+   "reason": "标题标【无英文字幕】，字幕虚词占比 0.143，疑似非英口播"
+  },
+  {
+   "id": "loose-bilibili-daily_life-BV1pB4y147wb",
+   "flags": [
+    "低质感官"
+   ],
+   "reason": "字幕仅 music，虚词占比 0.0，像纯音乐/MV"
+  },
+  {
+   "id": "loose-bilibili-film-BV17T4y1X79t",
+   "flags": [
+    "低质感官"
+   ],
+   "reason": "时长仅 48 秒，字幕不足 20 词"
+  },
+  {
+   "id": "loose-bilibili-campus-BV1eQ1czxENv",
+   "flags": [
+    "低质感官"
+   ],
+   "reason": "时长仅 12 秒"
+  },
+  {
+   "id": "loose-bilibili-tech-BV1Ms4y1q7pS",
+   "flags": [
+    "低质感官"
+   ],
+   "reason": "标题是雅思口语神书资料介绍，时长 104 秒，疑似书本推介非英语口播片"
+  }
+ ],
+ "uncertain": [
+  {
+   "id": "loose-bili-tech-BV1xZxzzTEuD",
+   "note": "标题 Tech review，但字幕高频词 lpl/through/year 像是电竞赛事片段，模板不可信"
+  },
+  {
+   "id": "loose-bili-daily_life-BV1Wb1Wz6EZA",
+   "note": "同上，字幕高频词 lpl/through/year"
+  },
+  {
+   "id": "loose-bili-tech-BV1zt4y1z72D",
+   "note": "同上，字幕高频词 lpl/through/year"
+  },
+  {
+   "id": "loose-bili-gaming-BV1B4kYBwE24",
+   "note": "标题荒野大镖客2，字幕高频词也是 lpl/through/year（可能串源）"
+  },
+  {
+   "id": "loose-bilibili-gaming-BV1c94y1t7Ks",
+   "note": "《博德之门3》施法词源讲解，属游戏+词汇讲解，保留 gaming"
+  }
+ ],
+ "kept": "其余复核条目标题与字幕特征和现有 topic/skill 一致，未改动；等级不由复核调整，保持字幕实测值"
+}
