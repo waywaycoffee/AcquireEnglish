@@ -64,6 +64,7 @@ class CambridgeLevelScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           CambridgePlannerEntry(level: level),
+          CambridgeReadingEntry(level: level),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,

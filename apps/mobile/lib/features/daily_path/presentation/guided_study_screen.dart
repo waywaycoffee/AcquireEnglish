@@ -31,6 +31,7 @@ class StudyMenu {
     this.memory, {
     this.note = '',
     this.initialWeak,
+    this.extraActivities,
     this.elective,
     this.course = const <StudyUnit>[],
   });
@@ -38,6 +39,7 @@ class StudyMenu {
   final StudyUnit memory;
   final String note;
   final String? initialWeak;
+  final Widget? extraActivities;
   final StudyUnit? elective;
   final List<StudyUnit> course;
   List<StudyUnit> get available => <StudyUnit>[
@@ -549,6 +551,7 @@ class _PlannerState extends State<GuidedStudyScreen>
               icon: const Icon(Icons.ondemand_video),
               label: Text('Complete 第 1 单元 · 原课与复习 · ${menu.course.length} 讲'),
             ),
+          if (menu.extraActivities case final Widget activities?) activities,
           if (menu.note.isNotEmpty) Text(menu.note),
           const SizedBox(height: 8),
           row(

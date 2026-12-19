@@ -203,6 +203,7 @@ class CambridgePlannerEntry extends ConsumerWidget {
             if (answers.isEmpty) return null;
             return plan.taskResults['words'];
           }),
+          extraActivities: CambridgeReadingEntry(level: level),
           course: <StudyUnit>[
             for (final CourseStep s in steps)
               StudyUnit(
@@ -219,6 +220,45 @@ class CambridgePlannerEntry extends ConsumerWidget {
           note: note,
         );
       },
+    );
+  }
+}
+
+class CambridgeReadingEntry extends ConsumerStatefulWidget {
+  const CambridgeReadingEntry({super.key, required this.level});
+  final CambridgeLevel level;
+  @override
+  ConsumerState<CambridgeReadingEntry> createState() => _ReadingCardState();
+}
+
+class _ReadingCardState extends ConsumerState<CambridgeReadingEntry> {
+  final Future<SharedPreferences> prefs = SharedPreferences.getInstance();
+  @override
+  Widget build(BuildContext context) {
+    final String account = ref.watch(studyAccountProvider);
+    final CambridgeLevel level = widget.level;
+    return FutureBuilder<SharedPreferences>(
+      future: prefs,
+      builder:
+          (BuildContext context, AsyncSnapshot<SharedPreferences> snapshot) {
+            final SharedPreferences? local = snapshot.data;
+            if (local == null) return const SizedBox.shrink();
+            final String scope = _planStore(local, level, account).key;
+            return ReadingEntry(ReadingStore(local, scope, level.id), (
+              String prompt,
+            ) async {
+              if (!mounted || ref.read(studyAccountProvider) != account) {
+                throw StateError('请重新进入本级阅读');
+              }
+              final Map<String, dynamic> response = await LearnLoopClient(
+                apiBaseUrl: ref
+                    .read(learningSettingsProvider)
+                    .resolvedCloudApiBaseUrl,
+                authToken: ref.read(authSessionProvider).accessToken,
+              ).askTutor(message: prompt, withTts: false);
+              return '${response["reply"] ?? ""}';
+            }, key: ValueKey<String>(scope));
+          },
     );
   }
 }
