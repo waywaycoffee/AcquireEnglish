@@ -27,7 +27,9 @@ if (legacyKeystorePropertiesFile.exists()) {
 // upstream fix (media-kit/media-kit#1424) until pub.dev contains it.
 val patchMediaKitDisposeRace = tasks.register("patchMediaKitDisposeRace") {
     doLast {
-        val pubCache = System.getenv("PUB_CACHE")?.let(::File)
+        val pubCache = System.getenv("PUB_CACHE")?.takeIf { it.isNotBlank() }?.let(::File)
+            ?: System.getenv("LOCALAPPDATA")?.takeIf { File.separatorChar == '\\' && it.isNotBlank() }
+                ?.let { File(it, "Pub/Cache") }
             ?: File(System.getProperty("user.home"), ".pub-cache")
         val packageDirs = listOf(
             File(pubCache, "hosted/pub.dev/media_kit-1.2.6"),
