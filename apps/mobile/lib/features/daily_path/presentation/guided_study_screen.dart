@@ -7,7 +7,15 @@ import '../domain/guided_plan.dart';
 /// Modules supply teaching material, grading and navigation. The planner only
 /// receives aggregate evidence and never treats opening a route as completion.
 class StudyUnit implements LearningActivity {
-  const StudyUnit(this.id, this.topic, this.title, this.tip, this.launch);
+  const StudyUnit(
+    this.id,
+    this.topic,
+    this.title,
+    this.tip,
+    this.launch, {
+    this.isDue,
+  });
+  final bool Function(GuidedPlanStore)? isDue;
   @override
   final String id;
   @override
@@ -24,15 +32,18 @@ class StudyMenu {
     this.note = '',
     this.initialWeak,
     this.elective,
+    this.course = const <StudyUnit>[],
   });
   final List<StudyUnit> units;
   final StudyUnit memory;
   final String note;
   final String? initialWeak;
   final StudyUnit? elective;
+  final List<StudyUnit> course;
   List<StudyUnit> get available => <StudyUnit>[
     ...units,
     if (elective != null) elective!,
+    ...course,
   ];
 }
 
@@ -141,7 +152,13 @@ class _PlannerState extends State<GuidedStudyScreen>
   StudyUnit? find(String? id) =>
       menu.available.where((StudyUnit u) => u.id == id).firstOrNull;
   StudyUnit get lesson => find(plan.focus) ?? menu.units.first;
+  StudyUnit? get dueLesson => plan.completed.contains('review')
+      ? null
+      : menu.course
+            .where((StudyUnit s) => s.isDue?.call(store) == true)
+            .firstOrNull;
   StudyUnit get review =>
+      dueLesson ??
       find(plan.review) ??
       plan
           .candidates(menu.units)
@@ -263,7 +280,7 @@ class _PlannerState extends State<GuidedStudyScreen>
           )
           .take(5),
     ];
-    final StudyUnit? weak = find(plan.review);
+    final StudyUnit? weak = dueLesson ?? find(plan.review);
     final PartScore? score = plan.results[weak?.id];
     final String today = plan.day;
     setState(() {
@@ -312,7 +329,8 @@ class _PlannerState extends State<GuidedStudyScreen>
       return;
     }
     final bool guide =
-        task == 'review' && mode != CoachingMode.extend || task == 'learn';
+        task == 'review' && dueLesson == null && mode != CoachingMode.extend ||
+        task == 'learn';
     if (guide && unit.tip.isNotEmpty) {
       final bool? ok = await showDialog<bool>(
         context: context,
@@ -436,8 +454,10 @@ class _PlannerState extends State<GuidedStudyScreen>
     final int? days = plan.daysLeft(DateTime.now());
     final int m = plan.minutes;
     final int count = plan.doneCount;
-    final StudyUnit? weak = find(plan.review);
-    final String hint = plan.completed.contains('review')
+    final StudyUnit? weak = dueLesson ?? find(plan.review);
+    final String hint = dueLesson != null
+        ? '今天复习 ${dueLesson!.title}，用两道新题检验。'
+        : plan.completed.contains('review')
         ? '复习已完成，看看本次反馈。'
         : weak == null
         ? '先做短测，再按实际答题情况安排巩固。'
@@ -523,11 +543,21 @@ class _PlannerState extends State<GuidedStudyScreen>
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(info),
             ),
+          if (menu.course.isNotEmpty)
+            FilledButton.icon(
+              onPressed: busy ? null : () => run('course', menu.course.first),
+              icon: const Icon(Icons.ondemand_video),
+              label: Text('Complete 第 1 单元 · 原课与复习 · ${menu.course.length} 讲'),
+            ),
           if (menu.note.isNotEmpty) Text(menu.note),
           const SizedBox(height: 8),
           row(
             'review',
-            mode == CoachingMode.reteach ? '开小灶 · 重讲再练' : '开小灶 · ${mode.title}',
+            dueLesson != null
+                ? '原课到期复习'
+                : mode == CoachingMode.reteach
+                ? '开小灶 · 重讲再练'
+                : '开小灶 · ${mode.title}',
             review,
             Icons.local_fire_department_outlined,
             m * 3 ~/ 10,

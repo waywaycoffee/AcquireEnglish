@@ -1,9 +1,11 @@
 part of 'cambridge_papers_screen.dart';
 
 class _VideoLesson extends ConsumerStatefulWidget {
-  const _VideoLesson(this.lesson, this.progressKey);
-  final CambridgeVideoLesson lesson;
+  const _VideoLesson(this.step, this.progressKey, this.onMissed);
+  final CourseStep step;
+  CambridgeVideoLesson get lesson => step.video;
   final String progressKey;
+  final ValueChanged<List<int>> onMissed;
   @override
   ConsumerState<_VideoLesson> createState() => _VideoLessonState();
 }
@@ -19,6 +21,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
   late final StreamSubscription<String> errors;
   SharedPreferences? prefs;
   int last = 0;
+  int offset = 0;
 
   @override
   void initState() {
@@ -69,7 +72,7 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       if (lesson == null) {
         setState(
           () => message =
-              '请从本人百度网盘导入 Complete 首课，文件名以 “${widget.lesson.prefix}” 开头。',
+              '请从本人百度网盘导入这节 Complete 原课，文件名以 “${widget.lesson.prefix}” 开头。',
         );
         return;
       }
@@ -79,14 +82,13 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       if (!mounted) return;
       last = prefs!.getInt(widget.progressKey) ?? 0;
       played = last > 0;
+      offset = last;
       await player.open(
-        Media(
-          media.uri,
-          httpHeaders: media.headers,
-          start: Duration(seconds: last),
-        ),
+        Media(media.uri, httpHeaders: media.headers),
         play: false,
       );
+      if (!mounted) return;
+      if (offset > 0) await player.seek(Duration(seconds: offset));
       if (mounted && message.isEmpty) setState(() => ready = true);
     } catch (_) {
       if (mounted) setState(() => message = '无法加载原课，请确认登录、网盘绑定及网络状态。');
@@ -110,10 +112,23 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
       padding: const EdgeInsets.all(16),
       children: <Widget>[
         if (busy) const LinearProgressIndicator(),
+        if (ready && offset > 0)
+          Text('上次学到 ${offset ~/ 60} 分 ${offset % 60} 秒'),
         if (ready)
           AspectRatio(
             aspectRatio: 16 / 9,
             child: Video(controller: controller),
+          ),
+        if (ready)
+          TextButton.icon(
+            onPressed: () async {
+              await player.seek(Duration(seconds: widget.step.exampleAt.$1));
+              if (mounted) await player.play();
+            },
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(
+              '跳到 ${widget.step.exampleAt.$1 ~/ 60}:${(widget.step.exampleAt.$1 % 60).toString().padLeft(2, "0")} · ${widget.step.exampleAt.$2}',
+            ),
           ),
         if (message.isNotEmpty) ...<Widget>[
           Text(message),
@@ -143,7 +158,10 @@ class _VideoLessonState extends ConsumerState<_VideoLesson> {
                   final PartScore? score = await Navigator.push<PartScore>(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => CambridgeShortLesson(widget.lesson.quiz),
+                      builder: (_) => CambridgeShortLesson(
+                        widget.lesson.quiz,
+                        onMissed: widget.onMissed,
+                      ),
                     ),
                   );
                   if (context.mounted && score != null) {

@@ -120,7 +120,38 @@ class CambridgePlannerEntry extends ConsumerWidget {
         } else {
           units.addAll(local);
         }
-        final CambridgeVideoLesson? video = videoLessons[level.id];
+        final List<CourseStep> steps = firstUnit(level.id);
+        Future<PartScore?> course(
+          BuildContext context,
+          GuidedPlanStore store,
+        ) async {
+          await Navigator.push<void>(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => CambridgeUnitScreen(
+                level: level.id,
+                store: store,
+                openVideo:
+                    (
+                      BuildContext ctx,
+                      CourseStep s,
+                      ValueChanged<List<int>> missed,
+                    ) => Navigator.push<PartScore>(
+                      ctx,
+                      MaterialPageRoute<PartScore>(
+                        builder: (_) => _VideoLesson(
+                          s,
+                          '${store.key}.video.${s.id}',
+                          missed,
+                        ),
+                      ),
+                    ),
+              ),
+            ),
+          );
+          return null;
+        }
+
         return StudyMenu(
           units,
           StudyUnit('spelling', 'words', '分级词卡与拼写', '', (
@@ -170,26 +201,19 @@ class CambridgePlannerEntry extends ConsumerWidget {
             if (answers.isEmpty) return null;
             return plan.taskResults['words'];
           }),
-          elective: video == null
-              ? null
-              : StudyUnit(
-                  video.id,
-                  video.id,
-                  'Complete 原课 · ${video.quiz.lesson}',
-                  level.id == CambridgeLevelId.ket
-                      ? '画出人物之间的关系，再判断同辈或长辈。'
-                      : '记录原计划、转折词和最后的决定，区分想做和实际做了什么。',
-                  (BuildContext context, GuidedPlanStore store) =>
-                      Navigator.push<PartScore>(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => _VideoLesson(
-                            video,
-                            '${store.key}.video.${video.id}',
-                          ),
-                        ),
-                      ),
-                ),
+          course: <StudyUnit>[
+            for (final CourseStep s in steps)
+              StudyUnit(
+                s.id,
+                s.id,
+                s.title,
+                s.tip,
+                course,
+                isDue: (GuidedPlanStore store) => UnitProgress.read(
+                  store.prefs.getString(UnitProgress.key(store.key, s.id)),
+                ).isDue(DateTime.now()),
+              ),
+          ],
           note: note,
         );
       },

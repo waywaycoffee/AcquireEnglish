@@ -4,8 +4,9 @@ import '../../daily_path/domain/guided_plan.dart';
 import '../domain/cambridge_mock.dart';
 
 class CambridgeShortLesson extends StatefulWidget {
-  const CambridgeShortLesson(this.paper, {super.key});
+  const CambridgeShortLesson(this.paper, {this.onMissed, super.key});
   final MockPaper paper;
+  final ValueChanged<List<int>>? onMissed;
   @override
   State<CambridgeShortLesson> createState() => _QuizState();
 }
@@ -17,6 +18,7 @@ class _QuizState extends State<CambridgeShortLesson> {
   int index = 0;
   int right = 0;
   int? chosen;
+  final List<int> missed = <int>[];
   @override
   Widget build(BuildContext context) {
     final MockItem q = items[index];
@@ -42,7 +44,11 @@ class _QuizState extends State<CambridgeShortLesson> {
                     ? null
                     : () => setState(() {
                         chosen = i;
-                        if (i == q.key) right++;
+                        if (i == q.key) {
+                          right++;
+                        } else {
+                          missed.add(index);
+                        }
                       }),
               ),
             ),
@@ -52,6 +58,7 @@ class _QuizState extends State<CambridgeShortLesson> {
             FilledButton(
               onPressed: () {
                 if (index + 1 == items.length) {
+                  widget.onMissed?.call(missed);
                   Navigator.pop(
                     context,
                     PartScore(right, items.length, items.length),
