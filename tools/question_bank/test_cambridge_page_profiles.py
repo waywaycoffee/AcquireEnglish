@@ -113,6 +113,48 @@ class CambridgePageProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected 3 papers"):
             validate_page_set(data, "ket")
 
+    def test_optional_passage_and_ordered_questions_are_allowed(self):
+        data = _set("ket")
+        section = data["papers"][1]["sections"][0]
+        section["passage"] = "Verified listening context passage."
+        section["questions"] = [
+            {
+                "stem": f"Verified stem {i + 1}",
+                "options": ["A option", "B option", "C option"],
+                "explanation": "中文解析",
+                "evidence": "原文证据",
+                "distractors": "干扰项说明",
+                "audioTrack": 0,
+                "startMs": 1000 * i,
+                "endMs": 1000 * i + 500,
+            }
+            for i in range(5)
+        ]
+        validate_page_set(data, "ket")
+
+    def test_questions_must_match_key_order_length(self):
+        data = _set("ket")
+        section = data["papers"][1]["sections"][0]
+        section["questions"] = [{"stem": "only one"}]
+        with self.assertRaisesRegex(ValueError, "must contain 5 ordered items"):
+            validate_page_set(data, "ket")
+
+    def test_question_options_must_be_sorted_and_time_range_valid(self):
+        data = _set("ket")
+        section = data["papers"][1]["sections"][0]
+        section["questions"] = [
+            {"options": ["B", "A", "C"]} for _ in range(5)
+        ]
+        with self.assertRaisesRegex(ValueError, "alphabetical order"):
+            validate_page_set(data, "ket")
+
+        for question in section["questions"]:
+            question["options"] = ["A", "B", "C"]
+            question["startMs"] = 2000
+            question["endMs"] = 1000
+        with self.assertRaisesRegex(ValueError, "endMs must not be earlier"):
+            validate_page_set(data, "ket")
+
     def test_expected_prefixes_keep_existing_index_history(self):
         self.assertEqual(expected_prefix_for("fce"), ("fce", "fce2", "fce3", "fce4"))
         self.assertEqual(

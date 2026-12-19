@@ -45,7 +45,16 @@ def prepare_set(spec: dict, pub: StagedPublisher, staging: Path):
                 )
                 for name in section["pages"]
             ]
-            paper["sections"].append({"pages": pages, "mode": section["mode"], "keys": list(section["keys"])})
+            output_section = {
+                "pages": pages,
+                "mode": section["mode"],
+                "keys": list(section["keys"]),
+            }
+            if "passage" in section:
+                output_section["passage"] = section["passage"]
+            if "questions" in section:
+                output_section["questions"] = section["questions"]
+            paper["sections"].append(output_section)
 
         if paper_index == 1:
             audio_names = []

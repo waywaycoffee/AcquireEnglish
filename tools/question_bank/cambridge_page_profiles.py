@@ -78,6 +78,69 @@ def _valid_hash_media(name: object, pattern: re.Pattern[str]) -> bool:
     return isinstance(name, str) and bool(pattern.fullmatch(name))
 
 
+def _valid_non_empty_string(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _valid_non_negative_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _validate_structured_questions(
+    questions: object,
+    expected_count: int,
+    set_id: str,
+    role: str,
+    section_index: int,
+) -> None:
+    if not isinstance(questions, list) or len(questions) != expected_count:
+        actual = len(questions) if isinstance(questions, list) else type(questions).__name__
+        raise ValueError(
+            f"{set_id} {role} P{section_index}: questions must contain "
+            f"{expected_count} ordered items, got {actual}"
+        )
+
+    allowed_keys = {
+        "stem", "options", "explanation", "evidence", "distractors",
+        "audioTrack", "startMs", "endMs",
+    }
+    for question_index, question in enumerate(questions, start=1):
+        loc = f"{set_id} {role} P{section_index} Q{question_index}"
+        if not isinstance(question, Mapping):
+            raise ValueError(f"{loc}: question must be an object")
+        unknown = set(question) - allowed_keys
+        if unknown:
+            raise ValueError(f"{loc}: unexpected question fields {sorted(unknown)}")
+
+        for text_field in ("stem", "explanation", "evidence", "distractors"):
+            if text_field in question and not _valid_non_empty_string(question[text_field]):
+                raise ValueError(f"{loc}: {text_field} must be a non-empty string")
+
+        if "options" in question:
+            options = question["options"]
+            if (
+                not isinstance(options, list)
+                or not options
+                or not all(_valid_non_empty_string(option) for option in options)
+            ):
+                raise ValueError(f"{loc}: options must be a non-empty string array")
+            if len(options) != len(set(options)):
+                raise ValueError(f"{loc}: options must not contain duplicates")
+            if options != sorted(options):
+                raise ValueError(f"{loc}: options must be in alphabetical order")
+
+        for int_field in ("audioTrack", "startMs", "endMs"):
+            if int_field in question and not _valid_non_negative_int(question[int_field]):
+                raise ValueError(f"{loc}: {int_field} must be a non-negative integer")
+
+        if (
+            "startMs" in question
+            and "endMs" in question
+            and question["endMs"] < question["startMs"]
+        ):
+            raise ValueError(f"{loc}: endMs must not be earlier than startMs")
+
+
 def validate_page_set(
     public_set: Mapping[str, object],
     level: str,
@@ -136,10 +199,12 @@ def validate_page_set(
         ):
             if not isinstance(section, Mapping):
                 raise ValueError(f"{set_id} {role} P{section_index}: not an object")
-            if set(section) != {"pages", "mode", "keys"}:
+            allowed_section_keys = {"pages", "mode", "keys", "passage", "questions"}
+            unknown_section_keys = set(section) - allowed_section_keys
+            if unknown_section_keys:
                 raise ValueError(
                     f"{set_id} {role} P{section_index}: unexpected section keys "
-                    f"{sorted(section)}"
+                    f"{sorted(unknown_section_keys)}"
                 )
             mode = section["mode"]
             allowed = allowed_mode if isinstance(allowed_mode, tuple) else (allowed_mode,)
@@ -177,6 +242,15 @@ def validate_page_set(
                             f"{set_id} {role} P{section_index} Q{question}: "
                             f"invalid choice {key!r}; expected one of {width}"
                         )
+
+            if "passage" in section and not _valid_non_empty_string(section["passage"]):
+                raise ValueError(
+                    f"{set_id} {role} P{section_index}: passage must be a non-empty string"
+                )
+            if "questions" in section:
+                _validate_structured_questions(
+                    section["questions"], expected_keys, set_id, role, section_index
+                )
 
         audio = paper["audio"]
         if not isinstance(audio, list):
