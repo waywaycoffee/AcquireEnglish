@@ -4,6 +4,7 @@ import '../../reading/presentation/widgets/daily_self_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../ai_tutor/presentation/tutor_duration.dart';
 import '../../authentication/presentation/auth_session.dart';
 import '../../shared/presentation/coach_overlay_gate.dart';
 import '../data/mia_phone_call.dart';
@@ -53,14 +54,15 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
     if (call.busy) {
       call.finish();
     } else {
+      final minutes = ref.read(tutorMinutesProvider);
       if (widget.vision) {
         final consent = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
             title: const Text('和 Mia 视频试练'),
-            content: const SingleChildScrollView(
+            content: SingleChildScrollView(
               child: Text(
-                '语音和前置画面将发送给通义千问。每 5 秒最多发送一张，变化小时跳过。未成年人请由家长确认。挂断即停止，最多 5 分钟，不计复习评分。',
+                '语音和前置画面将发送给通义千问。每 5 秒最多发送一张，变化小时跳过。未成年人请由家长确认。挂断即停止，最多 $minutes 分钟，不计复习评分。',
               ),
             ),
             actions: [
@@ -84,6 +86,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
         call.start(
           ref.read(authSessionProvider).accessToken,
           patient: patient,
+          minutes: minutes,
           cafe: widget.cafe,
           visual: widget.vision,
           lesson: widget.vision ? 'Describe what you can see' : null,
@@ -94,6 +97,7 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
 
   @override
   Widget build(BuildContext context) {
+    final minutes = ref.watch(tutorMinutesProvider);
     ref.listen(authSessionProvider, (previous, next) {
       if (!next.isLoggedIn ||
           previous?.loginGeneration != next.loginGeneration) {
@@ -185,7 +189,9 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                           ),
                         ),
                         Text(
-                          live ? time : (widget.cafe ? '90 秒' : '实时通话'),
+                          live
+                              ? '$time / ${call.limitSeconds ~/ 60}分'
+                              : '$minutes 分钟',
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 13,
@@ -359,8 +365,8 @@ class _MiaPhoneScreenState extends ConsumerState<MiaPhoneScreen>
                                     style: TextStyle(color: Colors.white70),
                                   )
                                 else
-                                  const Text(
-                                    'Jennifer 体验音色 · 每次最多 5 分钟\n语音由云端实时处理，摄像头保持关闭。',
+                                  Text(
+                                    'Jennifer 体验音色 · 每次最多 $minutes 分钟\n语音由云端实时处理，摄像头保持关闭。',
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       color: Colors.white60,

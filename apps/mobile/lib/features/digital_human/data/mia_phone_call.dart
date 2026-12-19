@@ -31,6 +31,7 @@ class MiaPhoneCall extends ChangeNotifier {
   bool get busy =>
       phase == MiaCallPhase.connecting || phase == MiaCallPhase.online;
   int seconds = 0;
+  int limitSeconds = 300;
   Timer? _timer, _expiry;
   WebSocket? _socket;
   HttpClient? _client;
@@ -96,8 +97,13 @@ class MiaPhoneCall extends ChangeNotifier {
     bool cafe = false,
     String? lesson,
     bool visual = false,
+    required int minutes,
+    int? remainingSeconds,
   }) async {
     if (busy || _disposed) return;
+    if (!const [5, 10, 15, 20].contains(minutes))
+      throw ArgumentError.value(minutes);
+    limitSeconds = (remainingSeconds ?? minutes * 60).clamp(1, minutes * 60);
     final id = ++_generation;
     visualReady = false;
     framesAccepted = 0;
@@ -176,6 +182,8 @@ class MiaPhoneCall extends ChangeNotifier {
       socket.add(
         jsonEncode({
           'type': 'start',
+          'minutes': minutes,
+          if (remainingSeconds != null) 'remaining_seconds': limitSeconds,
           'patient': patient,
           if (cafe) 'scenario': 'cafe',
           if (lesson != null) ...{
@@ -262,7 +270,7 @@ class MiaPhoneCall extends ChangeNotifier {
     final turn = _helpTurn;
     if (turn == null || muted || listening || speaking || thinking) return;
     final now = _now;
-    if (now - _helpOffered > 30000 || now >= 286000) {
+    if (now - _helpOffered > 30000 || now >= limitSeconds * 1000 - 14000) {
       _helpTurn = null;
       return;
     }
@@ -292,7 +300,7 @@ class MiaPhoneCall extends ChangeNotifier {
           ..start();
         phase = MiaCallPhase.online;
         _timer = Timer.periodic(const Duration(milliseconds: 120), (_) {
-          if (_now >= 300000) return finish('本次通话已满 5 分钟。');
+          if (_now >= limitSeconds * 1000) return finish('本节课时间到了。');
           final quiet = speaking && _now - _lastVoice > 240;
           if (quiet) speaking = false;
           _checkForPause();
