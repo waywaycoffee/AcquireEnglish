@@ -13,6 +13,8 @@ import '../../daily_review/presentation/daily_review_provider.dart';
 import '../../membership/domain/free_trial_seeds.dart';
 import '../../membership/domain/module_access.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
+import '../../shared/presentation/pad/arcade_quiz.dart';
 import '../../sync/data/acquire_api_client.dart';
 import '../../shared/presentation/grammar_split_button.dart';
 import '../data/exam_error_book_store.dart';
@@ -24,7 +26,6 @@ import '../domain/exam_profile.dart';
 import 'exam_listening_audio_bar.dart';
 import 'exam_pack_provider.dart';
 import 'exam_profile_provider.dart';
-import '../../shared/presentation/pad/pad_top_bar.dart';
 
 /// Unified objective practice: vocab / grammar / listening / reading / mock.
 class ExamSessionScreen extends ConsumerStatefulWidget {
@@ -426,8 +427,15 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> implement
     await showDialog<void>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text(widget.mock ? '模考结束' : '练习结束'),
-        content: Text('正确 $_correct · 错误 $_wrong\n错题已入错题本并回流 FSRS。'),
+        backgroundColor: AppDesignTokens.appWhite,
+        title: Text(
+          widget.mock ? '模考结束' : '练习结束',
+          style: TextStyle(color: AppDesignTokens.textPrimary),
+        ),
+        content: Text(
+          '正确 $_correct · 错误 $_wrong\n错题已入错题本并回流 FSRS。',
+          style: TextStyle(color: AppDesignTokens.textSecondary),
+        ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -455,25 +463,31 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> implement
   @override
   Widget build(BuildContext context) {
     if (!_ready) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return ArcadeQuizScaffold(
+        title: _title,
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
     if (_qs.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(
-          leading: secondaryBackLeading(context),title: Text(_title)),
+      return ArcadeQuizScaffold(
+        title: _title,
         body: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              const Text(
+              Text(
                 '当前考试族暂无客观题。请确认已登录，或更换考试目标。',
-                style: TextStyle(fontWeight: FontWeight.w700, height: 1.45),
+                style: TextStyle(
+                  color: context.arcade.snow,
+                  fontWeight: FontWeight.w700,
+                  height: 1.45,
+                ),
               ),
               const SizedBox(height: 12),
-              FilledButton(
+              ArcadeQuizCta(
+                label: '选择考试',
                 onPressed: () => context.push('/exam/select'),
-                child: const Text('选择考试'),
               ),
             ],
           ),
@@ -482,111 +496,122 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen> implement
     }
 
     final _SessionQ q = _qs[_index.clamp(0, _qs.length - 1)];
-    return Scaffold(
-      appBar: AppBar(
-        leading: secondaryBackLeading(context),
-        title: Text('${_index + 1}/${_qs.length} · ${q.skill}'),
-        actions: <Widget>[
-          GrammarSplitButton(
-            english: q.prompt,
-            iconOnly: true,
-          ),
-          if (widget.mock || widget.timedListeningSeconds > 0)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16),
-                child: Text(_clock, style: const TextStyle(fontWeight: FontWeight.w900)),
-              ),
-            ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    final arcade = context.arcade;
+    return ArcadeQuizScaffold(
+      title: _title,
+      chip: (widget.mock || widget.timedListeningSeconds > 0)
+          ? _clock
+          : '${_index + 1}/${_qs.length}',
+      actions: <Widget>[
+        GrammarSplitButton(
+          english: q.prompt,
+          iconOnly: true,
+        ),
+      ],
+      body: Column(
         children: <Widget>[
-          Text(_title, style: const TextStyle(fontWeight: FontWeight.w800)),
-          if (q.grammarTag.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Chip(label: Text(q.grammarTag)),
-            ),
-          ],
-          if (q.skill == 'listening') ...<Widget>[
-            const SizedBox(height: 10),
-            ExamListeningAudioBar(
-              script: q.contextText,
-              audioUrl: q.audioUrl,
-              hideScript: widget.listeningHideScript,
-            ),
-          ] else if (q.contextText.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppDesignTokens.softGray,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                q.contextText,
-                style: const TextStyle(height: 1.45, fontWeight: FontWeight.w600),
-              ),
-            ),
-          ],
-          const SizedBox(height: 14),
-          Text(
-            q.prompt,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+          ArcadeQuizMeta(
+            left: q.skill,
+            right: '${_index + 1} / ${_qs.length}',
           ),
-          const SizedBox(height: 12),
-          for (final String opt in q.options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: FilledButton.tonal(
-                onPressed:
-                    _selected == null && !_finished ? () => unawaited(_answer(opt)) : null,
-                style: FilledButton.styleFrom(
-                  backgroundColor: _selected == null
-                      ? null
-                      : opt == q.answer
-                          ? Colors.green.shade100
-                          : opt == _selected
-                              ? Colors.red.shade100
-                              : null,
+          ArcadeSegmentedProgress(total: _qs.length, index: _index),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
+              children: <Widget>[
+                ArcadeStemCard(
+                  tags: <Widget>[
+                    ArcadeTag(widget.mock ? '模考' : '练习'),
+                    if (q.grammarTag.isNotEmpty) ArcadeTag(q.grammarTag, ghost: true),
+                  ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (q.skill == 'listening') ...<Widget>[
+                        ExamListeningAudioBar(
+                          script: q.contextText,
+                          audioUrl: q.audioUrl,
+                          hideScript: widget.listeningHideScript,
+                        ),
+                        const SizedBox(height: 10),
+                      ] else if (q.contextText.isNotEmpty) ...<Widget>[
+                        Text(
+                          q.contextText,
+                          style: TextStyle(
+                            color: arcade.mist,
+                            height: 1.45,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                      ],
+                      Text(
+                        q.prompt,
+                        style: TextStyle(
+                          color: arcade.snow,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(opt),
+                const SizedBox(height: 12),
+                for (int i = 0; i < q.options.length; i++)
+                  ArcadeOption(
+                    label: String.fromCharCode(65 + i),
+                    text: q.options[i],
+                    state: _selected == null
+                        ? ArcadeOptionState.idle
+                        : q.options[i] == q.answer
+                            ? ArcadeOptionState.correct
+                            : q.options[i] == _selected
+                                ? ArcadeOptionState.wrong
+                                : ArcadeOptionState.idle,
+                    onTap: _selected == null && !_finished
+                        ? () => unawaited(_answer(q.options[i]))
+                        : null,
+                  ),
+                if (_selected != null) ...<Widget>[
+                  ArcadeFeedbackBanner(
+                    ok: _selected == q.answer,
+                    text: _selected == q.answer
+                        ? '答对了'
+                        : '答错了 · 正确答案：${q.answer}',
+                  ),
+                  GrammarSplitButton(
+                    english: q.prompt,
+                    chinese: '正确答案：${q.answer}',
+                    compact: true,
+                  ),
+                  if (q.skill == 'grammar')
+                    TextButton(
+                      onPressed: () => context.push(
+                        '/writing?prompt=${Uri.encodeComponent("请用正确语法改写：${q.prompt}")}'
+                        '&rubric=gaokao&title=${Uri.encodeComponent("语法联动写作")}',
+                      ),
+                      child: Text(
+                        '用写作巩固这个考点',
+                        style: TextStyle(color: arcade.snow),
+                      ),
+                    ),
+                ],
+                Text(
+                  '已对 $_correct · 已错 $_wrong',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: arcade.mist,
+                  ),
                 ),
-              ),
-            ),
-          if (_selected != null) ...<Widget>[
-            GrammarSplitButton(
-              english: q.prompt,
-              chinese: '正确答案：${q.answer}',
-              compact: true,
-            ),
-            if (q.skill == 'grammar')
-              TextButton(
-                onPressed: () => context.push(
-                  '/writing?prompt=${Uri.encodeComponent("请用正确语法改写：${q.prompt}")}'
-                  '&rubric=gaokao&title=${Uri.encodeComponent("语法联动写作")}',
-                ),
-                child: const Text('用写作巩固这个考点'),
-              ),
-          ],
-          Text(
-            '已对 $_correct · 已错 $_wrong',
-            style: TextStyle(
-              fontWeight: FontWeight.w700,
-              color: AppDesignTokens.textSecondary,
+                if (widget.mock || widget.timedListeningSeconds > 0)
+                  TextButton(
+                    onPressed: _finished ? null : () => unawaited(_finish()),
+                    child: Text('提前交卷', style: TextStyle(color: arcade.snow)),
+                  ),
+              ],
             ),
           ),
-          if (widget.mock || widget.timedListeningSeconds > 0)
-            TextButton(
-              onPressed: _finished ? null : () => unawaited(_finish()),
-              child: const Text('提前交卷'),
-            ),
         ],
       ),
     );

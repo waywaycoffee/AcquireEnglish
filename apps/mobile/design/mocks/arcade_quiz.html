@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>题目交换 · 游戏风确认稿</title>
+  <style>
+    :root {
+      --night: #14101c;
+      --panel: #221c33;
+      --tile: #2a2340;
+      --edge: #3a3155;
+      --snow: #f6f3ff;
+      --mist: #c3b8de;
+      --mute: #a79fc0;
+      --coral: #f26d5b;
+      --coral-shadow: #b8462f;
+      --mint: #7fd9a6;
+      --gold: #ffc65c;
+      --lav: #b79cff;
+      --hard: #0b0910;
+      --wrong: #5a2430;
+      --wrong-edge: #f26d5b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #0a0810;
+      color: var(--snow);
+      font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    }
+    .board {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding: 28px;
+    }
+    body.solo { background: #0a0810; }
+    body.solo .board { padding: 0; gap: 0; }
+    body.solo .caption, body.solo .phone { display: none; }
+    body.solo .phone.show { display: block; border-radius: 0; box-shadow: none; }
+    .phone {
+      width: 390px;
+      height: 844px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      color: var(--snow);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(242,109,91,.18), transparent 28%),
+        radial-gradient(circle at 12% 88%, rgba(183,156,255,.12), transparent 32%),
+        var(--night);
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .phone.light {
+      --night: #f3eefc;
+      --panel: #ffffff;
+      --tile: #efe8fb;
+      --edge: #b7a8d6;
+      --snow: #1b1630;
+      --mist: #3f3758;
+      --mute: #53486c;
+      --coral: #c33e31;
+      --coral-shadow: #8d2b22;
+      --mint: #146644;
+      --gold: #8a5a00;
+      --lav: #5b3db8;
+      --hard: #c9bddf;
+      --wrong: #f4d4cf;
+      --wrong-edge: #c33e31;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(195,62,49,.10), transparent 28%),
+        radial-gradient(circle at 12% 88%, rgba(91,61,184,.10), transparent 32%),
+        #f3eefc;
+    }
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(201,194,224,.18) 1.1px, transparent 1.2px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+    .phone.light .dots {
+      background-image: radial-gradient(rgba(91,61,184,.18) 1.15px, transparent 1.25px);
+    }
+    .status {
+      height: 44px;
+      padding: 12px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      font: 700 14px Inter, sans-serif;
+      position: relative;
+      z-index: 1;
+    }
+    .top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px 0;
+    }
+    .back {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--edge);
+      background: var(--tile);
+      color: var(--snow);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+    .chip {
+      margin-left: auto;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 14px;
+      border: 1px solid var(--edge);
+      background: var(--tile);
+      color: var(--gold);
+      font: 700 12px Inter, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .meta {
+      position: relative;
+      z-index: 1;
+      padding: 12px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      color: var(--mist);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .xp {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 4px;
+      padding: 8px 18px 0;
+    }
+    .xp i {
+      flex: 1;
+      height: 10px;
+      border-radius: 5px;
+      background: #332c48;
+    }
+    .phone.light .xp i { background: #d5cbe8; }
+    .phone.light .xp i.on { background: #d49212; }
+    .phone.light .xp i.now { background: #c56a12; }
+    .xp i.on { background: var(--gold); }
+    .xp i.now { background: #f2a65b; }
+    .card-wrap {
+      position: relative;
+      z-index: 1;
+      margin: 16px 18px 0;
+    }
+    .hard {
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      right: -5px;
+      bottom: -6px;
+      background: var(--hard);
+      border-radius: 18px;
+    }
+    .card {
+      position: relative;
+      background: var(--panel);
+      border: 1.5px solid var(--edge);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+    }
+    .tagrow { display: flex; gap: 6px; align-items: center; }
+    .tag {
+      background: var(--lav);
+      color: #221040;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tag.ghost {
+      background: var(--tile);
+      color: var(--mist);
+      border: 1px solid #4b3e6b;
+    }
+    .stem {
+      margin: 14px 0 0;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--snow);
+    }
+    .hint {
+      margin: 8px 0 0;
+      color: var(--mist);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .listen {
+      margin-top: 14px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--edge);
+      background: var(--tile);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--snow);
+      font-weight: 800;
+    }
+    .opts {
+      position: relative;
+      z-index: 1;
+      padding: 16px 18px 0;
+      display: grid;
+      gap: 10px;
+    }
+    .opt {
+      min-height: 58px;
+      border-radius: 16px;
+      border: 1.5px solid var(--edge);
+      background: var(--panel);
+      color: var(--snow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--tile);
+      color: var(--lav);
+      display: grid;
+      place-items: center;
+      font: 800 13px Inter, sans-serif;
+    }
+    .opt.pick {
+      border-color: var(--lav);
+      background: #2f2750;
+    }
+    .phone.light .opt.pick {
+      background: #e4d9ff;
+      border-color: #5b3db8;
+      color: #1b1630;
+    }
+    .opt.ok {
+      border-color: var(--mint);
+      background: #1d3a30;
+    }
+    .phone.light .opt.ok {
+      background: #d4efdf;
+      border-color: #146644;
+      color: #1b1630;
+    }
+    .opt.bad {
+      border-color: var(--wrong-edge);
+      background: var(--wrong);
+    }
+    .phone.light .opt.bad {
+      background: #f4d4cf;
+      border-color: #c33e31;
+      color: #1b1630;
+    }
+    .tokens {
+      position: relative;
+      z-index: 1;
+      padding: 16px 18px 0;
+    }
+    .slot {
+      min-height: 64px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--lav);
+      background: rgba(183,156,255,.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+    }
+    .bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tok {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--edge);
+      background: var(--tile);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .cta-wrap {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 28px;
+      z-index: 1;
+    }
+    .cta-shadow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 5px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--coral-shadow);
+    }
+    .cta {
+      position: relative;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--coral);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .feedback {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 92px;
+      z-index: 1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #1d3a30;
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .phone.light .feedback {
+      background: #d4efdf;
+      border-color: #146644;
+      color: #146644;
+    }
+    .phone.light .tag { background: #5b3db8; color: #ffffff; }
+    .phone.light .tag.ghost {
+      background: #efe8fb;
+      color: #3f3758;
+      border-color: #b7a8d6;
+    }
+    .phone.light .letter { color: #5b3db8; background: #efe8fb; }
+    .phone.light .card { box-shadow: 0 1px 0 rgba(27,22,48,.04); }
+    .phone.light .slot { background: #efe8fb; border-color: #5b3db8; }
+    .phone.light .cta { background: #c33e31; }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 34px;
+    }
+    .score {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .sub {
+      text-align: center;
+      color: var(--mist);
+      margin-top: 6px;
+    }
+    .caption {
+      width: 390px;
+      margin: -16px 0 0;
+      color: #c3b8de;
+      font-size: 13px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <!-- 01 grammar choice -->
+    <div>
+      <div class="phone" id="s1">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">语法闯关</div>
+          <div class="chip">第 6 关</div>
+        </div>
+        <div class="meta"><span>一般过去时</span><span>3 / 10</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">选择</span><span class="tag ghost">交卷后定星</span></div>
+            <p class="stem">We ____ to the park yesterday.</p>
+            <p class="hint">我们昨天去了公园。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>go</div>
+          <div class="opt pick"><span class="letter">B</span>went</div>
+          <div class="opt"><span class="letter">C</span>going</div>
+          <div class="opt"><span class="letter">D</span>goes</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">01 语法闯关 · 选择</p>
+    </div>
+
+    <!-- 02 grammar correct -->
+    <div>
+      <div class="phone" id="s2">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">语法闯关</div>
+          <div class="chip">连对 3</div>
+        </div>
+        <div class="meta"><span>一般过去时</span><span>3 / 10</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">选择</span><span class="tag ghost">答对</span></div>
+            <p class="stem">We ____ to the park yesterday.</p>
+            <p class="hint">过去发生的事，动词用过去式。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>go</div>
+          <div class="opt ok"><span class="letter">B</span>went</div>
+          <div class="opt"><span class="letter">C</span>going</div>
+          <div class="opt"><span class="letter">D</span>goes</div>
+        </div>
+        <div class="feedback">答对了 · yesterday 提示一般过去时</div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">下一题</div></div>
+      </div>
+      <p class="caption">02 语法闯关 · 答对换题</p>
+    </div>
+
+    <!-- 03 grammar sentence build -->
+    <div>
+      <div class="phone" id="s3">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">语法闯关</div>
+          <div class="chip">第 6 关</div>
+        </div>
+        <div class="meta"><span>一般过去时</span><span>7 / 10</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">组句</span><span class="tag ghost">主动输出</span></div>
+            <p class="stem">把词块排成一句完整的话</p>
+            <p class="hint">他们昨天没有去公园。</p>
+          </div>
+        </div>
+        <div class="tokens">
+          <div class="slot">
+            <div class="tok">They</div>
+            <div class="tok">did not</div>
+            <div class="tok">go</div>
+          </div>
+          <div class="bank">
+            <div class="tok">to the park</div>
+            <div class="tok">yesterday</div>
+            <div class="tok">goes</div>
+          </div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">03 语法闯关 · 组句</p>
+    </div>
+
+    <!-- 04 KET reading -->
+    <div>
+      <div class="phone" id="s4">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">KET 练习</div>
+          <div class="chip">阅读</div>
+        </div>
+        <div class="meta"><span>告示与细节</span><span>1 / 8</span></div>
+        <div class="xp"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">KET</span><span class="tag ghost">阅读与语言运用</span></div>
+            <p class="stem" style="font-size:20px">Pool closed on Monday. Lessons start again on Tuesday.</p>
+            <p class="hint">When can you next have a lesson after Sunday?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>Sunday</div>
+          <div class="opt"><span class="letter">B</span>Monday</div>
+          <div class="opt pick"><span class="letter">C</span>Tuesday</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">04 KET · 阅读选择</p>
+    </div>
+
+    <!-- 05 KET listening -->
+    <div>
+      <div class="phone" id="s5">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">KET 练习</div>
+          <div class="chip">还可听 1 次</div>
+        </div>
+        <div class="meta"><span>短对话</span><span>4 / 8</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">听力</span><span class="tag ghost">原文先收起</span></div>
+            <p class="stem">When will they meet?</p>
+            <div class="listen">▶ 播放对话</div>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>5:00</div>
+          <div class="opt pick"><span class="letter">B</span>5:15</div>
+          <div class="opt"><span class="letter">C</span>5:30</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">05 KET · 听力选择</p>
+    </div>
+
+    <!-- 06 PET -->
+    <div>
+      <div class="phone" id="s6">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">PET 练习</div>
+          <div class="chip">12:40</div>
+        </div>
+        <div class="meta"><span>语言运用</span><span>5 / 12</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">PET</span><span class="tag ghost">短模考</span></div>
+            <p class="stem" style="font-size:20px">If you want somewhere peaceful, I’d recommend the lake near my school.</p>
+            <p class="hint">The speaker is giving ____.</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt pick"><span class="letter">A</span>advice</div>
+          <div class="opt"><span class="letter">B</span>an order</div>
+          <div class="opt"><span class="letter">C</span>a warning</div>
+          <div class="opt"><span class="letter">D</span>an apology</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">下一题</div></div>
+      </div>
+      <p class="caption">06 PET · 计时短模考</p>
+    </div>
+
+    <!-- 07 settle -->
+    <div>
+      <div class="phone" id="s7">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">本关结算</div>
+          <div class="chip">语法闯关</div>
+        </div>
+        <div class="card-wrap" style="margin-top:36px">
+          <div class="hard"></div>
+          <div class="card" style="padding:28px 18px 24px">
+            <div class="tagrow" style="justify-content:center"><span class="tag">通关</span></div>
+            <div class="stars">★ ★ ★</div>
+            <div class="score">9 / 10</div>
+            <p class="sub">一般过去时 · 用时 3 分 12 秒</p>
+            <p class="hint" style="text-align:center;margin-top:16px">错题已进复习。下一关可以继续。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">↻</span>再练一遍</div>
+          <div class="opt pick"><span class="letter">→</span>进入下一关</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">回到闯关路径</div></div>
+      </div>
+      <p class="caption">07 交卷结算</p>
+    </div>
+
+    <!-- 08 light grammar -->
+    <div>
+      <div class="phone light" id="s8">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">语法闯关</div>
+          <div class="chip">第 6 关</div>
+        </div>
+        <div class="meta"><span>一般过去时</span><span>3 / 10</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">选择</span><span class="tag ghost">交卷后定星</span></div>
+            <p class="stem">We ____ to the park yesterday.</p>
+            <p class="hint">我们昨天去了公园。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>go</div>
+          <div class="opt pick"><span class="letter">B</span>went</div>
+          <div class="opt"><span class="letter">C</span>going</div>
+          <div class="opt"><span class="letter">D</span>goes</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">08 浅色对照 · 语法选择</p>
+    </div>
+
+    <!-- 09 light correct -->
+    <div>
+      <div class="phone light" id="s9">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">语法闯关</div>
+          <div class="chip">连对 3</div>
+        </div>
+        <div class="meta"><span>一般过去时</span><span>3 / 10</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">选择</span><span class="tag ghost">答对</span></div>
+            <p class="stem">We ____ to the park yesterday.</p>
+            <p class="hint">过去发生的事，动词用过去式。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>go</div>
+          <div class="opt ok"><span class="letter">B</span>went</div>
+          <div class="opt"><span class="letter">C</span>going</div>
+          <div class="opt"><span class="letter">D</span>goes</div>
+        </div>
+        <div class="feedback">答对了 · yesterday 提示一般过去时</div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">下一题</div></div>
+      </div>
+      <p class="caption">09 浅色 · 答对换题</p>
+    </div>
+
+    <!-- 10 light KET -->
+    <div>
+      <div class="phone light" id="s10">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">KET 练习</div>
+          <div class="chip">阅读</div>
+        </div>
+        <div class="meta"><span>告示与细节</span><span>1 / 8</span></div>
+        <div class="xp"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">KET</span><span class="tag ghost">阅读与语言运用</span></div>
+            <p class="stem" style="font-size:20px">Pool closed on Monday. Lessons start again on Tuesday.</p>
+            <p class="hint">When can you next have a lesson after Sunday?</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">A</span>Sunday</div>
+          <div class="opt"><span class="letter">B</span>Monday</div>
+          <div class="opt pick"><span class="letter">C</span>Tuesday</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">确认答案</div></div>
+      </div>
+      <p class="caption">10 浅色 · KET 阅读</p>
+    </div>
+
+    <!-- 11 light PET -->
+    <div>
+      <div class="phone light" id="s11">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">PET 练习</div>
+          <div class="chip">12:40</div>
+        </div>
+        <div class="meta"><span>语言运用</span><span>5 / 12</span></div>
+        <div class="xp"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="card-wrap">
+          <div class="hard"></div>
+          <div class="card">
+            <div class="tagrow"><span class="tag">PET</span><span class="tag ghost">短模考</span></div>
+            <p class="stem" style="font-size:20px">If you want somewhere peaceful, I’d recommend the lake near my school.</p>
+            <p class="hint">The speaker is giving ____.</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt pick"><span class="letter">A</span>advice</div>
+          <div class="opt"><span class="letter">B</span>an order</div>
+          <div class="opt"><span class="letter">C</span>a warning</div>
+          <div class="opt"><span class="letter">D</span>an apology</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">下一题</div></div>
+      </div>
+      <p class="caption">11 浅色 · PET 短模考</p>
+    </div>
+
+    <!-- 12 light settle -->
+    <div>
+      <div class="phone light" id="s12">
+        <div class="dots"></div>
+        <div class="status"><span>9:41</span><span>5G 100%</span></div>
+        <div class="top">
+          <div class="back">‹</div>
+          <div class="title">本关结算</div>
+          <div class="chip">语法闯关</div>
+        </div>
+        <div class="card-wrap" style="margin-top:36px">
+          <div class="hard"></div>
+          <div class="card" style="padding:28px 18px 24px">
+            <div class="tagrow" style="justify-content:center"><span class="tag">通关</span></div>
+            <div class="stars">★ ★ ★</div>
+            <div class="score">9 / 10</div>
+            <p class="sub">一般过去时 · 用时 3 分 12 秒</p>
+            <p class="hint" style="text-align:center;margin-top:16px">错题已进复习。下一关可以继续。</p>
+          </div>
+        </div>
+        <div class="opts">
+          <div class="opt"><span class="letter">↻</span>再练一遍</div>
+          <div class="opt pick"><span class="letter">→</span>进入下一关</div>
+        </div>
+        <div class="cta-wrap"><div class="cta-shadow"></div><div class="cta">回到闯关路径</div></div>
+      </div>
+      <p class="caption">12 浅色 · 交卷结算</p>
+    </div>
+  </div>
+  <script>
+    const only = new URLSearchParams(location.search).get("only");
+    if (only) {
+      document.body.classList.add("solo");
+      const phone = document.getElementById(only);
+      if (phone) phone.classList.add("show");
+    }
+  </script>
+</body>
+</html>

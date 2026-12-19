@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
+import '../../shared/presentation/pad/arcade_quiz.dart';
 import '../domain/cambridge_catalog.dart';
 import '../domain/cambridge_mock.dart';
 
@@ -167,6 +169,7 @@ class _AttemptState extends State<_Attempt> {
   FlutterTts? voice;
   bool playing = false;
   Timer? timer;
+  int cursor = 0;
   @override
   void initState() {
     super.initState();
@@ -237,6 +240,9 @@ class _AttemptState extends State<_Attempt> {
       ).showSnackBar(const SnackBar(content: Text('本次记录未保存，请在当前页查看解析。')));
   }
 
+  String get _clock =>
+      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, "0")}';
+
   @override
   Widget build(BuildContext context) {
     final task = widget.level.writingTasks[widget.index];
@@ -245,143 +251,290 @@ class _AttemptState extends State<_Attempt> {
       r"[a-zA-Z]+(?:['-][a-zA-Z]+)*",
     ).allMatches(writing.text).length;
     final retry = widget.retry != null;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          '${widget.level.code} · ${done
-              ? "复盘"
-              : retry
-              ? "错题重练"
-              : "短模考"}',
-        ),
-        actions: [
-          if (!done && !retry)
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, "0")}',
+    final arcade = context.arcade;
+    if (done) {
+      return ArcadeQuizScaffold(
+        title: '${widget.level.code} · 复盘',
+        chip: retry ? '重练' : '短模考',
+        body: ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+          children: [
+            ArcadeStemCard(
+              tags: const <Widget>[ArcadeTag('结算')],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '客观题答对 ${ids.length - wrong.length} / ${ids.length}',
+                    style: TextStyle(
+                      color: arcade.snow,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    wrong.isEmpty
+                        ? '全部答对。试着解释每个干扰项。'
+                        : '建议回练：${wrong.map((i) => paper.items[i].listening ? "听力" : "阅读与语言运用").toSet().join("、")}',
+                    style: TextStyle(color: arcade.mist, height: 1.4),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '未答计错。练习成绩不换算官方分数。',
+                    style: TextStyle(color: arcade.mist, fontSize: 13),
+                  ),
+                ],
               ),
             ),
-        ],
-      ),
-      body: ListView(
-        controller: scroll,
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (done) ...[
-            Text(
-              '客观题答对 ${ids.length - wrong.length} / ${ids.length}',
-              style: Theme.of(context).textTheme.headlineSmall,
+            for (final id in ids) question(id, review: true),
+            if (!retry) ..._writingSpeaking(task, count, review: true),
+            ArcadeQuizCta(
+              label: '返回学习',
+              onPressed: () => Navigator.pop(context),
             ),
-            Text(
-              wrong.isEmpty
-                  ? '全部答对。试着解释每个干扰项。'
-                  : '建议回练：${wrong.map((i) => paper.items[i].listening ? "听力" : "阅读与语言运用").toSet().join("、")}',
-            ),
-            const Text('未答计错。练习成绩不换算官方分数。'),
-          ] else
-            Text(
-              retry
-                  ? '本次重练不计时，保留原卷记录。'
-                  : '到时自动交卷，提前退出不保存。每段系统语音可听两遍。交卷后替换本卷上次记录。',
-            ),
-          for (final id in ids) question(id),
-          if (!retry) ...[
-            Text(
-              '写作 · ${task.title}',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            Text(task.editorPrompt),
-            TextField(
-              controller: writing,
-              readOnly: done,
-              minLines: 5,
-              maxLines: null,
-              onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                hintText: '用英语作答',
-              ),
-            ),
-            Text('已写 $count 词 · ${task.brief}'),
-            if (done) ...[
-              if (count < task.targetWords)
-                Text('距离参考字数还差 ${task.targetWords - count} 词。试着补充一个具体细节。'),
-              if (widget.level.id == CambridgeLevelId.fce && count > 190)
-                const Text('超过 190 词，试着删除重复论点。'),
-              const Text('自评：逐条核对题目要求，检查段落衔接、时态与拼写。可回写作专项继续修改。'),
-              Text('参考开头 · ${_examples[widget.level.id]![widget.index]}'),
-            ],
-            const SizedBox(height: 20),
-            Text('口语 · 限时内开口练习', style: Theme.of(context).textTheme.titleLarge),
-            Text(widget.level.speakingTasks[widget.index].brief),
-            CheckboxListTile(
-              value: spoken,
-              onChanged: done ? null : (v) => setState(() => spoken = v!),
-              title: const Text('已开口作答（不录音）'),
-            ),
-            if (done) const Text('自评：是否说清观点、举例说明并回应同伴？再说一遍，减少长停顿。'),
           ],
-          const SizedBox(height: 18),
-          FilledButton(
-            onPressed: done ? () => Navigator.pop(context) : submit,
-            child: Text(done ? '返回学习' : '交卷并查看解析'),
+        ),
+      );
+    }
+
+    final bool onWriting = !retry && cursor >= ids.length;
+    final int shown = ids.isEmpty ? 0 : cursor.clamp(0, ids.length - 1);
+    return ArcadeQuizScaffold(
+      title: '${widget.level.code} · ${retry ? "错题重练" : "短模考"}',
+      chip: retry ? '重练' : _clock,
+      body: Column(
+        children: [
+          ArcadeQuizMeta(
+            left: onWriting
+                ? '写作与口语'
+                : paper.items[ids[shown]].listening
+                    ? '听力'
+                    : '阅读与语言运用',
+            right: onWriting
+                ? '${ids.length} / ${ids.length}'
+                : '${shown + 1} / ${ids.length}',
           ),
-          const SizedBox(height: 40),
+          ArcadeSegmentedProgress(
+            total: retry ? ids.length : ids.length + 1,
+            index: onWriting ? ids.length : shown,
+          ),
+          Expanded(
+            child: ListView(
+              controller: scroll,
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
+              children: [
+                if (onWriting)
+                  ..._writingSpeaking(task, count, review: false)
+                else
+                  question(ids[shown], review: false),
+              ],
+            ),
+          ),
+          if (cursor > 0)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: () => setState(() => cursor--),
+                child: Text(
+                  '上一题',
+                  style: TextStyle(
+                    color: arcade.snow,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ArcadeQuizCta(
+            label: onWriting || (retry && cursor >= ids.length - 1)
+                ? '交卷并查看解析'
+                : '下一题',
+            onPressed: () {
+              if (onWriting || (retry && cursor >= ids.length - 1)) {
+                submit();
+              } else {
+                setState(() => cursor++);
+              }
+            },
+          ),
         ],
       ),
     );
   }
 
-  Widget question(int id) {
-    final q = paper.items[id];
-    final used = plays[id] ?? 0;
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 10),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
+  List<Widget> _writingSpeaking(
+    CambridgePractice task,
+    int count, {
+    required bool review,
+  }) {
+    final arcade = context.arcade;
+    return [
+      ArcadeStemCard(
+        tags: <Widget>[
+          ArcadeTag('写作'),
+          ArcadeTag(task.title, ghost: true),
+        ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${id + 1} · ${q.listening ? "听力" : "阅读与语言运用"}',
-              style: Theme.of(context).textTheme.labelLarge,
+              task.editorPrompt,
+              style: TextStyle(color: arcade.snow, height: 1.45, fontSize: 16),
             ),
-            Text(q.prompt, style: Theme.of(context).textTheme.titleMedium),
-            if (q.listening && !done)
-              OutlinedButton.icon(
-                onPressed: playing || used >= 2 ? null : () => play(id),
-                icon: const Icon(Icons.volume_up),
-                label: Text('播放 · 剩余 ${2 - used} 次'),
-              ),
-            for (int i = 0; i < q.options.length; i++)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(
-                  done && i == q.key
-                      ? Icons.check_circle
-                      : answers[id] == i
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
+            const SizedBox(height: 12),
+            TextField(
+              controller: writing,
+              readOnly: review,
+              minLines: 5,
+              maxLines: null,
+              onChanged: (_) => setState(() {}),
+              style: TextStyle(color: arcade.snow, fontSize: 16),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: arcade.tile,
+                hintText: '用英语作答',
+                hintStyle: TextStyle(color: arcade.mist),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide(color: arcade.edge),
                 ),
-                title: Text(q.options[i]),
-                selected: answers[id] == i,
-                onTap: done ? null : () => setState(() => answers[id] = i),
               ),
-            if (done) ...[
-              if (q.listening) Text('原文 · ${q.audio}'),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '已写 $count 词 · ${task.brief}',
+              style: TextStyle(color: arcade.mist, fontSize: 13),
+            ),
+            if (review) ...[
+              if (count < task.targetWords)
+                Text(
+                  '距离参考字数还差 ${task.targetWords - count} 词。试着补充一个具体细节。',
+                  style: TextStyle(color: arcade.mist),
+                ),
+              if (widget.level.id == CambridgeLevelId.fce && count > 190)
+                Text('超过 190 词，试着删除重复论点。', style: TextStyle(color: arcade.mist)),
               Text(
-                '${answers[id] == null
-                    ? "未答"
-                    : answers[id] == q.key
-                    ? "正确"
-                    : "答错"} · ${q.options[q.key]}\n${q.reason}',
-                style: TextStyle(color: Theme.of(context).colorScheme.primary),
+                '自评：逐条核对题目要求，检查段落衔接、时态与拼写。可回写作专项继续修改。',
+                style: TextStyle(color: arcade.mist),
+              ),
+              Text(
+                '参考开头 · ${_examples[widget.level.id]![widget.index]}',
+                style: TextStyle(color: arcade.snow),
               ),
             ],
           ],
         ),
       ),
+      const SizedBox(height: 12),
+      ArcadeStemCard(
+        tags: const <Widget>[ArcadeTag('口语')],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '口语 · 限时内开口练习',
+              style: TextStyle(
+                color: arcade.snow,
+                fontWeight: FontWeight.w800,
+                fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              widget.level.speakingTasks[widget.index].brief,
+              style: TextStyle(color: arcade.mist, height: 1.4),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: spoken,
+              onChanged: review ? null : (v) => setState(() => spoken = v!),
+              title: Text('已开口作答（不录音）', style: TextStyle(color: arcade.snow)),
+              activeColor: arcade.coral,
+              checkColor: context.quiz.onCoral,
+            ),
+            if (review)
+              Text(
+                '自评：是否说清观点、举例说明并回应同伴？再说一遍，减少长停顿。',
+                style: TextStyle(color: arcade.mist),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  Widget question(int id, {required bool review}) {
+    final q = paper.items[id];
+    final used = plays[id] ?? 0;
+    final arcade = context.arcade;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ArcadeStemCard(
+          tags: <Widget>[
+            ArcadeTag(widget.level.code),
+            ArcadeTag(q.listening ? '听力' : '阅读与语言运用', ghost: true),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                q.prompt,
+                style: TextStyle(
+                  color: arcade.snow,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  height: 1.35,
+                ),
+              ),
+              if (q.listening && !review) ...[
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: playing || used >= 2 ? null : () => play(id),
+                  icon: Icon(Icons.volume_up, color: arcade.snow),
+                  label: Text(
+                    '播放 · 剩余 ${2 - used} 次',
+                    style: TextStyle(color: arcade.snow),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        for (int i = 0; i < q.options.length; i++)
+          ArcadeOption(
+            label: String.fromCharCode(65 + i),
+            text: q.options[i],
+            state: review
+                ? (i == q.key
+                    ? ArcadeOptionState.correct
+                    : answers[id] == i
+                        ? ArcadeOptionState.wrong
+                        : ArcadeOptionState.idle)
+                : (answers[id] == i
+                    ? ArcadeOptionState.picked
+                    : ArcadeOptionState.idle),
+            onTap: review ? null : () => setState(() => answers[id] = i),
+          ),
+        if (review) ...[
+          if (q.listening)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text('原文 · ${q.audio}', style: TextStyle(color: arcade.mist)),
+            ),
+          ArcadeFeedbackBanner(
+            ok: answers[id] == q.key,
+            text:
+                '${answers[id] == null
+                    ? "未答"
+                    : answers[id] == q.key
+                    ? "正确"
+                    : "答错"} · ${q.options[q.key]}\n${q.reason}',
+          ),
+        ],
+      ],
     );
   }
 }

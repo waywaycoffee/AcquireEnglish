@@ -1,5 +1,4 @@
 import '../../word_guard/presentation/study_run_reward.dart';
-import '../../shared/presentation/learning_palette.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,14 +6,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../word_guard/presentation/fx/reward_events.dart';
 import '../../grammar/presentation/grammar_example_text.dart';
-import '../../grammar/presentation/grammar_theme.dart';
 import '../data/grammar_level_api.dart';
 import '../data/grammar_level_models.dart';
 import 'widgets/agreement_hint.dart';
 import '../../word_guard/presentation/fx/settlement_stars.dart';
 import 'widgets/grammar_point_knowledge.dart';
 import 'widgets/grammar_classroom.dart';
-import '../../shared/presentation/pad/pad_top_bar.dart';
+import '../../shared/presentation/pad/arcade_hub_theme.dart';
+import '../../shared/presentation/pad/arcade_quiz.dart';
 
 /// `/grammar/level/:id` — 单关作答。
 /// 讲解关直接翻卡；其余关一题一屏，交卷后由服务端算星，前端只负责呈现。
@@ -50,25 +49,21 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
   Widget build(BuildContext context) {
     final AsyncValue<GrammarLevelDetail> detail =
         ref.watch(grammarLevelProvider(widget.levelId));
-    return Scaffold(
-      backgroundColor: LearningPalette.canvas,
-      appBar: AppBar(
-        leading: secondaryBackLeading(context),
-        backgroundColor: LearningPalette.canvas,
-        foregroundColor: LearningPalette.ink,
-        title: Text(detail.value?.pointTitle ?? '语法关卡',
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        actions: <Widget>[
-          if (detail.value case final GrammarLevelDetail d)
-            IconButton(
-              tooltip: '知识讲解',
-              icon: const Icon(Icons.menu_book_outlined),
-              onPressed: () => showGrammarPointKnowledge(
-                context, pointId: d.pointId, title: d.pointTitle,
-              ),
+    final String title = detail.value?.pointTitle ?? '语法闯关';
+    return ArcadeQuizScaffold(
+      title: title,
+      chip: _result != null ? '结算' : '第 ${_index + 1} 题',
+      onBack: () => context.pop(),
+      actions: <Widget>[
+        if (detail.value case final GrammarLevelDetail d)
+          IconButton(
+            tooltip: '知识讲解',
+            icon: Icon(Icons.menu_book_outlined, color: context.arcade.snow),
+            onPressed: () => showGrammarPointKnowledge(
+              context, pointId: d.pointId, title: d.pointTitle,
             ),
-        ],
-      ),
+          ),
+      ],
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (Object e, StackTrace _) => Center(
@@ -76,7 +71,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(_grammarFailureMessage(e),
-                  style: TextStyle(color: LearningPalette.muted)),
+                  style: TextStyle(color: context.arcade.mist)),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: () => ref.invalidate(grammarLevelProvider(widget.levelId)),
@@ -92,7 +87,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text('完成前面的关卡后，再来挑战这一关',
-                    style: TextStyle(color: LearningPalette.muted)),
+                    style: TextStyle(color: context.arcade.mist)),
                   const SizedBox(height: 12),
                   FilledButton(onPressed: () => context.go('/grammar'),
                     child: const Text('回到闯关路径')),
@@ -152,7 +147,7 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
           if (d.items.isEmpty) {
             return Center(
               child: Text('这一关还在填题，先去练已上线的关卡',
-                  style: TextStyle(color: LearningPalette.muted)),
+                  style: TextStyle(color: context.arcade.mist)),
             );
           }
           return _quizView(d);
@@ -168,29 +163,22 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
 
     return Column(
       children: <Widget>[
-        LinearProgressIndicator(
-          value: (_index + 1) / d.items.length,
-          backgroundColor: LearningPalette.line,
-          valueColor: AlwaysStoppedAnimation<Color>(LearningPalette.accent),
-          minHeight: 7,
-          borderRadius: BorderRadius.circular(6),
+        ArcadeQuizMeta(
+          left: d.pointTitle,
+          right: '${_index + 1} / ${d.items.length}',
         ),
+        ArcadeSegmentedProgress(total: d.items.length, index: _index),
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-          child: Row(
-            children: <Widget>[
-              Text('${_index + 1} / ${d.items.length}',
-                  style: TextStyle(
-                      color: LearningPalette.muted, fontSize: 15)),
-              const Spacer(),
-              Text('交卷后定星',
-                  style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
-            ],
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: Text('交卷后定星',
+                style: TextStyle(color: context.arcade.mist, fontSize: 13)),
           ),
         ),
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
             child: _ItemBody(
               key: ValueKey<String>(item.id),
               item: item,
@@ -199,39 +187,25 @@ class _GrammarLevelScreenState extends ConsumerState<GrammarLevelScreen> {
             ),
           ),
         ),
-        SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
-            child: Row(
-              children: <Widget>[
-                if (_index > 0) ...<Widget>[
-                  OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: LearningPalette.ink,
-                      minimumSize: const Size(0, 50),
-                    ),
-                    onPressed: _busy ? null : () => setState(() => _index--),
-                    child: const Text('上一题'),
-                  ),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: FilledButton(
-                      style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
-                      onPressed: (!answered || _busy) ? null : () => last ? _submit(d) : setState(() => _index++),
-                      child: _busy
-                          ? const SizedBox(width: 18, height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2))
-                          : Text(last ? '交卷' : '下一题'),
-                    ),
-                  ),
-                ),
-              ],
+        if (_index > 0)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: _busy ? null : () => setState(() => _index--),
+                child: Text('上一题',
+                    style: TextStyle(
+                        color: context.arcade.snow, fontWeight: FontWeight.w700)),
+              ),
             ),
           ),
+        ArcadeQuizCta(
+          label: last ? '交卷' : '下一题',
+          busy: _busy,
+          onPressed: (!answered || _busy)
+              ? null
+              : () => last ? _submit(d) : setState(() => _index++),
         ),
       ],
     );
@@ -297,13 +271,19 @@ class _ItemBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(item.stem,
-            style: TextStyle(
-                color: LearningPalette.ink,
-                fontSize: 21,
-                fontWeight: FontWeight.w700,
-                height: 1.4)),
-        const SizedBox(height: 18),
+        ArcadeStemCard(
+          tags: <Widget>[
+            ArcadeTag(_typeLabel(item.type)),
+            const ArcadeTag('交卷后定星', ghost: true),
+          ],
+          child: Text(item.stem,
+              style: TextStyle(
+                  color: context.arcade.snow,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  height: 1.35)),
+        ),
+        const SizedBox(height: 16),
         switch (item.type) {
           'choice' => _ChoiceBody(item: item, answer: answer, onChanged: onChanged),
           'fill_blank' => _FillBlankBody(item: item, answer: answer, onChanged: onChanged),
@@ -334,60 +314,34 @@ class _ChoiceBody extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: LearningPalette.panel,
+              color: context.arcade.panel,
               borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: context.arcade.edge),
             ),
             child: GrammarExampleText(
               sentenceEn: explainPattern(item.payload['sentence'] as String),
               nodeId: item.id,
               hint: false,
               style: TextStyle(
-                  color: LearningPalette.ink, fontSize: 20, height: 1.5),
+                  color: context.arcade.snow, fontSize: 20, height: 1.5),
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: 6, bottom: 14),
+            padding: const EdgeInsets.only(top: 6, bottom: 14),
             child: Text(
               '点句中单词可查词，并收进单词闪卡的词袋',
-              style: TextStyle(color: LearningPalette.muted, fontSize: 14),
+              style: TextStyle(color: context.arcade.mist, fontSize: 14),
             ),
           ),
         ],
         for (final Map<String, dynamic> opt in item.options)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => onChanged(opt['id'] as String),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                decoration: BoxDecoration(
-                  color: picked == opt['id']
-                      ? LearningPalette.soft
-                      : LearningPalette.panel,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: picked == opt['id']
-                        ? LearningPalette.accent
-                        : LearningPalette.line,
-                  ),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Text(opt['id'] as String,
-                        style: TextStyle(
-                            color: LearningPalette.muted,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(explainPattern(opt['text'] as String),
-                          style: TextStyle(
-                              color: LearningPalette.ink, fontSize: 20)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          ArcadeOption(
+            label: opt['id'] as String,
+            text: explainPattern(opt['text'] as String),
+            state: picked == opt['id']
+                ? ArcadeOptionState.picked
+                : ArcadeOptionState.idle,
+            onTap: () => onChanged(opt['id'] as String),
           ),
       ],
     );
@@ -441,7 +395,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
             for (int i = 0; i < parts.length; i++) ...<Widget>[
               Text(parts[i],
                   style: TextStyle(
-                      color: LearningPalette.ink, fontSize: 20, height: 1.6)),
+                      color: context.arcade.snow, fontSize: 20, height: 1.6)),
               if (i < widget.item.blanks.length)
                 _blankField(widget.item.blanks[i]),
             ],
@@ -449,7 +403,7 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
         ),
         const SizedBox(height: 8),
         Text('提示按括号里的原形变形；否定、疑问注意助动词',
-            style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
+            style: TextStyle(color: context.arcade.mist, fontSize: 14)),
       ],
     );
   }
@@ -470,16 +424,16 @@ class _FillBlankBodyState extends State<_FillBlankBody> {
               controller: _controllers[blank['id']],
               onChanged: (_) => _emit(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: LearningPalette.accent, fontSize: 20),
+              style: TextStyle(color: context.quiz.lav, fontSize: 20),
               decoration: InputDecoration(
                 isDense: true,
                 hintText: cue.isEmpty ? '填空' : cue,
                 hintStyle: TextStyle(
-                    color: LearningPalette.muted, fontSize: 15),
+                    color: context.arcade.mist, fontSize: 15),
                 enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: LearningPalette.accent)),
+                    borderSide: BorderSide(color: context.quiz.lav)),
                 focusedBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: LearningPalette.accent, width: 2)),
+                    borderSide: BorderSide(color: context.quiz.lav, width: 2)),
               ),
             ),
           ),
@@ -508,16 +462,16 @@ class _SentenceBuildBody extends StatelessWidget {
       children: <Widget>[
         if (zh != null)
           Text(zh,
-              style: TextStyle(color: LearningPalette.muted, fontSize: 16)),
+              style: TextStyle(color: context.arcade.mist, fontSize: 16)),
         const SizedBox(height: 12),
         Container(
           width: double.infinity,
           constraints: const BoxConstraints(minHeight: 72),
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: LearningPalette.soft,
+            color: context.quiz.pick,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: LearningPalette.line),
+            border: Border.all(color: context.arcade.edge),
           ),
           child: Wrap(
             spacing: 8,
@@ -525,6 +479,7 @@ class _SentenceBuildBody extends StatelessWidget {
             children: <Widget>[
               for (final String id in chosen)
                 _tokenChip(
+                  context: context,
                   label: _textOf(id),
                   filled: true,
                   onTap: () => onChanged(chosen.where((String x) => x != id).toList()),
@@ -533,7 +488,7 @@ class _SentenceBuildBody extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.all(8),
                   child: Text('点下面的词块按顺序拼句',
-                      style: TextStyle(color: LearningPalette.muted, fontSize: 15)),
+                      style: TextStyle(color: context.arcade.mist, fontSize: 15)),
                 ),
             ],
           ),
@@ -546,6 +501,7 @@ class _SentenceBuildBody extends StatelessWidget {
             for (final Map<String, dynamic> t in item.tokens)
               if (!chosen.contains(t['id'] as String))
                 _tokenChip(
+                  context: context,
                   label: t['text'] as String,
                   filled: false,
                   onTap: () => onChanged(<String>[...chosen, t['id'] as String]),
@@ -564,6 +520,7 @@ class _SentenceBuildBody extends StatelessWidget {
   }
 
   Widget _tokenChip({
+    required BuildContext context,
     required String label,
     required bool filled,
     required VoidCallback onTap,
@@ -574,13 +531,13 @@ class _SentenceBuildBody extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: filled ? LearningPalette.soft : LearningPalette.panel,
+          color: filled ? context.quiz.pick : context.arcade.panel,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: filled ? LearningPalette.accent : LearningPalette.line),
+          border: Border.all(color: filled ? context.quiz.lav : context.arcade.edge),
         ),
         child: Text(label,
             style: TextStyle(
-              color: filled ? LearningPalette.accent : LearningPalette.ink,
+              color: filled ? context.quiz.lav : context.arcade.snow,
               fontSize: 18,
             )),
       ),
@@ -614,10 +571,10 @@ class _TransformBodyState extends State<_TransformBody> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _enBox((widget.item.payload['source'] as String?) ?? '', widget.item.id),
+        _enBox(context, (widget.item.payload['source'] as String?) ?? '', widget.item.id),
         const SizedBox(height: 10),
         Text((widget.item.payload['instruction'] as String?) ?? '',
-            style: TextStyle(color: LearningPalette.accent, fontSize: 16)),
+            style: TextStyle(color: context.quiz.lav, fontSize: 16)),
         const SizedBox(height: 14),
         TextField(
           textCapitalization: TextCapitalization.none,
@@ -627,8 +584,8 @@ class _TransformBodyState extends State<_TransformBody> {
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 3,
           minLines: 2,
-          style: TextStyle(color: LearningPalette.ink, fontSize: 20),
-          decoration: _inputDecoration('写出转换后的句子'),
+          style: TextStyle(color: context.arcade.snow, fontSize: 20),
+          decoration: _inputDecoration(context, '写出转换后的句子'),
         ),
         AgreementHint(text: _c.text),
       ],
@@ -662,7 +619,7 @@ class _TranslateBodyState extends State<_TranslateBody> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _box((widget.item.payload['zh'] as String?) ?? ''),
+        _box(context, (widget.item.payload['zh'] as String?) ?? ''),
         const SizedBox(height: 14),
         TextField(
           textCapitalization: TextCapitalization.none,
@@ -672,8 +629,8 @@ class _TranslateBodyState extends State<_TranslateBody> {
           onChanged: (String v) => widget.onChanged(v),
           maxLines: 4,
           minLines: 3,
-          style: TextStyle(color: LearningPalette.ink, fontSize: 20),
-          decoration: _inputDecoration('用目标语法点译成英文'),
+          style: TextStyle(color: context.arcade.snow, fontSize: 20),
+          decoration: _inputDecoration(context, '用目标语法点译成英文'),
         ),
         AgreementHint(text: _c.text),
       ],
@@ -785,18 +742,18 @@ class _FixState extends State<GrammarErrorFixBody> {
                     ),
                     child: Text(w.word,
                         style: TextStyle(
-                            color: LearningPalette.ink, fontSize: 20, height: 1.4)),
+                            color: context.arcade.snow, fontSize: 20, height: 1.4)),
                   ),
                 )
               else
                 Text(w.word,
                     style: TextStyle(
-                        color: LearningPalette.ink, fontSize: 20, height: 1.4)),
+                        color: context.arcade.snow, fontSize: 20, height: 1.4)),
           ],
         ),
         const SizedBox(height: 8),
         Text('点选有错的词，再输入正确形式或直接去掉它',
-            style: TextStyle(color: LearningPalette.muted, fontSize: 14)),
+            style: TextStyle(color: context.arcade.mist, fontSize: 14)),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           key: const Key('grammar-delete'),
@@ -811,61 +768,70 @@ class _FixState extends State<GrammarErrorFixBody> {
         ),
         if(deleting)
           Text('修改后：${(widget.item.payload['sentence'] as String).replaceRange(_selStart!,_selEnd!,'').trim().replaceAll(RegExp(r'\s+'),' ')}',
-            style: TextStyle(color:LearningPalette.accent,fontSize:19)),
+            style: TextStyle(color:context.quiz.lav,fontSize:19)),
         if(!deleting) TextField(
           textCapitalization: TextCapitalization.none,
           autocorrect: false,
           enableSuggestions: false,
           controller: _c,
           onChanged: (_) => _emit(),
-          style: TextStyle(color: LearningPalette.accent, fontSize: 20),
-          decoration: _inputDecoration('正确形式'),
+          style: TextStyle(color: context.quiz.lav, fontSize: 20),
+          decoration: _inputDecoration(context, '正确形式'),
         ),
       ],
     );
   }
 }
 
-BoxDecoration _cardDecoration() => BoxDecoration(
-      color: LearningPalette.panel,
+String _typeLabel(String type) => switch (type) {
+      'choice' => '选择',
+      'fill_blank' => '填空',
+      'sentence_build' => '组句',
+      'error_fix' => '改错',
+      'transform' => '转换',
+      _ => '翻译',
+    };
+
+BoxDecoration _cardDecoration(BuildContext context) => BoxDecoration(
+      color: context.arcade.panel,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: LearningPalette.line),
+      border: Border.all(color: context.arcade.edge),
     );
 
 /// 英文原句：逐词可点，点词即查词并可收进闪卡词袋。
-Widget _enBox(String text, String refId) => Container(
+Widget _enBox(BuildContext context, String text, String refId) => Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: _cardDecoration(),
+      decoration: _cardDecoration(context),
       child: GrammarExampleText(
         sentenceEn: text,
         nodeId: refId,
         style: TextStyle(
-            color: LearningPalette.ink, fontSize: 20, height: 1.5),
+            color: context.arcade.snow, fontSize: 20, height: 1.5),
       ),
     );
 
-Widget _box(String text) => Container(
+Widget _box(BuildContext context, String text) => Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: _cardDecoration(),
+      decoration: _cardDecoration(context),
       child: Text(text,
           style: TextStyle(
-              color: LearningPalette.ink, fontSize: 20, height: 1.5)),
+              color: context.arcade.snow, fontSize: 20, height: 1.5)),
     );
 
-InputDecoration _inputDecoration(String hint) => InputDecoration(
+InputDecoration _inputDecoration(BuildContext context, String hint) => InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(color: LearningPalette.muted, fontSize: 13),
+      hintStyle: TextStyle(color: context.arcade.mist, fontSize: 13),
       filled: true,
-      fillColor: LearningPalette.panel,
+      fillColor: context.arcade.panel,
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: LearningPalette.line),
+        borderSide: BorderSide(color: context.arcade.edge),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: LearningPalette.accent),
+        borderSide: BorderSide(color: context.quiz.lav),
       ),
     );
 
@@ -920,9 +886,12 @@ class _ResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 24, 18, 32),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 32),
       children: <Widget>[
-        Center(
+        ArcadeStemCard(
+          tags: <Widget>[
+            ArcadeTag(result.passed ? '通关' : '再练'),
+          ],
           child: Column(
             children: <Widget>[
               SettlementStars(stars: result.stars, size: 40),
@@ -931,15 +900,17 @@ class _ResultView extends StatelessWidget {
                 result.stars >= 3
                     ? '三星，零错零提示'
                     : (result.passed ? '过关，还能再稳一点' : '没过，再看一遍讲解'),
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                    color: LearningPalette.ink,
+                    color: context.arcade.snow,
                     fontSize: 18,
                     fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 6),
               Text(
                 '正确率 ${(result.accuracy * 100).round()}% · 错 ${result.wrong}/${result.total} 题 · 最好成绩 ${result.bestStars} 星',
-                style: TextStyle(color: LearningPalette.muted, fontSize: 12),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: context.arcade.mist, fontSize: 12),
               ),
             ],
           ),
@@ -950,10 +921,10 @@ class _ResultView extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: LearningPalette.panel,
+              color: context.arcade.panel,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: f.correct ? const Color(0x338CFF00) : const Color(0x33FF6B6B),
+                color: f.correct ? context.arcade.mint : context.arcade.coral,
               ),
             ),
             child: Column(
@@ -964,14 +935,14 @@ class _ResultView extends StatelessWidget {
                     Icon(
                       f.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
                       size: 16,
-                      color: f.correct ? LearningPalette.accent : const Color(0xFFFF6B6B),
+                      color: f.correct ? context.arcade.mint : context.arcade.coral,
                     ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
                         f.correct ? '答对' : (f.reason.isEmpty ? '答错' : f.reason),
                         style: TextStyle(
-                          color: f.correct ? LearningPalette.accent : const Color(0xFFFF9B9B),
+                          color: f.correct ? context.arcade.mint : context.arcade.coral,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
@@ -982,22 +953,22 @@ class _ResultView extends StatelessWidget {
                 if (_item(f.itemId) case final GrammarItem item) ...<Widget>[
                   const SizedBox(height: 8),
                   Text(item.stem, style: TextStyle(
-                    color: LearningPalette.ink, height: 1.4)),
+                    color: context.arcade.snow, height: 1.4)),
                 ],
                 const SizedBox(height: 6),
                 Text('你的答案：${_responseText(f)}',
-                  style: TextStyle(color: LearningPalette.muted, fontSize: 13)),
+                  style: TextStyle(color: context.arcade.mist, fontSize: 13)),
                 if (!f.correct && f.answer.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text('正确答案：${f.answer}',
                       style: TextStyle(
-                          color: LearningPalette.ink, fontSize: 13)),
+                          color: context.arcade.snow, fontSize: 13)),
                 ],
                 if (f.explanation.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 6),
                   Text(f.explanation,
                       style: TextStyle(
-                          color: LearningPalette.muted,
+                          color: context.arcade.mist,
                           fontSize: 12,
                           height: 1.45)),
                 ],
@@ -1011,8 +982,8 @@ class _ResultView extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: onRetry,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: LearningPalette.ink,
-                  side: BorderSide(color: LearningPalette.line),
+                  foregroundColor: context.arcade.snow,
+                  side: BorderSide(color: context.arcade.edge),
                   minimumSize: const Size(0, 48),
                 ),
                 child: const Text('再来一次'),
@@ -1021,7 +992,11 @@ class _ResultView extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: FilledButton(
-                style: GrammarTheme.primaryButton.copyWith(backgroundColor: WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.line:LearningPalette.accent),foregroundColor:WidgetStateProperty.resolveWith((states)=>states.contains(WidgetState.disabled)?LearningPalette.muted:LearningPalette.onAction)),
+                style: FilledButton.styleFrom(
+                  backgroundColor: context.arcade.coral,
+                  foregroundColor: context.quiz.onCoral,
+                  minimumSize: const Size(0, 48),
+                ),
                 onPressed: onNext ?? () => context.pop(),
                 child: Text(onNext == null ? '返回路径' : '下一关'),
               ),
