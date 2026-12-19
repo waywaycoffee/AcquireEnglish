@@ -85,6 +85,7 @@ deploy/gpu-box-ollama/aria2c.exe
 
 deploy/_probe_shared_subs.py
 services/api/media/
+services/api/.private-netdisk/
 /media/
 .tmp_*/
 .tmp_*.txt

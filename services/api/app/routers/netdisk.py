@@ -21,6 +21,7 @@ from app.deps import get_current_user
 from app.models import User, UserLinkCourse, UserNetdiskBinding
 from app.schemas import CourseOut
 from app.services import baidu_netdisk_oauth as baidu_oauth
+from app.services import private_netdisk
 from app.services.netdisk_crypto import encrypt_credential
 from app.services.netdisk_books import scan_book_folder
 from app.services.netdisk_episode_sort import sort_video_paths
@@ -1084,8 +1085,7 @@ async def play_netdisk_video(
 ) -> RedirectResponse:
     """Refresh the upstream URL and redirect the player. No bearer token.
 
-    Published series episodes migrated to OSS redirect there first so playback
-    does not depend on OpenList/Baidu. Otherwise refresh an OpenList raw URL.
+    Use a verified private copy first, then the published catalog or OpenList.
     """
     if not verify_play(import_id, uid, exp, sig):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "播放链接无效或已过期")
@@ -1098,6 +1098,14 @@ async def play_netdisk_video(
     row = result.scalar_one_or_none()
     if row is None or not str(row.source).endswith("_netdisk"):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "课程不存在")
+
+    private_url = private_netdisk.playback_url(row, expires=exp)
+    if private_url:
+        return RedirectResponse(
+            private_url,
+            status_code=status.HTTP_302_FOUND,
+            headers={"Cache-Control": "private, no-store"},
+        )
 
     series_key = (row.series_key or "").strip()
     if series_key and row.episode_index is not None:
