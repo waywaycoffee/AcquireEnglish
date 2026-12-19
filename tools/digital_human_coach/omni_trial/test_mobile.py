@@ -113,6 +113,8 @@ class MobileTrialTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("driver", prompt)
             self.assertIs(options["visual"], visual)
             self.assertEqual("most recent image" in prompt, visual)
+            for detail in ("clothing color", "visible facial movements", "extended fingers"):
+                self.assertEqual(detail in prompt, visual)
             self.assertEqual("voice only" in prompt, not visual)
             await ws.close()
 

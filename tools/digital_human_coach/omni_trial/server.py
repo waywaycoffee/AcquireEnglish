@@ -218,11 +218,14 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
                 if visual and kind == "response.done":
                     usage = response.get("usage") or {}
                     details = usage.get("input_tokens_details") or usage.get("input_token_details") or {}
-                    if isinstance(details, dict) and any(
+                    if not isinstance(details, dict):
+                        details = {}
+                    if any(
                         isinstance(details.get(k), int) and details[k] > 0
                         for k in ("image_tokens", "video_tokens")
                     ):
                         visual_replies += 1
+                    print(f"Mia vision forwarded={images} visual_replies={visual_replies}", flush=True)
                 if closing:
                     if kind == "response.done" and (not rid or rid == active):
                         return
