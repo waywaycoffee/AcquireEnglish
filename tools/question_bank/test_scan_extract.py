@@ -56,6 +56,26 @@ class ScanExtractTests(unittest.TestCase):
         self.assertEqual(found[14], 0)
         self.assertEqual(recovered, {})
 
+    def test_anchor_skips_time_like_notice_code(self):
+        page = _page(1, height=600, lines=[
+            (20, 90, 260, 102, "2 08:21"),
+            (20, 300, 260, 312, "2 What time is the party?"),
+        ])
+        items, found, recovered = scan_extract._anchor_lines(
+            [page], [1], [2])
+        self.assertEqual(found[2], 1)
+        self.assertEqual(recovered, {})
+
+    def test_anchor_matches_ocr_six_as_eight(self):
+        page = _page(1, height=720, lines=[
+            (30, 608, 35, 625, "8"),
+            (250, 608, 502, 625, "A The adventure park will be free for everyone to"),
+        ])
+        items, found, recovered = scan_extract._anchor_lines(
+            [page], [1], [6])
+        self.assertEqual(found[6], 0)
+        self.assertEqual(recovered, {})
+
     def test_inline_options_physical_page_and_key_variants(self):
         page = _page(1, lines=[
             (20, 50, 80, 62, "Part 1"),
@@ -177,6 +197,63 @@ class ScanExtractTests(unittest.TestCase):
             "C": "have experience of computer chess.",
         })
         self.assertEqual(q["options_kind"], "text")
+        self.assertTrue(any(f["type"] == "ocr_two_column_recovered" for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
+    def test_two_column_ignores_stray_lowercase_letter_and_apostrophe_label(self):
+        page = _page(1, width=595, height=842, lines=[
+            (78, 170, 121, 181, "PART 1"),
+            (74, 236, 90, 251, "a"),
+            (78, 264, 82, 276, "1"),
+            (140, 294, 189, 306, "Are you sure about the trainers?"),
+            (272, 294, 435, 306, "A’ aphotograph."),
+            (128, 325, 202, 344, "Looking for a hobby?"),
+            (272, 325, 475, 344, "B an exhibition."),
+            (114, 353, 214, 367, "Join us online!"),
+            (272, 353, 503, 367, "C acompetition."),
+        ])
+        view = scan_extract.RoleView([page], [1], 1, "ket6-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="ABC", numbers=[1], listening=False,
+            audio_files=[], audio_meta={}, part_count=1)
+        q = payload["questions"][0]
+        self.assertIn("Are you sure", q["stem"])
+        self.assertNotIn("photograph", q["stem"])
+        self.assertEqual(q["options"], {
+            "A": "aphotograph.",
+            "B": "an exhibition.",
+            "C": "acompetition.",
+        })
+        self.assertTrue(any(f["type"] == "ocr_two_column_recovered" for f in flags))
+        self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
+
+    def test_two_column_drops_footer_reference_and_stray_letter(self):
+        page = _page(1, width=595, height=842, lines=[
+            (30, 90, 35, 107, "1"),
+            (40, 90, 200, 107, "What does the notice say?"),
+            (250, 90, 502, 107, "A The adventure park will be free for everyone to"),
+            (271, 110, 347, 127, "visit next week."),
+            (250, 140, 502, 168, "B If you pay now and return this week, you won't"),
+            (250, 146, 364, 202, "C pay asecond time."),
+            (271, 180, 495, 200, "People who have already visited can pay less"),
+            (271, 200, 318, 218, "nex t time."),
+            (299, 190, 300, 200, "F"),
+            (399, 230, 468, 247, "=>/@ p.111"),
+            (497, 230, 510, 247, "57"),
+        ])
+        view = scan_extract.RoleView([page], [1], 1, "ket6-reading.pdf")
+        payload, flags = scan_extract.build_scanned_part(
+            view=view, span_local=[1], part_no=1, mode=3,
+            expected="ABC", numbers=[1], listening=False,
+            audio_files=[], audio_meta={}, part_count=1)
+        q = payload["questions"][0]
+        self.assertEqual(q["options"]["A"],
+                         "The adventure park will be free for everyone to visit next week.")
+        self.assertEqual(q["options"]["B"],
+                         "If you pay now and return this week, you won't")
+        self.assertEqual(q["options"]["C"],
+                         "pay asecond time. People who have already visited can pay less nex t time.")
         self.assertTrue(any(f["type"] == "ocr_two_column_recovered" for f in flags))
         self.assertFalse(any(f["type"] == "ocr_options_incomplete" for f in flags))
 

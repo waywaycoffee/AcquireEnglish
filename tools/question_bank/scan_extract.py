@@ -119,6 +119,8 @@ def _anchor_token_matches(number: int, token: str) -> bool:
         return True
     if 10 <= number <= 19 and token == "4" + str(number)[1:]:
         return True
+    if number in (6, 8) and token in ("6", "8"):
+        return True
     return False
 
 
@@ -145,8 +147,15 @@ def _part_lines(pages: list[cp.PageLayout], span: list[int]):
     return items
 
 
+def _anchor_time_like(text: str) -> bool:
+    """Reject notice/chat codes whose leading digits look like a question number."""
+    return bool(re.search(r"\b\d{1,2}:\d{2}\b", text))
+
+
 def _is_anchor_line(ln: cp.Line, txt: str, number: int) -> tuple[bool, bool]:
     """Return (match, at_start) for a printed question number in this line."""
+    if _anchor_time_like(txt):
+        return False, False
     raw_tokens = [t[0] for t in ln.tokens] if getattr(ln, "tokens", ()) else []
     toks = []
     for raw in raw_tokens:
@@ -286,7 +295,8 @@ def _two_column_choice_fallbacks(
     if width < 3 or not span_local:
         return {}
     labels = [chr(ord("A") + i) for i in range(width)]
-    label_re = re.compile(r"^([A-H])(?:[.)]\s+|\s+)(.*)$", re.I)
+    label_re = re.compile(
+        r"^([A-H])[’'’.,~|_-]*(?:[.)]\s+|\s+)(.*)$", re.I)
     bare_re = re.compile(r"^([A-H])[a-c]?[.)]?$", re.I)
 
     def _label_column_xs(values: list[float]) -> list[float]:
@@ -308,9 +318,14 @@ def _two_column_choice_fallbacks(
             bare = bare_re.match(text)
             valid_broad = bool(broad and broad.group(1).isupper()
                                and broad.group(1).upper() in labels)
+            bare_upper = bare.group(1).upper() if bare else ""
+            bare_x = float(ln.bbox[0])
+            near_label_column = any(abs(bare_x - x) <= 90.0
+                                    for x in all_label_x)
             valid_bare = bool(
                 bare and ln.bbox[2] - ln.bbox[0] < 14
-                and bare.group(1).upper() in labels)
+                and bare_upper in labels
+                and (bare.group(1).isupper() or near_label_column))
             label_match = broad if valid_broad else bare if valid_bare else None
             if label_match:
                 lab = label_match.group(1).upper()
@@ -396,7 +411,12 @@ def _two_column_choice_fallbacks(
                 if y1 < y_lo or y0 > y_hi:
                     continue
                 text = _clean_ocr_line(ln.text)
-                if not text:
+                if not text or _is_option_footer_noise(text):
+                    continue
+                bare_short = bare_re.match(text)
+                bare_short = bare_short if (
+                    bare_short and bare_short.group(1).upper() in labels) else None
+                if len(text) <= 3 and not bare_short:
                     continue
                 if (p == loc.page and abs(y0 - loc.bbox[1]) < 3.0
                         and text == str(number)):
@@ -735,9 +755,20 @@ def _clean_option_footer(value: str) -> str:
 
 def _strip_leading_label(value: str) -> str:
     text = _clean_ocr_line(value)
-    text = re.sub(r"^[=~_|_-]*[A-D][.)]?\s*", "", text)
+    text = re.sub(r"^[=~_|_-]*[A-D][’'’]?[.)]?\s*", "", text)
     text = re.sub(r"^[^A-Za-z0-9]+", "", text)
     return text.strip(" \t\r\n-—~·")
+
+
+def _is_option_footer_noise(text: str) -> bool:
+    t = _clean_ocr_line(text)
+    if re.fullmatch(r"\d{1,3}", t):
+        return True
+    if re.search(
+        r"[>|@\]\[»]+\s*(?:/\s*\d+|p\s*\.\s*\d+[)\s]*|\d+p\.\s*\d+)"
+        r"|p\s*\.\s*\d+[)\s]*", t, re.I):
+        return True
+    return bool(re.fullmatch(r"[=~|@#/\\\[\]{}¢£$€#\d]+", t))
 
 
 def _clean_option_cell(value: str) -> str:
