@@ -241,7 +241,8 @@ def _build_queries() -> list[tuple[str, str, str]]:
 QUERIES = _build_queries()
 
 REJECT = re.compile(
-    r"(中文解说|纯中文|汉语讲解|国语解说|中文实况|中文配音|普通话解说|"
+    r"(中文解说|纯中文|汉语讲解|国语解说|中文实况|中文配音|普通话解说|中配|中文语音|"
+    r"直播回放|直播录像|直播记录|录播|钢琴|翻弹|伴奏|中字|"
     r"MMD|音MAD|手书|翻唱纯享|看美剧学|逐句讲解影子跟读|"
     r"西班牙语|日语|法语|德语|韩语|西语|俄语|泰语|"
     r"教会你用AI|不会英语|不用英语|中文python|工具推荐|片单|剧推荐|我花\d|盘点)",
@@ -278,6 +279,14 @@ FOLLOW = re.compile(
     re.I,
 )
 MINECRAFT = re.compile(r"(我的世界|minecraft|麦块|mine craft)", re.I)
+# 游戏类的「实况/全流程/攻略/速通」是玩法内容本身，不是讲解课；LECTURE 里的这些词会
+# 把整段 gameplay 误杀（实测“Hollow Knight English”前两条全流程被拒）。只在游戏类放行，
+# 并且把玩法词去掉后再用 LECTURE / 英文信号兜底，避免中文攻略混进来。
+GAMEPLAY = re.compile(
+    r"(全流程|完整流程|实况|通关|攻略|无解说|no.?commentary|playthrough|"
+    r"walkthrough|let'?s play|gameplay|速通|speedrun)",
+    re.I,
+)
 KIDS_SHOWS: list[tuple[str, re.Pattern[str]]] = [
     ("peppa", re.compile(r"(小猪佩奇|粉红猪小妹|peppa)", re.I)),
     ("paw", re.compile(r"(汪汪队|paw patrol)", re.I)),
@@ -325,9 +334,15 @@ MAX_DURATION = 12 * 60 * 60
 
 def _full_english(title: str) -> bool:
     """片内是英文：英文原声，或标题本身就是英文。讲解、攻略、原声带不要。"""
-    if re.search(r"(中文解说|中文配音|汉语讲解|国语解说|普通话解说)", title):
+    if re.search(r"(中文解说|中文配音|汉语讲解|国语解说|普通话解说|中配|中文语音)", title):
         return False
-    if re.search(r"(原声带|soundtrack|\bOST\b|背景音乐|纯音乐)", title, re.I):
+    # CJK 紧贴 OST 时 \b 不成立（如“游戏OST原声合集”），改用字母边界。
+    if re.search(
+        r"(原声带|原声合集|soundtrack|(?<![A-Za-z])OST(?![A-Za-z])|背景音乐|纯音乐|"
+        r"歌单|remix|钢琴|翻弹|伴奏|主题曲|lyrics|歌词)",
+        title,
+        re.I,
+    ):
         return False
     if LECTURE.search(title):
         return False
@@ -352,10 +367,25 @@ def _show_key(title: str, table: list[tuple[str, re.Pattern[str]]]) -> str:
     return ""
 
 
+def _gameplay_only(title: str) -> bool:
+    """游戏类玩法向标题（全流程/实况/走通等）且不是讲解课、带英文信号。"""
+    if not GAMEPLAY.search(title):
+        return False
+    cleaned = GAMEPLAY.sub("", title)
+    if LECTURE.search(cleaned):
+        return False
+    if EN_MARK.search(cleaned):
+        return True
+    return len(re.findall(r"[A-Za-z]{2,}", cleaned)) >= 2
+
+
 def _kind(category: str, title: str, author: str = "") -> str:
     """全英文，并且标题对得上这个类别。一个视频集只算一条，不拆集。"""
     blob = f"{title} {author}"
-    if FOLLOW.search(blob) or REJECT.search(title) or not _full_english(title):
+    if FOLLOW.search(blob) or REJECT.search(title):
+        return ""
+    gameplay = category == "游戏" and _gameplay_only(title)
+    if not _full_english(title) and not gameplay:
         return ""
     if category == "少儿":
         if re.search(r"(为什么|不适合|请停止|相当于|挑战\s*\d+\s*天|背完|推荐|排行)", title):
@@ -372,7 +402,9 @@ def _kind(category: str, title: str, author: str = "") -> str:
         if _show_key(title, AAA_GAMES):
             return "aaa"
         pattern = CATEGORY_OK["游戏"]
-        return "generic" if pattern.search(title) else ""
+        if pattern.search(title):
+            return "generic"
+        return "generic" if gameplay else ""
     pattern = CATEGORY_OK.get(category)
     if pattern and pattern.search(title):
         return "generic"
@@ -498,21 +530,30 @@ async def _search_page(
         "page_size": 20,
         "order": order,
     }
-    # all/v2 still paginates when WBI answers with only a risk voucher.
+    # order=click（按播放）实测英文标题占比、过门禁率都明显高于 totalrank，
+    # 且比 all/v2 稳定（all/v2 在 ECS 上偶发 5s+ 超时）。先拿 click，再补 totalrank
+    # 做多样性，最后才落到 all/v2 与经典 search/type。
+    alt_order = "totalrank" if order != "totalrank" else "click"
     endpoints = [
-        (
-            "https://api.bilibili.com/x/web-interface/search/all/v2",
-            {"keyword": keyword.strip(), "page": page, "order": order},
-        ),
         (
             "https://api.bilibili.com/x/web-interface/wbi/search/type",
             params,
+        ),
+        (
+            "https://api.bilibili.com/x/web-interface/wbi/search/type",
+            {**params, "order": alt_order},
+        ),
+        (
+            "https://api.bilibili.com/x/web-interface/search/all/v2",
+            {"keyword": keyword.strip(), "page": page, "order": order},
         ),
         (
             "https://api.bilibili.com/x/web-interface/search/type",
             params,
         ),
     ]
+    merged: list = []
+    seen_bvids: set[str] = set()
     for url, query_params in endpoints:
         try:
             response = await client.get(url, params=query_params)
@@ -525,17 +566,26 @@ async def _search_page(
             payload = response.json()
         except Exception:  # noqa: BLE001
             continue
-        hits = _hits_from_payload(payload, matched_tag=matched_tag)
-        if hits:
-            return hits
+        for play, like, hit in _hits_from_payload(payload, matched_tag=matched_tag):
+            bvid = str(getattr(hit, "bvid", "") or "")
+            if bvid and bvid in seen_bvids:
+                continue
+            if bvid:
+                seen_bvids.add(bvid)
+            merged.append((play, like, hit))
+        # 两类排序各 20 条已经够一批，不再打后面的兜底端点。
+        if len(seen_bvids) >= 30:
+            break
+    if merged:
+        return merged
     if page == 1:
         from app.bilibili_search import search_bilibili_videos
 
         try:
             found = await search_bilibili_videos(
-                keyword, matched_tag=matched_tag, cookie=cookie, limit=20
+                keyword, matched_tag=matched_tag, cookie=cookie, limit=40
             )
-            return [(0, 0, hit) for hit in found]
+            return [(int(getattr(hit, "play", 0) or 0), 0, hit) for hit in found]
         except Exception as exc:  # noqa: BLE001
             print(f"search fail {keyword}: {exc}", flush=True)
     return []

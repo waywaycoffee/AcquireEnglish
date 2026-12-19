@@ -54,6 +54,26 @@ def test_parse_search_result_item_strips_em_tags():
     assert hit.matched_tag == "slow"
 
 
+def test_parse_search_result_item_parses_play_counts():
+    hit = parse_search_result_item(
+        {"bvid": "BV1xx411c7mD", "title": "Learn English", "play": "1.2万"},
+        matched_tag="slow",
+    )
+    assert hit is not None
+    assert hit.play == 12000
+
+    hit2 = parse_search_result_item(
+        {"bvid": "BV1yy411c7mD", "title": "Learn English", "stat": {"view": 345}},
+        matched_tag="slow",
+    )
+    assert hit2 is not None
+    assert hit2.play == 345
+
+    hit3 = parse_search_result_item({"bvid": "BV1zz411c7mD", "title": "Learn English"}, matched_tag="slow")
+    assert hit3 is not None
+    assert hit3.play == 0
+
+
 def test_parse_search_result_item_rejects_missing_bvid():
     assert parse_search_result_item({"title": "x"}, matched_tag="daily") is None
 
