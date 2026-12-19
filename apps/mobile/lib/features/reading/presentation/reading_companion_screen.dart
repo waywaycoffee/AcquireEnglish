@@ -2767,14 +2767,14 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
 
   MiaPhoneCall? _live;
   bool _selfView=false,_sharing=false;
-  Future<void> _dialDaily(String topic)async{
+  Future<void> _dialDaily(String topic,TutorLessonClock clock)async{
     _hintTimer?.cancel();
     _endHandsFree();
     await _stopVoice?.call();
     if(!_foreground||_micActive||_busy)return;
     final video=await showDialog<bool>(context:context,builder:(ctx)=>AlertDialog(
       title:const Text('和 Mia 实时对练'),
-      content:const SingleChildScrollView(child:Text('试用账号每次最多 5 分钟。语音和当前练习内容会发送至通义千问。家长同意共享后，前置画面最多每 5 秒发送一张，画面变化小时跳过。挂断即停止共享。')),
+      content:SingleChildScrollView(child:Text('本节课 ${clock.minutes} 分钟，剩余 ${clock.label}，到时自动结束。语音和当前练习内容会发送至通义千问。家长同意共享后，前置画面最多每 5 秒发送一张，画面变化小时跳过。挂断即停止共享。')),
       actions:[
         TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('取消')),
         TextButton(onPressed:()=>Navigator.pop(ctx,false),child:const Text('仅语音')),
@@ -2797,7 +2797,8 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
       }
       setState((){});
     });
-    await call.start(ref.read(authSessionProvider).accessToken,patient:true,lesson:topic,visual:video);
+    if(clock.value<=0)return;
+    await call.start(ref.read(authSessionProvider).accessToken,patient:true,lesson:topic,visual:video,minutes:clock.minutes,remainingSeconds:clock.value);
   }
 
   Widget _dailyView(DailyClassCard card,Widget portrait,String teacher){
@@ -2881,7 +2882,7 @@ class _ReadingCompanionScreenState extends ConsumerState<ReadingCompanionScreen>
                 Expanded(child:IgnorePointer(ignoring:card.saving,child:simple?_buildInputBar():_controls())),
                 if(!keyboard&&!tiny&&(daily.shown||preview)&&Platform.isAndroid)Padding(padding:const EdgeInsets.only(left:8),child:FilledButton.icon(
                   style:FilledButton.styleFrom(backgroundColor:const Color(0xff006e59)),
-                  onPressed:blocked?null:(){card.log.hideChat=true;_dialDaily(daily.item.text);},
+                  onPressed:blocked?null:(){card.log.hideChat=true;_dialDaily(daily.item.text,card.clock);},
                   icon:const Icon(Icons.video_call_outlined),label:Text(preview?'共享给 Mia':'实时对练'))),
               ],
             ]))))]);
