@@ -77,3 +77,21 @@ python3 services/api/tests/test_video_reclassify.py
   - 13 条噪声标记（不改目录字段，仅记录）：合集 5 条、字幕与内容不符 2 条、非英语口播 3 条、过短/资料推介等 3 条。
   - 5 条存疑未动：lpl/through/year 高频词的 4 条疑似电竞赛事串源、博德之门3 游戏+词源讲解保留 gaming。
 - 复核后散片供给：travel 15、film 7、gaming 43、campus 30、workplace 17、tech 13、daily_life 75（travel/film/workplace/tech 缺口扩大，按需补片）。
+
+## 少分类补片（2026-12-19 追加）
+
+针对重标后缺口最大的 travel/film/workplace/tech，用 `tools/video/crawl_thin_topics.py` 从 B 站搜索接口抓候选（click 排序，匿名 buvid cookie，每题材 10 组关键词），详情校验 pages≤12、时长 60–1800s、播放≥1500 后留 75 条候选，写入 `tools/video/data/thin_topic_candidates_20261219.json`。
+
+本轮人工筛选英语口播候选 42 条，经 `ingest_video.py add` 写入目录：
+
+| 分类 | 补前 | 新增 | 补后 | 目标门槛 20 / 30 |
+|---|---|---|---|---|
+| film | 7 | 13 | 20 | 过门槛 / 差 10 |
+| tech | 13 | 13 | 26 | 过门槛 / 差 4 |
+| travel | 15 | 8 | 23 | 过门槛 / 差 7 |
+| workplace | 17 | 8 | 25 | 过门槛 / 差 5 |
+
+- 新增条目 `level_status=unmeasured`，level 为临时配平值（film/tech/workplace B1、travel A2），字幕未挂（`en_status/zh_status=pending`），纯英可播仍 359 条；需按先分析后补字幕流程：拉软字幕或 ASR → 上传 OSS → `measure_catalog_subs.py` → `reclassify_catalog.py` 实测重标。
+- 补片后目录共 413 条（可播 403，散片 240，系列/课程 163，演示 8）；兴趣供给 travel 23 / film 20 / gaming 43 / campus 30 / workplace 25 / tech 26 / daily_life 75，四个题材均过 20 门槛，仍低于 30 目标。
+- 完整可读列表见 `tools/video/CATALOG_LIST.md`（由 `tools/video/gen_catalog_list.py` 重新生成）。
+- 待办：ECS（ssh acquireenglish-ts / 100.91.187.101）本轮操作期间自 14:01 起 API 与 SSH 均不可达，新增 42 条尚未同步 ECS、未入字幕队列；恢复后需同步 catalog、补字幕并回测 level/题材。
