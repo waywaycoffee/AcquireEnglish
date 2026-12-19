@@ -1,0 +1,288 @@
+{
+  "release_ids": [
+    "fce5",
+    "fce6",
+    "fce7",
+    "fce8"
+  ],
+  "released_at": "2026-12-19T11:01:00+08:00",
+  "level": "fce",
+  "mode": "pre-rendered-original-page-media-with-answer-keys",
+  "counts": {
+    "sets": 4,
+    "answer_positions_reading_and_listening": 328,
+    "objective_answer_positions_per_set": 82,
+    "subjective_writing_and_speaking_prompts_per_set": 6,
+    "unique_page_images": 104,
+    "listening_audio_tracks": 16,
+    "oss_readback_objects": 120,
+    "public_image_full_sha256_verified": 104,
+    "public_audio_range_verified": 16
+  },
+  "index": {
+    "object": "exam/cambridge/papers/v1/fce.json",
+    "initial_before_sha256": "dbca4b2df14f4dcc0aee041516a7067d512b6d22c640cd38dbbc54886c871f0c",
+    "final_after_sha256": "7384591f742ba9c451e1513437c5b88fcec4feb92e1c482237115a77f283483d",
+    "cas_chain": [
+      {
+        "id": "fce5",
+        "before_sha256": "dbca4b2df14f4dcc0aee041516a7067d512b6d22c640cd38dbbc54886c871f0c",
+        "after_sha256": "12f039e6560c2468cc9bee8469062f5af6a10c437a490be8c806c4f4d112b52b"
+      },
+      {
+        "id": "fce6",
+        "before_sha256": "12f039e6560c2468cc9bee8469062f5af6a10c437a490be8c806c4f4d112b52b",
+        "after_sha256": "43a9965e74566eb103f73d510e8fba7c0b8b5707aed27f63793f448e0f3d75ed"
+      },
+      {
+        "id": "fce7",
+        "before_sha256": "43a9965e74566eb103f73d510e8fba7c0b8b5707aed27f63793f448e0f3d75ed",
+        "after_sha256": "338bb6a8a27c5dece6c0e3694c93aa9843074ffc2437b652cbf5442580a43e54"
+      },
+      {
+        "id": "fce8",
+        "before_sha256": "338bb6a8a27c5dece6c0e3694c93aa9843074ffc2437b652cbf5442580a43e54",
+        "after_sha256": "7384591f742ba9c451e1513437c5b88fcec4feb92e1c482237115a77f283483d"
+      }
+    ],
+    "set_ids_after": [
+      "fce",
+      "fce2",
+      "fce3",
+      "fce4",
+      "fce5",
+      "fce6",
+      "fce7",
+      "fce8"
+    ]
+  },
+  "sets": [
+    {
+      "id": "fce5",
+      "name": "标准版 5 · Test 1（候选发布）",
+      "section_key_counts": [
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        10,
+        1,
+        1,
+        8,
+        10,
+        5,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unique_images": 26,
+      "audio_tracks": 4,
+      "public_images_verified": 26,
+      "public_audio_range_verified": 4,
+      "timing": {
+        "elapsed_sec": 118.096,
+        "image_bytes": 3915360,
+        "audio_source_bytes": 42178299,
+        "oss_readback_objects": 30
+      }
+    },
+    {
+      "id": "fce6",
+      "name": "标准版 5 · Test 2",
+      "section_key_counts": [
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        10,
+        1,
+        1,
+        8,
+        10,
+        5,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unique_images": 26,
+      "audio_tracks": 4,
+      "public_images_verified": 26,
+      "public_audio_range_verified": 4,
+      "timing": {
+        "elapsed_sec": 137.597,
+        "image_bytes": 3869196,
+        "audio_source_bytes": 42756678,
+        "oss_readback_objects": 30
+      }
+    },
+    {
+      "id": "fce7",
+      "name": "标准版 5 · Test 3",
+      "section_key_counts": [
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        10,
+        1,
+        1,
+        8,
+        10,
+        5,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unique_images": 26,
+      "audio_tracks": 4,
+      "public_images_verified": 26,
+      "public_audio_range_verified": 4,
+      "timing": {
+        "elapsed_sec": 98.176,
+        "image_bytes": 3961251,
+        "audio_source_bytes": 42420241,
+        "oss_readback_objects": 30
+      }
+    },
+    {
+      "id": "fce8",
+      "name": "标准版 5 · Test 4",
+      "section_key_counts": [
+        8,
+        8,
+        8,
+        6,
+        6,
+        6,
+        10,
+        1,
+        1,
+        8,
+        10,
+        5,
+        7,
+        1,
+        1,
+        1,
+        1
+      ],
+      "unique_images": 26,
+      "audio_tracks": 4,
+      "public_images_verified": 26,
+      "public_audio_range_verified": 4,
+      "timing": {
+        "elapsed_sec": 295.292,
+        "image_bytes": 3999631,
+        "audio_source_bytes": 44070228,
+        "oss_readback_objects": 30,
+        "transport_retry_note": "One audio readback connection failure was retried idempotently; repeated attempt bytes are not unique media bytes."
+      }
+    }
+  ],
+  "timing": {
+    "publisher_elapsed_sec_total": 649.161,
+    "unique_image_bytes": 15745438,
+    "unique_audio_source_bytes": 171425446
+  },
+  "automated_checks": {
+    "profile_unit_tests": 8,
+    "local_manifest_validation": true,
+    "ecs_dry_runs": 4,
+    "public_readback_runs": 4,
+    "answer_ocr_option_pairs_compared": 200,
+    "answer_ocr_conflicts": 0,
+    "ocr_missing_corrected_from_original_pages": [
+      {
+        "test": 3,
+        "part": "reading_use_of_english_part1",
+        "question": 4,
+        "answer": "B"
+      },
+      {
+        "test": 4,
+        "part": "reading_use_of_english_part1",
+        "question": 3,
+        "answer": "C"
+      }
+    ]
+  },
+  "visual_review": {
+    "answer_pages": [
+      106,
+      107,
+      118,
+      119,
+      130,
+      131,
+      142,
+      143
+    ],
+    "question_and_speaking_contact_sheets_tests": [
+      2,
+      3,
+      4
+    ],
+    "test1_pages": [
+      5,
+      15,
+      19,
+      21,
+      85,
+      86,
+      87,
+      161,
+      162,
+      163
+    ]
+  },
+  "quality_boundary": {
+    "structured_questions_accepted": 0,
+    "answer_candidates_counted_as_published_questions": false,
+    "open_answer_variants_retained": true,
+    "automatic_scoring_limit": "The mobile parser splits accepted answers on slash variants; official OR/parenthetical alternatives and pipe-separated printed variants remain original-page evidence and are not fully normalized for scoring.",
+    "writing_scoring_pending": true,
+    "speaking_interaction_acceptance_pending": true,
+    "listening_segment_level_acceptance_pending": true
+  },
+  "source_hashes": {
+    "main_pdf_sha256": "a10fbb9b1a3c962a0610656784415e36c28baf4c99501b0759c0603eee41158a",
+    "audio_sha256": [
+      "08715903cc762919fc599aca3e9333c1d81bec71070c28530b7f1b76a202efa4",
+      "5ff2a3e51f3d0407aeb95b4dabc33aab11852a02c0375871be412e499b46c150",
+      "173a303edcb9b1ea94c416eeaecb3f4ccb84fe87b28b71188b23299e775e106b",
+      "507eea2b89c12344fcc8b296b6c58b1b8e59a638617f9cbc1fdc7a8aa62d8bfc",
+      "a82f3f74d300e223885124d0a1efed7488853e7c68a5f9f7f82445aa5a46417f",
+      "5efdd0b9d35089b5a70f92bcfe7fe9aaa7e1d5e99e266917b87cfff57bd312e0",
+      "ae24bd0c1c095fb8f85e078d133c0347932ff55ebe97a56cc16c5cc80c193654",
+      "3861ace0476108f5678ec734d319bb84687597bc1058dfc6c6985b5dce45000e",
+      "728dbca8233c1bbfbdc8aa69e76308c7a07fe6e13e6b21d94080cfae8518ca24",
+      "0b8a5ebafd33ebc3f9dfeb9509c3964cbe29a7ae3809fc3fafd8896b051c37f4",
+      "eaed7581337e5d7048001ae5aaf8af8ccc93e7b3a143ea52a593f03d92f37444",
+      "d0ddbe3e6693697940d27f538ed132b8d7914363501f2218eb4810962e2bd9dc",
+      "647220a20e21bfa54ddbe7afb6344f18919ea2e655863a7e937197fa9a37c158",
+      "938bb8a187c6cbd6002e6cfccc7b450fede23168e0f8de89031ba18cb7bd91be",
+      "0ed6ca9bb3bfd536bd1d031c4327fd506ea4c197ce0b066356b1f6844800a593",
+      "ff47d5d4cf493d4a2d0ffb1951631032637b5d17e9745a8cc520c4215b507985"
+    ]
+  },
+  "operations": {
+    "ecs_import_search_processes_not_restarted": true,
+    "index_update": "per-set compare-and-swap with pre-commit and pre-put reads",
+    "publisher_lock": "flock per ECS release work directory",
+    "credentials_copied": false,
+    "signed_public_source_links_created": false,
+    "original_binaries_committed": false
+  }
+}
