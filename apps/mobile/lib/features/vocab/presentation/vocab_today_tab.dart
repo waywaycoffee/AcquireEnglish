@@ -19,6 +19,7 @@ import '../../words/presentation/word_book_cover.dart';
 import '../../words/presentation/word_book_library_theme.dart';
 import '../../words/presentation/word_review_settings_provider.dart';
 import '../../word_guard/presentation/pet_companion.dart';
+import '../../line_lesson/pattern_practice_screen.dart';
 import '../data/vocab_goal_store.dart';
 import '../domain/vocab_goal.dart';
 import 'vocab_theme.dart';
@@ -270,6 +271,25 @@ class VocabTodayTab extends ConsumerWidget {
             subtitle: const Text('学一招 · 做挑战 · 赢星星'),
             trailing: const Icon(Icons.play_circle_fill_rounded),
             onTap: () => context.push('/grammar'),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Material(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            textColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            iconColor: Theme.of(context).colorScheme.onSecondaryContainer,
+            leading: const Icon(Icons.highlight_alt_rounded),
+            title: const Text('关键句型', style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: const Text('对上就高亮，讲转换方法并做一题'),
+            trailing: const Icon(Icons.play_circle_fill_rounded),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const PatternPracticeScreen(),
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 10),

@@ -1,0 +1,253 @@
+{
+  "glosses": [
+    {"word": "mind", "pos": "verb", "cefr": "A2", "gloss": "介意"},
+    {"word": "opening", "pos": "verb", "cefr": "A2", "gloss": "打开"},
+    {"word": "open", "pos": "verb", "cefr": "A1", "gloss": "打开"},
+    {"word": "close", "pos": "verb", "cefr": "A1", "gloss": "关上"},
+    {"word": "closing", "pos": "verb", "cefr": "A1", "gloss": "关上"},
+    {"word": "window", "pos": "noun", "cefr": "A1", "gloss": "窗户"},
+    {"word": "door", "pos": "noun", "cefr": "A1", "gloss": "门"},
+    {"word": "forward", "pos": "adv", "cefr": "A2", "gloss": "向前；期待方向"},
+    {"word": "meeting", "pos": "verb", "cefr": "A2", "gloss": "见面"},
+    {"word": "used", "pos": "verb", "cefr": "A2", "gloss": "过去常常"},
+    {"word": "live", "pos": "verb", "cefr": "A1", "gloss": "居住"},
+    {"word": "practice", "pos": "verb", "cefr": "A2", "gloss": "练习"},
+    {"word": "better", "pos": "adj", "cefr": "A1", "gloss": "更好"},
+    {"word": "only", "pos": "adv", "cefr": "A2", "gloss": "只；仅仅"},
+    {"word": "order", "pos": "noun", "cefr": "A2", "gloss": "为了"},
+    {"word": "soon", "pos": "adv", "cefr": "A1", "gloss": "不久"},
+    {"word": "rather", "pos": "adv", "cefr": "A2", "gloss": "宁可"},
+    {"word": "were", "pos": "verb", "cefr": "A2", "gloss": "是（虚拟）"},
+    {"word": "would", "pos": "verb", "cefr": "A2", "gloss": "会；愿意"},
+    {"word": "could", "pos": "verb", "cefr": "A2", "gloss": "能；可以"},
+    {"word": "please", "pos": "adv", "cefr": "A1", "gloss": "请"},
+    {"word": "really", "pos": "adv", "cefr": "A1", "gloss": "真正地"},
+    {"word": "like", "pos": "verb", "cefr": "A1", "gloss": "喜欢；想要"},
+    {"word": "sure", "pos": "adj", "cefr": "A1", "gloss": "确定的"},
+    {"word": "wait", "pos": "verb", "cefr": "A1", "gloss": "等待"},
+    {"word": "moment", "pos": "noun", "cefr": "A2", "gloss": "片刻"},
+    {"word": "hand", "pos": "noun", "cefr": "A1", "gloss": "手；帮忙"},
+    {"word": "again", "pos": "adv", "cefr": "A1", "gloss": "再一次"},
+    {"word": "sorry", "pos": "adj", "cefr": "A1", "gloss": "抱歉的"},
+    {"word": "late", "pos": "adj", "cefr": "A1", "gloss": "迟的"}
+  ],
+  "patterns": [
+    {
+      "id": "would-you-mind",
+      "name": "Would you mind ...?",
+      "level": "A2",
+      "cue": "would you mind",
+      "explain": "Would you mind 后面接动词 -ing，用来提出更客气的请求。",
+      "example": "Would you mind opening the window?",
+      "transform": {
+        "method": "把祈使句改成 Would you mind + 动词 -ing。",
+        "from": "Open the window.",
+        "to": "Would you mind opening the window?",
+        "prompt": "把 Close the door. 改成更客气的请求。",
+        "answer": "Would you mind closing the door?"
+      }
+    },
+    {
+      "id": "look-forward-to",
+      "name": "look forward to",
+      "level": "A2",
+      "cue": "look forward to",
+      "explain": "表示期待。to 是介词，后面接名词或动词 -ing，不接动词原形。",
+      "example": "I look forward to seeing you next week.",
+      "transform": {
+        "method": "把想做某事改成 look forward to + 动词 -ing。",
+        "from": "I want to see you next week.",
+        "to": "I look forward to seeing you next week.",
+        "prompt": "把 I want to meet the team. 改成期待的说法。",
+        "answer": "I look forward to meeting the team."
+      }
+    },
+    {
+      "id": "used-to",
+      "name": "used to",
+      "level": "A2",
+      "cue": "used to",
+      "explain": "used to 加动词原形，表示过去常常做、现在不再这样。",
+      "example": "I used to live in Shanghai.",
+      "transform": {
+        "method": "过去的习惯用 used to + 动词原形。",
+        "from": "I lived in Shanghai before.",
+        "to": "I used to live in Shanghai.",
+        "prompt": "把 She walked to school before. 改成过去常常。",
+        "answer": "She used to walk to school."
+      }
+    },
+    {
+      "id": "the-more",
+      "name": "the more ... the more ...",
+      "level": "B1",
+      "cue": "the more",
+      "minCount": 2,
+      "explain": "前后都用 the + 比较级，表示一边越……一边越……。",
+      "example": "The more you read, the more you learn.",
+      "transform": {
+        "method": "把“如果更……就更……”改成 The + 比较级, the + 比较级。",
+        "from": "If you practice a lot, you speak better.",
+        "to": "The more you practice, the better you speak.",
+        "prompt": "把 If you read a lot, you learn more. 改成 the more 句型。",
+        "answer": "The more you read, the more you learn."
+      }
+    },
+    {
+      "id": "not-only",
+      "name": "not only ... but also ...",
+      "level": "B1",
+      "cue": "not only",
+      "explain": "用 not only ... but also ... 把两件并列的事连成一句。",
+      "example": "She not only sings but also dances.",
+      "transform": {
+        "method": "两件一起做的事，用 not only ... but also ... 连接。",
+        "from": "She sings. She also dances.",
+        "to": "She not only sings but also dances.",
+        "prompt": "把 He cooks. He also cleans. 合成一句。",
+        "answer": "He not only cooks but also cleans."
+      }
+    },
+    {
+      "id": "so-that",
+      "name": "so that",
+      "level": "A2",
+      "cue": "so that",
+      "explain": "so that 后面接目的，常搭配 can 或 could。",
+      "example": "I left early so that I could catch the bus.",
+      "transform": {
+        "method": "把目的从后一句提前，用 so that 连上。",
+        "from": "I left early. I wanted to catch the bus.",
+        "to": "I left early so that I could catch the bus.",
+        "prompt": "把 She spoke slowly. She wanted us to understand. 合成一句。",
+        "answer": "She spoke slowly so that we could understand."
+      }
+    },
+    {
+      "id": "in-order-to",
+      "name": "in order to",
+      "level": "A2",
+      "cue": "in order to",
+      "explain": "in order to 加动词原形，用来说明做一件事的目的。",
+      "example": "I set an alarm in order to wake up on time.",
+      "transform": {
+        "method": "目的用 in order to + 动词原形，不接句子。",
+        "from": "I set an alarm. I wanted to wake up on time.",
+        "to": "I set an alarm in order to wake up on time.",
+        "prompt": "把 He saved money. He wanted to buy a bike. 合成一句。",
+        "answer": "He saved money in order to buy a bike."
+      }
+    },
+    {
+      "id": "as-soon-as",
+      "name": "as soon as",
+      "level": "A2",
+      "cue": "as soon as",
+      "explain": "as soon as 表示一件事一发生，另一件事就紧接着做。",
+      "example": "Call me as soon as you arrive.",
+      "transform": {
+        "method": "把 when 换成 as soon as，强调紧接着。",
+        "from": "Call me when you arrive.",
+        "to": "Call me as soon as you arrive.",
+        "prompt": "把 Start when you are ready. 改成 as soon as。",
+        "answer": "Start as soon as you are ready."
+      }
+    },
+    {
+      "id": "would-rather",
+      "name": "would rather",
+      "level": "B1",
+      "cue": "would rather",
+      "explain": "would rather 加动词原形，表示宁愿做这件事。",
+      "example": "I would rather stay home.",
+      "transform": {
+        "method": "把 prefer to 改成 would rather + 动词原形。",
+        "from": "I prefer to stay home.",
+        "to": "I would rather stay home.",
+        "prompt": "把 She prefers to walk. 改成 would rather。",
+        "answer": "She would rather walk."
+      }
+    },
+    {
+      "id": "if-i-were",
+      "name": "If I were",
+      "level": "B1",
+      "cue": "if i were",
+      "explain": "和现在事实相反的假设用 If I were ... I would ...",
+      "example": "If I were you, I would wait.",
+      "transform": {
+        "method": "现在做不到的假设，用 If I were ... I would ...",
+        "from": "I am not you, so I will not wait.",
+        "to": "If I were you, I would wait.",
+        "prompt": "把 I am not the teacher, so I will not change the plan. 改成虚拟语气。",
+        "answer": "If I were the teacher, I would not change the plan."
+      }
+    }
+  ],
+  "expressions": [
+    {
+      "id": "want-a-lot",
+      "plain": "I want this a lot.",
+      "plainZh": "我很想要这个。",
+      "upgraded": "I'd really like this.",
+      "upgradedZh": "我真的很想要这个。",
+      "tip": "当面说想要时，I'd really like 比 I want this a lot 自然。"
+    },
+    {
+      "id": "tell-me",
+      "plain": "Tell me the way.",
+      "plainZh": "告诉我怎么走。",
+      "upgraded": "Could you tell me the way?",
+      "upgradedZh": "能告诉我怎么走吗？",
+      "tip": "向别人问路时，加上 Could you 就成了请求。"
+    },
+    {
+      "id": "wait",
+      "plain": "Wait a minute.",
+      "plainZh": "等一下。",
+      "upgraded": "Could you give me a moment?",
+      "upgradedZh": "能给我一会儿吗？",
+      "tip": "请别人等时，用 moment 比直接说 wait 更客气。"
+    },
+    {
+      "id": "dont-know",
+      "plain": "I don't know.",
+      "plainZh": "我不知道。",
+      "upgraded": "I'm not sure.",
+      "upgradedZh": "我不太确定。",
+      "tip": "还没把握时，I'm not sure 给自己留一点余地。"
+    },
+    {
+      "id": "help-me",
+      "plain": "Help me with this.",
+      "plainZh": "帮我弄这个。",
+      "upgraded": "Could you give me a hand with this?",
+      "upgradedZh": "能帮我一下吗？",
+      "tip": "give me a hand 是口语里常用的“搭把手”。"
+    },
+    {
+      "id": "say-again",
+      "plain": "Say it again.",
+      "plainZh": "再说一遍。",
+      "upgraded": "Could you say that again?",
+      "upgradedZh": "能再说一遍吗？",
+      "tip": "没听清时，用 Could you 把命令改成请求。"
+    },
+    {
+      "id": "sorry-late",
+      "plain": "I'm sorry I'm late.",
+      "plainZh": "对不起，我迟到了。",
+      "upgraded": "Sorry to keep you waiting.",
+      "upgradedZh": "抱歉让你久等了。",
+      "tip": "对方已经在等时，说 keep you waiting 更贴切。"
+    },
+    {
+      "id": "its-good",
+      "plain": "It's good.",
+      "plainZh": "挺好的。",
+      "upgraded": "It's really nice.",
+      "upgradedZh": "真的很不错。",
+      "tip": "当面夸一样东西，really nice 比单独一个 good 具体。"
+    }
+  ]
+}

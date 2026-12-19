@@ -8,6 +8,8 @@ import 'package:flutter/rendering.dart'
 import 'package:flutter/services.dart';
 
 import '../../../daily_review/data/word_encounter_store.dart';
+import '../../../line_lesson/line_lesson_catalog.dart';
+import '../../../line_lesson/line_lesson_sheet.dart';
 import '../../../shared/domain/subtitle_letter_case.dart';
 import '../../../shared/presentation/pad/app_design_tokens.dart';
 import '../../../shared/presentation/perf/frame_jank_meter.dart';
@@ -259,6 +261,11 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
   @override
   void initState() {
     super.initState();
+    if (!LineLessonCatalog.isLoaded) {
+      LineLessonCatalog.ensureLoaded().then((_) {
+        if (mounted) setState(() {});
+      });
+    }
     _scrollController.addListener(_dismissDictionary);
     // Always bring the resume / active cue into view on first layout.
     _scheduleScrollToActiveLine();
@@ -1844,6 +1851,7 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
                                 active: active,
                                 dark: dark,
                                 shell: shell,
+                                lineText: line.english,
                                 onDictation: () =>
                                     widget.onDictationLine(originalIndex),
                                 onPractice: () =>
@@ -2651,6 +2659,16 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
     final Map<int, SubtitleChunkSpan> chunkHits =
         widget.chunkHighlighter?.matchLine(text) ??
         const <int, SubtitleChunkSpan>{};
+    final List<LineCueRange> patternRanges =
+        LineLessonCatalog.current.cueRanges(text);
+    final List<int> tokenStarts = <int>[];
+    int tokenSearch = 0;
+    for (final String word in spaceTokens) {
+      final int found = text.indexOf(word, tokenSearch);
+      final int start = found < 0 ? tokenSearch : found;
+      tokenStarts.add(start);
+      tokenSearch = start + word.length;
+    }
 
     return Wrap(
       spacing: 4,
@@ -2726,12 +2744,20 @@ class _PlayerSubtitleListState extends State<PlayerSubtitleList> {
             final Color phraseFill = phraseSelected
                 ? const Color(0xFFD6ECFF)
                 : Colors.transparent;
+            final bool patternToken = index < tokenStarts.length &&
+                LineLessonCatalog.rangesCover(
+                  patternRanges,
+                  tokenStarts[index],
+                  tokenStarts[index] + token.value.length,
+                );
             final Color highlightFill = phraseSelected
                 ? phraseFill
                 : vocabMark != SubtitleVocabMark.none
                 ? vocabFill
                 : chunkSpan != null
                 ? chunkFill
+                : patternToken
+                ? linePatternFill
                 : karaokeFill;
             final Color karaokeBorder = SubtitleWordHighlightStyle.borderColor(
               widget.subtitleWordHighlightStyle,
@@ -3173,12 +3199,14 @@ class _SubtitleLineStudyHooks extends StatelessWidget {
     required this.shell,
     required this.onDictation,
     required this.onPractice,
+    required this.lineText,
   });
 
   final int index;
   final bool active;
   final bool dark;
   final StudyShellColors shell;
+  final String lineText;
   final VoidCallback onDictation;
   final VoidCallback onPractice;
 
@@ -3221,6 +3249,22 @@ class _SubtitleLineStudyHooks extends StatelessWidget {
             background: chipBg,
             border: chipBorder,
             onTap: onPractice,
+          ),
+          const SizedBox(width: 8),
+          _SubtitleLineHookChip(
+            key: ValueKey<String>('subtitle-line-lesson-$index'),
+            icon: Icons.highlight_alt_rounded,
+            label: LineLessonCatalog.current
+                    .matchSentence(lineText)
+                    .patterns
+                    .isEmpty
+                ? '词句'
+                : '句型',
+            foreground: chipFg,
+            iconColor: active ? redIcon : linePatternInk,
+            background: chipBg,
+            border: chipBorder,
+            onTap: () => showLineLesson(context, lineText),
           ),
         ],
       ),

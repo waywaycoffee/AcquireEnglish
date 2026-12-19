@@ -71,6 +71,8 @@ import 'reading_digital_human_ball.dart';
 import 'reading_library_provider.dart';
 import 'reading_page_quiz.dart';
 import 'reading_slice_end_practice_screen.dart';
+import '../../line_lesson/line_lesson_catalog.dart';
+import '../../line_lesson/line_lesson_sheet.dart';
 import 'reading_text_spans.dart';
 import 'reading_vocab_lists_sheet.dart';
 
@@ -509,6 +511,21 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
     );
   }
 
+  Set<int> _patternWordIndexes(String text) {
+    final List<LineCueRange> ranges = LineLessonCatalog.current.cueRanges(text);
+    if (ranges.isEmpty) return const <int>{};
+    final Set<int> indexes = <int>{};
+    var wordIdx = 0;
+    for (final ReadingToken token in tokenizeReadingText(text)) {
+      if (!token.isWord) continue;
+      if (LineLessonCatalog.rangesCover(ranges, token.start, token.end)) {
+        indexes.add(wordIdx);
+      }
+      wordIdx++;
+    }
+    return indexes;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -517,6 +534,9 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _syncFreqThresholdFromLevel();
       unawaited(ref.read(offlineWordDictionaryProvider).ensureLoaded());
+      unawaited(LineLessonCatalog.ensureLoaded().then((_) {
+        if (mounted) setState(() {});
+      }));
       if (mounted) _registerCompanionMediaHost();
     });
     _readingTick = Timer.periodic(const Duration(seconds: 20), (_) {
@@ -708,6 +728,18 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                             onPressed: () => unawaited(_openCompanion(doc)),
                             icon: const Icon(Icons.record_voice_over_rounded),
                             label: const Text('AI 伴读'),
+                          ),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              foregroundColor: foreground,
+                            ),
+                            onPressed: _pageText.isEmpty
+                                ? null
+                                : () => unawaited(
+                                      showPageLineLesson(context, _pageText),
+                                    ),
+                            icon: const Icon(Icons.highlight_alt_rounded),
+                            label: const Text('词句'),
                           ),
                           TextButton.icon(
                             icon: const Icon(Icons.school_outlined),
@@ -2776,6 +2808,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
     final bool showChinese = _mode.showInlineChinese;
     final bool useInteractive =
         _interactiveReady && _interactivePage == _pageIndex;
+    final Set<int> patternWordIndexes = _patternWordIndexes(_pageText);
     final Color bg = readingBackgroundColor(_dark);
     final Color fg = readingForegroundColor(_dark);
     final AsyncValue<FoundationMediaManifest> mediaAsync = ref.watch(
@@ -3116,6 +3149,12 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                                             dark: _dark,
                                           ),
                                         ],
+                                        if (patternWordIndexes.isNotEmpty)
+                                          _LegendChip(
+                                            color: const Color(0xFFFFC800),
+                                            label: '句型',
+                                            dark: _dark,
+                                          ),
                                         Text(
                                           showChinese
                                               ? (_glossLoading
@@ -3153,6 +3192,7 @@ class _ReadingReaderScreenState extends ConsumerState<ReadingReaderScreen> imple
                                         fontSize: _fontSize,
                                         lineHeight: _lineHeight,
                                         dark: _dark,
+                                        patternWordIndexes: patternWordIndexes,
                                         showChinese: showChinese,
                                         showChunks: true,
                                         learnedWords: learned,

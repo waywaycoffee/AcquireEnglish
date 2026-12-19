@@ -182,6 +182,7 @@ List<InlineSpan> buildReadingTextSpans({
   required ReadingRangeCallback onChunkDoubleTap,
   required ReadingRangeCallback onChunkLongPress,
   int? highlightWordIndex,
+  Set<int> patternWordIndexes = const <int>{},
 }) {
   final List<ReadingToken> tokens = tokenizeReadingText(text);
   if (tokens.isEmpty) return const <InlineSpan>[];
@@ -292,8 +293,11 @@ List<InlineSpan> buildReadingTextSpans({
         : learned
         ? (dark ? const Color(0xFF9AE6B4) : const Color(0xFF146638))
         : textColor;
+    final bool patternMarked = patternWordIndexes.contains(wordIdx);
     final Color? karaokeBg = karaoke
         ? (dark ? const Color(0xFF3A5A20) : const Color(0xFFDFF8C8))
+        : patternMarked
+        ? const Color(0x40FFC800)
         : null;
 
     spans.add(
@@ -312,7 +316,9 @@ List<InlineSpan> buildReadingTextSpans({
                     color: karaokeBg,
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(
-                      color: dark
+                      color: patternMarked && !karaoke
+                          ? const Color(0xFFE0A800)
+                          : dark
                           ? const Color(0xFF9AE6B4)
                           : const Color(0xFF2F6B3A),
                     ),

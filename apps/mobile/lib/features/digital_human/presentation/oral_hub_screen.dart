@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../word_guard/presentation/pet_companion.dart';
 import '../../navigation/presentation/navigation_destination.dart';
 import '../../oral_plan/presentation/oral_plan_screen.dart';
+import '../../line_lesson/expression_course_screen.dart';
 import '../../phrases/presentation/chunk_studio.dart';
 import '../../shared/presentation/pad/app_design_tokens.dart';
 import '../../shared/presentation/pad/pad_scaffold.dart';
@@ -176,6 +177,22 @@ class OralHubScreen extends ConsumerWidget {
             title: '句库',
             subtitle: '核心句，跟读再开口',
             onTap: () => context.push('/courses/oral-core-9000'),
+          ),
+          const SizedBox(height: 12),
+          _OralEntryCard(
+            card: card,
+            border: border,
+            accent: accent,
+            ink: ink,
+            muted: muted,
+            icon: Icons.record_voice_over_outlined,
+            title: '表达',
+            subtitle: '把普通说法换成更自然的一句，再说给外教听',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ExpressionCourseScreen(),
+              ),
+            ),
           ),
           const SizedBox(height: 12),
           _OralEntryCard(

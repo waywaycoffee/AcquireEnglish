@@ -17,6 +17,7 @@ from app.services import corpus_retrieval
 def test_routes_registered():
     paths = {route.path for route in app.routes}
     assert '/api/learning/corpus/lesson' in paths
+    assert '/api/learning/corpus/line' in paths
     assert '/api/learning/corpus/sentences' in paths
     assert '/api/exam/questions/pick' in paths
 

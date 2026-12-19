@@ -35,6 +35,7 @@ from corpus_seed import (  # noqa: E402
     sentences_for_object,
     stats,
 )
+from line_lesson import match_text  # noqa: E402
 
 router = APIRouter(prefix="/learning/corpus", tags=["learning-corpus"])
 
@@ -120,6 +121,16 @@ class RetrieveIn(BaseModel):
     level: str = ''
     exam: str = ''
     source_ref: SourceRefIn = Field(default_factory=SourceRefIn)
+
+
+class LineIn(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+
+
+@router.post("/line")
+def corpus_line(body: LineIn) -> dict:
+    """当前句的词条、关键句型高亮和转换测验。"""
+    return match_text(body.text)
 
 
 @router.post("/retrieve")
