@@ -82,6 +82,9 @@ class BilibiliSearchHit:
     description: str | None
     matched_tag: str
     author_mid: str | None = None
+    # Search results carry play count (e.g. "1.2万"); used by the ingest gate to
+    # drop near-zero-view clips without an extra /view request per video.
+    play: int = 0
 
 
 def keywords_for_preferences(level: str, tags: list[str]) -> list[tuple[str, str]]:
@@ -147,6 +150,27 @@ def _author_mid(item: dict) -> str | None:
     return None
 
 
+def _parse_play(item: dict) -> int:
+    """Parse view/play count from search rows: 12345, "1.2万", or stat.view."""
+    raw = item.get("play")
+    if raw is None and isinstance(item.get("stat"), dict):
+        raw = item["stat"].get("view")
+    if raw is None:
+        raw = item.get("view")
+    if isinstance(raw, str):
+        text = raw.replace(",", "").strip()
+        if text.endswith("万"):
+            try:
+                return int(float(text[:-1]) * 10000)
+            except ValueError:
+                return 0
+        raw = text
+    try:
+        return int(raw or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
 def parse_search_result_item(item: dict, *, matched_tag: str) -> BilibiliSearchHit | None:
     bvid = str(item.get("bvid") or "").strip()
     if not bvid.startswith("BV"):
@@ -164,6 +188,7 @@ def parse_search_result_item(item: dict, *, matched_tag: str) -> BilibiliSearchH
         description=_clean_title(str(item.get("description") or item.get("desc") or "")) or None,
         matched_tag=matched_tag,
         author_mid=_author_mid(item),
+        play=_parse_play(item),
     )
 
 
@@ -213,8 +238,21 @@ async def search_bilibili_videos(
         return []
     headers = _bilibili_headers(cookie)
     page_size = max(1, min(int(limit), 20))
+    # order=click (play count) first: benchmarked on 20 English queries it lifts the
+    # English-title ratio from ~25% (totalrank) to ~76%, and the category-gate pass
+    # rate from ~21% to ~52%. totalrank is kept as a second pool for diversity.
     endpoints: list[tuple[str, dict[str, object]]] = [
         # Prefer WBI search — classic /search/type often returns an HTML challenge page.
+        (
+            "https://api.bilibili.com/x/web-interface/wbi/search/type",
+            {
+                "search_type": "video",
+                "keyword": keyword.strip(),
+                "page": 1,
+                "page_size": page_size,
+                "order": "click",
+            },
+        ),
         (
             "https://api.bilibili.com/x/web-interface/wbi/search/type",
             {
@@ -227,11 +265,12 @@ async def search_bilibili_videos(
         ),
         (
             "https://api.bilibili.com/x/web-interface/search/all/v2",
-            {"keyword": keyword.strip()},
+            {"keyword": keyword.strip(), "order": "click"},
         ),
     ]
 
     rows: list[dict] = []
+    seen_bvids: set[str] = set()
     try:
         async with httpx.AsyncClient(
             timeout=httpx.Timeout(18.0, connect=8.0),
@@ -249,8 +288,14 @@ async def search_bilibili_videos(
                     payload = response.json()
                     if not isinstance(payload, dict):
                         continue
-                    rows = _extract_video_rows(payload)
-                    if rows:
+                    for row in _extract_video_rows(payload):
+                        bvid = str(row.get("bvid") or "").strip()
+                        if bvid and bvid in seen_bvids:
+                            continue
+                        if bvid:
+                            seen_bvids.add(bvid)
+                        rows.append(row)
+                    if len(rows) >= limit:
                         break
                 except Exception:
                     continue
