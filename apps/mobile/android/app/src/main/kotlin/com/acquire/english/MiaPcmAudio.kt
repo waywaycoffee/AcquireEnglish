@@ -34,6 +34,7 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
         const val MIC_RATE = 16000
         const val MIC_BYTES = MIC_RATE * 2 * 40 / 1000
         const val OUT_RATE = 24000
+        const val BYTES_PER_MS = OUT_RATE * 2 / 1000
         const val WINDOW_BYTES = OUT_RATE * 2 * 20 / 1000
         const val MAX_QUEUED = OUT_RATE * 2 * 30
         val methods = setOf("start", "play", "clear", "stop")
@@ -155,6 +156,9 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
         private var offset = 0
         private var queued = 0
         private val levels = ArrayDeque<Window>()
+        private val playout = MiaPlayout()
+        private var interrupts = 0
+        private var micDrops = 0
         private var written = 0L
         private var nextMeter = 0L
         private var silent = true
@@ -185,7 +189,7 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
                 .setAudioAttributes(attributes)
                 .setAudioFormat(AudioFormat.Builder().setSampleRate(OUT_RATE)
                     .setChannelMask(monoOut).setEncoding(pcm).build())
-                .setBufferSizeInBytes(maxOf(minOut, WINDOW_BYTES * 4))
+                .setBufferSizeInBytes(maxOf(minOut, WINDOW_BYTES * 8))
                 .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
             output = track
@@ -252,13 +256,23 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
                             pendingMic.decrementAndGet()
                             if (foreground && session === this) channel.invokeMethod("mic", packet)
                         }
+                    } else {
+                        micDrops++
                     }
                 }
             }
         }
 
         private fun render(track: AudioTrack) {
-            var budget = WINDOW_BYTES * 4
+            val now = SystemClock.uptimeMillis()
+            val played = track.playbackHeadPosition.toLong() and 0xffffffffL
+            val drained = written > 0 && played == written
+            val before = playout.gaps
+            val ready = playout.ready(now, (queued + BYTES_PER_MS - 1) / BYTES_PER_MS, drained)
+            if (before != playout.gaps) {
+                android.util.Log.i("MiaPlayout", "gapCandidates=${playout.gaps} maxMs=${playout.maxGapMs} targetMs=${playout.targetMs}")
+            }
+            var budget = if (ready) WINDOW_BYTES * 8 else 0
             while (budget > 0 && queue.isNotEmpty()) {
                 val bytes = queue.getFirst()
                 val count = minOf(WINDOW_BYTES, bytes.size - offset, budget)
@@ -274,11 +288,10 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
                     queue.removeFirst()
                     offset = 0
                 }
-                if (track.playState != AudioTrack.PLAYSTATE_PLAYING) track.play()
             }
+            if (written > 0 && ready && track.playState != AudioTrack.PLAYSTATE_PLAYING) track.play()
             // The server can stream ahead. Drive the mouth from the playback
             // head, never from network arrival or the AudioTrack write cursor.
-            val now = SystemClock.uptimeMillis()
             if (now < nextMeter || levels.isEmpty()) return
             nextMeter = now + 20
             val head = track.playbackHeadPosition.toLong() and 0xffffffffL
@@ -310,6 +323,8 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
         }
 
         fun clear() {
+            if (queued > 0 || levels.isNotEmpty()) interrupts++
+            playout.clear()
             generation++
             queue.clear()
             levels.clear()
@@ -327,6 +342,7 @@ internal class MiaPcmAudio(private val context: Context, messenger: BinaryMessen
         fun release() {
             audio.removeCallbacks(this)
             runCatching { input?.stop() }
+            android.util.Log.i("MiaPlayout", "gapCandidates=${playout.gaps} maxMs=${playout.maxGapMs} interrupts=$interrupts micDrops=$micDrops underruns=${output?.underrunCount}")
             runCatching { clear() }
             effects.forEach { runCatching { it.release() } }
             runCatching { input?.release() }

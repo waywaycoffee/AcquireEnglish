@@ -265,6 +265,24 @@ class TrialTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(packet["type"], "input_audio_buffer.append")
         await ws.close()
 
+    async def test_mobile_recovers_from_four_second_stall(self):
+        client = Provider()
+        relay = asyncio.create_task(server._relay(client, "lesson", 6, greeting=True))
+        try:
+            await asyncio.wait_for(client.sent.get(), 1)
+            client.events.put_nowait(bytes(1280))
+            async with asyncio.timeout(2):
+                while (await self.cloud.sent.get())["type"] != "input_audio_buffer.append":
+                    pass
+                with patch.object(server, "monotonic", return_value=server.monotonic() + 4):
+                    for _ in range(100):
+                        client.events.put_nowait(bytes(1280))
+                    for _ in range(100):
+                        self.assertEqual((await self.cloud.sent.get())["type"], "input_audio_buffer.append")
+        finally:
+            relay.cancel()
+            await asyncio.gather(relay, return_exceptions=True)
+
     async def test_rate_limit(self):
         ws = await self.start()
         await ws.receive_json(timeout=1)

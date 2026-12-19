@@ -158,6 +158,9 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
         # 40 ms frames. Allow a small initial scheduling burst, and repay up
         # to 3 s of actual network stalls without backing up the microphone.
         credit = 12.0
+        # Recover a bounded burst only after an observed gap in a mobile call.
+        # Keep the initial and sustained rate limits unchanged.
+        burst_limit = 75.0
         last = None
         last_image = float("-inf")
         async for packet in client:
@@ -179,13 +182,20 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
                 continue
             if (cloud is None or packet.type != WSMsgType.BINARY
                     or len(packet.data) != 1280):
+                print("Mia rejected packet format", flush=True)
                 raise _TrialError("麦克风数据格式异常，请重新接通。")
             now = monotonic()
             if help_turn and last is not None and now - last > 1.2:
                 help_turn.offered = None  # Muted or stalled capture.
-            credit = min(75.0, credit + (now - (last if last is not None else ready_at)) * 25) - 1
+            elapsed = now - (last if last is not None else ready_at)
+            if greeting and last is not None and elapsed >= 2.5:
+                burst_limit = min(250.0, max(burst_limit, 12 + elapsed * 25))
+            credit = min(burst_limit, credit + elapsed * 25) - 1
+            if credit < 75:
+                burst_limit = 75.0
             last = now
             if credit < 0:
+                print("Mia rejected audio burst", flush=True)
                 raise _TrialError("音频发送过快，请重新接通。")
             if help_turn:
                 frames += 1
@@ -274,6 +284,7 @@ async def _relay(client, prompt, seconds, *, patient=False, greeting=False, visu
                             help_turn.failed += 1
                         continue
                     if response.get("status") == "failed":
+                        print("Mia response failed", flush=True)
                         raise _TrialError("老师未能完成这次回复，请重新接通。")
                 elif kind in {"response.audio.delta", "response.audio_transcript.done"}:
                     if (rid or active) in discarded or (rid and active and rid != active):
