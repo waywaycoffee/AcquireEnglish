@@ -342,7 +342,7 @@ def _two_column_choice_fallbacks(
         pg = pages[p - 1]
         for ln in pg.lines:
             x0, y0, x1, y1 = ln.bbox
-            if y1 >= first_y - 8 or y0 < 110:
+            if y0 < 110 or y1 >= first_y - 8.0:
                 continue
             text = _clean_ocr_line(ln.text)
             if (not text or len(text) > 48 or
@@ -403,7 +403,7 @@ def _two_column_choice_fallbacks(
                     continue
                 center_x = (x0 + x1) / 2.0
                 if center_x >= split_x:
-                    right_lines.append((y0, x0, text))
+                    right_lines.append((y0, x0, x1, text))
                 else:
                     # Keep the left source material, but drop a leading printed
                     # question number when OCR merged it into the first line.
@@ -419,12 +419,12 @@ def _two_column_choice_fallbacks(
         options: dict[str, str] = {}
         current: str | None = None
         expected_idx = 0
-        for _y, x0, text in sorted(right_lines, key=lambda item: item[0]):
+        for _y, x0, x1, text in sorted(right_lines, key=lambda item: item[0]):
             m = label_re.match(text)
             bare = bare_re.match(text)
             valid_m = bool(m and m.group(1).upper() in labels)
             valid_bare = False
-            if bare and ln.bbox[2] - ln.bbox[0] < 14:
+            if bare and x1 - x0 < 14:
                 bare_upper = bare.group(1).upper()
                 if bare_upper in labels and bare.group(1).isupper():
                     valid_bare = True
@@ -453,17 +453,17 @@ def _two_column_choice_fallbacks(
             _valid_option_cell(options.get(lab, ""), labels) for lab in labels)
         shared_bank = False
         recovery_type = "ocr_two_column_recovered"
-        if not inline_complete:
-            bare_bank = (
-                expected_idx == width and all(
-                    not options.get(lab, "").strip() for lab in labels))
-            if bare_bank and len(headers) == width:
-                options = {lab: headers[lab] for lab in labels}
-                inline_complete = all(_valid_option_cell(options[lab], labels) for lab in labels)
-                shared_bank = inline_complete
-                recovery_type = "ocr_shared_option_bank_recovered"
-            else:
-                continue
+        if len(headers) == width:
+            for lab in labels:
+                current = options.get(lab, "")
+                if not _valid_option_cell(current, labels):
+                    options[lab] = headers[lab]
+            inline_complete = all(
+                _valid_option_cell(options[lab], labels) for lab in labels)
+            shared_bank = inline_complete
+            recovery_type = "ocr_shared_option_bank_recovered"
+        elif not inline_complete:
+            continue
 
         options = {lab: _clean_option_cell(options[lab]) for lab in labels}
         left_text = " ".join(

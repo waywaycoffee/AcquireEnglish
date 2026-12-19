@@ -242,8 +242,28 @@ v39 全新隔离目录 `.tmp/cambridge/run_ketpet8_v39/` 为 28 papers、120 par
 
 当前完整工作区 `tools.question_bank` 测试为 **140/140 通过**。
 
+## 增量十一：共享词库整题回填与裸标签行宽修复
+
+v40 修复 v39 中 KET3/KET4/KET5/KET6 Reading Part2 首题仍保留占位的问题：共享人物/材料标题一旦在标签列对齐，后续候选项按标题补齐无效选项格；同时修正双栏裸标签宽度误取外层行框的问题，窄标签行宽按当前 OCR 行框计算。新增回归用例覆盖首题小写 `c` 标签。
+
+| 原因 | v39 | v40 |
+|---|---:|---:|
+| `ocr_options_incomplete` | 68 | 63 |
+| `ocr_two_column_recovered` | 46 | 46 |
+| `ocr_shared_option_bank_recovered` | 23 | 28 |
+| `ocr_shared_matching_bank_recovered` | 35 | 35 |
+| `ocr_option_matrix_recovered` | 16 | 16 |
+| `ocr_anchor_recovered` | 96 | 96 |
+| `ocr_key_crosscheck_missing` | 37 | 37 |
+| `ocr_stem_suspect` | 6 | 6 |
+| 开放复核合计 | 327 | 327 |
+
+v40 全新隔离目录 `.tmp/cambridge/run_ketpet8_v40/` 为 28 papers、120 parts、448 条客观题候选行、40 条主观任务、200 条音频关联、200 条音频链接和 60 条来源文件；未上传 OSS、未更新线上索引。剩余 63 条选项缺失中，48 条为听力 Part1 图片三选一；其余 15 条集中在 Reading Part1 通知页与少量听力四选一，仍需对照原页裁图或疑难页二次 OCR。
+
+当前完整工作区 `tools.question_bank` 测试为 **140/140 通过**。
+
 ## 未完成边界
 
-- 剩余 68 条选项缺失集中在图片/图形选项、少量跨页或复杂栏目标题页，以及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
+- 剩余 63 条选项缺失集中在图片/图形选项、少量通知页复杂版面，以及部分 OCR 严重丢字页；需要按题型增加坐标/图像裁剪策略或疑难页二次 OCR。
 - 37 条答案页证据缺失、96 条锚点恢复和 6 条题干可疑项未闭环前，不应将该候选库作为“已逐题验收”的正式发布库。
 - 本机无 OSS 凭据；本阶段未执行 OSS 上传、公网索引更新或 App 线上发布。

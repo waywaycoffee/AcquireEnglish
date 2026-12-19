@@ -189,7 +189,7 @@ class ScanExtractTests(unittest.TestCase):
             (92, 210, 336, 240, "7 Who says he’s pleased about how quickly he improved?"),
             (383, 210, 390, 223, "A"),
             (449, 210, 457, 223, "B"),
-            (524, 210, 533, 223, "Cc"),
+            (524, 210, 533, 223, "c"),
             (92, 267, 333, 280, "9 Who needs to know a foreign language?"),
             (383, 267, 390, 280, "A"),
             (449, 267, 457, 280, "B"),
