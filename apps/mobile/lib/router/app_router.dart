@@ -216,7 +216,14 @@ String appEntryLocation({
 
 @riverpod
 GoRouter goRouter(Ref ref) {
-  final bool signedIn = ref.watch(authSessionProvider).isLoggedIn;
+  // Opening the account sheet refreshes profile metadata. Recreating GoRouter
+  // on that refresh discards the sheet and its caller before a switch can start.
+  final (bool signedIn, _) = ref.watch(
+    authSessionProvider.select(
+      (AuthSessionState session) =>
+          (session.isLoggedIn, session.email.trim().toLowerCase()),
+    ),
+  );
   return GoRouter(
   // Cold start: splash → login → onboarding → home.
   // Vocab placement is skippable; home reminds until completed.

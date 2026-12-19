@@ -103,6 +103,7 @@ class AuthSession extends _$AuthSession {
     final Box<String>? prefs = _prefsOrNull;
     final String nextName = displayName ?? state.displayName;
     final String nextNo = memberNo ?? state.memberNo;
+    if (nextName == state.displayName && nextNo == state.memberNo) return;
     final AuthSessionState before = state;
     await prefs?.putAll(<String, String>{
       _nameKey: nextName,

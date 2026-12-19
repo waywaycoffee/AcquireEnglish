@@ -38,14 +38,17 @@ Future<void> setSkipDefaultAccountLogin({required bool skip}) async {
   }
 }
 
-Future<void> showAccountHubSheet(BuildContext context, WidgetRef ref) {
-  return showModalBottomSheet<void>(
+Future<void> showAccountHubSheet(BuildContext context, WidgetRef ref) async {
+  final String? route = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: AppDesignTokens.appWhite,
     builder: (BuildContext sheetContext) => const _AccountHubSheet(),
   );
+  if (route != null && context.mounted) {
+    await context.push<void>(route);
+  }
 }
 
 class _AccountHubSheet extends ConsumerStatefulWidget {
@@ -300,8 +303,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
                 onPressed: _busy
                     ? null
                     : () {
-                        Navigator.of(context).pop();
-                        context.push(SGRoute.login.route);
+                        Navigator.of(context).pop(SGRoute.login.route);
                       },
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
@@ -317,8 +319,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
                 onPressed: _busy
                     ? null
                     : () {
-                        Navigator.of(context).pop();
-                        context.push(SGRoute.register.route);
+                        Navigator.of(context).pop(SGRoute.register.route);
                       },
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
@@ -356,8 +357,7 @@ class _AccountHubSheetState extends ConsumerState<_AccountHubSheet> {
                 onPressed: _busy
                     ? null
                     : () {
-                        Navigator.of(context).pop();
-                        context.push(SGRoute.login.route);
+                        Navigator.of(context).pop(SGRoute.login.route);
                       },
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size.fromHeight(48),
